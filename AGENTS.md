@@ -75,6 +75,11 @@ document it points to for the job at hand.
 
 ## Where the rules live
 
+- Logos and brand assets: read `brand/README.md` first. ALWAYS use `brand/identity/`
+  (`atl-primary.svg`, `atl-icon.svg`, `atl-secondary-badge.svg`) or `brand/atl-logo-2026*.svg`
+  (matched byte-for-byte to Drive `Work/Adapt To Life/Marketing/Logos/FINAL Logo`). **NEVER use
+  `public/images/atl-logo.svg`** — that file is the retired pre-2026 swoosh mark kept only at its
+  old URL for cache compatibility (`test/site_logo.test.js`).
 - Content standard, claims and page roles: `docs/CONTENT.md`.
 - Money: `public/data/campaigns.json` (campaigns, goals, the road's stops), `src/fund.js` (how the
   bar fills), `docs/sponsor-letter.md` (named sponsorships).

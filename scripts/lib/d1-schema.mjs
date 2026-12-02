@@ -40,6 +40,7 @@ export const D1_SCHEMAS = {
     "schema/resend_events.sql",
   ],
   "atl-intake": ["src/schema_intake_delivery.sql"],
+  "atl-governance": ["schema/governance.sql"],
 };
 
 // Live tables no file here defines, on purpose, with the reason. Any other

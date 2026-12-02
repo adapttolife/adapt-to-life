@@ -59,7 +59,7 @@
     "run_worker_first": ["/review", "/review.html", "/photo-picks", "/photo-picks.html",
       "/hero-review", "/hero-review.html", "/hero-1", "/hero-1.html", "/hero-2", "/hero-2.html", "/hero-3", "/hero-3.html",
         "/hero-4", "/hero-4.html", "/hero-5", "/hero-5.html", "/hero-6", "/hero-6.html", "/hero-7", "/hero-7.html", "/hero-9", "/hero-9.html",
-      "/admin/*", "/videos/*"]
+      "/admin/*", "/videos/*", "/gov/*"]
   },
   "observability": {
     "issues": { "enabled": true },
@@ -83,6 +83,12 @@
     // into the "Adapt To Life CRM" sheet ("Shop Messages" tab) in Alec's Drive.
     // See src/google.js.
     "WAIVERS_DRIVE_ID": "0AA9qW-Oa5hPWUk9PVA",
+    // Dedicated Google Shared Drive ("Adapt To Life Corporate Governance") for
+    // permanently archived board consents, resignations, acceptances, and audit
+    // certificates. Completely separate from public photo waivers. Managers:
+    // alec@alecability.com and hello@adapttolife.org; Content manager: atl-site SA.
+    "GOV_DRIVE_ID": "0AIEcezQuJjzbUk9PVA",
+    "GOV_BASE_URL": "https://adapttolife.org",
     // POST /api/shop-contact is the Adapt Body Shop storefront's contact form
     // (a separate Worker with no database and no mail binding). The shared
     // secret both Workers hold is SHOP_CONTACT_KEY, a secret and never a var:
@@ -150,7 +156,9 @@
     // Spec 32 agent email: threads/messages/inboxes (source of truth).
     { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail", "database_id": "a280a0e4-96db-4b39-a1fb-99f57b8d27be" },
     { "binding": "INTAKE", "database_name": "atl-intake", "database_id": "5f9c4771-25ba-4e83-aadf-00bc698329bf" },
-    { "binding": "ASNM_DB", "database_name": "asnm-db", "database_id": "055916fd-3e58-4599-b11e-ffaedabe0f0b" }
+    { "binding": "ASNM_DB", "database_name": "asnm-db", "database_id": "055916fd-3e58-4599-b11e-ffaedabe0f0b" },
+    // Corporate Governance E-Signature Engine (production-only; intentionally absent from env.staging).
+    { "binding": "GOV_DB", "database_name": "atl-governance", "database_id": "75b4c276-eb51-4b56-89d5-a71b26a8643d" }
   ],
   "services": [
     { "binding": "ASNM", "service": "adaptivesportsnearme" }
@@ -193,6 +201,12 @@
         "STAGING": "1",
         "INTAKE_INBOX": "hello@adapttolife.org",
         "WAIVERS_DRIVE_ID": "0AA9qW-Oa5hPWUk9PVA",
+    // Dedicated Google Shared Drive ("Adapt To Life Corporate Governance") for
+    // permanently archived board consents, resignations, acceptances, and audit
+    // certificates. Completely separate from public photo waivers. Managers:
+    // alec@alecability.com and hello@adapttolife.org; Content manager: atl-site SA.
+    "GOV_DRIVE_ID": "0AIEcezQuJjzbUk9PVA",
+    "GOV_BASE_URL": "https://adapttolife.org",
         "AGENT_MAIL_DOMAIN": "agents.adapttolife.org",
         "REPORT_LINK_BASE": "https://reports.amelioration.is",
         "GRANTS_INBOX": "hello@adapttolife.org",

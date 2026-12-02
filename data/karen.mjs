@@ -54,8 +54,8 @@ export const ROLES = [
   },
   {
     t: "Adapt To Life",
-    r: "Board member",
-    d: "Karen helps people find their sport through Adaptive Sports Near Me, the free directory we&rsquo;re building, and signs up its beta testers.",
+    r: "Board member and ambassador",
+    d: "Karen cofounded Adaptive Sports Near Me, the free directory we&rsquo;re building, with Alec Tranel. She helps people find their sport through it and signs up its beta testers.",
     href: "/adaptive-sports-near-me",
     label: "Adaptive Sports Near Me",
   },

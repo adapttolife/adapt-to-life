@@ -208,7 +208,7 @@ test("equipment stays out of the goal and the Road, and the chair number is Alec
     "no chair cost on the Road",
   );
   assert.ok(!s6.includes(">Equipment</h3>"));
-  assert.ok(fund.includes("$4,000&ndash;$6,000"));
+  assert.ok(fund.includes("$4,000 to $6,000"));
   assert.ok(crew.includes("$4,000 to $6,000, and insurance doesn&rsquo;t cover it"));
   assert.ok(crew.includes("Equipment sits outside the goal."));
   for (const html of [fund, crew, s6]) assert.ok(!html.includes("$5,300"));

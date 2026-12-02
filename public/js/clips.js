@@ -70,19 +70,68 @@
     btn.setAttribute("aria-label", playing ? "Pause the video" : "Play the video");
   }
 
+  function revealVideo(c) {
+    var v = c.video;
+    if (v.readyState >= 2 && v.videoWidth > 0) {
+      c.el.setAttribute("data-clip-ready", "1");
+    }
+  }
+
+  function primePoster(c) {
+    var poster = c.video.getAttribute("poster");
+    if (poster && !c.el.style.backgroundImage) {
+      c.el.style.backgroundImage = 'url("' + poster.replace(/"/g, '\\"') + '")';
+    }
+  }
+
   function play(c) {
     var v = c.video;
-    if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+    if (c.timer) {
+      clearTimeout(c.timer);
+      c.timer = 0;
+    }
+    primePoster(c);
     v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    if (!v.getAttribute("src")) {
+      // Keep the WebP poster visible behind the <video> while WebKit/iOS
+      // fetches and decodes the first frame; avoids black-box flashes.
+      c.el.setAttribute("data-clip-ready", "0");
+      v.preload = "auto";
+      v.src = v.getAttribute("data-src");
+      v.load();
+    } else if (v.readyState < 2 || v.videoWidth === 0) {
+      c.el.setAttribute("data-clip-ready", "0");
+    }
     var p = v.play();
-    setState(c.btn, true);
-    if (p && p.catch)
-      p.catch(function () {
-        setState(c.btn, false);
-      });
+    if (p && p.then) {
+      p.then(
+        function () {
+          setState(c.btn, !v.paused);
+          revealVideo(c);
+        },
+        function () {
+          setState(c.btn, false);
+          if (v.readyState < 2 || v.videoWidth === 0) {
+            c.el.setAttribute("data-clip-ready", "0");
+          }
+        },
+      );
+    } else {
+      setState(c.btn, !v.paused);
+      revealVideo(c);
+    }
   }
 
   function pause(c) {
+    if (c.timer) {
+      clearTimeout(c.timer);
+      c.timer = 0;
+    }
     c.video.pause();
     setState(c.btn, false);
   }
@@ -94,10 +143,32 @@
         video: el.querySelector("video"),
         btn: el.querySelector(".clip-btn"),
         held: false,
-        seen: false,
+        inView: false,
+        timer: 0,
       };
       if (!c.video) return null;
+      primePoster(c);
       setState(c.btn, false);
+      c.video.addEventListener("loadeddata", function () {
+        if (!c.video.paused) revealVideo(c);
+      });
+      c.video.addEventListener("playing", function () {
+        setState(c.btn, true);
+        revealVideo(c);
+      });
+      c.video.addEventListener("timeupdate", function () {
+        if (!c.video.paused && c.video.currentTime > 0) revealVideo(c);
+      });
+      c.video.addEventListener("pause", function () {
+        setState(c.btn, false);
+      });
+      c.video.addEventListener("ended", function () {
+        setState(c.btn, false);
+      });
+      c.video.addEventListener("error", function () {
+        c.el.setAttribute("data-clip-ready", "0");
+        setState(c.btn, false);
+      });
       if (c.btn)
         c.btn.addEventListener("click", function () {
           if (c.video.paused) {
@@ -120,16 +191,37 @@
   }
   var io = new IntersectionObserver(
     function (entries) {
+      var batch = 0;
       entries.forEach(function (e) {
         var c = list.filter(function (x) {
           return x.el === e.target;
         })[0];
         if (!c) return;
         if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-          if (!c.held) play(c);
-        } else if (!c.video.paused) {
-          c.video.pause();
-          setState(c.btn, false);
+          c.inView = true;
+          if (!c.held) {
+            var delay = batch * 120;
+            batch += 1;
+            if (delay === 0) {
+              play(c);
+            } else {
+              if (c.timer) clearTimeout(c.timer);
+              c.timer = setTimeout(function () {
+                c.timer = 0;
+                if (c.inView && !c.held) play(c);
+              }, delay);
+            }
+          }
+        } else {
+          c.inView = false;
+          if (c.timer) {
+            clearTimeout(c.timer);
+            c.timer = 0;
+          }
+          if (!c.video.paused) {
+            c.video.pause();
+            setState(c.btn, false);
+          }
         }
       });
     },
@@ -137,5 +229,18 @@
   );
   list.forEach(function (c) {
     io.observe(c.el);
+  });
+  // iOS Safari pauses inline videos when backgrounded; resume visible ones on return.
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) return;
+    list.forEach(function (c, idx) {
+      if (c.inView && !c.held && c.video.paused) {
+        if (c.timer) clearTimeout(c.timer);
+        c.timer = setTimeout(function () {
+          c.timer = 0;
+          if (c.inView && !c.held && c.video.paused) play(c);
+        }, idx * 120);
+      }
+    });
   });
 })();

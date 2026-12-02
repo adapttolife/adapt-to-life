@@ -6,7 +6,25 @@
     <atom:link href="https://adapttolife.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Stories from the adaptive sports community, tournament recaps, guides, and the numbers behind the athletes Adapt To Life supports.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 13 Nov 2026 18:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Building Adaptive Sports Near Me with RCOS at RPI</title>
+      <link>https://adapttolife.org/rcos</link>
+      <guid isPermaLink="true">https://adapttolife.org/rcos</guid>
+      <pubDate>Wed, 02 Dec 2026 18:00:00 +0000</pubDate>
+      <dc:creator>Adapt To Life</dc:creator>
+      <category>Building in public</category>
+      <description>How a lunch at Move United turned into two semesters of open source university engineering and a directory of 2,231 programs.</description>
+    </item>
+    <item>
+      <title>Our roadmap</title>
+      <link>https://adapttolife.org/roadmap</link>
+      <guid isPermaLink="true">https://adapttolife.org/roadmap</guid>
+      <pubDate>Tue, 01 Dec 2026 18:00:00 +0000</pubDate>
+      <dc:creator>Adapt To Life</dc:creator>
+      <category>Building in public</category>
+      <description>What Adapt To Life runs today, the shared tools we are building next, and where this work is headed.</description>
+    </item>
     <item>
       <title>Brian Liss: US Open Silver and Bronze in Wheelchair Pickleball</title>
       <link>https://adapttolife.org/blog/brian-liss</link>
@@ -86,7 +104,7 @@
       <pubDate>Thu, 25 Jun 2026 18:00:00 +0000</pubDate>
       <dc:creator>Adapt To Life</dc:creator>
       <category>Stories</category>
-      <description>A retired Army captain who golfs standing up, skis, sails and dives, and serves on our board.</description>
+      <description>A retired Army captain, Adapt To Life board member and ambassador, and cofounder of Adaptive Sports Near Me.</description>
     </item>
     <item>
       <title>Tim Gruensfelder</title>

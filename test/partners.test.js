@@ -93,3 +93,51 @@ test("every partner list on the site names the same partners, in the same order"
     "fund page partner row",
   );
 });
+
+// Technology partners (Dec 2026: the Rensselaer Center for Open Source) sit in
+// their own lane on /sponsorship, apart from the partner clubs and nonprofits
+// above, so they are not part of the logo rows the partner order test checks.
+// Each still gets the full partner page treatment: its own page and share card,
+// a way back to Partners, and a sitemap entry.
+const techCards = [
+  ...partners.matchAll(/<article class="tech-partner[^"]*"[^>]*>([\s\S]*?)<\/article>/g),
+].map((m) => m[1]);
+const techPages = techCards.map(
+  (c) => (c.match(/class="partner-more" href="\/([a-z0-9-]+)"/) || [])[1],
+);
+
+test("/sponsorship lists the technology partner lane, each with a page link", () => {
+  assert.ok(techCards.length >= 1, "no tech-partner cards");
+  assert.ok(techPages.includes("rcos"), "RCOS is a tech-partner card on /sponsorship");
+  techPages.forEach((p, i) =>
+    assert.ok(p, `tech-partner card ${i + 1} has no partner-more link`),
+  );
+});
+
+for (const slug of techPages.filter(Boolean)) {
+  test(`technology partner page /${slug} is complete`, () => {
+    assert.ok(
+      existsSync(new URL(`${slug}.html`, pub)),
+      `public/${slug}.html is missing`,
+    );
+    const html = read(`${slug}.html`);
+    const og =
+      (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || "";
+    const tw =
+      (html.match(/<meta name="twitter:image" content="([^"]+)"/) || [])[1] || "";
+    assert.ok(
+      og && !/\/og\/home-/.test(og),
+      `/${slug} shares with the default card (${og}); give it its own`,
+    );
+    assert.equal(tw, og, "twitter:image matches og:image");
+    assert.ok(
+      existsSync(new URL(og.replace("https://adapttolife.org/", ""), pub)),
+      `${og} was never rendered`,
+    );
+    assert.ok(html.includes('href="/sponsorship"'), `/${slug} links back to Partners`);
+    assert.ok(
+      read("sitemap.xml").includes(`https://adapttolife.org/${slug}</loc>`),
+      `/${slug} is in the sitemap`,
+    );
+  });
+}

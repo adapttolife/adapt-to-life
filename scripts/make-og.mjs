@@ -153,7 +153,120 @@ const PHOTOS = {
   // Its master (JNC02305.JPG, 6.8MB) is the one file the Drive connector will
   // not return. Give this a >=2200px-tall master and send-6 can use it again.
   alec: { file: "public/images/alec-waterskiing.jpg", pos: "50% 36%" },
+  // ---- composed panels (Dec 2026) ----------------------------------------
+  // A split card's photo panel is 600x630, so 1200x1260 device pixels. Some
+  // pictures a page needs are smaller than that (the directory screenshots) or
+  // are two people, not one (the ambassadors). These are not crops of one
+  // master: COMPOSERS below builds each panel at render time, into the render
+  // cache, from files already in the repo, and never upscales a source. The
+  // built panel is 1320x1386 (the panel's own shape, ~10% over), so the same
+  // resolution gate still checks it.
+  // /about: a youth wheelchair basketball clinic on a gym floor. Zoomed and
+  // pulled down so the gym's banner (another organization's name) stays out.
+  "coaching-split": {
+    file: "assets/photos/coaching.jpg",
+    pos: "70% 78%",
+    zoom: "auto 122%",
+  },
+  // /sponsorship: the fist bump at the net from the ACE shoot, a partner club,
+  // zoomed in past the /ace card's crop. The window stops left of the chair
+  // bag on the right, which carries a sponsor's name. (pickleball-court was
+  // ruled out here: a prospect's logo is legible on a shirt and a paddle.)
+  "ace-fistbump-split": {
+    file: "assets/photos/ace-fistbump.jpg",
+    pos: "38% 0%",
+    zoom: "auto 118%",
+  },
+  "asnm-phone": { compose: "asnmPhone", pos: "50% 50%" },
+  "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
+  "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
 };
+
+const PANEL = { w: 1320, h: 1386 }; // a split card's photo panel, ~10% over 2x
+const PANEL_BG = "#0C0C0E"; // the card's own ink (src/og/card.html)
+const COMPOSE_DIR = join(ROOT, "node_modules", ".cache", "atl-og-render", "compose");
+function im(args) {
+  execFileSync("convert", args);
+}
+// A soft orange glow on the card's ink, the same accent the split card uses.
+function panelBase(out) {
+  im([
+    "-size", `${PANEL.w}x${PANEL.h}`, `xc:${PANEL_BG}`,
+    "(", "-size", `${PANEL.w}x${PANEL.h}`, "radial-gradient:rgba(255,92,57,0.30)-rgba(12,12,14,0)", ")",
+    "-compose", "over", "-composite", out,
+  ]);
+}
+// A picture with rounded corners and a drop shadow, centred on the panel.
+// `w` is its drawn width in panel pixels; it must not exceed the source width.
+function placeRounded(base, src, w, radius, out, { frame = null } = {}) {
+  const { w: sw, h: sh } = intrinsic(src);
+  if (w > sw) throw new Error(`${src} would be upscaled (${w} > ${sw})`);
+  const b = frame ? frame.px : 0;
+  const pw = w + 2 * b;
+  const ph = Math.round((sh * w) / sw) + 2 * b;
+  const tmp = join(COMPOSE_DIR, `tmp-${process.pid}-${Date.now()}.png`);
+  im([
+    join(ROOT, src) + "[0]", "-resize", `${w}x`,
+    ...(frame ? ["-bordercolor", frame.color, "-border", `${b}`] : []),
+    "-alpha", "set",
+    "(", "-size", `${pw}x${ph}`, "xc:black", "-fill", "white",
+    "-draw", `roundrectangle 0,0 ${pw - 1},${ph - 1} ${radius},${radius}`, ")",
+    "-compose", "CopyOpacity", "-composite",
+    "(", "+clone", "-background", "black", "-shadow", "70x26+0+24", ")",
+    "+swap", "-background", "none", "-compose", "over", "-layers", "merge", "+repage", tmp,
+  ]);
+  im([base, tmp, "-gravity", "center", "-compose", "over", "-composite", "-flatten", out]);
+  rmSync(tmp, { force: true });
+}
+// One master cropped to a window and fitted to a slot, never upscaled.
+function cropTo(src, { cx, cy, w }, slot) {
+  const { w: sw, h: sh } = intrinsic(src);
+  const h = Math.round((w * slot.h) / slot.w);
+  if (w < slot.w) throw new Error(`${src} crop ${w}px would upscale into ${slot.w}px`);
+  const x = Math.max(0, Math.min(sw - w, Math.round(cx * sw - w / 2)));
+  const y = Math.max(0, Math.min(sh - h, Math.round(cy * sh - h / 2)));
+  return [join(ROOT, src), "-crop", `${w}x${h}+${x}+${y}`, "+repage", "-resize", `${slot.w}x${slot.h}!`];
+}
+const COMPOSERS = {
+  // /adaptive-sports-near-me: the directory as it looks on a phone, the way
+  // the page shows it (the .sk-phone frame), on the card's ink.
+  asnmPhone(out) {
+    panelBase(out);
+    placeRounded(out, "public/images/asnm-directory-tall.37f6e7ecfb.webp", 600, 46, out, {
+      frame: { color: "#1f1d1b", px: 14 },
+    });
+  },
+  // /rcos: the directory the students build, as a desktop window.
+  rcosDesktop(out) {
+    panelBase(out);
+    placeRounded(out, "public/images/asnm-directory.f2c97ef83f.webp", 1200, 22, out, {
+      frame: { color: "#1f1d1b", px: 10 },
+    });
+  },
+  // /ambassadors: both ambassadors, one above the other. Juan serving (the
+  // /juan master) and Karen on the water (the /karen master).
+  ambassadorsPair(out) {
+    const gap = 10;
+    const slot = { w: PANEL.w, h: Math.floor((PANEL.h - gap) / 2) };
+    im([
+      "-size", `${PANEL.w}x${PANEL.h}`, `xc:${PANEL_BG}`,
+      "(", ...cropTo("assets/photos/juan-serve.jpg", { cx: 0.6, cy: 0.36, w: 2500 }, slot), ")",
+      "-geometry", "+0+0", "-composite",
+      "(", ...cropTo("assets/photos/karen-waterskiing.jpg", { cx: 0.52, cy: 0.5, w: 2500 }, slot), ")",
+      "-geometry", `+0+${PANEL.h - slot.h}`, "-composite",
+      "-quality", "92", out,
+    ]);
+  },
+};
+function resolvePhoto(name) {
+  const photo = PHOTOS[name];
+  if (!photo || !photo.compose || photo.file) return photo;
+  mkdirSync(COMPOSE_DIR, { recursive: true });
+  const out = join(COMPOSE_DIR, `${name}.jpg`);
+  COMPOSERS[photo.compose](out);
+  photo.file = out.slice(ROOT.length + 1);
+  return photo;
+}
 
 // ---- the home header's wall, at card size (Nov 16 2026) --------------------
 // Alec: the card should take "what we've done so well with the main header on
@@ -484,6 +597,19 @@ const CARDS = {
     page: "amp.html",
     headline: "Active. Mobile. <em>Proud</em>.",
   },
+  // Rensselaer Center for Open Source, our technology partner (Dec 2026).
+  // The line is the page's h1. The panel is the directory the students build,
+  // as a desktop window, so the card no longer repeats Karen's water frame
+  // from /karen and /amp.
+  rcos: {
+    variant: "split",
+    photo: "rcos-desktop",
+    size: 76,
+    measure: "8ch",
+    out: "public/images/og/rcos-v1-partner.jpg",
+    page: "rcos.html",
+    headline: "It started over <em>lunch.</em>",
+  },
   // Partner club card, same split treatment as Brick House.
   ace: {
     variant: "split",
@@ -493,6 +619,45 @@ const CARDS = {
     out: "public/images/og/ace-v4-partner.jpg",
     page: "ace.html",
     headline: "Something Chicago <em>hasn&rsquo;t seen</em>.",
+  },
+  // ---- the team, the partners, the directory, the ambassadors (Dec 2026) --
+  // Four pages people send to each other that still shared the home card.
+  // Each line is its page's h1, like every card here.
+  about: {
+    variant: "split",
+    photo: "coaching-split",
+    size: 70,
+    measure: "9ch",
+    out: "public/images/og/about-v1-team.jpg",
+    page: "about.html",
+    headline: "Built by the community <em>it serves.</em>",
+  },
+  sponsorship: {
+    variant: "split",
+    photo: "ace-fistbump-split",
+    size: 80,
+    measure: "10ch",
+    out: "public/images/og/sponsorship-v1-partners.jpg",
+    page: "sponsorship.html",
+    headline: "Grow adaptive sports <em>with us.</em>",
+  },
+  asnm: {
+    variant: "split",
+    photo: "asnm-phone",
+    size: 76,
+    measure: "8ch",
+    out: "public/images/og/asnm-v1-directory.jpg",
+    page: "adaptive-sports-near-me.html",
+    headline: "Find a program <em>near you.</em>",
+  },
+  ambassadors: {
+    variant: "split",
+    photo: "ambassadors-pair",
+    size: 70,
+    measure: "11ch",
+    out: "public/images/og/ambassadors-v1-program.jpg",
+    page: "ambassadors.html",
+    headline: "Bring the next athlete <em>into the game.</em>",
   },
   volunteer: {
     ...ATHLETE,
@@ -730,7 +895,7 @@ for (const name of todo) {
     failed = true;
     continue;
   }
-  const photo = card.photo ? PHOTOS[card.photo] : null;
+  const photo = card.photo ? resolvePhoto(card.photo) : null;
 
   // GATE 0 — the headline IS the page's h1. Without this the two drift the
   // first time the page is edited, and the drift is invisible on the site.

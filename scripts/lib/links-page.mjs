@@ -1,14 +1,15 @@
 // scripts/lib/links-page.mjs: renders public/links.html, the bio link page.
 // Called by scripts/build-guides.mjs (npm run guides). Data: data/links.mjs.
 //
-// One column, built like a story: the court the visitor just watched, the
-// people, the medals, one tap to give, one field to follow along. The gift
+// One column, built like a story: the court the visitor just watched with one
+// amount and one tap to give, then the gift picker, the reels, the people, the
+// medals, one field to follow along. The gift
 // lines come straight from the site's picker (public/js/campaigns.js GIFTS),
 // so /links never says a gift does something the picker does not.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { versionHtml } from "../version-assets.mjs";
-import { HERO, CREW, MEDALS, STORIES, FROM } from "../../data/links.mjs";
+import { HERO, REELS, VIDEO_HUB, CREW, MEDALS, STORIES, FROM, FROM_GIFT } from "../../data/links.mjs";
 
 const SITE = "https://adapttolife.org";
 
@@ -76,16 +77,30 @@ export function linksPage({ root, shell, metaBlock, esc, icon }) {
       `        <li><a class="lx-story" href="${utm(href, "story-" + (i + 1))}"><img src="${thumb}" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>${esc(t)}</b><span>${esc(sub)}</span></span>${ARROW}</a></li>`,
   ).join("\n");
 
+  // Our own video hub (videos.adapttolife.org): opens in a new tab, tagged like
+  // every other tap so the hub's analytics see where the visit came from.
+  const hubUrl = (path, content) =>
+    `${VIDEO_HUB}${path}?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=${content}`;
+  const reelCards = REELS.map(
+    ([slug, t, sub, dur, poster]) => `        <li><a class="lx-reel" href="${hubUrl("/watch/" + slug, "reel-" + slug)}" target="_blank" rel="noopener" aria-label="Watch ${esc(t)}, ${dur}: ${esc(sub)} (opens in a new tab)">
+          <img src="${poster}" alt="" width="360" height="640" loading="lazy" decoding="async">
+          <span class="lx-reel-dur">${dur}</span>
+          ${icon("play", "fill", "ix-svg lx-reel-play")}
+          <span class="lx-reel-cap"><b>${esc(t)}</b><span>${esc(sub)}</span></span>
+        </a></li>`,
+  ).join("\n");
+
+  // Nonprofit partners on row 1 (2-up), Open Court clubs on row 2 (3-up).
   const partners = [
-    ["/chicago-adaptive-sports", "/images/partners/cas-mark.png", 240, 193, "Chicago Adaptive Sports", "is-cas"],
-    ["/amp", "/images/partners/amp-logo-white.png", 340, 159, "AMP Adaptive Sports", ""],
-    ["/ace", "/images/ace/ace-logo-white.png", 760, 105, "ACE Pickleball Club", ""],
-    ["/brickhouse", "/images/brickhouse/brick-house-logo-2026.png", 179, 125, "Brick House Pickleball", "is-bh"],
-    ["/picklr", "/images/partners/picklr-mount-prospect-white.png", 723, 236, "The Picklr Mount Prospect", ""],
+    ["/chicago-adaptive-sports", "/images/partners/cas-mark.png", 240, 193, "Chicago Adaptive Sports", "is-cas", "is-wide"],
+    ["/amp", "/images/partners/amp-logo-white.png", 340, 159, "AMP Adaptive Sports", "is-amp", "is-wide"],
+    ["/ace", "/images/ace/ace-logo-white.png", 760, 105, "ACE Pickleball Club", "", "is-club"],
+    ["/brickhouse", "/images/brickhouse/brick-house-logo-2026.png", 179, 125, "Brick House Pickleball", "is-bh", "is-club"],
+    ["/picklr", "/images/partners/picklr-mount-prospect-white.png", 723, 236, "The Picklr Mount Prospect", "", "is-club"],
   ]
     .map(
-      ([href, src, w, h, name, cls]) =>
-        `        <li><a class="${cls}" href="${utm(href, "partner")}"><img src="${src}" alt="${esc(name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a></li>`,
+      ([href, src, w, h, name, cls, liCls]) =>
+        `        <li class="${liCls}"><a class="${cls}" href="${utm(href, "partner")}"><img src="${src}" alt="${esc(name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a></li>`,
     )
     .join("\n");
 
@@ -115,16 +130,25 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
 
   /* the court they just watched */
   /* the nav is sticky (in flow), so the court fills what is left of the screen */
-  .lx-hero{ position:relative; height:calc(100svh - 4.45rem); min-height:30rem; max-height:52rem; background:var(--photo-black) url(${HERO.poster}) center/cover no-repeat; overflow:hidden; }
+  .lx-hero{ position:relative; height:calc(100svh - 4.45rem - 3.6rem); min-height:30rem; max-height:50rem; background:var(--photo-black) url(${HERO.poster}) center/cover no-repeat; overflow:hidden; }
   @media (min-width:720px){ .lx-hero{ height:46rem; } }
   .lx-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .lx-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0.55) 0%, rgba(15,14,13,0) 26%, rgba(15,14,13,0) 52%, rgba(15,14,13,0.9) 82%, var(--night) 100%); }
-  .lx-hero-copy{ z-index:3; pointer-events:none; position:absolute; left:0; right:0; bottom:0; padding:0 1.25rem 1.6rem; }
+  .lx-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0.5) 0%, rgba(15,14,13,0) 22%, rgba(15,14,13,0) 40%, rgba(15,14,13,0.82) 66%, var(--night) 100%); }
+  .lx-hero-copy{ z-index:3; pointer-events:none; position:absolute; left:0; right:0; bottom:0; padding:0 1.25rem 1.25rem; }
   .lx-kicker{ font-weight:800; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange); }
   .lx-h1{ margin-top:0.55rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2.2rem,10vw,3rem); line-height:0.98; letter-spacing:-0.035em; color:var(--cream); text-wrap:balance; }
-  .lx-down{ display:inline-flex; align-items:center; gap:0.5rem; margin-top:1.1rem; font-weight:700; color:var(--cream); text-decoration:none; padding:0.7rem 1.15rem; border-radius:999px; border:1px solid rgba(249,247,242,0.3); background:rgba(15,14,13,0.35); backdrop-filter:blur(6px); }
+  .lx-sub-line{ margin-top:0.6rem; font-size:1.06rem; font-weight:600; line-height:1.35; color:var(--cream); text-wrap:balance; }
+  .lx-ctas{ display:flex; gap:0.6rem; margin-top:1.05rem; }
+  .lx-ctas > a{ flex:1 1 0; min-width:0; min-height:52px; justify-content:center; white-space:nowrap; }
+  .lx-down{ display:inline-flex; align-items:center; gap:0.5rem; font-weight:700; color:var(--cream); text-decoration:none; padding:0 1rem; border-radius:999px; border:1px solid rgba(249,247,242,0.34); background:rgba(15,14,13,0.4); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .lx-down .ix-svg{ width:1.05em; height:1.05em; transform:rotate(90deg); }
   .lx-down:hover{ border-color:var(--orange); }
+
+  /* quick jumps, one row; scrolls sideways before it would wrap */
+  .lx-jump{ display:flex; gap:0.45rem; padding:0.7rem 1.25rem 0.2rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .lx-jump::-webkit-scrollbar{ display:none; }
+  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; padding:0 0.95rem; border-radius:999px; background:rgba(249,247,242,0.07); border:1px solid rgba(249,247,242,0.1); color:var(--cream); font-weight:700; font-size:0.9rem; text-decoration:none; white-space:nowrap; }
+  .lx-jump a:hover{ border-color:var(--orange); }
   .lx-hero-copy a{ pointer-events:auto; }
   .lx-vidbtn{ z-index:3; position:absolute; top:0.9rem; right:0.9rem; width:44px; height:44px; display:grid; place-items:center; border-radius:999px; border:1px solid rgba(249,247,242,0.28); background:rgba(15,14,13,0.45); color:var(--cream); cursor:pointer; }
   .lx-vidbtn .ix-svg{ width:18px; height:18px; }
@@ -144,6 +168,18 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   .lx-rail{ list-style:none; margin:1.1rem -1.25rem 0; padding:0 1.25rem 0.6rem; display:grid; grid-auto-flow:column; gap:0.75rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 1.25rem; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lx-rail::-webkit-scrollbar{ display:none; }
   .lx-rail > li{ scroll-snap-align:start; }
+
+  /* reels: vertical cuts on videos.adapttolife.org */
+  .lx-reels .lx-rail{ grid-auto-columns:46%; }
+  .lx-reel{ position:relative; display:block; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:var(--photo-black); color:var(--cream); text-decoration:none; border:1px solid rgba(249,247,242,0.08); }
+  .lx-reel img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lx-reel::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0) 45%, rgba(15,14,13,0.92) 100%); }
+  .lx-reel-dur{ z-index:2; position:absolute; top:0.55rem; right:0.55rem; padding:0.18rem 0.5rem; border-radius:999px; background:rgba(15,14,13,0.72); font-size:0.75rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .lx .lx-reel-play{ z-index:2; position:absolute; top:50%; left:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); color:rgba(249,247,242,0.92); filter:drop-shadow(0 2px 10px rgba(0,0,0,0.5)); transition:transform .2s var(--ease); }
+  .lx-reel:hover .lx-reel-play{ transform:translate(-50%,-50%) scale(1.08); }
+  .lx-reel-cap{ z-index:2; position:absolute; left:0; right:0; bottom:0; padding:0.75rem 0.8rem 0.8rem; }
+  .lx-reel-cap b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.05rem; line-height:1.05; letter-spacing:-0.01em; }
+  .lx-reel-cap span{ display:block; margin-top:0.25rem; font-size:0.8rem; line-height:1.3; color:var(--cream-mute); }
 
   /* crew cards */
   .lx-crew .lx-rail{ grid-auto-columns:78%; }
@@ -217,18 +253,22 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   .lx-rules p{ padding:0.4rem 1rem 1rem; font-size:0.88rem; }
   .lx-rules a{ color:var(--cream); }
 
-  /* partners */
+  /* partners: 2 nonprofits on row 1 (span 3 each), 3 Open Court clubs on row 2 (span 2 each) */
   .lx-partners{ padding-bottom:2.6rem; }
-  .lx-logos{ list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0.5rem; }
-  .lx-logos a{ display:grid; place-items:center; height:4.2rem; padding:0.6rem; border-radius:14px; background:var(--night-raised); }
-  .lx-logos img{ max-width:100%; max-height:2.1rem; width:auto; height:auto; object-fit:contain; }
-  .lx-logos .is-cas img{ max-height:2.6rem; }
-  .lx-logos .is-bh img{ max-height:2.8rem; filter:drop-shadow(0 0 0.6px rgba(249,247,242,0.95)) drop-shadow(0 0 2px rgba(249,247,242,0.9)) drop-shadow(0 0 9px rgba(249,247,242,0.55)); }
+  .lx-logos{ list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.55rem; }
+  .lx-logos .is-wide{ grid-column:span 3; }
+  .lx-logos .is-club{ grid-column:span 2; }
+  .lx-logos a{ display:grid; place-items:center; height:4.8rem; padding:0.7rem 0.75rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.06); }
+  .lx-logos a:hover{ border-color:rgba(255,92,57,0.5); }
+  .lx-logos img{ max-width:100%; max-height:2.2rem; width:auto; height:auto; object-fit:contain; }
+  .lx-logos .is-cas img{ max-height:2.9rem; }
+  .lx-logos .is-amp img{ max-height:2.6rem; }
+  .lx-logos .is-bh img{ max-height:3.2rem; filter:drop-shadow(0 0 0.6px rgba(249,247,242,0.95)) drop-shadow(0 0 2px rgba(249,247,242,0.9)) drop-shadow(0 0 9px rgba(249,247,242,0.55)); }
   .lx-sponsor{ margin-top:1.1rem; color:var(--cream-mute); }
   .lx-sponsor a{ color:var(--cream); font-weight:700; }
 
   :where(.lx) a:focus-visible, :where(.lx) button:focus-visible, :where(.lx) summary:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; border-radius:10px; }
-  @media (prefers-reduced-motion: reduce){ .lx-rules summary .ix-svg{ transition:none; } }
+  @media (prefers-reduced-motion: reduce){ .lx-rules summary .ix-svg, .lx .lx-reel-play{ transition:none; } }
 </style>
 </head>
 <body>
@@ -245,33 +285,24 @@ ${shell.header}
     <div class="lx-hero-copy">
       <p class="lx-kicker">Chicago Pickleball: Wheelie Big Dills</p>
       <h1 class="lx-h1">These are the athletes we fund.</h1>
-      <a class="lx-down" href="#crew">Meet them ${ARROW}</a>
+      <p class="lx-sub-line">${esc(HERO.sub)}</p>
+      <div class="lx-ctas">
+        <a class="btn" href="${utm(`/donate?amount=${HERO.gift}`, "hero-donate")}" data-hero-give>Donate ${ARROW}</a>
+        <a class="lx-down" href="#crew">Meet the crew ${ARROW}</a>
+      </div>
     </div>
   </section>
+  <nav class="lx-jump" aria-label="On this page">
+    <a href="#give">Give</a>
+    <a href="#reels">Watch reels</a>
+    <a href="#crew">Crew</a>
+    <a href="#partners">Clubs</a>
+  </nav>
 
   <div class="lx-flow">
-  <section class="lx-sec lx-crew" id="crew" data-key="crew" aria-labelledby="lxCrewH">
-    <p class="lx-from-note">From the post you just saw</p>
-    <h2 id="lxCrewH">Meet the crew</h2>
-    <p>A few of the athletes in Chicago Pickleball: Wheelie Big Dills. Swipe, and share someone you’d cheer for.</p>
-    <ul class="lx-rail" role="list">
-${crewCards}
-    </ul>
-  </section>
-
-  <section class="lx-sec lx-medals" id="medals" data-key="medals" aria-labelledby="lxMedalsH">
-    <p class="lx-from-note">From the post you just saw</p>
-    <h2 id="lxMedalsH">Six medals in Cincinnati</h2>
-    <p>Monster Smash, October 2026. The host made it free for wheelchair athletes.</p>
-    <ul class="lx-rail" role="list">
-${medalCards}
-    </ul>
-    <a class="lx-more" href="${utm("/events/monster-smash-2026", "medals-story")}">Read the Monster Smash story ${ARROW}</a>
-  </section>
-
   <section class="lx-sec lx-give" id="give" data-key="give" aria-labelledby="lxGiveH">
     <p class="lx-from-note">From the post you just saw</p>
-    <h2 id="lxGiveH">Put an athlete on the court</h2>
+    <h2 id="lxGiveH">Cover a night on court</h2>
     <div class="lx-giftcard" data-lx-give>
       <img class="lx-crewpic" src="/images/events/monster-smash-2026/crew-lodge.webp" alt="Athletes in sport wheelchairs and grey Adapt To Life shirts fist-bump inside The Pickle Lodge in Cincinnati" width="720" height="1280" loading="lazy" decoding="async">
       <p class="lx-road">A season of tournament travel for the crew, through the 2027 US Open. <a class="lx-inline" href="${utm("/road", "road")}">See the road</a></p>
@@ -289,6 +320,35 @@ ${medalCards}
       <a class="btn" href="${donateHref(defMonthly.a, "monthly")}" data-give-link>Donate ${ARROW}</a>
       <p class="lx-trust">Tax-deductible · Secure checkout by Givebutter · <a href="${utm("/numbers", "numbers")}">Where it goes</a></p>
     </div>
+  </section>
+
+  <section class="lx-sec lx-reels" id="reels" data-key="reels" aria-labelledby="lxReelsH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxReelsH">Watch the reels</h2>
+    <p>Swipe through the crew on court, then pass one along.</p>
+    <ul class="lx-rail" role="list">
+${reelCards}
+    </ul>
+    <a class="lx-more" href="${VIDEO_HUB}/?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reels-all" target="_blank" rel="noopener">All videos ${ARROW}</a>
+  </section>
+
+  <section class="lx-sec lx-crew" id="crew" data-key="crew" aria-labelledby="lxCrewH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxCrewH">Meet the crew</h2>
+    <p>A few of the athletes in Chicago Pickleball: Wheelie Big Dills. Swipe, and share someone you’d cheer for.</p>
+    <ul class="lx-rail" role="list">
+${crewCards}
+    </ul>
+  </section>
+
+  <section class="lx-sec lx-medals" id="medals" data-key="medals" aria-labelledby="lxMedalsH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxMedalsH">Six medals in Cincinnati</h2>
+    <p>Monster Smash, October 2026. The host made it free for wheelchair athletes.</p>
+    <ul class="lx-rail" role="list">
+${medalCards}
+    </ul>
+    <a class="lx-more" href="${utm("/events/monster-smash-2026", "medals-story")}">Read the Monster Smash story ${ARROW}</a>
   </section>
 
   <section class="lx-sec lx-follow" id="follow" data-key="follow" aria-labelledby="lxFollowH">
@@ -352,6 +412,7 @@ ${shell.navJs}
 /* /links behaviour: the hero video, the gift picker, share, and ?from=<post>. */
 (function () {
   var FROM = ${JSON.stringify(FROM)};
+  var FROM_GIFT = ${JSON.stringify(FROM_GIFT)};
   var q = new URLSearchParams(location.search);
   var from = (q.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
 
@@ -417,6 +478,13 @@ ${shell.navJs}
         if (on) choose(on);
       });
     });
+    // A Giving Tuesday post (?from=giving-tuesday or gt) asks for $15 one time.
+    var gift = from && FROM_GIFT[from];
+    var pick = gift && card.querySelector('[data-amts="once"] button[data-a="' + gift + '"]');
+    if (pick) {
+      card.querySelector('[data-freq-tab="once"]').click();
+      choose(pick);
+    }
   }
 
   // Share an athlete: the phone's share sheet, or copy the link.

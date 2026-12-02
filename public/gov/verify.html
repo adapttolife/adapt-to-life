@@ -107,8 +107,8 @@
 
 <main>
   <section class="card">
-    <h1>Verify an Executed Governance Document</h1>
-    <p class="sub">Drop a signed PDF below to compute its SHA-256 fingerprint locally inside your browser (the file is never uploaded), or paste a 64-character SHA-256 digest from an Audit Certificate.</p>
+    <h1>Verify a Signed Adapt To Life Document</h1>
+    <p class="sub">Drop any signed corporate governance PDF or signed photo and media release PDF below to compute its SHA-256 fingerprint locally inside your browser (the file is never uploaded), or paste a 64-character SHA-256 digest from an Audit Certificate.</p>
 
     <div id="dropZone" class="drop" tabindex="0" role="button" aria-label="Choose or drop a PDF file to hash locally">
       <strong>Drop a PDF file here, or tap to choose one</strong>
@@ -190,13 +190,17 @@ async function runVerify() {
       executed_packet: "Fully Executed Governance Document",
       frozen_source: "Original Untouched Source Document",
       signed_counterpart: "Individual Signed Counterpart PDF",
+      photo_media_waiver: "Signed Photo & Media Release Waiver",
     };
     const rows = [
       ["Matched Record", labels[data.kind] || data.kind],
-      ["Envelope ID", data.envelope_id],
-      ["Envelope Status", data.status],
-      ["Checked SHA-256", sha],
     ];
+    if (data.envelope_id) rows.push(["Envelope ID", data.envelope_id]);
+    if (data.document_id) rows.push(["Waiver Document ID", data.document_id]);
+    if (data.status) rows.push(["Envelope Status", data.status]);
+    if (data.waiver_version) rows.push(["Release Version", data.waiver_version]);
+    rows.push(["Checked SHA-256", sha]);
+    if (data.document_text_sha256) rows.push(["Release Text SHA-256", data.document_text_sha256]);
     if (data.completed_at) rows.push(["Completed (UTC)", data.completed_at]);
     if (data.signed_at) rows.push(["Signed (UTC)", data.signed_at]);
     if (data.transition_time) rows.push(["Transition Time (UTC)", data.transition_time]);

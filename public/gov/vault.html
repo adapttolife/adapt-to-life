@@ -204,7 +204,7 @@
   <div class="top-inner">
     <div>
       <div class="brand">Adapt To Life NFP</div>
-      <div class="top-sub">Corporate Governance Document Vault &amp; Audit Packages</div>
+      <div class="top-sub">Unified Document Vault: Corporate Governance &amp; Signed Photo Waivers</div>
     </div>
     <div class="top-actions">
       <a class="btn btn-dark btn-sm" href="/gov/verify">Public Verifier</a>
@@ -216,8 +216,8 @@
 
 <main>
   <section id="secUnlock" class="card">
-    <h1>Unlock the Governance Document Vault</h1>
-    <p class="sub">Enter your corporate governance admin token to view all sent and executed documents, signer progress, Google Drive Audit Defense Folders, and downloadable audit trail bundles. Your token stays only in this browser tab session.</p>
+    <h1>Unlock the Document Vault</h1>
+    <p class="sub">Enter your admin token to view all corporate governance envelopes, signed photo and media waivers, Google Drive Audit Defense Folders, and downloadable audit trail bundles. Your token stays only in this browser tab session.</p>
     <div class="auth-row">
       <input id="tokenInput" type="password" placeholder="Paste GOV_ADMIN_TOKEN" autocomplete="off">
       <button type="button" id="btnUnlock" class="btn">Unlock Vault</button>
@@ -226,6 +226,10 @@
   </section>
 
   <section id="secVault" class="hidden">
+    <div class="tabs" id="sectionTabs" style="margin-bottom:14px">
+      <button type="button" class="tab active" data-section="governance">Corporate Governance</button>
+      <button type="button" class="tab" data-section="waivers">Photo &amp; Media Waivers</button>
+    </div>
     <div class="stats-grid" id="statsGrid"></div>
     <div class="toolbar">
       <div class="tabs" id="filterTabs">
@@ -236,7 +240,7 @@
         <button type="button" class="tab" data-filter="voided">Voided</button>
       </div>
       <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Filter by title, signer, or ID...">
+        <input id="searchInput" type="search" placeholder="Filter by title, signer, email, event, or ID...">
       </div>
     </div>
     <div id="vaultMsg" class="msg"></div>
@@ -248,6 +252,8 @@
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "atl_gov_vault_token";
 let envelopes = [];
+let waivers = [];
+let activeSection = "governance";
 let activeFilter = "all";
 
 function getToken() { return sessionStorage.getItem(STORAGE_KEY) || ""; }
@@ -287,12 +293,12 @@ async function apiFetch(path, opts = {}) {
   return res;
 }
 
-async function downloadArtifact(envelopeId, artifact, fileName, btn) {
+async function downloadDirectUrl(path, fileName, btn) {
   const orig = btn.textContent;
   btn.disabled = true;
   btn.textContent = "Downloading...";
   try {
-    const res = await apiFetch(`/gov/admin/envelopes/${encodeURIComponent(envelopeId)}/download/${artifact}`);
+    const res = await apiFetch(path);
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       setMsg("vaultMsg", err.error || `Download failed (${res.status}).`, "err");
@@ -314,6 +320,10 @@ async function downloadArtifact(envelopeId, artifact, fileName, btn) {
     btn.disabled = false;
     btn.textContent = orig;
   }
+}
+
+function downloadArtifact(envelopeId, artifact, fileName, btn) {
+  return downloadDirectUrl(`/gov/admin/envelopes/${encodeURIComponent(envelopeId)}/download/${artifact}`, fileName, btn);
 }
 
 async function syncDrive(envelopeId, btn) {
@@ -338,18 +348,21 @@ async function syncDrive(envelopeId, btn) {
 }
 
 function renderStats() {
-  const total = envelopes.length;
-  const completed = envelopes.filter((e) => e.status === "completed").length;
-  const active = envelopes.filter((e) => ["sent", "in_progress", "finalizing"].includes(e.status)).length;
-  const archived = envelopes.filter((e) => e.drive_status === "done").length;
   const grid = $("statsGrid");
   grid.innerHTML = "";
-  const cards = [
-    ["Total Documents", total],
-    ["Fully Executed", completed],
-    ["Awaiting Signatures", active],
-    ["Archived in Drive", archived],
-  ];
+  const cards = activeSection === "waivers"
+    ? [
+        ["Signed Waivers", waivers.length],
+        ["Adult Releases", waivers.filter((w) => w.signer_kind !== "guardian").length],
+        ["Minor / Guardian", waivers.filter((w) => w.signer_kind === "guardian").length],
+        ["Archived in Drive", waivers.filter((w) => w.drive_status === "done").length],
+      ]
+    : [
+        ["Governance Docs", envelopes.length],
+        ["Fully Executed", envelopes.filter((e) => e.status === "completed").length],
+        ["Awaiting Signatures", envelopes.filter((e) => ["sent", "in_progress", "finalizing"].includes(e.status)).length],
+        ["Archived in Drive", envelopes.filter((e) => e.drive_status === "done").length],
+      ];
   for (const [label, num] of cards) {
     const d = document.createElement("div");
     d.className = "stat-box";
@@ -364,8 +377,103 @@ function renderStats() {
   }
 }
 
+function renderWaiversList(q) {
+  const list = $("envList");
+  list.innerHTML = "";
+  const filtered = waivers.filter((w) => {
+    if (!q) return true;
+    const hay = [w.id, w.signer_name, w.signer_email, w.minor_name, w.program, w.waiver_version, w.pdf_sha256, w.org]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  });
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "card";
+    empty.textContent = "No matching signed photo waivers found.";
+    list.appendChild(empty);
+    return;
+  }
+  for (const w of filtered) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "env-head";
+    const titleWrap = document.createElement("div");
+    const h2 = document.createElement("h2");
+    h2.textContent = w.signer_kind === "guardian" && w.minor_name
+      ? `${w.minor_name} (signed by ${w.signer_name}, ${w.relationship || "Guardian"})`
+      : w.signer_name;
+    const m1 = document.createElement("div");
+    m1.className = "meta-line";
+    m1.textContent = `${w.signer_email} · Signed ${fmtDate(w.signed_at)}${w.program ? ` · Event: ${w.program}` : ""}`;
+    const m2 = document.createElement("div");
+    m2.className = "meta-line";
+    m2.textContent = `Waiver ${w.id} · Version ${w.waiver_version} · Method: ${w.signature_type || "drawn"}${w.email_state ? ` · Receipt email: ${w.email_state}` : ""}`;
+    titleWrap.append(h2, m1, m2);
+
+    const pill = document.createElement("span");
+    pill.className = w.drive_status === "done" ? "pill pill-completed" : "pill pill-sent";
+    pill.textContent = w.drive_status === "done" ? "Signed & Archived" : `Signed (Drive: ${w.drive_status || "pending"})`;
+    head.append(titleWrap, pill);
+    card.appendChild(head);
+
+    const mono = document.createElement("div");
+    mono.className = "mono";
+    mono.style.whiteSpace = "pre-line";
+    mono.textContent = `Signed PDF SHA-256: ${w.pdf_sha256 || "n/a"}\nRelease Text SHA-256: ${w.doc_sha256 || "n/a"}`;
+    card.appendChild(mono);
+
+    const actions = document.createElement("div");
+    actions.className = "actions-row";
+
+    if (w.drive_link) {
+      const a = document.createElement("a");
+      a.className = "btn btn-ok btn-sm";
+      a.href = w.drive_link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Open in Google Drive";
+      actions.appendChild(a);
+    }
+
+    const bPdf = document.createElement("button");
+    bPdf.type = "button";
+    bPdf.className = "btn btn-sm";
+    bPdf.textContent = "Signed Waiver PDF";
+    bPdf.addEventListener("click", () =>
+      downloadDirectUrl(`/gov/admin/waivers/${encodeURIComponent(w.id)}/pdf`, `waiver-${w.id.slice(0, 8)}.pdf`, bPdf),
+    );
+    actions.appendChild(bPdf);
+
+    const bJson = document.createElement("button");
+    bJson.type = "button";
+    bJson.className = "btn btn-ghost btn-sm";
+    bJson.textContent = "Signed Audit Trail (JSON)";
+    bJson.addEventListener("click", () =>
+      downloadDirectUrl(`/gov/admin/waivers/${encodeURIComponent(w.id)}/audit`, `waiver-audit-${w.id.slice(0, 8)}.json`, bJson),
+    );
+    actions.appendChild(bJson);
+
+    const bTxt = document.createElement("button");
+    bTxt.type = "button";
+    bTxt.className = "btn btn-ghost btn-sm";
+    bTxt.textContent = "Audit Trail Report (.txt)";
+    bTxt.addEventListener("click", () =>
+      downloadDirectUrl(`/gov/admin/waivers/${encodeURIComponent(w.id)}/audit?format=txt`, `waiver-audit-${w.id.slice(0, 8)}.txt`, bTxt),
+    );
+    actions.appendChild(bTxt);
+
+    card.appendChild(actions);
+    list.appendChild(card);
+  }
+}
+
 function renderList() {
+  $("filterTabs").classList.toggle("hidden", activeSection !== "governance");
   const q = ($("searchInput").value || "").trim().toLowerCase();
+  if (activeSection === "waivers") return renderWaiversList(q);
   const filtered = envelopes.filter((e) => {
     if (activeFilter === "completed" && e.status !== "completed") return false;
     if (activeFilter === "active" && !["sent", "in_progress", "finalizing"].includes(e.status)) return false;
@@ -533,8 +641,8 @@ function renderList() {
 
 async function loadVault() {
   setMsg("authMsg", "");
-  const res = await apiFetch("/gov/admin/envelopes");
-  if (res.status === 401) {
+  const [res, wRes] = await Promise.all([apiFetch("/gov/admin/envelopes"), apiFetch("/gov/admin/waivers")]);
+  if (res.status === 401 || wRes.status === 401) {
     sessionStorage.removeItem(STORAGE_KEY);
     $("secVault").classList.add("hidden");
     $("btnRefresh").classList.add("hidden");
@@ -544,11 +652,13 @@ async function loadVault() {
     return false;
   }
   const data = await res.json().catch(() => ({}));
+  const wData = await wRes.json().catch(() => ({}));
   if (!res.ok || !data.ok) {
     setMsg("authMsg", data.error || "Could not load governance vault.", "err");
     return false;
   }
   envelopes = data.envelopes || [];
+  waivers = wData.waivers || [];
   $("secUnlock").classList.add("hidden");
   $("secVault").classList.remove("hidden");
   $("btnRefresh").classList.remove("hidden");
@@ -570,6 +680,7 @@ $("btnRefresh").addEventListener("click", loadVault);
 $("btnLock").addEventListener("click", () => {
   sessionStorage.removeItem(STORAGE_KEY);
   envelopes = [];
+  waivers = [];
   $("secVault").classList.add("hidden");
   $("btnRefresh").classList.add("hidden");
   $("btnLock").classList.add("hidden");
@@ -577,6 +688,14 @@ $("btnLock").addEventListener("click", () => {
   setMsg("authMsg", "Vault locked.", "ok");
 });
 $("searchInput").addEventListener("input", renderList);
+for (const tab of document.querySelectorAll("#sectionTabs .tab")) {
+  tab.addEventListener("click", () => {
+    activeSection = tab.dataset.section;
+    for (const x of document.querySelectorAll("#sectionTabs .tab")) x.classList.toggle("active", x === tab);
+    renderStats();
+    renderList();
+  });
+}
 for (const tab of document.querySelectorAll("#filterTabs .tab")) {
   tab.addEventListener("click", () => {
     activeFilter = tab.dataset.filter;

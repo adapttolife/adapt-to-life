@@ -232,7 +232,7 @@ ${roles.map(card).join("\n")}
       <div class="reveal">
         <span class="eyebrow orange">${icon("role", "regular", "ico-in")}Ambassadors</span>
         <h2 class="serif h2">Bring the next athlete <em class="italic" style="color:var(--orange)">into the game.</em></h2>
-        <p>Ambassadors are athletes, coaches, and connectors who grow adaptive sports where they live. Juan Ortiz is our first.</p>
+        <p>Ambassadors are athletes, coaches, and connectors who grow adaptive sports where they live. Meet Juan Ortiz and Karen Atkinson.</p>
         <a class="textlink" href="/ambassadors">Meet our ambassadors <span class="arrow">&rarr;</span></a>
       </div>
       <figure class="reveal"><img src="/images/athletes/juan-serve.webp" alt="Juan Ortiz tosses the ball to serve from his sport wheelchair" width="1500" height="1474" loading="lazy" decoding="async"></figure>

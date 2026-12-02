@@ -73,7 +73,7 @@ test("the cost story uses the same real numbers on every page", () => {
     fund = read("public/hustle-and-heart.html"),
     road = read("public/road.html");
   assert.ok(crew.includes("$4,000 to $6,000"));
-  assert.ok(fund.includes("$4,000&ndash;$6,000"));
+  assert.ok(fund.includes("$4,000 to $6,000"));
   for (const html of [crew, fund]) {
     assert.ok(html.includes("<b>$129</b>") || html.includes(">$1,548<span>") || html.includes("<b>$1,548</b>"));
   }

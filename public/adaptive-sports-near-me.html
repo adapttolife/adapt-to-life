@@ -14,23 +14,33 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Adaptive Sports Near Me | Adapt To Life">
 <meta property="og:description" content="Adaptive Sports Near Me is a free directory of adaptive sports programs by location and sport. It is in beta now, and we are looking for beta testers.">
-<meta property="og:image" content="https://adapttolife.org/images/og/home-v5-wall.jpg">
+<meta property="og:image" content="https://adapttolife.org/images/og/asnm-v1-directory.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Adapt To Life. Your place in adaptive sports. A wall of black and white photographs of wheelchair pickleball players, smiling and playing on indoor courts.">
+<meta property="og:image:alt" content="Find a program near you. Adapt To Life. The Adaptive Sports Near Me directory on a phone: Find your place in adaptive sports, with a search box and a row of sports.">
 <meta property="og:url" content="https://adapttolife.org/adaptive-sports-near-me">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Adaptive Sports Near Me | Adapt To Life">
 <meta name="twitter:description" content="Adaptive Sports Near Me is a free directory of adaptive sports programs by location and sport. It is in beta now, and we are looking for beta testers.">
-<meta name="twitter:image" content="https://adapttolife.org/images/og/home-v5-wall.jpg">
-<meta name="twitter:image:alt" content="Adapt To Life. Your place in adaptive sports. A wall of black and white photographs of wheelchair pickleball players, smiling and playing on indoor courts.">
+<meta name="twitter:image" content="https://adapttolife.org/images/og/asnm-v1-directory.jpg">
+<meta name="twitter:image:alt" content="Find a program near you. Adapt To Life. The Adaptive Sports Near Me directory on a phone: Find your place in adaptive sports, with a search box and a row of sports.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=b0822468">
+<link rel="stylesheet" href="/css/site.css?v=51b10840">
 <link rel="stylesheet" href="/css/page-header.css?v=58d2788e">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-1-wide.3c401bf6.webp');--pg-band-tall:url('/images/hero/panels/pg-band-1-tall.300096dd.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
 <script src="/js/attribution.js?v=bd94ad92" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adapttolife.org/" },
+    { "@type": "ListItem", "position": 2, "name": "Adaptive Sports Near Me", "item": "https://adapttolife.org/adaptive-sports-near-me" }
+  ]
+}
+</script>
 <style>
   /* AMP spotlight — mural backdrop + scrapbook prints */
   .amp-mural{ position:relative; overflow:hidden; }
@@ -207,6 +217,8 @@
   .dir-shot:hover .dir-shot-cap{ color:var(--orange); }
 
   .dir-stats .actions{ margin-top:clamp(2.2rem,4.5vw,3rem); }
+  .progs{ grid-template-columns:repeat(3, 1fr); }
+  @media (max-width:860px){ .progs{ grid-template-columns:1fr; } }
 </style>
 <!-- env:vars --><style>:root{--env-dusk-wide:url('/images/env/court-dusk-wide.ea61a585.webp');--env-dusk-tall:url('/images/env/court-dusk-tall.b218aada.webp');}</style><!-- /env:vars -->
 </head>
@@ -262,7 +274,7 @@ fill="currentColor" stroke="none">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navAbout">About<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
         <div class="nav-panel" id="navAbout">
           <a href="/promise"><span class="np-t">How Giving Works</span><span class="np-d">How gifts support athletes and the work around them</span></a>
-          <a href="/about"><span class="np-t">Our Story</span><span class="np-d">The people who built this, and why</span></a>
+          <a href="/about"><span class="np-t">Our Team</span><span class="np-d">Board, leadership, ambassadors, and how it started</span></a>
           <a href="/blog"><span class="np-t">Blog</span><span class="np-d">Stories, guides and the numbers, in public</span></a>
         </div>
       </div>
@@ -285,7 +297,7 @@ fill="currentColor" stroke="none">
       <a class="m-sub" href="/events">Events</a>
       <span class="m-group">About</span>
       <a class="m-sub" href="/promise">How Giving Works</a>
-      <a class="m-sub" href="/about">Our Story</a>
+      <a class="m-sub" href="/about">Our Team</a>
       <a class="m-sub" href="/blog">Blog</a>
       <a class="featured" href="/apply">Apply for support</a>
       <a class="m-cta" href="/donate">Donate <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
@@ -302,7 +314,7 @@ fill="currentColor" stroke="none">
       <h1 class="serif display reveal">Find a program <em class="italic">near you.</em></h1>
       <p class="lead sub reveal">A free directory of adaptive sports programs, grants and events, by location and sport. It is in beta now. Beta testers are using it and telling us what to fix before it opens to everyone.</p>
       <div class="actions reveal">
-        <a href="mailto:VetsGetGoing@gmail.com?subject=Adaptive%20Sports%20Near%20Me%20beta%20tester" class="btn">Become a beta tester</a>
+        <a href="/contact?rsn=beta" class="btn">Become a beta tester</a>
         <a href="https://adaptivesportsnearme.com" target="_blank" rel="noopener" class="btn ghost">Beta tester sign in</a>
       </div>
     </div>
@@ -350,7 +362,8 @@ fill="currentColor" stroke="none">
     <div class="wrap reading">
       <hr class="tick orange reveal">
       <h2 class="serif statement italic reveal">You can&rsquo;t play what you can&rsquo;t find.</h2>
-      <p class="prose reveal">A brochure introduced our founder to adaptive sports. Adaptive Sports Near Me makes that first step easier for the next person, bringing existing programs together in one place. It can help an athlete explore a new sport, a family find a first program, or a clinician make a referral.</p>
+      <p class="prose reveal">A brochure introduced our founder, Alec Tranel, to adaptive sports. Nobody handed Karen Atkinson one. Together they cofounded Adaptive Sports Near Me to make that first step easier for the next person.</p>
+      <blockquote class="pullquote reveal">&ldquo;I had to do the work to discover what&rsquo;s available. Nobody brought it to me. I had to find it. And so for me, my passion now is to make sure that nobody else has those six years.&rdquo;<span style="display:block; margin-top:0.75rem; font-family:var(--font-label); font-weight:800; font-size:0.74rem; font-style:normal; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange-ink);">Karen Atkinson, Sports Innerview, September 2024</span></blockquote>
       <p class="prose reveal">The directory is a starting point, not a guarantee of availability. Contact the program to confirm schedules, eligibility, equipment, and accessibility.</p>
     </div>
   </section>
@@ -367,7 +380,7 @@ fill="currentColor" stroke="none">
         <p class="prose reveal" style="margin-top:1rem;">We didn&rsquo;t just put AMP in the directory. We got in the water.</p>
         <div class="reveal" style="margin-top:1.4rem; display:flex; gap:0.6rem 1.6rem; flex-wrap:wrap;">
           <a href="https://adaptivemobilityproviders.org" target="_blank" rel="noopener" class="textlink" style="color:var(--cream); border-color:var(--orange);">Visit AMP Adaptive Sports <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a>
-          <a href="/karen" class="textlink" style="color:var(--cream); border-color:var(--orange);">Meet Karen, who&rsquo;s building the directory <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+          <a href="/karen" class="textlink" style="color:var(--cream); border-color:var(--orange);">Meet Karen, who cofounded the directory <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
         </div>
       </div>
       <div class="amp-prints reveal">
@@ -404,6 +417,13 @@ fill="currentColor" stroke="none">
           <h3 class="serif h3">No fee to search, no fee to be listed</h3>
           <p>While we are in beta, testers sign in with their email. The next conversation is with the program, not with us.</p>
         </div>
+        <div class="prog reveal">
+          <span class="ix-tile sm" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="building" data-style="duotone"><g fill="currentColor"><path d="M245.66 129L217 157.66a8 8 0 0 1-11.3 0L168.1 120l-28 28l-32-32l28-28L80 31.78a87.81 87.81 0 0 1 98.31 18l67.35 67.89a8 8 0 0 1 0 11.33" opacity=".2"/><path d="m251.34 112l-67.46-67.92a96.1 96.1 0 0 0-135.77 0l-.09.09L34.25 58.4a8 8 0 0 0 11.49 11.13l13.73-14.18a80 80 0 0 1 18.71-13.9L124.68 88l-96 96a16 16 0 0 0 0 22.63l20.69 20.69a16 16 0 0 0 22.63 0l96-96l14.34 14.34L200 163.3a16 16 0 0 0 22.63 0l28.69-28.69a16 16 0 0 0 .02-22.61M60.68 216L40 195.31l68-68L128.68 148Zm101.66-101.68L140 136.67L119.31 116l22.35-22.35a8 8 0 0 0 0-11.32L94.32 35a80 80 0 0 1 78.23 20.41l44.22 44.51L188 128.66l-14.34-14.34a8 8 0 0 0-11.32 0m49 37.66l-12-12L228 111.25l12 12Z"/></g></svg></span>
+          <span class="tag">Built in the open</span>
+          <h3 class="serif h3">Who builds the directory</h3>
+          <p>Students from the Rensselaer Center for Open Source at Rensselaer Polytechnic Institute have helped build Adaptive Sports Near Me since summer 2026.</p>
+          <p style="margin-top:0.8rem;"><a href="/rcos" class="textlink">See how the partnership started <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -424,13 +444,13 @@ fill="currentColor" stroke="none">
     <div class="wrap center">
       <span class="tag tag--info reveal">In beta</span>
       <h2 class="serif display reveal">Help us test it.</h2>
-      <p class="lead sub reveal">Beta testers search for real programs near them and tell us what is missing or wrong. To join, email Karen at <a class="textlink" href="mailto:VetsGetGoing@gmail.com?subject=Adaptive%20Sports%20Near%20Me%20beta%20tester" style="color:inherit;">VetsGetGoing@gmail.com</a>.</p>
+      <p class="lead sub reveal">Beta testers search for real programs near them and tell us what is missing or wrong. Sign up below, or email Karen at <a class="textlink" href="mailto:VetsGetGoing@gmail.com?subject=Adaptive%20Sports%20Near%20Me%20beta%20tester" style="color:inherit;">VetsGetGoing@gmail.com</a>.</p>
       <div class="actions reveal">
-        <a href="mailto:VetsGetGoing@gmail.com?subject=Adaptive%20Sports%20Near%20Me%20beta%20tester" class="btn">Become a beta tester</a>
+        <a href="/contact?rsn=beta" class="btn">Become a beta tester</a>
         <a href="/contact?rsn=program" class="btn ghost">Suggest a program</a>
       </div>
       <p class="prose reveal" style="margin-top:1.2rem;">Already a tester? <a class="textlink" href="https://adaptivesportsnearme.com" target="_blank" rel="noopener" style="color:inherit;">Sign in at adaptivesportsnearme.com</a></p>
-      <p class="prose reveal" style="margin-top:1.8rem; font-size:0.9rem;">Adaptive Sports Near Me is part of Adapt To Life&rsquo;s work to expand access to adaptive sports. The programs belong to the people who run them. We help you find them.</p>
+      <p class="prose reveal" style="margin-top:1.8rem; font-size:0.9rem;">The programs belong to the people who run them. We help you find them. If cost stands between you and a program, any athlete can <a class="textlink" href="/apply" style="color:inherit;font:inherit;letter-spacing:inherit;">apply to the Hustle &amp; Heart Fund</a>.</p>
     </div>
   </section>
 
@@ -505,7 +525,7 @@ fill="currentColor" stroke="none">
       <div class="col">
         <h2>About</h2>
         <a href="/promise">How Giving Works</a>
-        <a href="/about">Our Story</a>
+        <a href="/about">Our Team</a>
         <a href="/blog">Blog</a>
         <a href="/social">Social</a>
         <a href="/contact">Contact</a>

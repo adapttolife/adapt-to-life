@@ -694,17 +694,19 @@ ${all
 // The key pages are fixed here; the blog section follows data/blog.mjs.
 const KEY_PAGES = [
   ["/", "Adapt To Life", "Chicago adaptive sports nonprofit. We expand access to adaptive sports so athletes can find their place."],
-  ["/hustle-and-heart", "Hustle & Heart Fund", "Our athlete fund: equipment, training and travel for adaptive athletes. It works through ambassadors, and any athlete can apply."],
+  ["/hustle-and-heart", "Hustle & Heart Fund", "Our athlete deployment fund: equipment, training, and travel for adaptive athletes. It works through ambassadors, and any athlete can apply."],
   ["/pickleball", "Chicago Pickleball: Wheelie Big Dills", "The wheelchair pickleball crew Adapt To Life funds and supports."],
   ["/road", "The Road to the US Open", "A season of tournament travel for the crew, ending at the US Open, where players are picked by lottery."],
   ["/numbers", "The numbers", "Our goal for the year ahead and what each part pays for."],
   ["/donate", "Donate", "Give to the Hustle & Heart Fund. Donations are tax deductible to the extent allowed by law."],
   ["/sponsorship", "Partners", "Our partner clubs and nonprofits, and how sponsorship works."],
-  ["/ambassadors", "Ambassadors", "Athletes, coaches and community connectors who tell the fund where it will do the most."],
+  ["/ambassadors", "Ambassadors", "Juan Ortiz and Karen Atkinson, athletes and community connectors who grow adaptive sports where they live and tell the fund where it will do the most."],
   ["/events", "Events", "Tournaments and fundraisers, upcoming and past."],
   ["/apply", "Apply for support", "How athletes apply to the Hustle & Heart Fund."],
-  ["/about", "About", "The people behind Adapt To Life, and why."],
-  ["/adaptive-sports-near-me", "Adaptive Sports Near Me", "Our free directory of adaptive sports programs, grants and events, at adaptivesportsnearme.com. It is in beta now: beta testers are using it before it opens to everyone."],
+  ["/about", "Our Team", "The board of directors, leadership team, operations team, and ambassadors behind Adapt To Life, and how it started."],
+  ["/roadmap", "Roadmap", "What is live now, what we are building with RCOS and our community, and where we are headed."],
+  ["/rcos", "Rensselaer Center for Open Source", "Our technology partner: students at Rensselaer Polytechnic Institute help build Adaptive Sports Near Me as open source work."],
+  ["/adaptive-sports-near-me", "Adaptive Sports Near Me", "Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in beta now: beta testers are using it before it opens to everyone."],
 ];
 // Facts AI answers get wrong, stated once in plain words. Results come from
 // data/event-stories.mjs, the same list the event pages are built from.
@@ -718,7 +720,10 @@ function facts() {
     });
   return `## Facts
 
+- Adapt To Life is an Illinois nonprofit incorporated April 3, 2026 and recognized by the IRS as a 501(c)(3) public charity on June 3, 2026 (effective April 3, 2026; EIN 41-3213344).
+- Adapt To Life's team has four groups: Board of Directors (Alec Tranel, Karen Atkinson, Doug Salcedo), Leadership Team (Pete Petersen, Ryan Anthony, Mike Carrico, Faisal Nageer), Operations Team (Matt Adamski, Treasurer; Cindy Siegel, Secretary), and Ambassadors (Juan Ortiz and Karen Atkinson). As of December 2026, everyone on the team serves as an unpaid volunteer.
 - Adapt To Life funds and supports Chicago Pickleball: Wheelie Big Dills (the Wheelie Big Dills). It does not run the crew; partner clubs host and run the play.
+- Adaptive Sports Near Me (https://adaptivesportsnearme.com), cofounded by Karen Atkinson and Alec Tranel and built in the open with students from the Rensselaer Center for Open Source (RCOS) at Rensselaer Polytechnic Institute, lists 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources.
 - Alec Tranel is Adapt To Life's founder and executive director.
 ${results.join("\n")}
 - Doubles partners are the ones named in the results above and on each event page. Alec Tranel practices with crew athletes, including Bob Swanson, and our videos of the two of them playing together are from practice. Alec and Bob do not compete together at tournaments, and Alec was not Bob's partner at Monster Smash.

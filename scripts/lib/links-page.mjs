@@ -162,6 +162,8 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   .lx-from-note{ display:none; margin:0 0 0.6rem; font-size:0.78rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--orange); }
   .lx-sec.is-from .lx-from-note{ display:block; }
   .lx-more{ display:inline-flex; align-items:center; gap:0.45rem; margin-top:1rem; font-weight:700; color:var(--cream); text-decoration:none; border-bottom:1.5px solid var(--orange); padding-bottom:2px; }
+  .lx-more-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:1rem; }
+  .lx-more-row .lx-more{ margin-top:0; }
   .lx-more .ix-svg{ width:1em; height:1em; }
 
   /* swipe rails */
@@ -329,7 +331,10 @@ ${shell.header}
     <ul class="lx-rail" role="list">
 ${reelCards}
     </ul>
-    <a class="lx-more" href="${VIDEO_HUB}/?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reels-all" target="_blank" rel="noopener">All videos ${ARROW}</a>
+    <div class="lx-more-row">
+      <a class="lx-more" href="${VIDEO_HUB}/?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reels-all" target="_blank" rel="noopener">All videos ${ARROW}</a>
+      <a class="lx-more" href="${VIDEO_HUB}/share?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=share-footage" target="_blank" rel="noopener">Send us your clips ${ARROW}</a>
+    </div>
   </section>
 
   <section class="lx-sec lx-crew" id="crew" data-key="crew" aria-labelledby="lxCrewH">

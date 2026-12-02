@@ -107,6 +107,8 @@ const PHOTO = {
   sponsor: { src: "assets/photos/cap-profile.jpg", x: 0, y: 0, w: 3900, h: 2600 },
   matching: { src: "assets/photos/paddle-portrait.jpg", x: 0, y: 0, w: 3900, h: 2600 },
   numbers: { src: "assets/photos/pickleball-court.jpg", x: 0, y: 145, w: 3467, h: 2311 },
+  rcos: { src: "public/images/asnm-directory.f2c97ef83f.webp", x: 26, y: 0, w: 1388, h: 925 },
+  roadmap: { src: "public/images/athletes/wheelie-5.webp", x: 0, y: 0, w: 1500, h: 1000 },
 };
 
 // Pages that already exist. `label` replaces the date for evergreen pages.
@@ -127,8 +129,8 @@ export const LISTED = [
     href: "/karen",
     section: "stories",
     title: "Karen Atkinson",
-    dek: "A retired Army captain who golfs standing up, skis, sails and dives, and serves on our board.",
-    label: "Board member",
+    dek: "A retired Army captain, Adapt To Life board member and ambassador, and cofounder of Adaptive Sports Near Me.",
+    label: "Board member · Ambassador",
     published: "2026-06-25",
     photo: PHOTO.karen,
   },
@@ -184,6 +186,24 @@ export const LISTED = [
     label: "Updated live",
     published: "2026-11-06",
     photo: PHOTO.numbers,
+  },
+  {
+    href: "/rcos",
+    section: "public",
+    title: "Building Adaptive Sports Near Me with RCOS at RPI",
+    dek: "How a lunch at Move United turned into two semesters of open source university engineering and a directory of 2,231 programs.",
+    label: "Technology partner",
+    published: "2026-12-02",
+    photo: PHOTO.rcos,
+  },
+  {
+    href: "/roadmap",
+    section: "public",
+    title: "Our roadmap",
+    dek: "What Adapt To Life runs today, the shared tools we are building next, and where this work is headed.",
+    label: "Roadmap",
+    published: "2026-12-01",
+    photo: PHOTO.roadmap,
   },
 ];
 

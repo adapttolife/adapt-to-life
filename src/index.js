@@ -71,8 +71,12 @@ import {
 const LEAD_TYPES = [
   "Funding for an athlete",
   "Giving or sponsoring",
+  "Ambassador program",
+  "Program or club partnership",
   "A program for the directory",
+  "Beta testing the directory",
   "Volunteering",
+  "Press or media",
   "Something else",
 ];
 
@@ -1409,6 +1413,9 @@ export default {
       "/send-6": "/road",
       "/send-6.html": "/road",
       "/send-6/": "/road",
+      "/team": "/about#team",
+      "/team.html": "/about#team",
+      "/team/": "/about#team",
     };
     if (MERGED[url.pathname]) {
       return Response.redirect(

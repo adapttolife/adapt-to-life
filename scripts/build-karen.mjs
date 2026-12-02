@@ -20,9 +20,9 @@ const SITE = "https://adapttolife.org";
 const URL = SITE + "/karen";
 const ARROW = `<span class="arrow">${icon("arrow", "bold")}</span>`;
 const EXT = `<span class="arrow">${icon("external", "bold")}</span>`;
-const TITLE = "Karen Atkinson, Army Veteran and Adaptive Athlete | Adapt To Life";
+const TITLE = "Karen Atkinson, Army Veteran and Adaptive Sports Ambassador | Adapt To Life";
 const DESC =
-  "Retired Army captain Karen Atkinson golfs standing up, skis, sails and dives. A Move United Warfighter Ambassador and First Chair of the Stand Up and Play Foundation.";
+  "Retired Army captain Karen Atkinson cofounded Adaptive Sports Near Me. An Adapt To Life board member and ambassador, she golfs standing up, skis, sails and dives.";
 const isExt = (u) => /^https?:/.test(u);
 const link = (u) => (isExt(u) ? ` target="_blank" rel="noopener"` : "");
 
@@ -36,11 +36,12 @@ const BODY = `<!-- karen:start -->
     <div class="wrap">
       <div class="h2col">
         <div class="h2col-text">
-          <span class="eyebrow orange reveal">${icon("role", "regular", "ico-in")}Board Member</span>
+          <span class="eyebrow orange reveal">${icon("role", "regular", "ico-in")}Board Member &middot; Ambassador</span>
           <h1 class="serif display reveal">Karen Atkinson</h1>
           <hr class="tick orange reveal">
-          <p class="lead sub reveal">Retired Army captain. 24 years in the Army Reserve, from hospital administrator to JAG officer. Since a 2014 car accident and a spinal cord injury, she has golfed standing up, skied, sailed and learned to dive, and she brings other veterans along.</p>
+          <p class="lead sub reveal">Retired Army captain. 24 years in the Army Reserve, from hospital administrator to JAG officer. Since a 2014 car accident and a spinal cord injury, she has golfed standing up, skied, sailed and learned to dive, and she brings other veterans along. She cofounded Adaptive Sports Near Me, our free directory, so the next person can find a program sooner.</p>
           <ul class="kr-chips reveal">
+            <li>Cofounder, Adaptive Sports Near Me</li>
             <li>Move United Warfighter Ambassador</li>
             <li>First Chair, Stand Up and Play Foundation</li>
             <li>AMP Adaptive Sports board</li>
@@ -102,6 +103,11 @@ ${PHOTOS.map(
           <span class="kr-era">The snow</span>
           <div><h3>Bringing veterans along</h3>
           <p>As a Move United Warfighter Ambassador she skis at camps and clinics built for veterans: The Hartford Ski Spectacular in Breckenridge, Wounded Warriors Weekend with <a href="https://www.wintergreenadaptivesports.org/" target="_blank" rel="noopener">Wintergreen Adaptive Sports</a> in Virginia, and Veterans No Boundaries with <a href="https://maineadaptive.org/" target="_blank" rel="noopener">Maine Adaptive</a> at Sunday River. She also started <a href="https://www.facebook.com/groups/993458888598514" target="_blank" rel="noopener">Vet Going</a>, a Facebook group where veterans share adventure therapy they can try.</p></div>
+        </li>
+        <li class="kr-step reveal">
+          <span class="kr-era">The directory</span>
+          <div><h3>Six years, and what she did about them</h3>
+          <p>It took Karen six years to find adaptive sports on her own. She cofounded <a href="/adaptive-sports-near-me">Adaptive Sports Near Me</a> with Alec Tranel so the next person can find a program sooner. In April 2026, at a Move United conference, she had lunch with two engineering students from Rensselaer Polytechnic Institute. By summer, students at the Rensselaer Center for Open Source were helping build the directory. <a href="/rcos">How students helped build the directory</a>.</p></div>
         </li>
       </ol>
     </div>
@@ -171,11 +177,12 @@ ${PRESS.map(
     <div class="wrap reading center">
       <span class="eyebrow orange reveal">${icon("building", "regular", "ico-in")}What she&rsquo;s building</span>
       <h2 class="serif display reveal" style="margin-top:1rem;">Helping people find their sport.</h2>
-      <p class="lead sub reveal" style="margin-top:1.2rem;">Karen helps connect people with programs through Adaptive Sports Near Me. The free directory gives athletes, families, and referral partners somewhere to begin. It is in beta now, and Karen is signing up the testers.</p>
+      <p class="lead sub reveal" style="margin-top:1.2rem;">Karen cofounded Adaptive Sports Near Me, and she is an Adapt To Life ambassador. The free directory gives athletes, families, and referral partners somewhere to begin. It is in beta now, and Karen is signing up the testers.</p>
       <div class="actions reveal" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.9rem; margin-top:2.2rem;">
         <a href="mailto:VetsGetGoing@gmail.com?subject=Adaptive%20Sports%20Near%20Me%20beta%20tester" class="btn">Become a beta tester ${ARROW}</a>
         <a href="/donate?utm_source=athlete-profile&amp;utm_medium=web&amp;utm_campaign=karen" class="btn ghost">Donate ${ARROW}</a>
       </div>
+      <p class="reveal" style="margin-top:1.6rem;"><a class="textlink" href="/ambassadors" style="color:var(--orange);">Meet our ambassadors ${ARROW}</a></p>
     </div>
   </section>
 <!-- karen:end -->`;
@@ -243,8 +250,7 @@ const ld = {
       url: URL,
       image: [SITE + "/images/karen.jpg", SITE + "/images/karen-waterskiing.jpg", ...PHOTOS.map((p) => SITE + p.src)],
       description: text(DESC),
-      jobTitle: "Board Member",
-      worksFor: { "@id": SITE + "/#org" },
+      jobTitle: "Board Member and Ambassador",
       memberOf: [
         { "@id": SITE + "/#org" },
         { "@type": "NGO", name: "Stand Up and Play Foundation", url: "https://standupandplayfoundation.org/" },
@@ -252,7 +258,7 @@ const ld = {
         { "@type": "NGO", name: "Move United", url: "https://moveunitedsport.org/" },
       ],
       hasOccupation: { "@type": "Occupation", name: "Move United Warfighter Ambassador" },
-      knowsAbout: ["Adaptive golf", "Adaptive skiing", "Adaptive sailing", "Adaptive scuba diving", "Veterans in adaptive sports"],
+      knowsAbout: ["Adaptive golf", "Adaptive skiing", "Adaptive sailing", "Adaptive scuba diving", "Veterans in adaptive sports", "Adaptive Sports Near Me"],
       sameAs: ["https://standupandplayfoundation.org/our-team/", "https://divepirates.org/karen-atkinson/"],
       subjectOf: PRESS.map((p) => ({
         "@type": typeOf(p),

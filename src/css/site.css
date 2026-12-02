@@ -407,6 +407,23 @@ p {
   color: var(--orange-hot);
   border-bottom-color: var(--orange-hot);
 }
+p .textlink:not(:has(.arrow)) {
+  display: inline;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--orange-ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+:is(.dark, .on-dark) p .textlink:not(:has(.arrow)) {
+  text-decoration-color: var(--orange);
+}
+p .textlink:not(:has(.arrow)):hover {
+  text-decoration-color: var(--orange-hot);
+}
 .arrow {
   display: inline-block;
   transition: transform 0.18s ease;
@@ -4402,7 +4419,10 @@ a.win-band:focus-visible {
   overflow: hidden;
   border-radius: 16px;
   aspect-ratio: 9 / 16;
-  background: var(--photo-black);
+  background-color: var(--photo-black);
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
   box-shadow: 0 24px 50px -32px rgba(15, 14, 13, 0.7);
 }
 .clip video {
@@ -4410,6 +4430,15 @@ a.win-band:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
+  transform: translateZ(0);
+}
+.clip[data-clip-ready="0"] video {
+  opacity: 0;
+}
+.clip[data-clip-ready="1"] video {
+  opacity: 1;
+  transition: opacity 0.25s ease;
 }
 /* A card links to its original post; the playback button stays independent. */
 .clip-link {

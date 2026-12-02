@@ -422,6 +422,24 @@ class CountsOnlyOutputTests(unittest.TestCase):
         self.assertIn("inserted tester mismatch (1)", msg)
         self.assertIn("updated tester mismatch (1)", msg)
 
+        # A production row missing from the after state must not name the tester.
+        missing_after = [
+            d1_row(self.UPDATE_EMAIL, 1, self.UPDATE_NAME, self.UPDATE_ORG, self.UPDATE_PHONE),
+            d1_row(self.SAME_EMAIL, 1, self.SAME_NAME, self.SAME_ORG, self.SAME_PHONE),
+            d1_row(self.DISABLED_EMAIL, 0, "Dan Old Probe", "Old Dan Org", None),
+            d1_row(self.INSERT_EMAIL, 1, self.INSERT_NAME, self.INSERT_ORG, self.INSERT_PHONE),
+            # PROD row omitted on purpose
+        ]
+        with self.assertRaises(kbs.D1Error) as vanished:
+            kbs.verify_readback(before, missing_after, plan)
+        vanished_msg = str(vanished.exception)
+        self.assert_no_contact_details(vanished_msg)
+        self.assertIn("previously existing tester vanished (1)", vanished_msg)
+        self.assertIn("non-Karen prod tester changed (1)", vanished_msg)
+        cli = kbs.cli_error_text("D1 APPLY/VERIFY FAILED", vanished.exception)
+        self.assert_no_contact_details(cli)
+        self.assertIn("previously existing tester vanished (1)", cli)
+
     def test_cli_error_text_redacts_payloads_and_keeps_safe_counts(self):
         payload = (
             f"D1 statement failed: email={self.INSERT_EMAIL} name={self.INSERT_NAME} "

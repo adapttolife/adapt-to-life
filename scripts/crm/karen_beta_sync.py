@@ -473,9 +473,12 @@ def verify_readback(
     if len(after) < len(before):
         problems.append(f"row count shrank: before={len(before)} after={len(after)}")
 
+    n_vanished = 0
     for email in sorted(before):
         if email not in after:
-            problems.append(f"previously existing email vanished: {email}")
+            n_vanished += 1
+    if n_vanished:
+        problems.append(f"previously existing tester vanished ({n_vanished})")
 
     n_disabled = 0
     for item in plan.existing_disabled_preserved:
@@ -534,6 +537,8 @@ def verify_readback(
 # ---------------------------------------------------------------- output & CLI
 
 # Messages built only from counts or fixed operational text. Safe to print.
+# Any message starting with "readback verification failed:" must contain
+# counts only, never tester names, emails, phones, or organizations.
 _SAFE_CLI_ERROR_PREFIXES = (
     "readback verification failed:",
     "Karen tab returned 0 valid beta tester rows",

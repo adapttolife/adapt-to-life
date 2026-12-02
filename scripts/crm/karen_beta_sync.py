@@ -6,7 +6,7 @@ and is_beta predicate) and syncs beta tester rows into Adaptive Sports Near Me's
 Cloudflare D1 `beta_testers` table via the parameterized D1 REST API.
 
 Safety invariants:
-  * dry run by default (prints the exact diff, writes nothing); pass --apply to write
+  * dry run by default (prints counts only, writes nothing); pass --apply to write
   * additive only: never deletes or disables a beta tester
   * never re-enables a tester disabled by an admin on /admin (enabled is never
     overwritten on conflict, and disabled rows are skipped in planning)
@@ -477,11 +477,15 @@ def verify_readback(
         if email not in after:
             problems.append(f"previously existing email vanished: {email}")
 
+    n_disabled = 0
     for item in plan.existing_disabled_preserved:
         cur = after.get(item["email"])
         if cur is None or cur["enabled"] != 0:
-            problems.append(f"disabled tester was not preserved: {item['email']} -> {cur}")
+            n_disabled += 1
+    if n_disabled:
+        problems.append(f"disabled tester was not preserved ({n_disabled})")
 
+    n_untouched = 0
     for item in plan.non_karen_prod_untouched:
         cur = after.get(item["email"])
         expected = {
@@ -491,10 +495,11 @@ def verify_readback(
             "phone": item["phone"],
         }
         if cur != expected:
-            problems.append(
-                f"non-Karen prod tester changed: {item['email']} expected={expected} got={cur}"
-            )
+            n_untouched += 1
+    if n_untouched:
+        problems.append(f"non-Karen prod tester changed ({n_untouched})")
 
+    n_insert = 0
     for item in plan.to_insert:
         cur = after.get(item["email"])
         expected = {
@@ -504,10 +509,11 @@ def verify_readback(
             "phone": item["phone"],
         }
         if cur != expected:
-            problems.append(
-                f"inserted tester mismatch: {item['email']} expected={expected} got={cur}"
-            )
+            n_insert += 1
+    if n_insert:
+        problems.append(f"inserted tester mismatch ({n_insert})")
 
+    n_update = 0
     for item in plan.to_update:
         cur = after.get(item["email"])
         expected = {
@@ -517,9 +523,9 @@ def verify_readback(
             "phone": item["phone"],
         }
         if cur != expected:
-            problems.append(
-                f"updated tester mismatch: {item['email']} expected={expected} got={cur}"
-            )
+            n_update += 1
+    if n_update:
+        problems.append(f"updated tester mismatch ({n_update})")
 
     if problems:
         raise D1Error("readback verification failed: " + "; ".join(problems))
@@ -527,53 +533,34 @@ def verify_readback(
 
 # ---------------------------------------------------------------- output & CLI
 
-def _fmt_meta(item: dict) -> str:
-    bits = []
-    if item.get("name"):
-        bits.append(f"name={item['name']!r}")
-    if item.get("organization"):
-        bits.append(f"org={item['organization']!r}")
-    if item.get("phone"):
-        bits.append(f"phone={item['phone']!r}")
-    return " ".join(bits) or "(no metadata)"
+# Messages built only from counts or fixed operational text. Safe to print.
+_SAFE_CLI_ERROR_PREFIXES = (
+    "readback verification failed:",
+    "Karen tab returned 0 valid beta tester rows",
+    "planned inserts (",
+    "CLOUDFLARE_API_TOKEN is not set",
+)
+
+
+def cli_error_text(label: str, exc: BaseException | None = None) -> str:
+    """Build a stderr line that never includes tester contact details."""
+    if exc is None:
+        return label
+    msg = str(exc)
+    if any(msg.startswith(prefix) for prefix in _SAFE_CLI_ERROR_PREFIXES):
+        return f"{label}: {msg}"
+    return label
 
 
 def print_plan(plan: BetaSyncPlan, mode: str):
     print(f"Karen -> ASNM beta_testers sync ({mode})")
     print(f"  to_insert:                   {len(plan.to_insert)}")
-    for x in plan.to_insert:
-        print(f"    row {x['row']}: {x['email']} | {_fmt_meta(x)}")
-
     print(f"  to_update:                   {len(plan.to_update)}")
-    for x in plan.to_update:
-        diff = ", ".join(
-            f"{k}: {v['old']!r} -> {v['new']!r}" for k, v in x["changes"].items()
-        )
-        print(f"    row {x['row']}: {x['email']} | {diff}")
-
     print(f"  unchanged:                   {len(plan.unchanged)}")
-    for x in plan.unchanged:
-        print(f"    row {x['row']}: {x['email']} | {_fmt_meta(x)}")
-
     print(f"  existing_disabled_preserved: {len(plan.existing_disabled_preserved)}")
-    for x in plan.existing_disabled_preserved:
-        print(f"    row {x['row']}: {x['email']} (enabled=0 kept)")
-
     print(f"  skipped_invalid:             {len(plan.skipped_invalid)}")
-    for x in plan.skipped_invalid:
-        print(f"    row {x['row']}: {x['email']!r} ({x['reason']})")
-
     print(f"  skipped_duplicate:           {len(plan.skipped_duplicate)}")
-    for x in plan.skipped_duplicate:
-        if x.get("conflict"):
-            print(f"    rows {x['rows']}: {x['email']} ({x['reason']})")
-        else:
-            print(f"    row {x['row']} (dup of {x['first_row']}): {x['email']} ({x['reason']})")
-
     print(f"  non_karen_prod_untouched:    {len(plan.non_karen_prod_untouched)}")
-    for x in plan.non_karen_prod_untouched:
-        print(f"    {x['email']} (enabled={x['enabled']}) | {_fmt_meta(x)}")
-
     if plan.non_beta_rows_ignored:
         print(f"  non_beta_rows_ignored:       {plan.non_beta_rows_ignored}")
     if not plan.has_writes():
@@ -583,11 +570,11 @@ def print_plan(plan: BetaSyncPlan, mode: str):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group()
-    mode.add_argument("--dry-run", action="store_true", default=True, help="print the diff only (default)")
+    mode.add_argument("--dry-run", action="store_true", default=True, help="print counts only (default)")
     mode.add_argument("--apply", action="store_true", help="apply additive upserts to ASNM D1 beta_testers")
     ap.add_argument("--allow-large-batch", action="store_true",
                     help=f"allow inserting more than {MAX_INSERT_BATCH} new testers in one run")
-    ap.add_argument("--json", action="store_true", help="print plan output as JSON")
+    ap.add_argument("--json", action="store_true", help="print counts only as JSON")
     args = ap.parse_args(argv)
 
     lock_path = os.environ.get("KAREN_BETA_SYNC_LOCK") or DEFAULT_LOCK_PATH
@@ -598,16 +585,16 @@ def main(argv=None) -> int:
                 check_karen_header(karen_head)
                 karen_rows = ks.read_range(f"Karen!A{ks.KAREN_FIRST_ROW}:N{ks.KAREN_LAST_ROW}")
             except ks.ReadError as e:
-                print(f"READ CHECK FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("READ CHECK FAILED, nothing written", e), file=sys.stderr)
                 return 2
             except Exception as e:
-                print(f"SHEET READ FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("SHEET READ FAILED, nothing written", e), file=sys.stderr)
                 return 2
 
             try:
                 before_rows = fetch_beta_testers()
             except D1Error as e:
-                print(f"D1 READ FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("D1 READ FAILED, nothing written", e), file=sys.stderr)
                 return 4
 
             try:
@@ -617,12 +604,14 @@ def main(argv=None) -> int:
                     allow_large_batch=args.allow_large_batch,
                 )
             except ks.ReadError as e:
-                print(f"PLAN CHECK FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("PLAN CHECK FAILED, nothing written", e), file=sys.stderr)
                 return 2
 
             if args.json:
-                out = plan.to_dict()
-                out["mode"] = "apply" if args.apply else "dry-run"
+                out = {
+                    "mode": "apply" if args.apply else "dry-run",
+                    "counts": plan.to_dict()["counts"],
+                }
                 print(json.dumps(out, indent=2))
             else:
                 print_plan(plan, "apply" if args.apply else "dry run")
@@ -633,13 +622,13 @@ def main(argv=None) -> int:
                     after_rows = fetch_beta_testers()
                     verify_readback(before_rows, after_rows, plan)
                 except D1Error as e:
-                    print(f"D1 APPLY/VERIFY FAILED: {e}", file=sys.stderr)
+                    print(cli_error_text("D1 APPLY/VERIFY FAILED", e), file=sys.stderr)
                     return 4
                 if not args.json:
                     print(f"  applied and verified ({len(after_rows)} total beta_testers in D1)")
             return 0
     except ks.LockError as e:
-        print(f"LOCKED, nothing written: {e}", file=sys.stderr)
+        print(cli_error_text("LOCKED, nothing written", e), file=sys.stderr)
         return 3
 
 

@@ -1904,6 +1904,20 @@ async function handleSignerSessionRoutes(request, env, url, path, method, sess, 
           placeholder: f.placeholder || 'Write "None" if none',
           required: f.required !== false,
         })),
+      // Full interactive field placements for THIS signer only (sorted page-by-page, top-to-bottom)
+      // so the PandaDoc/DocuSign-style viewer renders exact clickable boxes right on the PDF pages.
+      my_fields: [...myFields]
+        .sort((a, b) => Number(a.page) - Number(b.page) || Number(b.rect?.y || 0) - Number(a.rect?.y || 0))
+        .map((f) => ({
+          key: f.key,
+          kind: f.kind,
+          page: Number(f.page),
+          label: f.label || f.key,
+          placeholder: f.placeholder || 'Write "None" if none',
+          required: f.required !== false,
+          size: f.size || 9.5,
+          rect: f.rect,
+        })),
     });
   }
 

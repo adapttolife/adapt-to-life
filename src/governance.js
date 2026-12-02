@@ -1214,10 +1214,12 @@ export async function handleGovernance(request, env, url, ctx) {
   const ip = request.headers.get("CF-Connecting-IP") || "";
   const ua = (request.headers.get("User-Agent") || "").slice(0, 300);
 
-  // 0a. Self-hosted pinned PDF.js vendor modules (zero third-party CDN execution).
+  // 0a. Self-hosted pinned PDF.js & signature_pad vendor modules (zero third-party CDN execution).
   if (
     method === "GET" &&
-    (path === "/gov/vendor/pdf.min.mjs" || path === "/gov/vendor/pdf.worker.min.mjs") &&
+    (path === "/gov/vendor/pdf.min.mjs" ||
+      path === "/gov/vendor/pdf.worker.min.mjs" ||
+      path === "/gov/vendor/signature_pad.min.mjs") &&
     env.ASSETS
   ) {
     const res = await env.ASSETS.fetch(request);

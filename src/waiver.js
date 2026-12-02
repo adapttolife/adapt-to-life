@@ -594,7 +594,7 @@ async function buildPdf(d) {
   // Certificate page
   np();
   para("Signature Certificate", { size: 15, f: bold, color: orange, gap: 8 });
-  para(`${d.doc.org} — ${d.doc.title}`, { size: 10.5, f: bold, gap: 12 });
+  para(`${d.doc.org}: ${d.doc.title}`, { size: 10.5, f: bold, gap: 12 });
   const row = (label, value) => {
     need(16);
     const y0 = cur.y;

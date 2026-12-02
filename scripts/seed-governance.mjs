@@ -23,23 +23,23 @@ const ENV_B_PDF_NAME = "2026-12-01_AdaptToLife_EnvelopeB_Incoming_Acceptances.pd
 
 // Exact sub-point coordinates measured via `pdftotext -bbox-layout` on Letter (612x792) PDFs.
 export const FIELD_MAP_A = [
-  // Page 4 — Joint Unanimous Written Consent: Directors (Part A) & Founder Member (Part B)
-  { role: "mike_director", page: 4, kind: "signature", key: "mike_consent_sig", label: "Joint Unanimous Written Consent (Part A — Board)", rect: { x: 64, y: 559, w: 168, h: 25 } },
+  // Page 4: Joint Unanimous Written Consent: Directors (Part A) & Founder Member (Part B)
+  { role: "mike_director", page: 4, kind: "signature", key: "mike_consent_sig", label: "Joint Unanimous Written Consent (Part A, Board)", rect: { x: 64, y: 559, w: 168, h: 25 } },
   { role: "mike_director", page: 4, kind: "date", key: "mike_consent_date", size: 9, rect: { x: 393, y: 544.5, w: 140, h: 14 } },
-  { role: "tom_director", page: 4, kind: "signature", key: "tom_consent_sig", label: "Joint Unanimous Written Consent (Part A — Board)", rect: { x: 64, y: 511, w: 168, h: 25 } },
+  { role: "tom_director", page: 4, kind: "signature", key: "tom_consent_sig", label: "Joint Unanimous Written Consent (Part A, Board)", rect: { x: 64, y: 511, w: 168, h: 25 } },
   { role: "tom_director", page: 4, kind: "date", key: "tom_consent_date", size: 9, rect: { x: 393, y: 496.5, w: 140, h: 14 } },
-  { role: "alec_director", page: 4, kind: "signature", key: "alec_dir_consent_sig", label: "Joint Unanimous Written Consent (Part A — Board)", rect: { x: 64, y: 463.5, w: 168, h: 25 } },
+  { role: "alec_director", page: 4, kind: "signature", key: "alec_dir_consent_sig", label: "Joint Unanimous Written Consent (Part A, Board)", rect: { x: 64, y: 463.5, w: 168, h: 25 } },
   { role: "alec_director", page: 4, kind: "date", key: "alec_dir_consent_date", size: 9, rect: { x: 393, y: 449.2, w: 140, h: 14 } },
-  { role: "alec_founder", page: 4, kind: "signature", key: "alec_fm_consent_sig", label: "Joint Unanimous Written Consent (Part B — Founder Member)", rect: { x: 64, y: 370, w: 168, h: 25 } },
+  { role: "alec_founder", page: 4, kind: "signature", key: "alec_fm_consent_sig", label: "Joint Unanimous Written Consent (Part B, Founder Member)", rect: { x: 64, y: 370, w: 168, h: 25 } },
   { role: "alec_founder", page: 4, kind: "date", key: "alec_fm_consent_date", size: 9, rect: { x: 393, y: 355.5, w: 140, h: 14 } },
 
-  // Page 14 — Mike Carrico Director Resignation Letter
+  // Page 14: Mike Carrico Director Resignation Letter
   {
     role: "mike_director",
     page: 14,
     kind: "text",
     key: "mike_property",
-    label: 'Page 14 — Corporate records, funds, accounts, access, or property held (write "None" if none)',
+    label: 'Page 14: Corporate records, funds, accounts, access, or property held (write "None" if none)',
     placeholder: 'Write "None" if none',
     size: 9.5,
     rect: { x: 93, y: 523.5, w: 155, h: 14 },
@@ -49,7 +49,7 @@ export const FIELD_MAP_A = [
     page: 14,
     kind: "text",
     key: "mike_concerns",
-    label: 'Page 14 — Unresolved matters, disputes, or compliance concerns for the Board (write "None" if none)',
+    label: 'Page 14: Unresolved matters, disputes, or compliance concerns for the Board (write "None" if none)',
     placeholder: 'Write "None" if none',
     size: 9.5,
     rect: { x: 64, y: 456, w: 155, h: 14 },
@@ -57,13 +57,13 @@ export const FIELD_MAP_A = [
   { role: "mike_director", page: 14, kind: "signature", key: "mike_resign_sig", label: "Director Resignation Letter", rect: { x: 64, y: 416.5, w: 168, h: 25 } },
   { role: "mike_director", page: 14, kind: "date", key: "mike_resign_date", size: 9, rect: { x: 393, y: 402, w: 140, h: 14 } },
 
-  // Page 15 — Tom Daily Director Resignation Letter
+  // Page 15: Tom Daily Director Resignation Letter
   {
     role: "tom_director",
     page: 15,
     kind: "text",
     key: "tom_property",
-    label: 'Page 15 — Corporate records, funds, accounts, access, or property held (write "None" if none)',
+    label: 'Page 15: Corporate records, funds, accounts, access, or property held (write "None" if none)',
     placeholder: 'Write "None" if none',
     size: 9.5,
     rect: { x: 93, y: 508.5, w: 155, h: 14 },
@@ -73,7 +73,7 @@ export const FIELD_MAP_A = [
     page: 15,
     kind: "text",
     key: "tom_concerns",
-    label: 'Page 15 — Unresolved matters, disputes, or compliance concerns for the Board (write "None" if none)',
+    label: 'Page 15: Unresolved matters, disputes, or compliance concerns for the Board (write "None" if none)',
     placeholder: 'Write "None" if none',
     size: 9.5,
     rect: { x: 64, y: 441, w: 155, h: 14 },
@@ -83,13 +83,13 @@ export const FIELD_MAP_A = [
 ];
 
 export const FIELD_MAP_B = [
-  // Page 1 — Karen Atkinson Incoming Director Acceptance (2028 Even-Year Class)
+  // Page 1: Karen Atkinson Incoming Director Acceptance (2028 Even-Year Class)
   {
     role: "karen_director",
     page: 1,
     kind: "text",
     key: "karen_roles",
-    label: 'Page 1 — Other board, officer, employment, or paid roles (write "None" if none)',
+    label: 'Page 1: Other board, officer, employment, or paid roles (write "None" if none)',
     placeholder: 'e.g., Board Member, AMP Adaptive Sports (or "None")',
     size: 9.5,
     rect: { x: 365, y: 441.5, w: 155, h: 14 },
@@ -97,13 +97,13 @@ export const FIELD_MAP_B = [
   { role: "karen_director", page: 1, kind: "signature", key: "karen_accept_sig", label: "Incoming Director Acceptance & Disclosure", rect: { x: 64, y: 402, w: 168, h: 25 } },
   { role: "karen_director", page: 1, kind: "date", key: "karen_accept_date", size: 9, rect: { x: 393, y: 388.5, w: 140, h: 14 } },
 
-  // Page 2 — Doug Salcedo Incoming Director Acceptance (2027 Odd-Year Class)
+  // Page 2: Doug Salcedo Incoming Director Acceptance (2027 Odd-Year Class)
   {
     role: "doug_director",
     page: 2,
     kind: "text",
     key: "doug_roles",
-    label: 'Page 2 — Other board, officer, employment, or paid roles (write "None" if none)',
+    label: 'Page 2: Other board, officer, employment, or paid roles (write "None" if none)',
     placeholder: 'Write "None" if none',
     size: 9.5,
     rect: { x: 365, y: 441.5, w: 155, h: 14 },
@@ -114,7 +114,7 @@ export const FIELD_MAP_B = [
 
 export function buildEnvelopeAPayload(pdfBytes, emails) {
   return {
-    title: "Adapt To Life NFP — Joint Unanimous Written Consent & Accompanying Director Resignations",
+    title: "Adapt To Life NFP: Joint Unanimous Written Consent & Accompanying Director Resignations",
     records_email: emails.cindy,
     president_email: emails.alec,
     secretary_email: emails.cindy,
@@ -130,7 +130,7 @@ export function buildEnvelopeAPayload(pdfBytes, emails) {
         email: emails.mike,
         capacity_label: "Director",
         signing_summary:
-          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part A — Board Resolutions 1–7) and on your accompanying Director Resignation Letter (Page 14, effective at the Transition Time).",
+          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part A, Board Resolutions 1 to 7) and on your accompanying Director Resignation Letter (Page 14, effective at the Transition Time).",
         step: 1,
       },
       {
@@ -139,7 +139,7 @@ export function buildEnvelopeAPayload(pdfBytes, emails) {
         email: emails.tom,
         capacity_label: "Director",
         signing_summary:
-          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part A — Board Resolutions 1–7) and on your accompanying Director Resignation Letter (Page 15, effective at the Transition Time).",
+          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part A, Board Resolutions 1 to 7) and on your accompanying Director Resignation Letter (Page 15, effective at the Transition Time).",
         step: 1,
       },
       {
@@ -148,7 +148,7 @@ export function buildEnvelopeAPayload(pdfBytes, emails) {
         email: emails.alec,
         capacity_label: "Director",
         signing_summary:
-          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part A — Board Resolutions 1–7) as the third initial Director, completing Part A.",
+          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part A, Board Resolutions 1 to 7) as the third initial Director, completing Part A.",
         step: 2,
       },
       {
@@ -157,7 +157,7 @@ export function buildEnvelopeAPayload(pdfBytes, emails) {
         email: emails.alec,
         capacity_label: "Founder Member",
         signing_summary:
-          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part B — Founder Member Resolutions 8–10), electing Karen Atkinson (2028 class) and Doug Salcedo (2027 class) and establishing the Transition Time.",
+          "Your signature will be placed on the Joint Unanimous Written Consent (Page 4, Part B, Founder Member Resolutions 8 to 10), electing Karen Atkinson (2028 class) and Doug Salcedo (2027 class) and establishing the Transition Time.",
         step: 3,
       },
     ],
@@ -166,7 +166,7 @@ export function buildEnvelopeAPayload(pdfBytes, emails) {
 
 export function buildEnvelopeBPayload(pdfBytes, envelopeAId, emails) {
   return {
-    title: "Adapt To Life NFP — Incoming Director Acceptances & Adopted Bylaws",
+    title: "Adapt To Life NFP: Incoming Director Acceptances & Adopted Bylaws",
     records_email: emails.cindy,
     president_email: emails.alec,
     secretary_email: emails.cindy,
@@ -185,7 +185,7 @@ export function buildEnvelopeBPayload(pdfBytes, envelopeAId, emails) {
         email: emails.karen,
         capacity_label: "Incoming Director (2028 Class)",
         signing_summary:
-          "Your signature will be placed on your Director Acceptance & Initial Disclosure (Page 1). Pages 3–10 attach the adopted Bylaws referenced in your acceptance.",
+          "Your signature will be placed on your Director Acceptance & Initial Disclosure (Page 1). Pages 3 to 10 attach the adopted Bylaws referenced in your acceptance.",
         step: 1,
       },
       {
@@ -194,7 +194,7 @@ export function buildEnvelopeBPayload(pdfBytes, envelopeAId, emails) {
         email: emails.doug,
         capacity_label: "Incoming Director (2027 Class)",
         signing_summary:
-          "Your signature will be placed on your Director Acceptance & Initial Disclosure (Page 2). Pages 3–10 attach the adopted Bylaws referenced in your acceptance.",
+          "Your signature will be placed on your Director Acceptance & Initial Disclosure (Page 2). Pages 3 to 10 attach the adopted Bylaws referenced in your acceptance.",
         step: 1,
       },
     ],

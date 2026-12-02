@@ -1,5 +1,5 @@
 import { mailConfigured } from "./mail-transport.js";
-// Waiver / release e-signature — Cloudflare-native.
+// Waiver / release e-signature: Cloudflare-native.
 // Same shape as the other /api handlers: honeypot -> Turnstile -> validate -> act.
 // "Act" = render a clean, branded signed PDF (document + signature certificate) with
 // pdf-lib, hash it for tamper-evidence, capture the audit row AND the PDF bytes in
@@ -26,7 +26,7 @@ import {
 } from "./mail-window.js";
 
 // ---------------------------------------------------------------------------
-// Document model — SINGLE SOURCE OF TRUTH for both the on-screen text and the
+// Document model: SINGLE SOURCE OF TRUTH for both the on-screen text and the
 // generated PDF (the page fetches it from /api/waiver/doc, the PDF renders from
 // the same object). Editing the wording here changes both, and bumping VERSION
 // records exactly which text each signer agreed to (also changes doc_sha256).
@@ -113,7 +113,7 @@ function canonicalText(doc) {
   return s;
 }
 
-// GET /api/waiver/doc?org=atl — the document text, so the page renders the exact
+// GET /api/waiver/doc?org=atl returns the document text, so the page renders the exact
 // wording that gets signed (one source of truth).
 export function handleWaiverDoc(request, env) {
   const org = new URL(request.url).searchParams.get("org") === "asnm" ? "asnm" : "atl";
@@ -204,6 +204,17 @@ export async function handleWaiver(request, env) {
   if (!signatureDataUrl.startsWith("data:image/png;base64,"))
     return json({ ok: false, error: "Please add your signature." }, 422);
 
+  let sigBytes;
+  try {
+    sigBytes = dataUrlToBytes(signatureDataUrl);
+  } catch {
+    return json({ ok: false, error: "Signature image could not be read. Please sign again." }, 422);
+  }
+  const pngDims = parsePngDimensions(sigBytes);
+  if (!pngDims) {
+    return json({ ok: false, error: "Signature image is invalid or too large. Please clear and sign again." }, 422);
+  }
+
   const id = crypto.randomUUID();
   const signedAt = new Date().toISOString();
   const ip = request.headers.get("CF-Connecting-IP") || "";
@@ -232,10 +243,17 @@ export async function handleWaiver(request, env) {
       ua,
       geo,
       signatureDataUrl,
+      sigBytes,
       signatureType,
       docSha,
     });
   } catch (err) {
+    if (err && err.code === "INVALID_SIG_PNG") {
+      return json(
+        { ok: false, error: "Signature image could not be embedded. Please clear and sign again." },
+        422,
+      );
+    }
     console.error("waiver pdf build failed:", err);
     return json(
       { ok: false, error: "Could not generate your document. Please try again." },
@@ -361,9 +379,29 @@ export async function handleWaiver(request, env) {
   return json({
     ok: true,
     id,
+    pdf_sha256: pdfSha,
     download: `/api/waiver/${id}`,
     verify: `/api/waiver/${id}/verify`,
   });
+}
+
+export async function fetchWaiverPdfBytes(env, id) {
+  if (!isUuid(id)) return { bytes: null, status: 404 };
+  const row = await env.WAIVERS_DB.prepare("SELECT drive_file_id FROM waivers WHERE id = ?")
+    .bind(id)
+    .first();
+  if (!row) return { bytes: null, status: 404 };
+  let bytes = await storedPdf(env, id);
+  if (!bytes && row.drive_file_id) {
+    try {
+      bytes = await fetchDrivePdf(env, row.drive_file_id);
+    } catch (err) {
+      console.error("waiver drive download failed:", id, err);
+      if (err && err.status !== 404) return { bytes: null, status: 503 };
+    }
+  }
+  if (!bytes) return { bytes: null, status: 404 };
+  return { bytes, status: 200 };
 }
 
 export async function handleWaiverDownload(request, env, id) {
@@ -556,19 +594,24 @@ async function buildPdf(d) {
   });
   cur.y -= 18;
   para("Signature", { size: 12, f: bold, gap: 8 });
+  let png;
   try {
-    const png = await pdf.embedPng(dataUrlToBytes(d.signatureDataUrl));
-    const sw = 230,
-      raw = (png.height / png.width) * sw,
-      sh = Math.min(raw, 70);
-    cur.page.drawImage(png, {
-      x: M,
-      y: cur.y - sh,
-      width: sw * (sh / raw),
-      height: sh,
-    });
-    cur.y -= sh + 6;
-  } catch {}
+    png = await pdf.embedPng(d.sigBytes || dataUrlToBytes(d.signatureDataUrl));
+  } catch (err) {
+    const bad = new Error("Invalid signature PNG");
+    bad.code = "INVALID_SIG_PNG";
+    throw bad;
+  }
+  const sw = 230,
+    raw = (png.height / png.width) * sw,
+    sh = Math.min(raw, 70);
+  cur.page.drawImage(png, {
+    x: M,
+    y: cur.y - sh,
+    width: sw * (sh / raw),
+    height: sh,
+  });
+  cur.y -= sh + 6;
   cur.page.drawLine({
     start: { x: M, y: cur.y },
     end: { x: M + 260, y: cur.y },
@@ -577,6 +620,7 @@ async function buildPdf(d) {
   });
   cur.y -= 14;
 
+  const centralTime = formatCentral(d.signedAt);
   if (d.isMinor) {
     para(`Participant (minor): ${d.minorName}`, { size: 10.5, gap: 2 });
     para(`Signed by parent / legal guardian: ${d.name} (${d.relationship})`, {
@@ -589,12 +633,12 @@ async function buildPdf(d) {
   }
   para(`Email: ${d.email}`, { size: 10.5, gap: 2 });
   if (d.program) para(`Event: ${d.program}`, { size: 10.5, gap: 2 });
-  para(`Date: ${new Date(d.signedAt).toUTCString()}`, { size: 10.5, gap: 0 });
+  para(`Date: ${centralTime} (${new Date(d.signedAt).toUTCString()})`, { size: 10.5, gap: 0 });
 
   // Certificate page
   np();
-  para("Signature Certificate", { size: 15, f: bold, color: orange, gap: 8 });
-  para(`${d.doc.org} — ${d.doc.title}`, { size: 10.5, f: bold, gap: 12 });
+  para("Signature Certificate & Audit Trail", { size: 15, f: bold, color: orange, gap: 8 });
+  para(`${d.doc.org}: ${d.doc.title}`, { size: 10.5, f: bold, gap: 12 });
   const row = (label, value) => {
     need(16);
     const y0 = cur.y;
@@ -607,13 +651,15 @@ async function buildPdf(d) {
   };
   row("Document ID", d.id);
   row("Release version", d.doc.version);
+  row("Legal framework", "Federal ESIGN Act (15 U.S.C. 7001) and Illinois UETA (815 ILCS 333)");
   row("Signer", `${d.name} <${d.email}>`);
   if (d.isMinor) {
     row("On behalf of (minor)", d.minorName);
     row("Relationship", d.relationship);
   }
   if (d.program) row("Event", d.program);
-  row("Signature method", d.signatureType === "typed" ? "Typed" : "Hand-drawn");
+  row("Signature method", d.signatureType === "typed" ? "Typed electronic signature" : "Hand-drawn electronic signature");
+  row("Signed at (Central)", centralTime);
   row("Signed at (UTC)", d.signedAt);
   row("Consent", "Affirmatively agreed; consented to electronic records and signature");
   row("Bot check", "Cloudflare Turnstile passed");
@@ -624,9 +670,10 @@ async function buildPdf(d) {
   );
   row("Device", d.ua || "n/a");
   row("Document fingerprint", `SHA-256 ${d.docSha}`);
+  row("Public verification", "https://adapttolife.org/gov/verify");
   cur.y -= 8;
   para(
-    "This certificate records the electronic signing of the document above. The release text presented at signing is identified by the fingerprint shown. The stored PDF can be verified as unaltered against its recorded hash.",
+    "This certificate records the electronic signing of the document above under the Federal ESIGN Act and Illinois UETA. The release text presented at signing is identified by the fingerprint shown. Drop this PDF at https://adapttolife.org/gov/verify to verify its SHA-256 integrity against Adapt To Life NFP's permanent ledger.",
     { size: 8.5, color: grey, gap: 4 },
   );
 
@@ -1248,6 +1295,31 @@ function toArrayBuffer(bytes) {
 }
 function blobBytes(v) {
   return v instanceof Uint8Array ? v : new Uint8Array(v);
+}
+function parsePngDimensions(bytes) {
+  if (!bytes || bytes.byteLength < 24 || bytes.byteLength > 1_500_000) return null;
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  for (let i = 0; i < 8; i++) if (bytes[i] !== sig[i]) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const width = view.getUint32(16, false);
+  const height = view.getUint32(20, false);
+  if (!width || !height || width > 2400 || height > 1200) return null;
+  return { width, height };
+}
+function formatCentral(iso) {
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
 }
 function dataUrlToBytes(dataUrl) {
   const bin = atob(dataUrl.split(",")[1] || "");

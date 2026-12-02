@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0e0d">
+<title>Corporate Document Signing | Adapt To Life NFP</title>
+<link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
+<style>
+  :root {
+    --bg: #EFE8DC;
+    --card: #F9F7F2;
+    --paper: #F9F7F2;
+    --ink: #171513;
+    --muted: #5c5952;
+    --orange: #FF5C39;
+    --orange-dark: #d94624;
+    --orange-soft: rgba(255, 92, 57, 0.14);
+    --border: rgba(23, 21, 19, 0.14);
+    --ok: #1f7a4c;
+    --ok-soft: rgba(31, 122, 76, 0.12);
+    --err: #b42318;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header.brand-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 16px;
+    border-bottom: 3px solid var(--orange);
+  }
+  .h-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.9rem; color: var(--orange); }
+  .badge { font-size: 0.76rem; color: #d8d4cc; }
+
+  /* Sticky PandaDoc / DocuSign / DocuSeal Guided Toolbar */
+  .doc-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 14px rgba(23, 21, 19, 0.08);
+  }
+  .doc-toolbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tb-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: nowrap;
+  }
+  .tb-stat {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tb-stat.done { background: var(--ok-soft); color: var(--ok); }
+  .zoom-wrap {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .zoom-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .zoom-btn:hover { background: var(--paper); }
+  .zoom-val { font-size: 0.78rem; font-weight: 700; color: var(--muted); min-width: 38px; text-align: center; }
+  .mob-zoom-btn {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 6px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .progress-track { height: 3px; background: rgba(23, 21, 19, 0.08); width: 100%; }
+  .progress-fill { height: 100%; width: 0%; background: var(--orange); transition: width 0.25s ease, background 0.25s ease; }
+  .progress-fill.done { background: var(--ok); }
+
+  main.narrow { max-width: 760px; margin: 24px auto 72px; padding: 0 16px; }
+
+  /* Two-Column Desktop Workspace + Clean Mobile Single-Column */
+  .workspace {
+    max-width: 1180px;
+    margin: 16px auto 115px;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .sidebar, .doc-main { min-width: 0; }
+  @media (min-width: 1040px) {
+    .workspace {
+      grid-template-columns: 296px minmax(0, 1fr);
+      gap: 22px;
+      padding: 0 20px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(23, 21, 19, 0.04);
+  }
+  h1 { margin: 0 0 6px; font-size: 1.24rem; line-height: 1.25; }
+  h2 { margin: 0 0 8px; font-size: 1.04rem; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 10px; }
+  .pill {
+    display: inline-block;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .summary-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+  }
+  .summary-box p { margin: 3px 0; }
+
+  /* Step-by-Step Guided Field List (Sidebar on Desktop, Compact Chips on Mobile) */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .step-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .step-item:hover { border-color: var(--orange); background: var(--orange-soft); }
+  .step-item.active { border-color: var(--orange); background: var(--orange-soft); }
+  .step-item.done { border-color: rgba(31, 122, 76, 0.35); background: var(--ok-soft); color: var(--ok); }
+  .step-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .step-num {
+    width: 21px;
+    height: 21px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--paper);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .step-item.done .step-num { background: var(--ok); }
+  .step-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .step-pg { font-size: 0.74rem; color: var(--muted); white-space: nowrap; font-weight: 700; }
+  .step-item.done .step-pg { color: var(--ok); }
+
+  /* Compact Page Jump Strip */
+  .page-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .pg-dot {
+    min-width: 29px;
+    height: 27px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 6px;
+  }
+  .pg-dot.has-field { border-color: var(--orange); color: var(--orange-dark); background: var(--orange-soft); }
+  .pg-dot.field-done { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+  .pg-dot.current { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--orange);
+    color: var(--paper);
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: var(--orange-dark); }
+  .btn:disabled { opacity: 0.46; cursor: not-allowed; }
+  .btn-ok { background: var(--ok); }
+  .btn-ok:hover:not(:disabled) { background: #18623c; }
+  .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 9px; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover:not(:disabled) { background: rgba(23, 21, 19, 0.05); }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1.5px solid rgba(23, 21, 19, 0.25);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 16px; /* prevents iOS Safari auto-zoom */
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px var(--orange-soft);
+  }
+  .otp-input {
+    max-width: 220px;
+    letter-spacing: 6px;
+    font-size: 1.35rem !important;
+    font-weight: 700;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .msg { font-size: 0.9rem; margin-top: 10px; font-weight: 600; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+
+  /* Full-Width Crisp Document Canvas */
+  .pdf-scroll-outer {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .pdf-pages {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 840px;
+    transition: width 0.16s ease;
+  }
+  .pdf-page-card {
+    margin: 0 auto 18px;
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(23, 21, 19, 0.12);
+    overflow: hidden;
+    border: 1px solid rgba(23, 21, 19, 0.1);
+    scroll-margin-top: 110px;
+    scroll-margin-bottom: 96px;
+  }
+  .pdf-page-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: #e7dfd1;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .pdf-page-hdr .has-fields { color: var(--orange-dark); }
+  .pdf-page-hdr .all-done { color: var(--ok); }
+  .pdf-page-viewport {
+    width: 100%;
+    overflow: hidden;
+    overflow: clip;
+    background: var(--paper);
+  }
+  .pdf-page-canvas-box {
+    position: relative;
+    width: 100%;
+    background: var(--paper);
+    aspect-ratio: 612 / 792;
+    transition: width 0.16s ease, margin-left 0.16s ease;
+  }
+  /* Mobile Smart Margin Trim: crops 7.6% blank paper margins on left & right so 100% of text fills the phone screen edge-to-edge with zero cutoff and +18% larger type! */
+  @media (max-width: 680px) {
+    .pdf-page-viewport.trimmed .pdf-page-canvas-box {
+      width: 118%;
+      margin-left: -9%;
+    }
+  }
+  .pdf-page-canvas-box canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .page-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    pointer-events: none;
+  }
+
+  /* Interactive PandaDoc / DocuSign / DocuSeal Overlays */
+  .pdf-overlay {
+    position: absolute;
+    z-index: 10;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 5px;
+    scroll-margin-top: 120px;
+    scroll-margin-bottom: 100px;
+    transition: box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .pdf-overlay.sig-box, .pdf-overlay.text-box {
+    cursor: pointer;
+    border: 1.6px solid var(--orange);
+    background: rgba(255, 92, 57, 0.15);
+    box-shadow: 0 2px 7px rgba(255, 92, 57, 0.22);
+  }
+  /* Expanded invisible touch halo so phone taps feel generous while the visible box stays razor-tight on the PDF line */
+  .pdf-overlay.sig-box::after, .pdf-overlay.text-box::after {
+    content: "";
+    position: absolute;
+    inset: -7px -4px;
+  }
+  .pdf-overlay.sig-box:hover, .pdf-overlay.text-box:hover {
+    background: rgba(255, 92, 57, 0.26);
+    box-shadow: 0 3px 10px rgba(255, 92, 57, 0.3);
+  }
+  .pdf-overlay.pulse {
+    animation: fieldPulse 1.05s ease 2;
+    box-shadow: 0 0 0 5px rgba(255, 92, 57, 0.4);
+  }
+  @keyframes fieldPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 92, 57, 0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(255, 92, 57, 0.48); }
+  }
+  .pdf-overlay.filled {
+    border: 1.5px solid rgba(31, 122, 76, 0.5);
+    background: rgba(31, 122, 76, 0.08);
+    box-shadow: none;
+    animation: none;
+  }
+  .pdf-overlay.date-box {
+    pointer-events: none;
+    border: 1px dashed rgba(23, 21, 19, 0.24);
+    background: rgba(239, 232, 220, 0.45);
+    font-size: clamp(8.5px, 1.3vw, 12px);
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pdf-overlay.date-box.filled {
+    border-color: transparent;
+    background: rgba(249, 247, 242, 0.8);
+    color: var(--ink);
+  }
+  .ov-cta {
+    font-size: clamp(9px, 1.3vw, 12px);
+    font-weight: 800;
+    color: var(--orange-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ov-val {
+    font-size: clamp(9px, 1.3vw, 12px);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ov-badge {
+    font-size: clamp(8px, 1vw, 10px);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 1px 4px;
+    border-radius: 3px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .ov-badge.req { background: var(--orange); color: var(--paper); }
+  .ov-badge.ok { background: var(--ok); color: var(--paper); }
+  .ov-sig-img {
+    max-width: calc(100% - 18px);
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .ov-flag {
+    position: absolute;
+    left: -2px;
+    top: -17px;
+    background: var(--orange);
+    color: var(--paper);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px 4px 4px 0;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 5px rgba(23, 21, 19, 0.16);
+  }
+
+  /* Final Consent & Submit Card */
+  .checklist { display: grid; gap: 8px; margin: 0 0 14px; }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--bg);
+    font-size: 0.87rem;
+    font-weight: 600;
+  }
+  .chk-row.done { background: var(--ok-soft); color: var(--ok); }
+  .agree {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 0.91rem;
+    cursor: pointer;
+  }
+  .agree.locked { opacity: 0.56; cursor: not-allowed; }
+  .agree input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--orange); flex: 0 0 auto; }
+
+  /* Sticky Thumb-Friendly Bottom Action Bar (iOS safe-area aware) */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 2px solid var(--orange);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 18px rgba(23, 21, 19, 0.2);
+  }
+  .bottom-bar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bottom-status { font-size: 0.84rem; color: #e5dfd5; font-weight: 600; line-height: 1.3; }
+  .bottom-bar .btn { min-height: 44px; padding: 10px 16px; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(23, 21, 19, 0.64);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+  }
+  @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+  .modal-sheet {
+    width: 100%;
+    max-width: 540px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .modal-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .modal-close {
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: #e7dfd1;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    padding: 7px 15px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .sig-pad {
+    width: 100%;
+    height: 175px;
+    background: var(--paper);
+    border: 1.5px dashed rgba(23, 21, 19, 0.34);
+    border-radius: 10px;
+    touch-action: none;
+    cursor: crosshair;
+    display: block;
+  }
+  .style-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .style-opt {
+    border: 1.5px solid var(--border);
+    background: var(--paper);
+    border-radius: 9px;
+    padding: 8px 6px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .style-opt[aria-pressed="true"] { border-color: var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
+  .sig-typed-preview {
+    width: 100%;
+    height: 96px;
+    background: var(--paper);
+    border: 1px solid rgba(23, 21, 19, 0.2);
+    border-radius: 10px;
+    display: block;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 8px 10px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+  }
+  .quote-box {
+    background: var(--bg);
+    border-left: 3px solid var(--orange);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 680px) {
+    .card { padding: 15px; }
+    .doc-toolbar-inner { padding: 8px 10px; }
+    .zoom-wrap, #btnGuideTop { display: none; }
+    .mob-zoom-btn { display: inline-flex; align-items: center; }
+    .ov-flag { font-size: 8px; top: -13px; padding: 1px 4px; }
+    #pageMapWrap { display: none; } /* keep mobile header compact above Page 1 */
+  }
+</style>
+</head>
+<body>
+<header class="brand-bar">
+  <div class="h-inner">
+    <div class="brand">Adapt To Life NFP</div>
+    <div class="badge">Corporate Document Signing &middot; Private &amp; Verified</div>
+  </div>
+</header>
+
+<!-- Step 0: Loading / Error -->
+<main id="secLoading" class="narrow">
+  <section class="card">
+    <h1 id="loadTitle">Verifying your signing link&hellip;</h1>
+    <p id="loadMsg" class="sub">Please wait a moment.</p>
+  </section>
+</main>
+
+<!-- Step 1: Email OTP Verification (scanner-safe: never sends on GET) -->
+<main id="secAuth" class="narrow hidden">
+  <section class="card">
+    <span class="pill" id="authRole">Signer</span>
+    <h1 id="authTitle">Document</h1>
+    <p class="sub" id="authDesc"></p>
+    <div id="authSummary" class="summary-box hidden"></div>
+
+    <div id="authStepSend">
+      <button type="button" class="btn" id="btnSendCode">Send 6-Digit Verification Code</button>
+    </div>
+
+    <div id="authStepVerify" class="hidden" style="margin-top:16px">
+      <div class="field">
+        <label for="otpInput">Enter the 6-digit code emailed to <span id="otpMask"></span></label>
+        <input id="otpInput" class="otp-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnVerifyCode">Verify &amp; Open Document</button>
+        <button type="button" class="btn btn-ghost" id="btnResendCode">Resend Code</button>
+      </div>
+    </div>
+    <div id="authMsg" class="msg"></div>
+  </section>
+</main>
+
+<!-- Step 2 & 3: PandaDoc / DocuSign / DocuSeal Guided Workspace -->
+<section id="secSign" class="hidden">
+  <div class="doc-toolbar">
+    <div class="doc-toolbar-inner">
+      <div class="tb-group">
+        <span class="tb-stat" id="tbPageStat">Page 1</span>
+        <span class="tb-stat" id="tbFieldStat">0 fields</span>
+      </div>
+      <div class="tb-group">
+        <div class="zoom-wrap" aria-label="Desktop zoom controls">
+          <button type="button" class="zoom-btn" id="btnZoomOut" title="Zoom out">&minus;</button>
+          <span class="zoom-val" id="zoomLabel">100%</span>
+          <button type="button" class="zoom-btn" id="btnZoomIn" title="Zoom in">+</button>
+        </div>
+        <button type="button" class="mob-zoom-btn" id="btnMobZoom" title="Toggle margin trim">Trim: On</button>
+        <a class="btn btn-ghost btn-sm" href="/gov/s/source.pdf" target="_blank" rel="noopener">PDF</a>
+        <button type="button" class="btn btn-sm" id="btnGuideTop">Start &darr;</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="workspace">
+    <!-- Left Sticky Sidebar (Desktop) / Compact Top Guide Card (Mobile) -->
+    <aside class="sidebar">
+      <div class="card">
+        <span class="pill" id="signRole">Signer</span>
+        <h1 id="signTitle">Document</h1>
+        <div class="summary-box">
+          <p><strong>Signing as:</strong> <span id="signerIdentity"></span></p>
+          <p><strong>Date stamped:</strong> <span id="stampDate"></span> (CT)</p>
+          <p id="signSummaryRow" class="hidden"><strong>Covers:</strong> <span id="signSummaryText"></span></p>
+        </div>
+
+        <strong style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)">Your Required Steps</strong>
+        <div class="step-list" id="stepList"></div>
+
+        <div id="pageMapWrap" style="margin-top:14px">
+          <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)">Pages</strong>
+          <div class="page-map" id="pageMap"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Document Canvas + Final Consent Card -->
+    <div>
+      <div class="pdf-scroll-outer" id="pdfScrollOuter">
+        <div class="pdf-pages" id="pdfViewer" aria-label="Document pages"></div>
+      </div>
+
+      <div class="card" id="signFinishCard">
+        <h2>Final Review &amp; Deliver</h2>
+        <p class="sub">Confirm every item below, check both consent boxes, and tap the button to complete and deliver your signed copy.</p>
+
+        <div class="checklist" id="finishChecklist"></div>
+
+        <div id="consentWrap">
+          <p class="sub" id="consentHint" style="margin-bottom:6px">Scroll through the final page above to unlock consent.</p>
+          <div id="consentBoxes"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">
+          <button type="button" class="btn btn-ok" id="btnSubmitSign" disabled>Complete &amp; Deliver Signed Document</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnEditSigFooter">Change Signature</button>
+        </div>
+        <div id="signMsg" class="msg"></div>
+        <div class="mono" style="margin-top:14px">Document fingerprint (SHA-256): <span id="srcSha"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar" id="bottomBar">
+    <div class="bottom-bar-inner">
+      <div class="bottom-status" id="bottomStatus">Loading document&hellip;</div>
+      <button type="button" class="btn btn-sm" id="btnGuideBottom">Start &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Step 4: Completed -->
+<main id="secDone" class="narrow hidden">
+  <section class="card">
+    <span class="pill" style="background:rgba(31,122,76,0.12);color:#1f7a4c">Signed &amp; Delivered</span>
+    <h1 id="doneTitle">Thank you. Your signature is complete.</h1>
+    <p class="sub" id="doneSub"></p>
+    <div id="doneNextWrap" class="hidden" style="margin:14px 0">
+      <a id="btnNextStep" class="btn" href="#">Continue to Next Signing Capacity &rarr;</a>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+      <a class="btn btn-ghost" href="/gov/s/counterpart.pdf">Download Your Signed Copy (PDF)</a>
+      <a id="btnExecPdf" class="btn hidden" href="/gov/s/executed.pdf">Download Fully Executed Packet (PDF)</a>
+    </div>
+    <div class="mono" id="doneHash"></div>
+    <div id="doneConfirmWrap" class="hidden" style="margin-top:14px">
+      <p class="sub" style="margin-bottom:6px">Your signature is complete and nothing more is needed from you. For the corporate minute book, please reply to your emailed copy with this confirmation line:</p>
+      <div class="quote-box" id="doneConfirmSentence"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCopyConfirm" style="margin-top:8px">Copy confirmation line</button>
+    </div>
+  </section>
+</main>
+
+<!-- Modal 1: Adopt Signature (Open-Source signature_pad Bézier Ink OR 3 Typed Styles) -->
+<div id="modalSig" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalSigTitle">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <div>
+        <h2 id="modalSigTitle" style="margin:0">Adopt Your Signature</h2>
+        <p class="sub" style="margin:2px 0 0">Draw smoothly with your finger or mouse, or choose a typed style.</p>
+      </div>
+      <button type="button" class="modal-close" id="btnCloseSigModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" id="tabDraw" aria-selected="true">Draw</button>
+      <button type="button" class="tab" id="tabType" aria-selected="false">Type</button>
+    </div>
+    <div id="paneDraw">
+      <canvas id="sigPad" class="sig-pad"></canvas>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px">
+        <span style="font-size:0.82rem;color:var(--muted)">Smooth ink signature pad</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnUndoSig">Undo</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnClearSig">Clear</button>
+        </div>
+      </div>
+    </div>
+    <div id="paneType" class="hidden">
+      <div class="field" style="margin-bottom:8px">
+        <input id="sigTypeInput" type="text" placeholder="Type your full legal name">
+      </div>
+      <div class="style-picker" role="group" aria-label="Signature styles">
+        <button type="button" class="style-opt" data-sig-style="0" aria-pressed="true" style="font-family:Georgia,serif;font-style:italic">Classic</button>
+        <button type="button" class="style-opt" data-sig-style="1" aria-pressed="false" style="font-family:'Brush Script MT','Snell Roundhand',cursive;font-size:0.95rem">Script</button>
+        <button type="button" class="style-opt" data-sig-style="2" aria-pressed="false" style="font-family:'Palatino Linotype',Palatino,serif;font-style:italic;letter-spacing:0.03em">Formal</button>
+      </div>
+      <canvas id="sigTypeCanvas" class="sig-typed-preview"></canvas>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCancelSig">Cancel</button>
+      <button type="button" class="btn" id="btnAdoptSig" disabled>Adopt &amp; Sign &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Complete Fill-In Disclosure Blank -->
+<div id="modalText" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTextTitle">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <div>
+        <span class="pill" id="modalTextPage" style="margin-bottom:6px">Page</span>
+        <h2 id="modalTextTitle" style="margin:0;font-size:1rem">Complete Required Blank</h2>
+      </div>
+      <button type="button" class="modal-close" id="btnCloseTextModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="field">
+      <label for="modalTextInput" id="modalTextLabel"></label>
+      <textarea id="modalTextInput" rows="3" autocomplete="off" placeholder='Type your answer (or tap the button below to enter "None")'></textarea>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <button type="button" class="btn btn-ghost btn-sm" id="btnEnterNone">Nothing to list (enter &ldquo;None&rdquo;)</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCancelText">Cancel</button>
+        <button type="button" class="btn btn-sm" id="btnSaveText" disabled>Save &amp; Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import SignaturePad from "/gov/vendor/signature_pad.min.mjs";
+
+const tokenMatch = location.pathname.match(/^\/gov\/i\/([0-9a-f]{64})$/);
+const inviteToken = tokenMatch ? tokenMatch[1] : null;
+const $ = (id) => document.getElementById(id);
+
+const TYPED_FONTS = [
+  'italic 48px Georgia, "Times New Roman", serif',
+  '54px "Brush Script MT", "Snell Roundhand", "Apple Chancery", cursive',
+  'italic 44px "Palatino Linotype", Palatino, "Book Antiqua", serif',
+];
+
+let meta = null;
+let myFields = [];
+let textValues = {};
+let signedKeys = new Set(); // tracks EVERY individual signature box confirmed by the signer!
+let adoptedSigPng = "";
+let adoptedSigType = "drawn";
+let adoptedTypedText = "";
+let activeSigFieldKey = null;
+let sigMode = "draw";
+let typedStyleIdx = 0;
+let sigPadInstance = null;
+let sigModalWired = false;
+let currentPage = 1;
+let maxPageSeen = 0;
+let lastReported = 0;
+let consentRecorded = false;
+let zoomPct = 100;
+let mobileTrimOn = true;
+let activeTextFieldKey = null;
+let pdfDocRef = null;
+const renderedPages = new Set();
+
+function show(id) {
+  for (const s of ["secLoading", "secAuth", "secSign", "secDone"]) $(s).classList.add("hidden");
+  $(id).classList.remove("hidden");
+}
+
+function setMsg(id, text, cls = "") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "msg " + cls;
+}
+
+async function api(path, opts = {}) {
+  try {
+    const res = await fetch(path, {
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+      ...opts,
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: "Unexpected response" }));
+    return { status: res.status, data };
+  } catch {
+    return { status: 0, data: { ok: false, error: "Network error. Please check your connection and try again." } };
+  }
+}
+
+async function init() {
+  if (inviteToken) {
+    const info = await api(`/gov/i/${inviteToken}/info`);
+    if (!info.data.ok) {
+      $("loadTitle").textContent = "Link unavailable";
+      $("loadMsg").textContent = info.data.error || "This link is invalid or expired.";
+      return;
+    }
+    const d = info.data;
+    if (d.session_matches) {
+      const sessCheck = await api("/gov/s/meta");
+      if (sessCheck.status === 200 && sessCheck.data.ok) {
+        meta = sessCheck.data;
+        if (meta.status === "signed") return renderDone(meta);
+        return enterSigningFlow();
+      }
+    }
+    $("authRole").textContent = d.capacity_label;
+    $("authTitle").textContent = d.envelope_title;
+    $("otpMask").textContent = d.masked_email;
+    if (d.signing_summary) {
+      $("authSummary").textContent = d.signing_summary;
+      $("authSummary").classList.remove("hidden");
+    }
+    if (!d.step_ready) {
+      $("authDesc").textContent = `Hi ${d.person_name}. Earlier signers must complete their step before this link unlocks. You will receive an email as soon as it is your turn.`;
+      $("btnSendCode").disabled = true;
+    } else if (d.status === "signed") {
+      $("authDesc").textContent = `Hi ${d.person_name}. You have already signed as ${d.capacity_label}. Confirm your email (${d.masked_email}) with a 6-digit code to download your signed copy.`;
+    } else {
+      $("authDesc").textContent = `Hi ${d.person_name}. To protect Adapt To Life corporate records, confirm your email (${d.masked_email}) with a one-time 6-digit code before viewing or signing.`;
+    }
+    show("secAuth");
+    return;
+  }
+
+  const sessCheck = await api("/gov/s/meta");
+  if (sessCheck.status === 200 && sessCheck.data.ok) {
+    meta = sessCheck.data;
+    if (meta.status === "signed") return renderDone(meta);
+    return enterSigningFlow();
+  }
+  $("loadTitle").textContent = "Invalid signing link";
+  $("loadMsg").textContent = "Please open the exact link from your Adapt To Life invitation email.";
+}
+
+async function sendCode() {
+  $("btnSendCode").disabled = true;
+  setMsg("authMsg", "Sending 6-digit code…");
+  const { data } = await api(`/gov/i/${inviteToken}/code`, { method: "POST", body: JSON.stringify({}) });
+  if (!data.ok) {
+    $("btnSendCode").disabled = false;
+    return setMsg("authMsg", data.error || "Could not send code.", "err");
+  }
+  $("authStepVerify").classList.remove("hidden");
+  setMsg("authMsg", `Code sent to ${data.masked_email}. Check your inbox (and spam folder).`, "ok");
+  $("otpInput").focus();
+}
+$("btnSendCode").addEventListener("click", sendCode);
+$("btnResendCode").addEventListener("click", sendCode);
+
+async function verifyCode() {
+  const code = $("otpInput").value.trim();
+  if (!/^\d{6}$/.test(code)) return setMsg("authMsg", "Please enter the 6-digit code.", "err");
+  $("btnVerifyCode").disabled = true;
+  setMsg("authMsg", "Verifying code…");
+  const { data } = await api(`/gov/i/${inviteToken}/verify`, { method: "POST", body: JSON.stringify({ code }) });
+  if (!data.ok) {
+    $("btnVerifyCode").disabled = false;
+    return setMsg("authMsg", data.error || "Verification failed.", "err");
+  }
+  const m = await api("/gov/s/meta");
+  if (!m.data.ok) {
+    $("btnVerifyCode").disabled = false;
+    return setMsg("authMsg", "Could not load document.", "err");
+  }
+  meta = m.data;
+  if (meta.status === "signed") return renderDone(meta);
+  enterSigningFlow();
+}
+$("btnVerifyCode").addEventListener("click", verifyCode);
+$("otpInput").addEventListener("keydown", (e) => { if (e.key === "Enter") verifyCode(); });
+
+// Actionable fields for this signer (every signature box + every required text blank)
+function actionableFields() {
+  return myFields.filter((f) => f.kind === "signature" || f.kind === "text");
+}
+function isFieldDone(f) {
+  if (f.kind === "signature") return Boolean(adoptedSigPng) && signedKeys.has(f.key);
+  if (f.kind === "text") return Boolean((textValues[f.key] || "").trim());
+  return true;
+}
+function firstIncompleteField() {
+  return actionableFields().find((f) => !isFieldDone(f)) || null;
+}
+function shortFieldLabel(f, idx) {
+  if (f.kind === "signature") {
+    const clean = (f.label || "").replace(/\s*\([^)]*\)/g, "").trim();
+    return clean && clean !== f.key ? `Sign · ${clean}` : "Signature";
+  }
+  const lbl = (f.label || f.key).replace(/^Page \d+\s*[:,-]\s*/i, "");
+  return lbl.length > 26 ? lbl.slice(0, 25) + "…" : lbl;
+}
+
+async function enterSigningFlow() {
+  myFields = Array.isArray(meta.my_fields) && meta.my_fields.length
+    ? meta.my_fields
+    : (meta.text_fields || []).map((f) => ({ ...f, kind: "text", page: 1 }));
+  textValues = {};
+  signedKeys = new Set();
+  adoptedSigPng = "";
+  maxPageSeen = Math.max(1, meta.pages_viewed || 1);
+  lastReported = meta.pages_viewed || 0;
+
+  $("signRole").textContent = `${meta.capacity_label} · Step ${meta.step}`;
+  $("signTitle").textContent = meta.envelope_title;
+  $("signerIdentity").textContent = `${meta.person_name} <${meta.email}>`;
+  $("stampDate").textContent = meta.current_central_date || "Today";
+  if (meta.signing_summary) {
+    $("signSummaryText").textContent = meta.signing_summary;
+    $("signSummaryRow").classList.remove("hidden");
+  }
+  $("srcSha").textContent = meta.source_sha256;
+
+  // Build two separate unchecked consent checkboxes from server-provided statements
+  const statements = Array.isArray(meta.consent_statements) && meta.consent_statements.length
+    ? meta.consent_statements
+    : [
+        "I have read every page of this document.",
+        "I agree to sign electronically and receive copies by email. My electronic signature has the same legal effect as a handwritten one.",
+      ];
+  const consentBoxWrap = $("consentBoxes");
+  consentBoxWrap.innerHTML = "";
+  consentRecorded = Boolean(meta.consent_at);
+  statements.forEach((stmt, idx) => {
+    const lbl = document.createElement("label");
+    lbl.className = "agree locked";
+    lbl.dataset.consentLabel = "1";
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.id = "chkConsent_" + idx;
+    chk.dataset.consentBox = "1";
+    chk.checked = Boolean(meta.consent_at);
+    chk.disabled = !Boolean(meta.viewed_at);
+    chk.addEventListener("change", onConsentChange);
+    const span = document.createElement("span");
+    span.textContent = stmt;
+    lbl.append(chk, span);
+    consentBoxWrap.appendChild(lbl);
+  });
+
+  show("secSign");
+  setupSigModal();
+  updateAllState();
+  await renderPdfPages();
+  updateAllState();
+}
+
+function buildStepList() {
+  const wrap = $("stepList");
+  wrap.innerHTML = "";
+  const nextF = firstIncompleteField();
+  actionableFields().forEach((f, idx) => {
+    const done = isFieldDone(f);
+    const isNext = nextF && nextF.key === f.key;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "step-item" + (done ? " done" : isNext ? " active" : "");
+    const left = document.createElement("span");
+    left.className = "step-left";
+    const num = document.createElement("span");
+    num.className = "step-num";
+    num.textContent = done ? "✓" : String(idx + 1);
+    const title = document.createElement("span");
+    title.className = "step-title";
+    title.textContent = shortFieldLabel(f, idx);
+    left.append(num, title);
+    const pg = document.createElement("span");
+    pg.className = "step-pg";
+    pg.textContent = `p. ${f.page}`;
+    btn.append(left, pg);
+    btn.addEventListener("click", () => jumpToField(f, false));
+    wrap.appendChild(btn);
+  });
+}
+
+function buildPageMap() {
+  const wrap = $("pageMap");
+  wrap.innerHTML = "";
+  const total = meta?.source_pages || 1;
+  for (let p = 1; p <= total; p++) {
+    const pFields = actionableFields().filter((f) => f.page === p);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "pg-dot";
+    if (pFields.length) cls += pFields.every(isFieldDone) ? " field-done" : " has-field";
+    if (p === currentPage) cls += " current";
+    btn.className = cls;
+    btn.textContent = String(p);
+    btn.title = pFields.length ? `Page ${p} (${pFields.length} field${pFields.length > 1 ? "s" : ""})` : `Page ${p}`;
+    btn.addEventListener("click", () => {
+      document.querySelector(`.pdf-page-card[data-page="${p}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    wrap.appendChild(btn);
+  }
+}
+
+function scrollCenterInViewport(el) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const topBarH = document.querySelector(".doc-toolbar")?.getBoundingClientRect().height || 64;
+  const botBar = $("bottomBar");
+  const botBarH = botBar && getComputedStyle(botBar).display !== "none" ? botBar.getBoundingClientRect().height : 0;
+  const usableH = Math.max(200, window.innerHeight - topBarH - botBarH);
+  const targetY = window.scrollY + rect.top - topBarH - (usableH - rect.height) / 2;
+  window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: "smooth" });
+}
+
+function jumpToField(f, openModal = false) {
+  const ov = document.querySelector(`[data-overlay-key="${f.key}"]`);
+  const pageEl = document.querySelector(`.pdf-page-card[data-page="${f.page}"]`);
+  const target = ov || pageEl;
+  if (target) {
+    renderSinglePage(f.page);
+    scrollCenterInViewport(target);
+    if (ov) {
+      ov.classList.remove("pulse");
+      void ov.offsetWidth;
+      ov.classList.add("pulse");
+    }
+  }
+  if (openModal) {
+    setTimeout(() => onFieldTapped(f), 320);
+  }
+}
+
+function autoAdvanceFrom(justFinishedKey) {
+  const nextF = firstIncompleteField();
+  if (nextF && nextF.key !== justFinishedKey) {
+    setTimeout(() => jumpToField(nextF, false), 260);
+    return;
+  }
+  const total = meta?.source_pages || 1;
+  if (maxPageSeen < total) {
+    setTimeout(() => {
+      document.querySelector(`.pdf-page-card[data-page="${total}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 260);
+    return;
+  }
+  setTimeout(() => {
+    $("signFinishCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 260);
+}
+
+function onFieldTapped(f) {
+  if (f.kind === "signature") {
+    if (adoptedSigPng && !signedKeys.has(f.key)) {
+      // One-tap DocuSign/PandaDoc stamp onto subsequent signature lines!
+      signedKeys.add(f.key);
+      syncAllOverlays();
+      updateAllState();
+      autoAdvanceFrom(f.key);
+    } else {
+      openSigModal(f.key);
+    }
+  } else if (f.kind === "text") {
+    openTextModal(f);
+  }
+}
+
+function jumpToNextStep() {
+  const nextF = firstIncompleteField();
+  if (nextF) return jumpToField(nextF, false);
+  const total = meta?.source_pages || 1;
+  if (maxPageSeen < total) {
+    document.querySelector(`.pdf-page-card[data-page="${total}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  $("signFinishCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("btnGuideTop").addEventListener("click", jumpToNextStep);
+$("btnGuideBottom").addEventListener("click", jumpToNextStep);
+$("btnEditSigFooter").addEventListener("click", () => openSigModal(null));
+
+// Desktop Zoom + Mobile Smart Margin Trim (never cuts off PDF text!)
+function applyZoom() {
+  $("zoomLabel").textContent = `${zoomPct}%`;
+  const pages = $("pdfViewer");
+  if (zoomPct === 100) {
+    pages.style.width = "100%";
+    pages.style.maxWidth = "840px";
+  } else {
+    pages.style.maxWidth = "none";
+    pages.style.width = `${Math.round(840 * (zoomPct / 100))}px`;
+  }
+}
+function applyMobileTrim() {
+  $("btnMobZoom").textContent = mobileTrimOn ? "Trim: On" : "Full Page";
+  for (const vp of document.querySelectorAll(".pdf-page-viewport")) {
+    vp.classList.toggle("trimmed", mobileTrimOn);
+  }
+}
+$("btnZoomIn").addEventListener("click", () => { zoomPct = Math.min(180, zoomPct + 15); applyZoom(); });
+$("btnZoomOut").addEventListener("click", () => { zoomPct = Math.max(70, zoomPct - 15); applyZoom(); });
+$("btnMobZoom").addEventListener("click", () => {
+  mobileTrimOn = !mobileTrimOn;
+  applyMobileTrim();
+});
+
+// Full-page lazy PDF.js renderer with exact percentage overlays
+async function renderPdfPages() {
+  const viewer = $("pdfViewer");
+  viewer.innerHTML = "";
+  renderedPages.clear();
+  try {
+    const pdfjs = await import("/gov/vendor/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "/gov/vendor/pdf.worker.min.mjs";
+    pdfDocRef = await pdfjs.getDocument({ url: "/gov/s/source.pdf", withCredentials: true }).promise;
+    const total = pdfDocRef.numPages;
+
+    const firstPage = await pdfDocRef.getPage(1);
+    const baseVp = firstPage.getViewport({ scale: 1 });
+    const pdfW = baseVp.width || 612;
+    const pdfH = baseVp.height || 792;
+
+    for (let p = 1; p <= total; p++) {
+      const pageFields = myFields.filter((f) => f.page === p);
+      const card = document.createElement("div");
+      card.className = "pdf-page-card";
+      card.dataset.page = String(p);
+
+      const hdr = document.createElement("div");
+      hdr.className = "pdf-page-hdr";
+      const leftTag = document.createElement("span");
+      leftTag.textContent = `Page ${p} of ${total}`;
+      const rightTag = document.createElement("span");
+      rightTag.dataset.pageHdrStatus = String(p);
+      hdr.append(leftTag, rightTag);
+
+      const vpWrap = document.createElement("div");
+      vpWrap.className = "pdf-page-viewport" + (mobileTrimOn ? " trimmed" : "");
+      const box = document.createElement("div");
+      box.className = "pdf-page-canvas-box";
+      box.style.aspectRatio = `${pdfW} / ${pdfH}`;
+      const ph = document.createElement("div");
+      ph.className = "page-placeholder";
+      ph.textContent = `Rendering page ${p}…`;
+      const canvas = document.createElement("canvas");
+      canvas.dataset.pageCanvas = String(p);
+      box.append(ph, canvas);
+
+      for (const f of pageFields) {
+        if (!f.rect) continue;
+        box.appendChild(createOverlayEl(f, pdfW, pdfH));
+      }
+      vpWrap.appendChild(box);
+      card.append(hdr, vpWrap);
+      viewer.appendChild(card);
+    }
+
+    const renderIO = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) renderSinglePage(Number(e.target.dataset.page));
+        }
+      },
+      { rootMargin: "1000px 0px" },
+    );
+
+    const pageRatios = new Map();
+    const viewIO = new IntersectionObserver(
+      (entries) => {
+        let progressed = false;
+        for (const e of entries) {
+          const p = Number(e.target.dataset.page);
+          pageRatios.set(p, e.isIntersecting ? e.intersectionRatio : 0);
+          if (e.isIntersecting && e.intersectionRatio >= 0.25 && p > maxPageSeen) {
+            maxPageSeen = p;
+            progressed = true;
+          }
+        }
+        let bestPage = currentPage;
+        let bestRatio = -1;
+        for (const [p, r] of pageRatios.entries()) {
+          if (r > bestRatio) { bestRatio = r; bestPage = p; }
+        }
+        if (bestRatio > 0) currentPage = bestPage;
+        if (progressed) reportViewed(maxPageSeen, total);
+        else updateAllState();
+      },
+      { threshold: [0.1, 0.25, 0.5, 0.75] },
+    );
+
+    for (const card of viewer.querySelectorAll(".pdf-page-card")) {
+      renderIO.observe(card);
+      viewIO.observe(card);
+    }
+    for (let p = 1; p <= Math.min(4, total); p++) renderSinglePage(p);
+    await reportViewed(maxPageSeen, total);
+  } catch {
+    viewer.innerHTML =
+      `<div class="card" style="text-align:center">` +
+      `<p>Your browser could not display the inline PDF viewer. Please open the full document in a new tab to read all ${meta.source_pages} pages, then tap below.</p>` +
+      `<p><a class="btn" href="/gov/s/source.pdf" target="_blank" rel="noopener">Open Full Document (${meta.source_pages} pages)</a></p>` +
+      `<button type="button" class="btn btn-ghost" id="btnManualViewed">I have read all ${meta.source_pages} pages</button>` +
+      `</div>`;
+    $("btnManualViewed").addEventListener("click", async () => {
+      maxPageSeen = meta.source_pages;
+      await reportViewed(meta.source_pages, meta.source_pages);
+    });
+  }
+}
+
+async function renderSinglePage(p) {
+  if (renderedPages.has(p) || !pdfDocRef) return;
+  renderedPages.add(p);
+  try {
+    const page = await pdfDocRef.getPage(p);
+    const vp = page.getViewport({ scale: 2.0 });
+    const canvas = document.querySelector(`canvas[data-page-canvas="${p}"]`);
+    if (!canvas) return;
+    canvas.width = vp.width;
+    canvas.height = vp.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    const ph = canvas.parentElement?.querySelector(".page-placeholder");
+    if (ph) ph.remove();
+  } catch {
+    renderedPages.delete(p);
+  }
+}
+
+function createOverlayEl(f, pdfW, pdfH) {
+  const { x, y, w = 160, h = 22 } = f.rect;
+  const ov = document.createElement("div");
+  ov.dataset.overlayKey = f.key;
+  ov.dataset.overlayKind = f.kind;
+
+  if (f.kind === "signature") {
+    const boxH = Math.max(h, 25);
+    ov.className = "pdf-overlay sig-box";
+    ov.style.left = `${(x / pdfW) * 100}%`;
+    ov.style.top = `${((pdfH - (y + boxH)) / pdfH) * 100}%`;
+    ov.style.width = `${(w / pdfW) * 100}%`;
+    ov.style.height = `${(boxH / pdfH) * 100}%`;
+    ov.setAttribute("role", "button");
+    ov.setAttribute("tabindex", "0");
+    ov.addEventListener("click", () => onFieldTapped(f));
+    ov.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFieldTapped(f); } });
+  } else if (f.kind === "text") {
+    const boxH = Math.max(h + 4, 20);
+    ov.className = "pdf-overlay text-box";
+    ov.style.left = `${(x / pdfW) * 100}%`;
+    ov.style.top = `${((pdfH - (y + boxH - 2)) / pdfH) * 100}%`;
+    ov.style.width = `${(Math.max(w, 130) / pdfW) * 100}%`;
+    ov.style.height = `${(boxH / pdfH) * 100}%`;
+    ov.setAttribute("role", "button");
+    ov.setAttribute("tabindex", "0");
+    ov.addEventListener("click", () => onFieldTapped(f));
+    ov.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFieldTapped(f); } });
+  } else if (f.kind === "date") {
+    const boxH = Math.max(h + 2, 16);
+    ov.className = "pdf-overlay date-box";
+    ov.style.left = `${(x / pdfW) * 100}%`;
+    ov.style.top = `${((pdfH - (y + boxH - 3)) / pdfH) * 100}%`;
+    ov.style.width = `${(Math.max(w, 115) / pdfW) * 100}%`;
+    ov.style.height = `${(boxH / pdfH) * 100}%`;
+  }
+  syncOverlayContent(ov, f);
+  return ov;
+}
+
+function pageHasConfirmedSig(pageNum) {
+  return myFields.some((f) => f.page === pageNum && f.kind === "signature" && signedKeys.has(f.key));
+}
+
+function syncOverlayContent(ov, f) {
+  ov.innerHTML = "";
+  if (f.kind === "signature") {
+    if (adoptedSigPng && signedKeys.has(f.key)) {
+      ov.classList.add("filled");
+      ov.classList.remove("pulse");
+      const img = document.createElement("img");
+      img.className = "ov-sig-img";
+      img.src = adoptedSigPng;
+      img.alt = "Your signature";
+      const ok = document.createElement("span");
+      ok.className = "ov-badge ok";
+      ok.textContent = "✓";
+      ov.append(img, ok);
+    } else {
+      ov.classList.remove("filled");
+      const flag = document.createElement("span");
+      flag.className = "ov-flag";
+      flag.textContent = adoptedSigPng ? "Tap to stamp" : "Sign here";
+      const cta = document.createElement("span");
+      cta.className = "ov-cta";
+      cta.textContent = adoptedSigPng ? "✍ Tap to Apply Signature" : "✍ Tap to Sign";
+      ov.append(flag, cta);
+    }
+  } else if (f.kind === "text") {
+    const val = (textValues[f.key] || "").trim();
+    if (val) {
+      ov.classList.add("filled");
+      ov.classList.remove("pulse");
+      const span = document.createElement("span");
+      span.className = "ov-val";
+      span.textContent = val.length > 26 ? "See full answer" : val;
+      span.title = val;
+      const ok = document.createElement("span");
+      ok.className = "ov-badge ok";
+      ok.textContent = "✓";
+      ov.append(span, ok);
+    } else {
+      ov.classList.remove("filled");
+      const cta = document.createElement("span");
+      cta.className = "ov-cta";
+      cta.textContent = "Tap to fill…";
+      const req = document.createElement("span");
+      req.className = "ov-badge req";
+      req.textContent = "Req";
+      ov.append(cta, req);
+    }
+  } else if (f.kind === "date") {
+    if (adoptedSigPng && pageHasConfirmedSig(f.page)) {
+      ov.classList.add("filled");
+      ov.textContent = `${meta.current_central_date || "Today"} (CT)`;
+    } else {
+      ov.classList.remove("filled");
+      ov.textContent = "Date (auto)";
+    }
+  }
+}
+
+function syncAllOverlays() {
+  for (const f of myFields) {
+    const ov = document.querySelector(`[data-overlay-key="${f.key}"]`);
+    if (ov) syncOverlayContent(ov, f);
+  }
+  const total = meta?.source_pages || 1;
+  for (let p = 1; p <= total; p++) {
+    const hdrEl = document.querySelector(`[data-page-hdr-status="${p}"]`);
+    if (!hdrEl) continue;
+    const pActs = actionableFields().filter((f) => f.page === p);
+    if (!pActs.length) {
+      hdrEl.textContent = "";
+      hdrEl.className = "";
+    } else if (pActs.every(isFieldDone)) {
+      hdrEl.textContent = `✓ All ${pActs.length} field${pActs.length > 1 ? "s" : ""} complete`;
+      hdrEl.className = "all-done";
+    } else {
+      const rem = pActs.filter((f) => !isFieldDone(f)).length;
+      hdrEl.textContent = `${rem} field${rem > 1 ? "s" : ""} for you on this page`;
+      hdrEl.className = "has-fields";
+    }
+  }
+}
+
+let viewedPromise = Promise.resolve();
+async function reportViewed(pages, total) {
+  const done = pages >= total;
+  if (pages > lastReported && (done || pages - lastReported >= 3)) {
+    const prev = lastReported;
+    lastReported = pages;
+    const p = api("/gov/s/viewed", { method: "POST", body: JSON.stringify({ pages_viewed: pages }) });
+    viewedPromise = p;
+    const res = await p;
+    if (!res?.data?.ok) lastReported = prev;
+  }
+  updateAllState();
+}
+
+function allConsentChecked() {
+  const boxes = [...document.querySelectorAll("[data-consent-box]")];
+  return boxes.length > 0 && boxes.every((b) => b.checked);
+}
+
+async function onConsentChange() {
+  if (allConsentChecked() && !consentRecorded) {
+    await viewedPromise;
+    const res = await api("/gov/s/consent", { method: "POST", body: JSON.stringify({ accepted: true }) });
+    if (res.data.ok) {
+      consentRecorded = true;
+      setMsg("signMsg", "");
+    } else {
+      setMsg("signMsg", res.data.error || "Please scroll through the final page first.", "err");
+      for (const box of document.querySelectorAll("[data-consent-box]")) box.checked = false;
+    }
+  }
+  updateAllState();
+}
+
+function updateAllState() {
+  if (!meta) return;
+  const total = meta.source_pages || 1;
+  const acts = actionableFields();
+  const doneCount = acts.filter(isFieldDone).length;
+  const allFieldsDone = doneCount === acts.length;
+  const viewedOk = maxPageSeen >= total;
+  const consentOk = allConsentChecked() && consentRecorded;
+
+  $("tbPageStat").textContent = `Page ${currentPage} / ${total}`;
+  $("tbFieldStat").textContent = allFieldsDone ? `${acts.length}/${acts.length} done ✓` : `${doneCount}/${acts.length} done`;
+  $("tbFieldStat").classList.toggle("done", allFieldsDone);
+
+  const pct = Math.min(100, Math.round(((doneCount + (viewedOk ? 1 : 0) + (consentOk ? 1 : 0)) / (acts.length + 2)) * 100));
+  $("progressFill").style.width = `${pct}%`;
+  $("progressFill").classList.toggle("done", allFieldsDone && viewedOk && consentOk);
+
+  const nextF = firstIncompleteField();
+  let ctaLabel = "Review & Finish ✓";
+  let botText = "All fields and pages ready. Confirm consent below to finish.";
+  let isReady = false;
+  if (nextF) {
+    const verb = nextF.kind === "signature" ? (adoptedSigPng ? "Apply Signature" : "Sign") : "Fill Blank";
+    ctaLabel = doneCount === 0 ? `Start · ${verb} (p. ${nextF.page}) ↓` : `Next: ${verb} (p. ${nextF.page}) ↓`;
+    botText = `${acts.length - doneCount} required field${acts.length - doneCount > 1 ? "s" : ""} left · Page ${currentPage}/${total}`;
+  } else if (!viewedOk) {
+    ctaLabel = `Review Final Page (p. ${total}) ↓`;
+    botText = `All fields done ✓. Scroll past page ${total} to unlock consent.`;
+  } else {
+    isReady = true;
+    ctaLabel = consentOk ? "Submit Document ↓" : "Confirm Consent ↓";
+  }
+  $("btnGuideTop").textContent = ctaLabel;
+  $("btnGuideBottom").textContent = ctaLabel;
+  $("btnGuideTop").classList.toggle("btn-ok", isReady);
+  $("btnGuideBottom").classList.toggle("btn-ok", isReady);
+  $("bottomStatus").textContent = botText;
+
+  $("consentHint").classList.toggle("hidden", viewedOk);
+  for (const lbl of document.querySelectorAll("[data-consent-label]")) lbl.classList.toggle("locked", !viewedOk);
+  for (const box of document.querySelectorAll("[data-consent-box]")) box.disabled = !viewedOk;
+
+  const cl = $("finishChecklist");
+  cl.innerHTML = "";
+  const sigFields = myFields.filter((f) => f.kind === "signature");
+  const sigDone = sigFields.filter(isFieldDone).length;
+  const textFlds = myFields.filter((f) => f.kind === "text");
+  const textDone = textFlds.filter(isFieldDone).length;
+  const items = [
+    { ok: viewedOk, label: viewedOk ? `Viewed all ${total} of ${total} pages` : `Viewed ${maxPageSeen} of ${total} pages (scroll to page ${total})`, action: () => document.querySelector(`.pdf-page-card[data-page="${total}"]`)?.scrollIntoView({ behavior: "smooth" }) },
+    { ok: sigDone === sigFields.length, label: sigDone === sigFields.length ? `All ${sigFields.length} signature line(s) confirmed` : `${sigDone} of ${sigFields.length} signature lines confirmed`, action: () => { const f = sigFields.find((x) => !isFieldDone(x)); if (f) jumpToField(f, true); } },
+  ];
+  if (textFlds.length) {
+    items.push({
+      ok: textDone === textFlds.length,
+      label: textDone === textFlds.length ? `All ${textFlds.length} disclosure blank(s) completed` : `${textDone} of ${textFlds.length} disclosure blanks completed`,
+      action: () => { const f = textFlds.find((x) => !isFieldDone(x)); if (f) jumpToField(f, true); },
+    });
+  }
+  for (const it of items) {
+    const row = document.createElement("div");
+    row.className = "chk-row" + (it.ok ? " done" : "");
+    const left = document.createElement("span");
+    left.textContent = `${it.ok ? "✓" : "○"} ${it.label}`;
+    row.appendChild(left);
+    if (!it.ok && it.action) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-sm";
+      b.textContent = "Go";
+      b.addEventListener("click", it.action);
+      row.appendChild(b);
+    }
+    cl.appendChild(row);
+  }
+
+  buildStepList();
+  buildPageMap();
+  syncAllOverlays();
+  $("btnSubmitSign").disabled = !(viewedOk && consentOk && allFieldsDone);
+}
+
+// ---------------------------------------------------------------------------
+// Modal 1: Open-Source signature_pad (Bézier smooth ink) + 3 Typed Styles
+// ---------------------------------------------------------------------------
+function openSigModal(targetKey = null) {
+  activeSigFieldKey = targetKey;
+  $("modalSig").classList.remove("hidden");
+  requestAnimationFrame(() => {
+    resizeSigPadPreservingData();
+    updateAdoptBtn();
+  });
+}
+function closeSigModal() { $("modalSig").classList.add("hidden"); }
+$("btnCloseSigModal").addEventListener("click", closeSigModal);
+$("btnCancelSig").addEventListener("click", closeSigModal);
+$("modalSig").addEventListener("click", (e) => { if (e.target === $("modalSig")) closeSigModal(); });
+
+function resizeSigPadPreservingData() {
+  const canvas = $("sigPad");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(canvas.clientWidth || 300, 260);
+  const h = Math.max(canvas.clientHeight || 175, 140);
+  const targetW = Math.round(w * dpr);
+  const targetH = Math.round(h * dpr);
+  if (canvas.width === targetW && canvas.height === targetH && sigPadInstance) return;
+  const saved = sigPadInstance && !sigPadInstance.isEmpty() ? sigPadInstance.toData() : null;
+  canvas.width = targetW;
+  canvas.height = targetH;
+  canvas.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!sigPadInstance) {
+    sigPadInstance = new SignaturePad(canvas, {
+      minWidth: 1.2,
+      maxWidth: 3.1,
+      penColor: "#171513",
+      throttle: 0,
+      velocityFilterWeight: 0.7,
+    });
+    sigPadInstance.addEventListener("endStroke", updateAdoptBtn);
+  } else {
+    sigPadInstance.clear();
+    if (saved) sigPadInstance.fromData(saved);
+  }
+}
+
+function drawnStrokeLength() {
+  if (!sigPadInstance || sigPadInstance.isEmpty()) return 0;
+  let dist = 0;
+  let pts = 0;
+  for (const group of sigPadInstance.toData()) {
+    const arr = group.points || [];
+    pts += arr.length;
+    for (let i = 1; i < arr.length; i++) {
+      dist += Math.hypot(arr[i].x - arr[i - 1].x, arr[i].y - arr[i - 1].y);
+    }
+  }
+  return pts >= 2 ? dist : 0;
+}
+
+function setupSigModal() {
+  if (sigModalWired) return;
+  sigModalWired = true;
+  $("btnClearSig").addEventListener("click", () => {
+    if (sigPadInstance) sigPadInstance.clear();
+    updateAdoptBtn();
+  });
+  $("btnUndoSig").addEventListener("click", () => {
+    if (!sigPadInstance) return;
+    const data = sigPadInstance.toData();
+    if (data.length) {
+      data.pop();
+      sigPadInstance.fromData(data);
+    }
+    updateAdoptBtn();
+  });
+  $("tabDraw").addEventListener("click", () => {
+    sigMode = "draw";
+    $("tabDraw").setAttribute("aria-selected", "true");
+    $("tabType").setAttribute("aria-selected", "false");
+    $("paneDraw").classList.remove("hidden");
+    $("paneType").classList.add("hidden");
+    requestAnimationFrame(() => { resizeSigPadPreservingData(); updateAdoptBtn(); });
+  });
+  $("tabType").addEventListener("click", () => {
+    sigMode = "typed";
+    $("tabType").setAttribute("aria-selected", "true");
+    $("tabDraw").setAttribute("aria-selected", "false");
+    $("paneType").classList.remove("hidden");
+    $("paneDraw").classList.add("hidden");
+    if (!$("sigTypeInput").value.trim() && meta?.person_name) {
+      $("sigTypeInput").value = meta.person_name;
+    }
+    drawTypedSig();
+    updateAdoptBtn();
+  });
+  window.addEventListener("resize", () => {
+    if (!$("modalSig").classList.contains("hidden") && sigMode === "draw") {
+      resizeSigPadPreservingData();
+    }
+  });
+  $("sigTypeInput").addEventListener("input", () => { drawTypedSig(); updateAdoptBtn(); });
+  for (const b of document.querySelectorAll("[data-sig-style]")) {
+    b.addEventListener("click", () => {
+      typedStyleIdx = Number(b.dataset.sigStyle);
+      for (const x of document.querySelectorAll("[data-sig-style]")) x.setAttribute("aria-pressed", String(x === b));
+      drawTypedSig();
+    });
+  }
+  // Prevent mobile page bounce while signing on canvas
+  $("sigPad").addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+}
+
+function drawTypedSig() {
+  const c = $("sigTypeCanvas");
+  const text = $("sigTypeInput").value.trim();
+  c.width = 620;
+  c.height = 140;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!text) return;
+  ctx.fillStyle = "#171513";
+  ctx.font = TYPED_FONTS[typedStyleIdx] || TYPED_FONTS[0];
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, 20, 74);
+}
+
+function updateAdoptBtn() {
+  const ok = sigMode === "draw"
+    ? drawnStrokeLength() >= 20
+    : $("sigTypeInput").value.trim().length >= 2;
+  $("btnAdoptSig").disabled = !ok;
+}
+
+$("btnAdoptSig").addEventListener("click", () => {
+  if (sigMode === "draw") {
+    adoptedSigPng = sigPadInstance.toDataURL("image/png");
+    adoptedSigType = "drawn";
+    adoptedTypedText = "";
+  } else {
+    drawTypedSig();
+    adoptedSigPng = $("sigTypeCanvas").toDataURL("image/png");
+    adoptedSigType = "typed";
+    adoptedTypedText = $("sigTypeInput").value.trim();
+  }
+  const finishedKey = activeSigFieldKey;
+  if (finishedKey) signedKeys.add(finishedKey);
+  closeSigModal();
+  updateAllState();
+  if (finishedKey) autoAdvanceFrom(finishedKey);
+});
+
+// ---------------------------------------------------------------------------
+// Modal 2: Complete Fill-In Text Blank
+// ---------------------------------------------------------------------------
+function openTextModal(f) {
+  activeTextFieldKey = f.key;
+  $("modalTextPage").textContent = `Page ${f.page} of ${meta.source_pages}`;
+  $("modalTextLabel").textContent = f.label || f.key;
+  $("modalTextInput").value = textValues[f.key] || "";
+  $("btnSaveText").disabled = !$("modalTextInput").value.trim();
+  $("modalText").classList.remove("hidden");
+  setTimeout(() => $("modalTextInput").focus(), 60);
+}
+function closeTextModal() {
+  $("modalText").classList.add("hidden");
+  activeTextFieldKey = null;
+}
+$("btnCloseTextModal").addEventListener("click", closeTextModal);
+$("btnCancelText").addEventListener("click", closeTextModal);
+$("modalText").addEventListener("click", (e) => { if (e.target === $("modalText")) closeTextModal(); });
+$("modalTextInput").addEventListener("input", () => {
+  $("btnSaveText").disabled = !$("modalTextInput").value.trim();
+});
+$("btnEnterNone").addEventListener("click", () => {
+  $("modalTextInput").value = "None";
+  $("btnSaveText").disabled = false;
+  saveActiveText();
+});
+$("btnSaveText").addEventListener("click", saveActiveText);
+
+function saveActiveText() {
+  if (!activeTextFieldKey) return;
+  const val = $("modalTextInput").value.trim();
+  if (!val) return;
+  const key = activeTextFieldKey;
+  textValues[key] = val;
+  closeTextModal();
+  updateAllState();
+  autoAdvanceFrom(key);
+}
+
+// ---------------------------------------------------------------------------
+// Final Submit & Done Screen
+// ---------------------------------------------------------------------------
+$("btnSubmitSign").addEventListener("click", async () => {
+  $("btnSubmitSign").disabled = true;
+  setMsg("signMsg", "Recording your signature and delivering your signed PDF…");
+  const { data } = await api("/gov/s/sign", {
+    method: "POST",
+    body: JSON.stringify({
+      source_sha256: meta.source_sha256,
+      fields: textValues,
+      signature_png: adoptedSigPng,
+      signature_type: adoptedSigType,
+      typed_signature_text: adoptedTypedText,
+    }),
+  });
+  if (!data.ok) {
+    $("btnSubmitSign").disabled = false;
+    return setMsg("signMsg", data.error || "Could not record signature.", "err");
+  }
+  renderDone({
+    ...meta,
+    signed_at: data.signed_at,
+    delivered_at: data.delivered_at,
+    counterpart_sha256: data.counterpart_sha256,
+    executed_sha256: data.executed_sha256,
+    next_step_url: data.next_step_url,
+    confirm_sentence: data.confirm_sentence,
+  });
+});
+
+function renderDone(d) {
+  const recNote = d.delivered_at
+    ? "delivered to corporate records"
+    : "queued for delivery to corporate records";
+  $("doneSub").textContent = `${d.envelope_title} (signed as ${d.capacity_label}). A signed PDF copy has been emailed to ${d.email} and ${recNote}.`;
+  $("doneHash").textContent =
+    `Signed Copy SHA-256: ${d.counterpart_sha256 || "recorded"}` +
+    (d.executed_sha256 ? `\nFully Executed Packet SHA-256: ${d.executed_sha256}` : "");
+  if (d.executed_sha256) $("btnExecPdf").classList.remove("hidden");
+  if (d.next_step_url) {
+    $("btnNextStep").href = d.next_step_url;
+    $("doneNextWrap").classList.remove("hidden");
+  }
+  if (d.confirm_sentence) {
+    $("doneConfirmSentence").textContent = `"${d.confirm_sentence}"`;
+    $("doneConfirmWrap").classList.remove("hidden");
+    $("btnCopyConfirm").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(d.confirm_sentence);
+        $("btnCopyConfirm").textContent = "Copied ✓";
+        setTimeout(() => { $("btnCopyConfirm").textContent = "Copy confirmation line"; }, 2000);
+      } catch {}
+    };
+  }
+  show("secDone");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+init();
+</script>
+</body>
+</html>

@@ -18,10 +18,11 @@ document it points to for the job at hand.
   app the reviewer uses. Add phone screenshots from the playground skill's `shot.mjs`
   (`--selector` for just the part that changed). Repeat the link in every later message that asks
   for a look or a decision.
-- Layout check: `node scripts/check-layout.mjs <preview url> --engines chromium --pages /a,/b`.
-  Previews are static and walled off from production, so the fundraising total shows its fallback
-  (`/api/raised` 404s) and the Givebutter form does not load there. The checker skips both on a
-  playground host; staging and production are checked in full.
+- Layout check: `TMPDIR=/tmp node scripts/check-layout.mjs <preview url> --engines chromium --pages /a,/b`
+  (setting `TMPDIR=/tmp` avoids Unix socket path length failures in headless Chromium; same for
+  `TMPDIR=/tmp cfrun npm run release`). Previews are static and walled off from production, so the
+  fundraising total shows its fallback (`/api/raised` 404s) and the Givebutter form does not load
+  there. The checker skips both on a playground host; staging and production are checked in full.
 
 ## Before you hand it over
 
@@ -90,5 +91,13 @@ document it points to for the job at hand.
 - Standing copy rules: Adapt To Life funds and supports the crew and does not run it; the crew is
   "Chicago Pickleball: Wheelie Big Dills" at first mention on a page and "the Wheelie Big Dills"
   after; no absolutes in money or partner copy ("every week" is a campaign name); every money
-  button says Donate; partner clubs are Open Court clubs, never a "home court"; the US Open picks
-  players by lottery, so never promise a place.
+  button says Donate; frame court-time donations as "A $15 donation covers an athlete's night on
+  court" (never "puts an athlete on court", which reads like an entry fee); partner clubs are Open
+  Court clubs, never a "home court"; the US Open picks players by lottery, so never promise a place.
+- Scoped exclusions & dual-account access: a request to leave a partner out of a specific video or
+  campaign post does not remove them from the website or `/links` unless explicitly asked. Whenever
+  creating or sharing Adapt To Life Drive folders/files or private Cloudflare Access apps for the
+  owner, grant access to both `alec@alecability.com` and `hello@adapttolife.org`.
+- Video library & public watch hub: finished reels live on `https://videos.adapttolife.org` (backed
+  by Cloudflare R2, linked from `/links`), and athlete clip metadata lives in the private repo
+  `adapttolife/atl-video-library`. Never commit large raw MP4s into the website repo.

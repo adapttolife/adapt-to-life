@@ -1,4 +1,4 @@
-// Corporate Governance E-Signature Engine — Adapt To Life NFP.
+// Corporate Governance E-Signature Engine for Adapt To Life NFP.
 // Completely isolated from public photo waivers (src/waiver.js):
 //   - Own D1 database binding (GOV_DB) and optional R2 bucket (GOV_R2)
 //   - Permanent write-once, content-addressed storage (never purged)
@@ -21,7 +21,7 @@ const COOKIE_HTTPS = "__Host-gov";
 const COOKIE_LOCAL = "gov_sess";
 const INVITE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const CODE_TTL_MS = 10 * 60 * 1000;
-const SESSION_TTL_MS = 60 * 60 * 1000; // 60 minutes — comfortable for reading 15-page packets
+const SESSION_TTL_MS = 60 * 60 * 1000; // 60 minutes (comfortable for reading 15-page packets)
 const MAX_CODE_ATTEMPTS = 5;
 const CHUNK_SIZE = 512 * 1024;
 const MAX_SOURCE_PDF_BYTES = 4 * 1024 * 1024; // 4 MB cap keeps pdf-lib + attach safely inside 128 MB Worker RAM
@@ -826,8 +826,8 @@ function appendCertificatePages(
 
   para(
     mode === "executed"
-      ? "ADAPT TO LIFE NFP - COMPLETE EXECUTION & AUDIT CERTIFICATE"
-      : "ADAPT TO LIFE NFP - COUNTERPART SIGNATURE CERTIFICATE",
+      ? "ADAPT TO LIFE NFP | COMPLETE EXECUTION & AUDIT CERTIFICATE"
+      : "ADAPT TO LIFE NFP | COUNTERPART SIGNATURE CERTIFICATE",
     { size: 12, f: bold, color: orange, gap: 4 },
   );
   para(envelope.title, { size: 10.5, f: bold, gap: 6 });
@@ -868,7 +868,7 @@ function appendCertificatePages(
     need(140);
     cur.page.drawLine({ start: { x: M, y: cur.y }, end: { x: 612 - M, y: cur.y }, thickness: 0.5, color: rule });
     cur.y -= 11;
-    para(`SIGNER: ${s.person_name} (${s.capacity_label}) - Step ${s.step}`, { size: 9.8, f: bold, gap: 4 });
+    para(`SIGNER: ${s.person_name} (${s.capacity_label}), Step ${s.step}`, { size: 9.8, f: bold, gap: 4 });
     kv("Role Key", s.role_key);
     kv("Verified Email", s.email);
     if (s.signing_summary) kv("Signing Notice Shown", s.signing_summary);
@@ -896,7 +896,7 @@ function appendCertificatePages(
     if (s.fields_json) {
       const fvals = JSON.parse(s.fields_json);
       for (const [k, v] of Object.entries(fvals)) {
-        kv("Disclosure", `${fieldLabelMap.get(k) || k} — "${v}"`);
+        kv("Disclosure", `${fieldLabelMap.get(k) || k}: "${v}"`);
       }
     }
     if (s.counterpart_sha256) kv("Counterpart PDF SHA-256", s.counterpart_sha256);
@@ -956,7 +956,7 @@ async function buildCounterpartPdf({ sourceBytes, envelope, signer, fieldMap, si
     transitionBasis: null,
   });
   const dt = new Date(signer.signed_at);
-  pdf.setTitle(pdfSafe(`${envelope.title} - Counterpart (${signer.person_name})`));
+  pdf.setTitle(pdfSafe(`${envelope.title}: Counterpart (${signer.person_name})`));
   pdf.setProducer("Adapt To Life Governance E-Sign");
   pdf.setCreationDate(dt);
   pdf.setModificationDate(dt);
@@ -1007,7 +1007,7 @@ async function buildExecutedPdf({
     modificationDate: new Date(envelope.created_at),
   });
   const dt = new Date(completedAt);
-  pdf.setTitle(pdfSafe(`${envelope.title} - Fully Executed`));
+  pdf.setTitle(pdfSafe(`${envelope.title}: Fully Executed`));
   pdf.setProducer("Adapt To Life Governance E-Sign");
   pdf.setCreationDate(dt);
   pdf.setModificationDate(dt);
@@ -1015,114 +1015,616 @@ async function buildExecutedPdf({
 }
 
 // ---------------------------------------------------------------------------
-// Google Drive archive (Legal Shared Drive folder, stale-lock recovery, idempotent)
+// Complete Audit Defense Package (7 artifacts: Executed PDF, Original Source,
+// Signed Audit Manifest, Public Key, Counterparts, Audit Report, Offline Verifier)
 // ---------------------------------------------------------------------------
-async function archiveExecutedToDrive(env, envelopeId) {
+function safeRoleFilePart(roleKey) {
+  return String(roleKey || "signer").replace(/[^A-Za-z0-9_-]+/g, "_");
+}
+
+function counterpartArchiveFileName(signer) {
+  return `05_Counterpart_Step${signer.step}_${safeRoleFilePart(signer.role_key)}.pdf`;
+}
+
+export const OFFLINE_VERIFIER_SOURCE = `#!/usr/bin/env node
+// Standalone Offline Audit Package Verifier for Adapt To Life NFP.
+// Zero external dependencies (requires Node.js 18+ built-in fs, path, and Web Crypto).
+//
+// Usage:
+//   node 07_verify_offline.mjs [path-to-audit-package-folder] [--expect-fp <64-hex-pubkey-sha256>]
+
+import { readFileSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createHash, webcrypto } from "node:crypto";
+
+const subtle = globalThis.crypto?.subtle || webcrypto.subtle;
+const enc = new TextEncoder();
+
+function sha256Hex(data) {
+  return createHash("sha256").update(data).digest("hex");
+}
+
+function canonicalJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
+  const keys = Object.keys(value).sort();
+  return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalJson(value[k])).join(",") + "}";
+}
+
+function b64UrlToBytes(str) {
+  const pad = "=".repeat((4 - (str.length % 4)) % 4);
+  return new Uint8Array(Buffer.from(str.replace(/-/g, "+").replace(/_/g, "/") + pad, "base64"));
+}
+
+function safeRoleFilePart(roleKey) {
+  return String(roleKey || "signer").replace(/[^A-Za-z0-9_-]+/g, "_");
+}
+
+function parseArgs(argv) {
+  let dirArg = "";
+  let expectFp = "";
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--expect-fp" && argv[i + 1]) {
+      expectFp = String(argv[++i]).trim().toLowerCase();
+    } else if (a.startsWith("--expect-fp=")) {
+      expectFp = a.slice("--expect-fp=".length).trim().toLowerCase();
+    } else if (!a.startsWith("--") && !dirArg) {
+      dirArg = a;
+    }
+  }
+  return { dirArg, expectFp };
+}
+
+async function main() {
+  const defaultDir = dirname(fileURLToPath(import.meta.url));
+  const { dirArg, expectFp } = parseArgs(process.argv.slice(2));
+  const dir = resolve(dirArg || defaultDir);
+
+  if (expectFp && !/^[0-9a-f]{64}$/.test(expectFp)) {
+    console.error("FAIL  --expect-fp must be a 64-character lowercase hexadecimal SHA-256 fingerprint");
+    process.exit(1);
+  }
+
+  const checks = [];
+  const record = (ok, label, detail = "") => {
+    checks.push({ ok, label, detail });
+    console.log(\`\${ok ? "PASS" : "FAIL"}  \${label}\${detail ? " (" + detail + ")" : ""}\`);
+  };
+
+  const manifestPath = resolve(dir, "03_Signed_Audit_Manifest.json");
+  const pubKeyPath = resolve(dir, "04_Ed25519_Public_Key.jwk.json");
+  const execPdfPath = resolve(dir, "01_Executed_Document_With_Audit_Certificate.pdf");
+  const srcPdfPath = resolve(dir, "02_Original_Untouched_Source.pdf");
+
+  if (!existsSync(manifestPath)) {
+    console.error(\`FAIL  Missing 03_Signed_Audit_Manifest.json in \${dir}\`);
+    process.exit(1);
+  }
+  if (!existsSync(pubKeyPath)) {
+    console.error(\`FAIL  Missing 04_Ed25519_Public_Key.jwk.json in \${dir}\`);
+    process.exit(1);
+  }
+
+  const bundle = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const pubJwk = JSON.parse(readFileSync(pubKeyPath, "utf8"));
+  const canonicalPub = canonicalJson({ kty: pubJwk.kty, crv: pubJwk.crv, x: pubJwk.x });
+  const computedPubFp = sha256Hex(canonicalPub);
+
+  record(
+    computedPubFp === bundle.manifest_pub_fp,
+    "Ed25519 public key file matches bundle fingerprint",
+    computedPubFp,
+  );
+
+  if (expectFp) {
+    record(
+      computedPubFp === expectFp,
+      "Ed25519 public key matches caller-pinned --expect-fp",
+      computedPubFp === expectFp ? "pinned key match" : \`expected \${expectFp}, got \${computedPubFp}\`,
+    );
+  }
+
+  let sigOk = false;
+  try {
+    const pubKey = await subtle.importKey(
+      "jwk",
+      { kty: pubJwk.kty, crv: pubJwk.crv, x: pubJwk.x },
+      { name: "Ed25519" },
+      false,
+      ["verify"],
+    );
+    sigOk = await subtle.verify("Ed25519", pubKey, b64UrlToBytes(bundle.manifest_sig), enc.encode(bundle.manifest_json));
+  } catch {
+    sigOk = false;
+  }
+  record(sigOk, "Ed25519 cryptographic signature over canonical manifest");
+
+  const manifest = JSON.parse(bundle.manifest_json);
+
+  if (existsSync(execPdfPath)) {
+    const execSha = sha256Hex(readFileSync(execPdfPath));
+    record(execSha === manifest.executed_sha256, "Executed PDF SHA-256 matches signed manifest", execSha);
+  } else {
+    record(false, "01_Executed_Document_With_Audit_Certificate.pdf exists");
+  }
+
+  if (existsSync(srcPdfPath)) {
+    const srcSha = sha256Hex(readFileSync(srcPdfPath));
+    record(srcSha === manifest.source_sha256, "Original untouched source PDF SHA-256 matches signed manifest", srcSha);
+  } else {
+    record(false, "02_Original_Untouched_Source.pdf exists");
+  }
+
+  for (const s of manifest.signers || []) {
+    const cpName = \`05_Counterpart_Step\${s.step}_\${safeRoleFilePart(s.role_key)}.pdf\`;
+    const cpPath = resolve(dir, cpName);
+    if (!existsSync(cpPath)) {
+      record(false, \`Counterpart PDF exists for \${s.person_name} (\${cpName})\`);
+      continue;
+    }
+    const cpSha = sha256Hex(readFileSync(cpPath));
+    record(
+      cpSha === s.counterpart_sha256,
+      \`Counterpart PDF SHA-256 for \${s.person_name} (\${s.capacity_label})\`,
+      cpSha,
+    );
+  }
+
+  const events = Array.isArray(bundle.events) ? bundle.events : [];
+  let expectedPrev = "0".repeat(64);
+  let chainOk = events.length > 0;
+  let sawManifestHead = false;
+  let brokenSeq = null;
+  for (const ev of events) {
+    if (ev.prev_hash !== expectedPrev) {
+      chainOk = false;
+      brokenSeq = ev.seq;
+      break;
+    }
+    const payload = canonicalJson({
+      envelope_id: ev.envelope_id,
+      signer_id: ev.signer_id ?? null,
+      type: ev.type,
+      at: ev.at,
+      ip: ev.ip || "",
+      user_agent: ev.user_agent || "",
+      data_json: ev.data_json,
+      prev_hash: ev.prev_hash,
+    });
+    const computed = sha256Hex(ev.prev_hash + "|" + payload);
+    if (computed !== ev.hash) {
+      chainOk = false;
+      brokenSeq = ev.seq;
+      break;
+    }
+    if (computed === manifest.event_chain_head) sawManifestHead = true;
+    expectedPrev = computed;
+  }
+  record(
+    chainOk && sawManifestHead,
+    "Append-only SHA-256 audit event chain intact and anchored to signed manifest",
+    chainOk ? \`\${events.length} verified events\` : \`broken at seq \${brokenSeq}\`,
+  );
+
+  const failed = checks.filter((c) => !c.ok);
+  console.log("");
+  if (failed.length === 0) {
+    console.log(\`VERIFIED: All \${checks.length} cryptographic integrity checks passed for "\${manifest.title}".\`);
+    console.log(\`Envelope ID:             \${manifest.envelope_id}\`);
+    console.log(\`Completed:               \${manifest.completed_at}\`);
+    if (manifest.transition_time) console.log(\`Transition Time:         \${manifest.transition_time}\`);
+    console.log(\`Ed25519 Key Fingerprint: \${computedPubFp}\`);
+    if (!expectFp) {
+      console.log("");
+      console.log("IMPORTANT AUDITOR CHECK: Confirm the 64-character Ed25519 Key Fingerprint above matches");
+      console.log("https://adapttolife.org/gov/pubkey.json or a signer's independent completion email");
+      console.log("(or re-run with --expect-fp <fingerprint> to enforce that match automatically).");
+    }
+    process.exit(0);
+  } else {
+    console.error(\`FAILED: \${failed.length} of \${checks.length} checks failed. Do not rely on this copy without investigation.\`);
+    process.exit(1);
+  }
+}
+
+main().catch((err) => {
+  console.error("Verification error:", err?.message || err);
+  process.exit(1);
+});
+`;
+
+async function buildAuditPackageBundle(db, env, envelope) {
+  const signers =
+    (
+      await db
+        .prepare(
+          `SELECT id, role_key, person_name, email, capacity_label, signing_summary, step, status,
+                  invited_at, verified_at, viewed_at, pages_viewed, consent_at,
+                  signed_at, delivered_at, delivery_provider_id, counterpart_key, counterpart_sha256,
+                  fields_json, fields_sha256, signature_type, typed_signature_text, ip, user_agent
+           FROM gov_signers WHERE envelope_id = ? ORDER BY step ASC, role_key ASC`,
+        )
+        .bind(envelope.id)
+        .all()
+    ).results || [];
+  const events =
+    (
+      await db
+        .prepare("SELECT seq, envelope_id, signer_id, type, at, ip, user_agent, data_json, prev_hash, hash FROM gov_events WHERE envelope_id = ? ORDER BY seq ASC")
+        .bind(envelope.id)
+        .all()
+    ).results || [];
+  const emails =
+    (
+      await db
+        .prepare("SELECT id, signer_id, kind, to_email, status, attempts, provider_id, sent_at, created_at FROM gov_email_outbox WHERE envelope_id = ? ORDER BY created_at ASC")
+        .bind(envelope.id)
+        .all()
+    ).results || [];
+
+  const pubJwkObj = envelope.manifest_pub_jwk ? JSON.parse(envelope.manifest_pub_jwk) : null;
+  const manifestParsed = envelope.manifest_json ? JSON.parse(envelope.manifest_json) : null;
+
+  const auditPackageObj = {
+    schema: "atl-gov-audit-package-v1",
+    exported_at: new Date().toISOString(),
+    envelope_id: envelope.id,
+    title: envelope.title,
+    status: envelope.status,
+    prepared_by: envelope.prepared_by,
+    operator_label: envelope.operator_label,
+    legal_authority_line: envelope.legal_authority_line,
+    created_at: envelope.created_at,
+    completed_at: envelope.completed_at,
+    part_a_effective_at: envelope.part_a_effective_at,
+    part_b_effective_at: envelope.part_b_effective_at,
+    transition_time: envelope.transition_time,
+    source_sha256: envelope.source_sha256,
+    source_pages: envelope.source_pages,
+    field_map_sha256: envelope.field_map_sha256,
+    executed_sha256: envelope.executed_sha256,
+    manifest_json: envelope.manifest_json || null,
+    manifest_sig: envelope.manifest_sig || null,
+    manifest_pub_fp: envelope.manifest_pub_fp || null,
+    manifest_pub_jwk: pubJwkObj,
+    signers: signers.map((s) => ({
+      role_key: s.role_key,
+      person_name: s.person_name,
+      email: s.email,
+      capacity_label: s.capacity_label,
+      step: s.step,
+      status: s.status,
+      invited_at: s.invited_at,
+      verified_at: s.verified_at,
+      viewed_at: s.viewed_at,
+      pages_viewed: s.pages_viewed,
+      consent_at: s.consent_at,
+      signed_at: s.signed_at,
+      delivered_at: s.delivered_at,
+      delivery_provider_id: s.delivery_provider_id,
+      signature_type: s.signature_type,
+      signed_ip: s.ip,
+      signed_ua: s.user_agent,
+      counterpart_file: counterpartArchiveFileName(s),
+      counterpart_sha256: s.counterpart_sha256,
+      fields_sha256: s.fields_sha256,
+    })),
+    email_delivery_receipts: emails.map((m) => ({
+      kind: m.kind,
+      to_email: m.to_email,
+      status: m.status,
+      provider_id: m.provider_id,
+      sent_at: m.sent_at,
+    })),
+    events,
+  };
+
+  const lines = [];
+  lines.push("ADAPT TO LIFE NFP (ILLINOIS 501(C)(3) NONPROFIT, EIN 41-3213344)");
+  lines.push("CORPORATE GOVERNANCE ELECTRONIC SIGNATURE AUDIT TRAIL REPORT");
+  lines.push("========================================================================");
+  lines.push("");
+  lines.push("1. DOCUMENT & EXECUTION SUMMARY");
+  lines.push(`   Document Title:      ${envelope.title}`);
+  lines.push(`   Envelope ID:         ${envelope.id}`);
+  lines.push(`   Status:              ${envelope.status}`);
+  lines.push(`   Prepared By:         ${envelope.prepared_by || "Adapt To Life NFP"}`);
+  lines.push(`   Legal Authority:     ${envelope.legal_authority_line || "Federal ESIGN Act (15 U.S.C. 7001) and Illinois UETA (815 ILCS 333)"}`);
+  lines.push(`   Created (UTC):       ${envelope.created_at}`);
+  if (envelope.completed_at) {
+    lines.push(`   Completed (CT):      ${formatCentral(envelope.completed_at)}`);
+    lines.push(`   Completed (UTC):     ${envelope.completed_at}`);
+  }
+  if (envelope.part_a_effective_at) {
+    lines.push(`   Part A Effective:    ${formatCentral(envelope.part_a_effective_at)} (${envelope.part_a_effective_at})`);
+  }
+  if (envelope.part_b_effective_at) {
+    lines.push(`   Part B Effective:    ${formatCentral(envelope.part_b_effective_at)} (${envelope.part_b_effective_at})`);
+  }
+  if (envelope.transition_time) {
+    lines.push(`   Transition Time:     ${formatCentral(envelope.transition_time)} (${envelope.transition_time})`);
+    if (manifestParsed?.transition_basis) {
+      lines.push(`   Transition Basis:    ${manifestParsed.transition_basis}`);
+    }
+  }
+  lines.push("");
+  lines.push("2. LEGAL COMPLIANCE BASIS (ESIGN ACT & ILLINOIS UETA)");
+  lines.push("   This electronic signing record satisfies the Federal ESIGN Act (15 U.S.C. 7001),");
+  lines.push("   the Illinois Uniform Electronic Transactions Act (815 ILCS 333), and the");
+  lines.push("   Illinois General Not For Profit Corporation Act (805 ILCS 105):");
+  lines.push("   a) Attribution (815 ILCS 333/9): Every signer accessed a unique 64-character");
+  lines.push("      private invite token, passed single-use 6-digit email OTP verification,");
+  lines.push("      and had their IP address, user agent, and timestamps logged.");
+  lines.push("   b) Affirmative Consent & Intent (815 ILCS 333/5 & 333/7): Signers could not");
+  lines.push("      unlock consent boxes until reviewing all pages, then explicitly checked");
+  lines.push("      electronic record consent and legal intent to sign.");
+  lines.push("   c) Association & Integrity (815 ILCS 333/12): The untouched original source");
+  lines.push("      PDF is embedded inside the executed PDF and archived beside it. All hashes,");
+  lines.push("      signers, delivery receipts, and the append-only SHA-256 event log are");
+  lines.push("      cryptographically signed with Ed25519.");
+  lines.push("   d) Independent Third-Party Corroboration: Each signer and corporate officer");
+  lines.push("      received timestamped copies via Resend (with recorded external message IDs)");
+  lines.push("      into independent mail servers outside the organization's signing Worker.");
+  lines.push("");
+  lines.push("3. AUDIT PACKAGE FILE INVENTORY & CRYPTOGRAPHIC FINGERPRINTS");
+  lines.push(`   01_Executed_Document_With_Audit_Certificate.pdf`);
+  lines.push(`      SHA-256: ${envelope.executed_sha256 || "pending"}`);
+  lines.push(`   02_Original_Untouched_Source.pdf`);
+  lines.push(`      SHA-256: ${envelope.source_sha256}`);
+  lines.push(`   03_Signed_Audit_Manifest.json`);
+  lines.push(`      Ed25519 Signature (base64url): ${envelope.manifest_sig || "pending"}`);
+  lines.push(`   04_Ed25519_Public_Key.jwk.json`);
+  lines.push(`      Public Key SHA-256 Fingerprint: ${envelope.manifest_pub_fp || "pending"}`);
+  for (const s of signers) {
+    lines.push(`   ${counterpartArchiveFileName(s)}`);
+    lines.push(`      Signer:  ${s.person_name} (${s.capacity_label}, Step ${s.step})`);
+    lines.push(`      SHA-256: ${s.counterpart_sha256 || "pending"}`);
+  }
+  lines.push("   06_AUDIT_TRAIL_REPORT.txt (this report)");
+  lines.push("   07_verify_offline.mjs (zero-dependency offline cryptographic verifier)");
+  lines.push("");
+  lines.push("4. SIGNER ATTRIBUTION, CONSENT & DELIVERY RECORD");
+  for (const s of signers) {
+    lines.push(`   [${s.step}] ${s.person_name} <${s.email}> (${s.capacity_label}, role: ${s.role_key})`);
+    lines.push(`       Status:              ${s.status}`);
+    lines.push(`       Invited (UTC):       ${s.invited_at || "n/a"}`);
+    lines.push(`       OTP Verified (UTC):  ${s.verified_at || "n/a"}`);
+    lines.push(`       Pages Viewed:        ${s.pages_viewed || 0} of ${envelope.source_pages}`);
+    lines.push(`       ESIGN Consent (UTC): ${s.consent_at || "n/a"}`);
+    lines.push(`       Signed (CT / UTC):   ${s.signed_at ? `${formatCentral(s.signed_at)} (${s.signed_at})` : "n/a"}`);
+    lines.push(`       Delivered (CT/UTC):  ${s.delivered_at ? `${formatCentral(s.delivered_at)} (${s.delivered_at})` : "n/a"}`);
+    lines.push(`       Mail Provider ID:    ${s.delivery_provider_id || "n/a"}`);
+    lines.push(`       Signature Method:    ${s.signature_type || "n/a"}`);
+    lines.push(`       Signer IP:           ${s.ip || "n/a"}`);
+    lines.push(`       Signer User-Agent:   ${s.user_agent || "n/a"}`);
+    lines.push(`       Counterpart SHA-256: ${s.counterpart_sha256 || "n/a"}`);
+    lines.push("");
+  }
+  lines.push("5. THIRD-PARTY EMAIL DELIVERY RECEIPTS (RESEND)");
+  for (const m of emails) {
+    lines.push(`   ${m.sent_at || m.created_at} | ${m.kind} | ${m.to_email} | ${m.status} | provider_id=${m.provider_id || "n/a"}`);
+  }
+  lines.push("");
+  lines.push(`6. APPEND-ONLY SHA-256 EVENT CHAIN (${events.length} EVENTS)`);
+  for (const ev of events) {
+    lines.push(`   #${String(ev.seq).padStart(3, "0")} | ${ev.at} | ${ev.type} | ip=${ev.ip || "n/a"} | hash=${ev.hash.slice(0, 16)}...`);
+  }
+  lines.push("");
+  lines.push("7. HOW TO INDEPENDENTLY VERIFY THIS RECORD (ONLINE OR 100% OFFLINE)");
+  lines.push("   Option A (Offline, zero internet required, works permanently):");
+  lines.push("     1. Download this entire folder from Google Drive.");
+  lines.push("     2. Obtain Adapt To Life NFP's official Ed25519 key fingerprint from");
+  lines.push("        https://adapttolife.org/gov/pubkey.json or a signer's independent completion email.");
+  lines.push("     3. Open a terminal in the folder and run:");
+  lines.push(`        node 07_verify_offline.mjs --expect-fp ${envelope.manifest_pub_fp || "<64-char-pubkey-fingerprint>"}`);
+  lines.push("     4. Confirm every SHA-256 hash, event chain link, pinned key check, and Ed25519 signature prints PASS.");
+  lines.push("");
+  lines.push("   Option B (Online public lookup, zero PII exposed):");
+  lines.push("     1. Visit https://adapttolife.org/gov/verify");
+  lines.push("     2. Paste the SHA-256 digest of the Executed PDF, Source PDF, or any Counterpart PDF.");
+  lines.push("     3. Confirm the matching envelope ID, status, completion timestamp, and intact chain.");
+  lines.push("");
+
+  return {
+    signers,
+    events,
+    emails,
+    manifestBundleJson: JSON.stringify(auditPackageObj, null, 2) + "\n",
+    pubKeyJson: (envelope.manifest_pub_jwk || "{}") + "\n",
+    auditReportText: lines.join("\n"),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Google Drive Audit Defense Folder Archive (7-part folder, stale-lock safe, idempotent)
+// ---------------------------------------------------------------------------
+async function driveFindByName(token, parentId, name, extraClause = "") {
+  const safeName = name.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  const q = `name = '${safeName}' and '${parentId}' in parents and trashed = false${extraClause}`;
+  const res = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id,webViewLink)`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (!res.ok) throw new Error(`Drive lookup failed for ${name} (${res.status})`);
+  const found = await res.json();
+  return found?.files?.[0] || null;
+}
+
+async function driveEnsureFolder(token, parentId, folderName) {
+  const existing = await driveFindByName(
+    token,
+    parentId,
+    folderName,
+    " and mimeType = 'application/vnd.google-apps.folder'",
+  );
+  if (existing?.id) return existing;
+  const res = await fetch(
+    "https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&fields=id,webViewLink",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json; charset=UTF-8",
+      },
+      body: JSON.stringify({
+        name: folderName,
+        mimeType: "application/vnd.google-apps.folder",
+        parents: [parentId],
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`Drive folder create failed (${res.status})`);
+  return res.json();
+}
+
+async function driveUploadFileIdempotent(token, parentId, fileName, mimeType, bytes) {
+  const existing = await driveFindByName(token, parentId, fileName);
+  if (existing?.id) return existing;
+  const payloadBytes = bytes instanceof Uint8Array ? bytes : enc.encode(String(bytes));
+  if (payloadBytes.byteLength <= 4 * 1024 * 1024) {
+    const boundary = "govbnd_" + randomHex(8);
+    const meta = JSON.stringify({ name: fileName, parents: [parentId], mimeType });
+    const head = enc.encode(
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n` +
+        `--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`,
+    );
+    const tail = enc.encode(`\r\n--${boundary}--`);
+    const body = new Blob([head, payloadBytes, tail]);
+    const upRes = await fetch(
+      "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": `multipart/related; boundary=${boundary}`,
+        },
+        body,
+      },
+    );
+    if (!upRes.ok) throw new Error(`Drive multipart upload failed for ${fileName} (${upRes.status})`);
+    return upRes.json();
+  }
+  const initRes = await fetch(
+    "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,webViewLink",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": mimeType,
+        "X-Upload-Content-Length": String(payloadBytes.byteLength),
+      },
+      body: JSON.stringify({ name: fileName, parents: [parentId], mimeType }),
+    },
+  );
+  if (!initRes.ok) throw new Error(`Drive resumable init failed for ${fileName} (${initRes.status})`);
+  const uploadUrl = initRes.headers.get("Location");
+  if (!uploadUrl) throw new Error(`Drive resumable init returned no Location for ${fileName}`);
+  const putRes = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: { "Content-Type": mimeType },
+    body: payloadBytes,
+  });
+  if (!putRes.ok) throw new Error(`Drive resumable PUT failed for ${fileName} (${putRes.status})`);
+  return putRes.json();
+}
+
+// Uploads all missing files into the envelope's Google Drive Audit Defense Folder.
+// Existing files with the same name in the folder are preserved without duplication.
+async function archiveExecutedToDrive(env, envelopeId, { ensureMissingFiles = false } = {}) {
   const db = env.GOV_DB;
-  const folderId = env.GOV_DRIVE_ID || "";
+  const rootFolderId = env.GOV_DRIVE_ID || "";
   const at = new Date().toISOString();
   const staleCut = new Date(Date.now() - STALE_LOCK_MS).toISOString();
-  if (!env.GOOGLE_SA_JSON || !folderId) {
+  if (!env.GOOGLE_SA_JSON || !rootFolderId) {
     await db
       .prepare("UPDATE gov_envelopes SET drive_status='pending', drive_error='Drive archive not configured' WHERE id=?")
       .bind(envelopeId)
       .run();
     return { status: "unconfigured" };
   }
-  const claim = await db
-    .prepare(
-      `UPDATE gov_envelopes
-       SET drive_status = 'uploading', drive_attempts = drive_attempts + 1, drive_last_attempt_at = ?
-       WHERE id = ? AND status = 'completed' AND executed_key IS NOT NULL
-         AND (drive_status = 'pending' OR (drive_status = 'uploading' AND (drive_last_attempt_at IS NULL OR drive_last_attempt_at < ?)))
-       RETURNING *`,
-    )
-    .bind(at, envelopeId, staleCut)
-    .first();
+  const claim = ensureMissingFiles
+    ? await db
+        .prepare(
+          `UPDATE gov_envelopes
+           SET drive_status = 'uploading', drive_attempts = drive_attempts + 1, drive_last_attempt_at = ?
+           WHERE id = ? AND status = 'completed' AND executed_key IS NOT NULL
+             AND (drive_status <> 'uploading' OR drive_last_attempt_at IS NULL OR drive_last_attempt_at < ?)
+           RETURNING *`,
+        )
+        .bind(at, envelopeId, staleCut)
+        .first()
+    : await db
+        .prepare(
+          `UPDATE gov_envelopes
+           SET drive_status = 'uploading', drive_attempts = drive_attempts + 1, drive_last_attempt_at = ?
+           WHERE id = ? AND status = 'completed' AND executed_key IS NOT NULL
+             AND (drive_status = 'pending' OR (drive_status = 'uploading' AND (drive_last_attempt_at IS NULL OR drive_last_attempt_at < ?)))
+           RETURNING *`,
+        )
+        .bind(at, envelopeId, staleCut)
+        .first();
   if (!claim) return { status: "skipped" };
 
   try {
-    const bytes = await getBlob(env, claim.executed_key);
-    if (!bytes?.byteLength) throw new Error("Executed PDF blob missing");
+    const executedBytes = await getBlob(env, claim.executed_key);
+    if (!executedBytes?.byteLength) throw new Error("Executed PDF blob missing");
+    const sourceBytes = await getBlob(env, claim.source_key);
+    if (!sourceBytes?.byteLength) throw new Error("Source PDF blob missing");
+
+    const bundle = await buildAuditPackageBundle(db, env, claim);
     const token = await getGoogleAccessToken(env);
     const datePrefix = (claim.completed_at || at).slice(0, 10);
-    const safeTitle = claim.title.replace(/[^A-Za-z0-9 ._-]+/g, "").slice(0, 60).trim() || "Governance";
-    const fileName = `${datePrefix} ${safeTitle} - Executed (${claim.id.slice(0, 8)}).pdf`;
+    const safeTitle = claim.title.replace(/[^A-Za-z0-9 ._]+/g, "").replace(/\s+/g, " ").slice(0, 56).trim() || "Governance";
+    const folderName = `${datePrefix} ${safeTitle} (Audit Package ${claim.id.slice(0, 8)})`;
 
-    const q = `name = '${fileName.replace(/'/g, "\\'")}' and '${folderId}' in parents and trashed = false`;
-    const findRes = await fetch(
-      `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=files(id,webViewLink)`,
-      { headers: { Authorization: `Bearer ${token}` } },
-    );
-    let file = null;
-    if (findRes.ok) {
-      const found = await findRes.json();
-      file = found?.files?.[0] || null;
-    }
+    const pkgFolder = await driveEnsureFolder(token, rootFolderId, folderName);
+    const uploadedNames = [];
 
-    if (!file) {
-      if (bytes.byteLength <= 4 * 1024 * 1024) {
-        const boundary = "govbnd_" + randomHex(8);
-        const meta = JSON.stringify({ name: fileName, parents: [folderId], mimeType: "application/pdf" });
-        const head = enc.encode(
-          `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n` +
-            `--${boundary}\r\nContent-Type: application/pdf\r\n\r\n`,
-        );
-        const tail = enc.encode(`\r\n--${boundary}--`);
-        const body = new Blob([head, bytes, tail]);
-        const upRes = await fetch(
-          "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,webViewLink",
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": `multipart/related; boundary=${boundary}`,
-            },
-            body,
-          },
-        );
-        if (!upRes.ok) throw new Error(`Drive multipart upload failed (${upRes.status})`);
-        file = await upRes.json();
-      } else {
-        const initRes = await fetch(
-          "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,webViewLink",
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json; charset=UTF-8",
-              "X-Upload-Content-Type": "application/pdf",
-              "X-Upload-Content-Length": String(bytes.byteLength),
-            },
-            body: JSON.stringify({ name: fileName, parents: [folderId], mimeType: "application/pdf" }),
-          },
-        );
-        if (!initRes.ok) throw new Error(`Drive resumable init failed (${initRes.status})`);
-        const uploadUrl = initRes.headers.get("Location");
-        if (!uploadUrl) throw new Error("Drive resumable init returned no Location");
-        const putRes = await fetch(uploadUrl, {
-          method: "PUT",
-          headers: { "Content-Type": "application/pdf" },
-          body: bytes,
-        });
-        if (!putRes.ok) throw new Error(`Drive resumable PUT failed (${putRes.status})`);
-        file = await putRes.json();
+    await driveUploadFileIdempotent(token, pkgFolder.id, "01_Executed_Document_With_Audit_Certificate.pdf", "application/pdf", executedBytes);
+    uploadedNames.push("01_Executed_Document_With_Audit_Certificate.pdf");
+
+    await driveUploadFileIdempotent(token, pkgFolder.id, "02_Original_Untouched_Source.pdf", "application/pdf", sourceBytes);
+    uploadedNames.push("02_Original_Untouched_Source.pdf");
+
+    await driveUploadFileIdempotent(token, pkgFolder.id, "03_Signed_Audit_Manifest.json", "application/json", bundle.manifestBundleJson);
+    uploadedNames.push("03_Signed_Audit_Manifest.json");
+
+    await driveUploadFileIdempotent(token, pkgFolder.id, "04_Ed25519_Public_Key.jwk.json", "application/json", bundle.pubKeyJson);
+    uploadedNames.push("04_Ed25519_Public_Key.jwk.json");
+
+    for (const s of bundle.signers) {
+      if (!s.counterpart_key) continue;
+      const cpBytes = await getBlob(env, s.counterpart_key);
+      if (cpBytes?.byteLength) {
+        const cpName = counterpartArchiveFileName(s);
+        await driveUploadFileIdempotent(token, pkgFolder.id, cpName, "application/pdf", cpBytes);
+        uploadedNames.push(cpName);
       }
     }
 
+    await driveUploadFileIdempotent(token, pkgFolder.id, "06_AUDIT_TRAIL_REPORT.txt", "text/plain; charset=UTF-8", bundle.auditReportText);
+    uploadedNames.push("06_AUDIT_TRAIL_REPORT.txt");
+
+    await driveUploadFileIdempotent(token, pkgFolder.id, "07_verify_offline.mjs", "text/javascript; charset=UTF-8", OFFLINE_VERIFIER_SOURCE);
+    uploadedNames.push("07_verify_offline.mjs");
+
+    const folderLink = pkgFolder.webViewLink || `https://drive.google.com/drive/folders/${pkgFolder.id}`;
     await db
       .prepare(
         "UPDATE gov_envelopes SET drive_status='done', drive_file_id=?, drive_link=?, drive_done_at=?, drive_error=NULL WHERE id=?",
       )
-      .bind(file.id, file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`, new Date().toISOString(), envelopeId)
+      .bind(pkgFolder.id, folderLink, new Date().toISOString(), envelopeId)
       .run();
     await appendEvent(db, {
       envelopeId,
       type: "envelope.archived_drive",
       at: new Date().toISOString(),
-      data: { drive_file_id: file.id, file_name: fileName },
+      data: { drive_folder_id: pkgFolder.id, folder_name: folderName, file_count: uploadedNames.length },
     });
-    return { status: "done", fileId: file.id };
+    return { status: "done", fileId: pkgFolder.id, folderLink, files: uploadedNames };
   } catch (err) {
     const status = Number(claim.drive_attempts) >= MAX_DRIVE_ATTEMPTS ? "failed" : "pending";
     await db
@@ -1134,7 +1636,7 @@ async function archiveExecutedToDrive(env, envelopeId) {
 }
 
 // ---------------------------------------------------------------------------
-// Atomic Invite Helper (WHERE status = 'waiting' — never double-invites)
+// Atomic Invite Helper (WHERE status = 'waiting', never double-invites)
 // ---------------------------------------------------------------------------
 async function sendInvitesForStep(env, origin, envelope, step, ip = "", ua = "") {
   const db = env.GOV_DB;
@@ -1214,10 +1716,12 @@ export async function handleGovernance(request, env, url, ctx) {
   const ip = request.headers.get("CF-Connecting-IP") || "";
   const ua = (request.headers.get("User-Agent") || "").slice(0, 300);
 
-  // 0a. Self-hosted pinned PDF.js vendor modules (zero third-party CDN execution).
+  // 0a. Self-hosted pinned PDF.js & signature_pad vendor modules (zero third-party CDN execution).
   if (
     method === "GET" &&
-    (path === "/gov/vendor/pdf.min.mjs" || path === "/gov/vendor/pdf.worker.min.mjs") &&
+    (path === "/gov/vendor/pdf.min.mjs" ||
+      path === "/gov/vendor/pdf.worker.min.mjs" ||
+      path === "/gov/vendor/signature_pad.min.mjs") &&
     env.ASSETS
   ) {
     const res = await env.ASSETS.fetch(request);
@@ -1249,8 +1753,35 @@ export async function handleGovernance(request, env, url, ctx) {
     }
   }
 
-  // 1. Privacy-free public fingerprint verification (zero PII, zero Drive fetches).
-  if (path === "/gov/verify") {
+  // 0b. PandaDoc-style Document Vault UI (/gov/vault, client calls authenticated /gov/admin/* endpoints).
+  if ((path === "/gov/vault" || path === "/gov/vault/") && method === "GET") {
+    if (env.ASSETS) {
+      let res = await env.ASSETS.fetch(new Request(`${url.origin}/gov/vault`));
+      if (res.status !== 200) res = await env.ASSETS.fetch(new Request(`${url.origin}/gov/vault.html`));
+      if (res.status !== 200) return new Response("Document vault unavailable", { status: 500, headers: secHeaders() });
+      return new Response(res.body, {
+        status: 200,
+        headers: secHeaders({ "Content-Type": "text/html; charset=utf-8" }, { isHtml: true }),
+      });
+    }
+    return new Response("Document vault unavailable", { status: 500, headers: secHeaders() });
+  }
+
+  // 1. Privacy-free public fingerprint verification (GET renders verifier UI; POST verifies SHA-256 with zero PII).
+  if (path === "/gov/verify" || path === "/gov/verify/") {
+    if (method === "GET") {
+      if (env.ASSETS) {
+        let res = await env.ASSETS.fetch(new Request(`${url.origin}/gov/verify`));
+        if (res.status !== 200) res = await env.ASSETS.fetch(new Request(`${url.origin}/gov/verify.html`));
+        if (res.status === 200) {
+          return new Response(res.body, {
+            status: 200,
+            headers: secHeaders({ "Content-Type": "text/html; charset=utf-8" }, { isHtml: true }),
+          });
+        }
+      }
+      return json({ ok: false, error: "Method not allowed" }, 405);
+    }
     if (method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
     if (await overFormLimit(env, request)) return json({ ok: false, error: "Too many requests." }, 429);
     let body;
@@ -1303,7 +1834,7 @@ export async function handleGovernance(request, env, url, ctx) {
     return json({ ok: true, matched: false });
   }
 
-  // 2. Admin routes (/gov/admin/*) — dedicated bearer secret (never ASNM auth).
+  // 2. Admin routes (/gov/admin/*): dedicated bearer secret (never ASNM auth).
   if (path.startsWith("/gov/admin/")) {
     if (!(await requireAdmin(request, env))) return json({ ok: false, error: "Unauthorized" }, 401);
     return handleAdminRoutes(request, env, url, path, method, ip, ua);
@@ -1486,7 +2017,46 @@ export async function handleGovernance(request, env, url, ctx) {
 async function handleAdminRoutes(request, env, url, path, method, ip, ua) {
   const db = env.GOV_DB;
 
-  // POST /gov/admin/envelopes — freeze source PDF + validated field map + signers
+  // GET /gov/admin/envelopes: list all envelopes newest-first with signer status for the Document Vault
+  if (path === "/gov/admin/envelopes" && method === "GET") {
+    const envs =
+      (
+        await db
+          .prepare(
+            `SELECT id, title, status, prepared_by, legal_authority_line, source_sha256, source_pages,
+                    executed_sha256, manifest_pub_fp, part_a_effective_at, part_b_effective_at,
+                    transition_time, drive_status, drive_file_id, drive_link, drive_done_at, drive_error,
+                    created_at, completed_at
+             FROM gov_envelopes ORDER BY created_at DESC LIMIT 200`,
+          )
+          .all()
+      ).results || [];
+    const allSigners =
+      (
+        await db
+          .prepare(
+            `SELECT envelope_id, role_key, person_name, email, capacity_label, step, status,
+                    invited_at, verified_at, viewed_at, pages_viewed, consent_at,
+                    signed_at, delivered_at, delivery_provider_id, counterpart_sha256
+             FROM gov_signers ORDER BY step ASC, role_key ASC`,
+          )
+          .all()
+      ).results || [];
+    const byEnv = new Map();
+    for (const s of allSigners) {
+      if (!byEnv.has(s.envelope_id)) byEnv.set(s.envelope_id, []);
+      byEnv.get(s.envelope_id).push(s);
+    }
+    return json({
+      ok: true,
+      envelopes: envs.map((e) => ({
+        ...e,
+        signers: byEnv.get(e.id) || [],
+      })),
+    });
+  }
+
+  // POST /gov/admin/envelopes: freeze source PDF + validated field map + signers
   if (path === "/gov/admin/envelopes" && method === "POST") {
     let body;
     try {
@@ -1654,13 +2224,100 @@ async function handleAdminRoutes(request, env, url, path, method, ip, ua) {
     }, 201);
   }
 
-  const envMatch = path.match(/^\/gov\/admin\/envelopes\/([^/]+)(?:\/(send|attest|void|reissue|retry-finalize|executed\.pdf))?$/);
+  const envMatch = path.match(
+    /^\/gov\/admin\/envelopes\/([^/]+)(?:\/(send|attest|void|reissue|retry-finalize|archive|executed\.pdf|download\/.+))?$/,
+  );
   if (!envMatch) return json({ ok: false, error: "Not found" }, 404);
   const [, envelopeId, action] = envMatch;
   if (!UUID_RE.test(envelopeId)) return json({ ok: false, error: "Invalid envelope id" }, 400);
 
   const envelope = await db.prepare("SELECT * FROM gov_envelopes WHERE id = ?").bind(envelopeId).first();
   if (!envelope) return json({ ok: false, error: "Envelope not found" }, 404);
+
+  if (action && action.startsWith("download/") && method === "GET") {
+    const artifact = action.slice("download/".length);
+    if (artifact === "executed") {
+      if (!envelope.executed_key) return json({ ok: false, error: "Envelope is not completed yet." }, 404);
+      const bytes = await getBlob(env, envelope.executed_key);
+      if (!bytes) return json({ ok: false, error: "Executed PDF missing" }, 404);
+      return new Response(bytes, {
+        headers: secHeaders({
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="01_Executed_Document_With_Audit_Certificate.pdf"`,
+        }),
+      });
+    }
+    if (artifact === "source") {
+      const bytes = await getBlob(env, envelope.source_key);
+      if (!bytes) return json({ ok: false, error: "Source PDF missing" }, 404);
+      return new Response(bytes, {
+        headers: secHeaders({
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="02_Original_Untouched_Source.pdf"`,
+        }),
+      });
+    }
+    if (artifact === "manifest") {
+      const bundle = await buildAuditPackageBundle(db, env, envelope);
+      return new Response(bundle.manifestBundleJson, {
+        headers: secHeaders({
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition": `attachment; filename="03_Signed_Audit_Manifest.json"`,
+        }),
+      });
+    }
+    if (artifact === "pubkey") {
+      if (!envelope.manifest_pub_jwk) return json({ ok: false, error: "Public key not finalized yet." }, 404);
+      return new Response(envelope.manifest_pub_jwk + "\n", {
+        headers: secHeaders({
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition": `attachment; filename="04_Ed25519_Public_Key.jwk.json"`,
+        }),
+      });
+    }
+    if (artifact === "report") {
+      const bundle = await buildAuditPackageBundle(db, env, envelope);
+      return new Response(bundle.auditReportText, {
+        headers: secHeaders({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition": `attachment; filename="06_AUDIT_TRAIL_REPORT.txt"`,
+        }),
+      });
+    }
+    if (artifact === "verifier") {
+      return new Response(OFFLINE_VERIFIER_SOURCE, {
+        headers: secHeaders({
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Content-Disposition": `attachment; filename="07_verify_offline.mjs"`,
+        }),
+      });
+    }
+    if (artifact.startsWith("counterpart/")) {
+      const roleKey = decodeURIComponent(artifact.slice("counterpart/".length));
+      const signer = await db
+        .prepare("SELECT * FROM gov_signers WHERE envelope_id = ? AND role_key = ?")
+        .bind(envelopeId, roleKey)
+        .first();
+      if (!signer || !signer.counterpart_key) return json({ ok: false, error: "Signed counterpart not available yet." }, 404);
+      const bytes = await getBlob(env, signer.counterpart_key);
+      if (!bytes) return json({ ok: false, error: "Counterpart PDF missing" }, 404);
+      return new Response(bytes, {
+        headers: secHeaders({
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="${counterpartArchiveFileName(signer)}"`,
+        }),
+      });
+    }
+    return json({ ok: false, error: "Unknown audit artifact" }, 404);
+  }
+
+  if (action === "archive" && method === "POST") {
+    if (envelope.status !== "completed" || !envelope.executed_key) {
+      return json({ ok: false, error: "Only completed envelopes can be archived to Google Drive." }, 409);
+    }
+    const res = await archiveExecutedToDrive(env, envelopeId, { ensureMissingFiles: true });
+    return json({ ok: res.status === "done", ...res }, res.status === "done" ? 200 : 502);
+  }
 
   if (!action && method === "GET") {
     const signers =
@@ -1903,6 +2560,20 @@ async function handleSignerSessionRoutes(request, env, url, path, method, sess, 
           label: f.label || f.key,
           placeholder: f.placeholder || 'Write "None" if none',
           required: f.required !== false,
+        })),
+      // Full interactive field placements for THIS signer only (sorted page-by-page, top-to-bottom)
+      // so the PandaDoc/DocuSign-style viewer renders exact clickable boxes right on the PDF pages.
+      my_fields: [...myFields]
+        .sort((a, b) => Number(a.page) - Number(b.page) || Number(b.rect?.y || 0) - Number(a.rect?.y || 0))
+        .map((f) => ({
+          key: f.key,
+          kind: f.kind,
+          page: Number(f.page),
+          label: f.label || f.key,
+          placeholder: f.placeholder || 'Write "None" if none',
+          required: f.required !== false,
+          size: f.size || 9.5,
+          rect: f.rect,
         })),
     });
   }
@@ -2278,7 +2949,7 @@ async function handleSignerSessionRoutes(request, env, url, path, method, sess, 
       subject: `Signed copy: ${envelopeRow.title} (${sess.capacity_label})`,
       textBody:
         `Hi ${sess.person_name},\n\n` +
-        `Your signature is complete — nothing more is needed from you (signed ${formatCentral(signedAt)}).\n\n` +
+        `Your signature is complete. Nothing more is needed from you (signed ${formatCentral(signedAt)}).\n\n` +
         `Your signed counterpart PDF (with Signature Certificate) is attached for your records.\n` +
         `Source PDF SHA-256: ${envelopeRow.source_sha256}\n` +
         `Counterpart PDF SHA-256: ${counterpartSha}\n\n` +
@@ -2287,7 +2958,7 @@ async function handleSignerSessionRoutes(request, env, url, path, method, sess, 
         `Adapt To Life NFP · EIN 41-3213344`,
       htmlBody: houseShell(
         `<p>Hi ${esc(sess.person_name)},</p>` +
-          `<p>Your signature on <strong>${esc(envelopeRow.title)}</strong> (${esc(sess.capacity_label)}) is complete — nothing more is needed from you (signed ${esc(formatCentral(signedAt))}).</p>` +
+          `<p>Your signature on <strong>${esc(envelopeRow.title)}</strong> (${esc(sess.capacity_label)}) is complete. Nothing more is needed from you (signed ${esc(formatCentral(signedAt))}).</p>` +
           `<p>Your signed counterpart PDF (including the Signature Certificate) is attached for your records.</p>` +
           `<p style="font-size:12px;color:#555;font-family:monospace">Source SHA-256: ${esc(envelopeRow.source_sha256)}<br>Counterpart SHA-256: ${esc(counterpartSha)}</p>` +
           `<p>For the Corporation's permanent records, please reply to this email with this line:</p>` +
@@ -2671,7 +3342,7 @@ async function dispatchCompletionEmails(env, envelopeId) {
             envelopeId,
             outgoingEmail,
             envelope.records_email || null,
-            `Board Transition Complete — Effective ${formatCentral(transitionTime)} (Adapt To Life NFP)`,
+            `Board Transition Complete (Effective ${formatCentral(transitionTime)}, Adapt To Life NFP)`,
             `Thank you again for your founding service on the Board of Directors of Adapt To Life NFP.\n\n` +
               `${signerNames} have now signed and delivered their Director Acceptances. Under Resolution 9 of the Joint Unanimous Written Consent, the Transition Time occurred at:\n\n` +
               `${formatCentral(transitionTime)} (${transitionTime})\n\n` +

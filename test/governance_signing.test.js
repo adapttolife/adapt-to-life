@@ -5,7 +5,10 @@
 
 import { test, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 import { generateKeyPairSync } from "node:crypto";
 import { PDFDocument } from "pdf-lib";
 import worker from "../src/index.js";
@@ -105,11 +108,26 @@ beforeEach(() => {
       return Response.json({ access_token: "drive-tok" });
     }
     if (url.startsWith("https://www.googleapis.com/drive/v3/files?")) {
+      if (init.method === "POST") {
+        const meta = JSON.parse(init.body || "{}");
+        const id = `drive-folder-${driveFiles.size + 1}`;
+        const parent = meta.parents?.[0] || "";
+        const rec = { id, name: meta.name, parent, mimeType: meta.mimeType, isFolder: true };
+        driveFiles.set(id, rec);
+        return Response.json({ id, webViewLink: `https://drive.google.com/drive/folders/${id}` });
+      }
       const q = new URL(url).searchParams.get("q") || "";
       const m = q.match(/name = '([^']+)'/);
+      const pm = q.match(/'([^']+)' in parents/);
       const name = m ? m[1] : "";
-      const hits = [...driveFiles.values()].filter((f) => f.name === name);
-      return Response.json({ files: hits.map((f) => ({ id: f.id, webViewLink: `https://drive.example/${f.id}` })) });
+      const parent = pm ? pm[1] : "";
+      const hits = [...driveFiles.values()].filter((f) => f.name === name && (!parent || f.parent === parent));
+      return Response.json({
+        files: hits.map((f) => ({
+          id: f.id,
+          webViewLink: f.isFolder ? `https://drive.google.com/drive/folders/${f.id}` : `https://drive.example/${f.id}`,
+        })),
+      });
     }
     if (url.startsWith("https://www.googleapis.com/upload/drive/v3/files")) {
       driveUploads++;
@@ -117,7 +135,28 @@ beforeEach(() => {
       const buf = init.body instanceof Blob ? new Uint8Array(await init.body.arrayBuffer()) : new Uint8Array(init.body);
       const txt = new TextDecoder("latin1").decode(buf);
       const nameMatch = txt.match(/"name":"([^"]+)"/);
-      driveFiles.set(id, { id, name: nameMatch ? nameMatch[1] : id, size: buf.byteLength });
+      const parentMatch = txt.match(/"parents":\["([^"]+)"\]/);
+      // Extract multipart payload bytes cleanly for offline verification testing
+      let payloadBytes = buf;
+      const bMatch = String(init.headers?.["Content-Type"] || "").match(/boundary=([^\s;]+)/);
+      if (bMatch) {
+        const marker = new TextEncoder().encode(`\r\n--${bMatch[1]}--`);
+        const sep = new TextEncoder().encode("\r\n\r\n");
+        const bBuf = Buffer.from(buf);
+        const firstSep = bBuf.indexOf(sep);
+        const secondSep = firstSep >= 0 ? bBuf.indexOf(sep, firstSep + 4) : -1;
+        const endIdx = bBuf.lastIndexOf(marker);
+        if (secondSep >= 0 && endIdx > secondSep + 4) {
+          payloadBytes = new Uint8Array(bBuf.subarray(secondSep + 4, endIdx));
+        }
+      }
+      driveFiles.set(id, {
+        id,
+        name: nameMatch ? nameMatch[1] : id,
+        parent: parentMatch ? parentMatch[1] : "",
+        size: payloadBytes.byteLength,
+        bytes: payloadBytes,
+      });
       return Response.json({ id, webViewLink: `https://drive.example/${id}` });
     }
     throw new Error(`Unexpected fetch in governance test: ${url}`);
@@ -373,7 +412,7 @@ test("full board transition flow: Mike & Tom -> Alec Director -> Alec Founder Me
   assert.equal(alecFmOut.status, 200);
   assert.equal(alecFmOut.data.envelope_completed, true);
   assert.match(alecFmOut.data.executed_sha256, /^[0-9a-f]{64}$/);
-  assert.equal(driveUploads, 1, "Executed PDF should be archived to Legal Drive folder");
+  assert.equal(driveUploads, 10, "Full 10-file Audit Defense Package (6 core + 4 counterparts) should be archived to Legal Drive folder");
 
   // Completion email to Secretary must attach executed PDF + manifest.json + manifest.sig + ed25519-public-key.jwk.json!
   const compToCindy = sentEmails.find(
@@ -471,7 +510,7 @@ test("full board transition flow: Mike & Tom -> Alec Director -> Alec Founder Me
   // Cron sweep is idempotent (zero duplicate uploads)
   const swept = await sweepGovernance(env);
   assert.equal(swept.archives, 0);
-  assert.equal(driveUploads, 2);
+  assert.equal(driveUploads, 18, "Both Envelope A (10 files) and Envelope B (8 files) Audit Defense Packages should archive to Drive");
 });
 
 test("security & legal guards: OTP lock, consent-before-viewed, bad-PNG retry without lockout, fill-in overflow, preflight 409, gate validation, triggers", async () => {
@@ -881,4 +920,119 @@ test("v2.1 regression guards: failed records delivery blocks Transition Time unt
   const afterExecSent = sentEmails.filter((m) => /Fully Executed: Finalize Race Test/.test(m.body.subject)).length;
   // Exactly 2 unique recipients (racer@example.com + cindy@adapttolife.org) -> MUST be 2 emails, NEVER 4!
   assert.equal(afterExecSent - beforeExecSent, 2, "Overlapping finalize runs must send each recipient EXACTLY ONE executed packet");
+});
+
+test("Audit Defense Package: 7-part Google Drive folder, Document Vault APIs, and offline cryptographic verifier", async () => {
+  const db = sqliteD1(SCHEMA_SQL);
+  const { privJwk } = await makeEd25519Pair();
+  const env = makeEnv(db, privJwk);
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+  const pdfBytes = await makeDummyPdf(2);
+
+  // 1. Create and execute a 2-signer envelope
+  const created = await (
+    await req(env, "/gov/admin/envelopes", {
+      method: "POST",
+      headers: adminHdr,
+      body: {
+        title: "Board Audit Trail Verification Test",
+        records_email: "cindy@adapttolife.org",
+        president_email: "alec@adapttolife.org",
+        secretary_email: "cindy@adapttolife.org",
+        source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+        field_map: [
+          { role: "dir_a", page: 1, kind: "signature", key: "dir_a_sig", rect: { x: 60, y: 500, w: 160, h: 30 } },
+          { role: "dir_b", page: 2, kind: "signature", key: "dir_b_sig", rect: { x: 60, y: 500, w: 160, h: 30 } },
+        ],
+        signers: [
+          { role_key: "dir_a", person_name: "Alice Board", email: "alice@example.com", capacity_label: "Director", step: 1 },
+          { role_key: "dir_b", person_name: "Bob Board", email: "bob@example.com", capacity_label: "Director", step: 2 },
+        ],
+      },
+    })
+  ).json();
+  assert.equal(created.ok, true);
+
+  await req(env, `/gov/admin/envelopes/${created.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  await verifyAndSign(env, extractLastInviteToken("alice@example.com"), "alice@example.com", created.source_sha256, 2, {});
+  await verifyAndSign(env, extractLastInviteToken("bob@example.com"), "bob@example.com", created.source_sha256, 2, {});
+
+  // 2. Verify Google Drive Audit Defense Folder was created with all 8 expected files (6 core + 2 counterparts)
+  const folders = [...driveFiles.values()].filter((f) => f.isFolder && f.parent === LEGAL_FOLDER);
+  assert.equal(folders.length, 1, "Expected 1 per-envelope Audit Package folder in Shared Drive");
+  const pkgFolder = folders[0];
+  const pkgFiles = [...driveFiles.values()].filter((f) => !f.isFolder && f.parent === pkgFolder.id);
+  const pkgNames = pkgFiles.map((f) => f.name).sort();
+  assert.deepEqual(pkgNames, [
+    "01_Executed_Document_With_Audit_Certificate.pdf",
+    "02_Original_Untouched_Source.pdf",
+    "03_Signed_Audit_Manifest.json",
+    "04_Ed25519_Public_Key.jwk.json",
+    "05_Counterpart_Step1_dir_a.pdf",
+    "05_Counterpart_Step2_dir_b.pdf",
+    "06_AUDIT_TRAIL_REPORT.txt",
+    "07_verify_offline.mjs",
+  ]);
+
+  // 3. Re-syncing via POST /gov/admin/envelopes/:id/archive must be 100% idempotent (0 new uploads!)
+  const uploadsBefore = driveUploads;
+  const resync = await req(env, `/gov/admin/envelopes/${created.envelope_id}/archive`, { method: "POST", headers: adminHdr });
+  assert.equal(resync.status, 200);
+  assert.equal(driveUploads, uploadsBefore, "Re-syncing Audit Package must not duplicate files in Google Drive");
+
+  // 4. Document Vault list API + artifact downloads
+  const listRes = await req(env, "/gov/admin/envelopes", { headers: adminHdr });
+  assert.equal(listRes.status, 200);
+  const listJson = await listRes.json();
+  assert.equal(listJson.envelopes.length, 1);
+  assert.equal(listJson.envelopes[0].drive_file_id, pkgFolder.id);
+  assert.equal(listJson.envelopes[0].signers.length, 2);
+
+  for (const art of ["executed", "source", "manifest", "pubkey", "report", "verifier", "counterpart/dir_a", "counterpart/dir_b"]) {
+    const dl = await req(env, `/gov/admin/envelopes/${created.envelope_id}/download/${art}`, { headers: adminHdr });
+    assert.equal(dl.status, 200, `Download ${art} should succeed`);
+    const bytes = new Uint8Array(await dl.arrayBuffer());
+    assert.ok(bytes.byteLength > 20, `Download ${art} must be non-empty`);
+  }
+
+  // 5. Write the archived Google Drive Audit Package folder to disk and run 07_verify_offline.mjs!
+  const tmpDir = mkdtempSync(join(tmpdir(), "atl-audit-pkg-"));
+  try {
+    for (const f of pkgFiles) {
+      writeFileSync(join(tmpDir, f.name), f.bytes);
+    }
+    const reportText = new TextDecoder().decode(pkgFiles.find((f) => f.name === "06_AUDIT_TRAIL_REPORT.txt").bytes);
+    assert.ok(!/[\u2014\u2013]| - /.test(reportText), "Audit Trail Report must contain zero em-dashes, en-dashes, or spaced hyphens");
+
+    const bundleJson = JSON.parse(new TextDecoder().decode(pkgFiles.find((f) => f.name === "03_Signed_Audit_Manifest.json").bytes));
+    const realFp = bundleJson.manifest_pub_fp;
+    const verifyOut = execFileSync(process.execPath, [join(tmpDir, "07_verify_offline.mjs"), "--expect-fp", realFp], { encoding: "utf8" });
+    assert.match(verifyOut, /VERIFIED: All 8 cryptographic integrity checks passed/);
+    assert.ok(verifyOut.includes(realFp), "Verifier must print full 64-char Ed25519 key fingerprint");
+
+    // 6. Forged key swap attack: passing --expect-fp with a different/forged key MUST fail!
+    const rogueFp = "f".repeat(64);
+    let keySwapCaught = false;
+    try {
+      execFileSync(process.execPath, [join(tmpDir, "07_verify_offline.mjs"), "--expect-fp", rogueFp], { encoding: "utf8", stdio: "pipe" });
+    } catch (err) {
+      keySwapCaught = err.status === 1 && /FAIL\s+Ed25519 public key matches caller-pinned --expect-fp/.test(String(err.stdout) + String(err.stderr));
+    }
+    assert.equal(keySwapCaught, true, "Offline verifier MUST reject a mismatched --expect-fp key fingerprint");
+
+    // 7. Tamper 1 byte of the Executed PDF -> offline verifier MUST fail with exit code 1!
+    const execPath = join(tmpDir, "01_Executed_Document_With_Audit_Certificate.pdf");
+    const tampered = readFileSync(execPath);
+    tampered[tampered.length - 5] ^= 0xff;
+    writeFileSync(execPath, tampered);
+    let failedAsExpected = false;
+    try {
+      execFileSync(process.execPath, [join(tmpDir, "07_verify_offline.mjs"), "--expect-fp", realFp], { encoding: "utf8", stdio: "pipe" });
+    } catch (err) {
+      failedAsExpected = err.status === 1 && /FAIL\s+Executed PDF SHA-256/.test(String(err.stdout) + String(err.stderr));
+    }
+    assert.equal(failedAsExpected, true, "Offline verifier MUST reject a 1-byte tampered Executed PDF");
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

@@ -30,6 +30,7 @@ import {
   runDriveBacklog,
   sweepWaiverEmails,
 } from "./waiver.js";
+import { handleGovernance, sweepGovernance } from "./governance.js";
 import {
   sendContactReceipt,
   sendApplyReceipt,
@@ -1549,6 +1550,12 @@ export default {
       return handleRaised(request, env);
     }
 
+    // Corporate governance e-signature (/gov/*) — isolated D1, OTP auth,
+    // sequential signing order, frozen PDF stamping, Ed25519 manifest.
+    if (url.pathname.startsWith("/gov/")) {
+      return handleGovernance(request, env, url, ctx);
+    }
+
     // Waiver e-signature: POST to sign, GET /api/waiver/:id to download the signed PDF.
     if (url.pathname === "/api/waiver") {
       if (request.method !== "POST") {
@@ -1667,6 +1674,11 @@ export default {
     ctx.waitUntil(
       sweepWaiverEmails(env).catch((err) =>
         console.error("waiver email outbox failed:", err?.message || err),
+      ),
+    );
+    ctx.waitUntil(
+      sweepGovernance(env).catch((err) =>
+        console.error("governance sweep failed:", err?.message || err),
       ),
     );
     // Newsletter signups with a step still to finish: contact, Topic, welcome

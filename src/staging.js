@@ -35,7 +35,12 @@ const PRODUCTION_ONLY = new Set([
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (PRODUCTION_ONLY.has(url.pathname.replace(/\/+$/, ""))) {
+    const trimmedPath = url.pathname.replace(/\/+$/, "");
+    if (
+      PRODUCTION_ONLY.has(trimmedPath) ||
+      trimmedPath === "/gov" ||
+      trimmedPath.startsWith("/gov/")
+    ) {
       return new Response("Not found", {
         status: 404,
         headers: {

@@ -16,12 +16,27 @@
 // scripts/lib/links-page.mjs. Facts here repeat what /pickleball and the event
 // stories already say; change them there first.
 
+// Dec 1 2026 (Giving Tuesday): a faster multi-cut loop of play at Brick House
+// replaced the single rally (rally-brickhouse.44e69db0.mp4 stays on disk for
+// old links and test/video_range.test.js). The hero opens on one amount and
+// one tap to give: the $15 line is the picker's own "One night on court for
+// one athlete."
 export const HERO = {
-  video: "/videos/links/rally-brickhouse.44e69db0.mp4",
-  poster: "/videos/links/rally-brickhouse.9b9fb227.webp",
-  // the clip is a rally at Brick House, our partner club (Rose, Oct 31)
-  label: "A wheelchair pickleball rally at Brick House Pickleball in Lake Forest",
+  video: "/videos/links/court-loop.c5f2384e.mp4",
+  poster: "/videos/links/court-loop.8ef83797.webp",
+  label: "Wheelchair pickleball at Brick House Pickleball in Lake Forest",
+  sub: "A $15 donation covers an athlete’s night on court.",
+  gift: 15,
 };
+
+// "Watch the reels": vertical cuts on our own video hub (videos.adapttolife.org,
+// served from Cloudflare). [watch slug, title, line, duration, poster]
+export const VIDEO_HUB = "https://videos.adapttolife.org";
+export const REELS = [
+  ["giving-tuesday-2026", "Giving Tuesday 2026", "The crew across Chicago’s Open Court clubs", "0:48", "/images/links/reel-gt-2026.bae662bc.webp"],
+  ["bob-giving-tuesday-24s", "Bob Swanson", "Doubles gold at Monster Smash", "0:29", "/images/links/reel-bob-gt.9e1d2481.webp"],
+  ["crew-hype-15s", "Wheelie Big Dills", "A quick one to share", "0:15", "/images/links/reel-crew-15s.5e3f5eb1.webp"],
+];
 
 // Same people, order and facts as the crew cards on /pickleball.
 export const CREW = [
@@ -105,12 +120,15 @@ export const MEDALS = [
   ["1-amanda", "Amanda Tworek, bronze, doubles with Kasey Stelter."],
 ];
 
-// More stories, newest push first. [href, title, line, thumbnail]
+// More stories, newest push first, then the three Open Court clubs.
+// [href, title, line, thumbnail]
 export const STORIES = [
   ["/events/app-vlasic-classic-2026", "The APP Tour’s first wheelchair division", "How Juan got the APP to say yes", "/images/links/app-court.e96d1f7e.webp"],
   ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-face.3b2b05b6.webp"],
   ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.a731e45d.webp"],
-  ["/ace", "ACE Pickleball Club, Des Plaines", "Our partner club", "/images/links/ace-court.ed4a355f.webp"],
+  ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.c69abf82.webp"],
+  ["/ace", "ACE Pickleball Club, Des Plaines", "An Open Court club, and Try Adaptive Night", "/images/links/ace-court.ed4a355f.webp"],
+  ["/picklr", "The Picklr, Mount Prospect", "An Open Court club for open play", "/images/links/picklr-logo.e8b9601a.webp"],
   ["/sponsor-adaptive-athletes", "Sponsor an athlete", "Court time, training and tournament travel", "/images/links/sponsor-swing.680e5b35.webp"],
 ];
 
@@ -125,10 +143,21 @@ export const FROM = {
   bnb: "stories",
   "bread-and-butter": "stories",
   road: "give",
+  "giving-tuesday": "give",
+  gt: "give",
   "us-open": "give",
   give: "give",
   donate: "give",
   play: "play",
   rules: "play",
   sponsor: "partners",
+  brickhouse: "partners",
+  picklr: "partners",
+  ace: "partners",
+  bob: "reels",
+  reels: "reels",
+  video: "reels",
 };
+
+// ?from=<key> that also picks a gift: the Giving Tuesday posts ask for $15.
+export const FROM_GIFT = { "giving-tuesday": 15, gt: 15 };

@@ -76,30 +76,39 @@
   @media (max-width:760px){ .ev-works-list{ grid-template-columns:1fr; } }
 </style>
 <script src="/js/attribution.js?v=bd94ad92" defer></script>
-<link rel="preload" as="image" href="/videos/links/rally-brickhouse.9b9fb227.webp">
+<link rel="preload" as="image" href="/videos/links/court-loop.8ef83797.webp">
 <style>
   /* /links (scripts/lib/links-page.mjs, data/links.mjs): the bio link page.
      One phone-width column; on a wide screen the court sits blurred behind it. */
   body{ background:var(--photo-black); }
   .lx-back{ display:none; }
   @media (min-width:720px){
-    .lx-back{ display:block; position:fixed; inset:0; z-index:0; background:var(--photo-black) url(/videos/links/rally-brickhouse.9b9fb227.webp) center/cover no-repeat; filter:blur(38px) brightness(0.32) saturate(0.8); transform:scale(1.15); }
+    .lx-back{ display:block; position:fixed; inset:0; z-index:0; background:var(--photo-black) url(/videos/links/court-loop.8ef83797.webp) center/cover no-repeat; filter:blur(38px) brightness(0.32) saturate(0.8); transform:scale(1.15); }
   }
   .lx{ position:relative; z-index:1; max-width:30rem; margin:0 auto; background:var(--night); color:var(--cream); overflow:hidden; }
   @media (min-width:720px){ .lx{ margin-top:1.5rem; margin-bottom:3rem; border-radius:24px; box-shadow:0 30px 80px -30px rgba(0,0,0,0.8); } }
 
   /* the court they just watched */
   /* the nav is sticky (in flow), so the court fills what is left of the screen */
-  .lx-hero{ position:relative; height:calc(100svh - 4.45rem); min-height:30rem; max-height:52rem; background:var(--photo-black) url(/videos/links/rally-brickhouse.9b9fb227.webp) center/cover no-repeat; overflow:hidden; }
+  .lx-hero{ position:relative; height:calc(100svh - 4.45rem - 3.6rem); min-height:30rem; max-height:50rem; background:var(--photo-black) url(/videos/links/court-loop.8ef83797.webp) center/cover no-repeat; overflow:hidden; }
   @media (min-width:720px){ .lx-hero{ height:46rem; } }
   .lx-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .lx-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0.55) 0%, rgba(15,14,13,0) 26%, rgba(15,14,13,0) 52%, rgba(15,14,13,0.9) 82%, var(--night) 100%); }
-  .lx-hero-copy{ z-index:3; pointer-events:none; position:absolute; left:0; right:0; bottom:0; padding:0 1.25rem 1.6rem; }
+  .lx-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0.5) 0%, rgba(15,14,13,0) 22%, rgba(15,14,13,0) 40%, rgba(15,14,13,0.82) 66%, var(--night) 100%); }
+  .lx-hero-copy{ z-index:3; pointer-events:none; position:absolute; left:0; right:0; bottom:0; padding:0 1.25rem 1.25rem; }
   .lx-kicker{ font-weight:800; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange); }
   .lx-h1{ margin-top:0.55rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2.2rem,10vw,3rem); line-height:0.98; letter-spacing:-0.035em; color:var(--cream); text-wrap:balance; }
-  .lx-down{ display:inline-flex; align-items:center; gap:0.5rem; margin-top:1.1rem; font-weight:700; color:var(--cream); text-decoration:none; padding:0.7rem 1.15rem; border-radius:999px; border:1px solid rgba(249,247,242,0.3); background:rgba(15,14,13,0.35); backdrop-filter:blur(6px); }
+  .lx-sub-line{ margin-top:0.6rem; font-size:1.06rem; font-weight:600; line-height:1.35; color:var(--cream); text-wrap:balance; }
+  .lx-ctas{ display:flex; gap:0.6rem; margin-top:1.05rem; }
+  .lx-ctas > a{ flex:1 1 0; min-width:0; min-height:52px; justify-content:center; white-space:nowrap; }
+  .lx-down{ display:inline-flex; align-items:center; gap:0.5rem; font-weight:700; color:var(--cream); text-decoration:none; padding:0 1rem; border-radius:999px; border:1px solid rgba(249,247,242,0.34); background:rgba(15,14,13,0.4); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .lx-down .ix-svg{ width:1.05em; height:1.05em; transform:rotate(90deg); }
   .lx-down:hover{ border-color:var(--orange); }
+
+  /* quick jumps, one row; scrolls sideways before it would wrap */
+  .lx-jump{ display:flex; gap:0.45rem; padding:0.7rem 1.25rem 0.2rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .lx-jump::-webkit-scrollbar{ display:none; }
+  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; padding:0 0.95rem; border-radius:999px; background:rgba(249,247,242,0.07); border:1px solid rgba(249,247,242,0.1); color:var(--cream); font-weight:700; font-size:0.9rem; text-decoration:none; white-space:nowrap; }
+  .lx-jump a:hover{ border-color:var(--orange); }
   .lx-hero-copy a{ pointer-events:auto; }
   .lx-vidbtn{ z-index:3; position:absolute; top:0.9rem; right:0.9rem; width:44px; height:44px; display:grid; place-items:center; border-radius:999px; border:1px solid rgba(249,247,242,0.28); background:rgba(15,14,13,0.45); color:var(--cream); cursor:pointer; }
   .lx-vidbtn .ix-svg{ width:18px; height:18px; }
@@ -119,6 +128,18 @@
   .lx-rail{ list-style:none; margin:1.1rem -1.25rem 0; padding:0 1.25rem 0.6rem; display:grid; grid-auto-flow:column; gap:0.75rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 1.25rem; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lx-rail::-webkit-scrollbar{ display:none; }
   .lx-rail > li{ scroll-snap-align:start; }
+
+  /* reels: vertical cuts on videos.adapttolife.org */
+  .lx-reels .lx-rail{ grid-auto-columns:46%; }
+  .lx-reel{ position:relative; display:block; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:var(--photo-black); color:var(--cream); text-decoration:none; border:1px solid rgba(249,247,242,0.08); }
+  .lx-reel img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lx-reel::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0) 45%, rgba(15,14,13,0.92) 100%); }
+  .lx-reel-dur{ z-index:2; position:absolute; top:0.55rem; right:0.55rem; padding:0.18rem 0.5rem; border-radius:999px; background:rgba(15,14,13,0.72); font-size:0.75rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .lx .lx-reel-play{ z-index:2; position:absolute; top:50%; left:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); color:rgba(249,247,242,0.92); filter:drop-shadow(0 2px 10px rgba(0,0,0,0.5)); transition:transform .2s var(--ease); }
+  .lx-reel:hover .lx-reel-play{ transform:translate(-50%,-50%) scale(1.08); }
+  .lx-reel-cap{ z-index:2; position:absolute; left:0; right:0; bottom:0; padding:0.75rem 0.8rem 0.8rem; }
+  .lx-reel-cap b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.05rem; line-height:1.05; letter-spacing:-0.01em; }
+  .lx-reel-cap span{ display:block; margin-top:0.25rem; font-size:0.8rem; line-height:1.3; color:var(--cream-mute); }
 
   /* crew cards */
   .lx-crew .lx-rail{ grid-auto-columns:78%; }
@@ -192,18 +213,22 @@
   .lx-rules p{ padding:0.4rem 1rem 1rem; font-size:0.88rem; }
   .lx-rules a{ color:var(--cream); }
 
-  /* partners */
+  /* partners: 2 nonprofits on row 1 (span 3 each), 3 Open Court clubs on row 2 (span 2 each) */
   .lx-partners{ padding-bottom:2.6rem; }
-  .lx-logos{ list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0.5rem; }
-  .lx-logos a{ display:grid; place-items:center; height:4.2rem; padding:0.6rem; border-radius:14px; background:var(--night-raised); }
-  .lx-logos img{ max-width:100%; max-height:2.1rem; width:auto; height:auto; object-fit:contain; }
-  .lx-logos .is-cas img{ max-height:2.6rem; }
-  .lx-logos .is-bh img{ max-height:2.8rem; filter:drop-shadow(0 0 0.6px rgba(249,247,242,0.95)) drop-shadow(0 0 2px rgba(249,247,242,0.9)) drop-shadow(0 0 9px rgba(249,247,242,0.55)); }
+  .lx-logos{ list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.55rem; }
+  .lx-logos .is-wide{ grid-column:span 3; }
+  .lx-logos .is-club{ grid-column:span 2; }
+  .lx-logos a{ display:grid; place-items:center; height:4.8rem; padding:0.7rem 0.75rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.06); }
+  .lx-logos a:hover{ border-color:rgba(255,92,57,0.5); }
+  .lx-logos img{ max-width:100%; max-height:2.2rem; width:auto; height:auto; object-fit:contain; }
+  .lx-logos .is-cas img{ max-height:2.9rem; }
+  .lx-logos .is-amp img{ max-height:2.6rem; }
+  .lx-logos .is-bh img{ max-height:3.2rem; filter:drop-shadow(0 0 0.6px rgba(249,247,242,0.95)) drop-shadow(0 0 2px rgba(249,247,242,0.9)) drop-shadow(0 0 9px rgba(249,247,242,0.55)); }
   .lx-sponsor{ margin-top:1.1rem; color:var(--cream-mute); }
   .lx-sponsor a{ color:var(--cream); font-weight:700; }
 
   :where(.lx) a:focus-visible, :where(.lx) button:focus-visible, :where(.lx) summary:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; border-radius:10px; }
-  @media (prefers-reduced-motion: reduce){ .lx-rules summary .ix-svg{ transition:none; } }
+  @media (prefers-reduced-motion: reduce){ .lx-rules summary .ix-svg, .lx .lx-reel-play{ transition:none; } }
 </style>
 </head>
 <body>
@@ -292,18 +317,81 @@ fill="currentColor" stroke="none">
 <div class="lx-back" aria-hidden="true"></div>
 <main class="lx dark" id="main">
 <!-- Generated by scripts/build-guides.mjs through scripts/lib/links-page.mjs from data/links.mjs. -->
-  <section class="lx-hero" aria-label="A wheelchair pickleball rally at Brick House Pickleball in Lake Forest">
-    <video class="lx-vid" muted loop playsinline preload="metadata" poster="/videos/links/rally-brickhouse.9b9fb227.webp" data-src="/videos/links/rally-brickhouse.44e69db0.mp4" aria-hidden="true"></video>
+  <section class="lx-hero" aria-label="Wheelchair pickleball at Brick House Pickleball in Lake Forest">
+    <video class="lx-vid" muted loop playsinline preload="metadata" poster="/videos/links/court-loop.8ef83797.webp" data-src="/videos/links/court-loop.c5f2384e.mp4" aria-hidden="true"></video>
     <div class="lx-shade"></div>
     <button type="button" class="lx-vidbtn" data-state="playing" aria-label="Pause the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button>
     <div class="lx-hero-copy">
       <p class="lx-kicker">Chicago Pickleball: Wheelie Big Dills</p>
       <h1 class="lx-h1">These are the athletes we fund.</h1>
-      <a class="lx-down" href="#crew">Meet them <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+      <p class="lx-sub-line">A $15 donation covers an athlete’s night on court.</p>
+      <div class="lx-ctas">
+        <a class="btn" href="/donate?amount=15&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=hero-donate" data-hero-give>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+        <a class="lx-down" href="#crew">Meet the crew <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <nav class="lx-jump" aria-label="On this page">
+    <a href="#give">Give</a>
+    <a href="#reels">Watch reels</a>
+    <a href="#crew">Crew</a>
+    <a href="#partners">Clubs</a>
+  </nav>
+
+  <div class="lx-flow">
+  <section class="lx-sec lx-give" id="give" data-key="give" aria-labelledby="lxGiveH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxGiveH">Cover a night on court</h2>
+    <div class="lx-giftcard" data-lx-give>
+      <img class="lx-crewpic" src="/images/events/monster-smash-2026/crew-lodge.webp" alt="Athletes in sport wheelchairs and grey Adapt To Life shirts fist-bump inside The Pickle Lodge in Cincinnati" width="720" height="1280" loading="lazy" decoding="async">
+      <p class="lx-road">A season of tournament travel for the crew, through the 2027 US Open. <a class="lx-inline" href="/road?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=road">See the road</a></p>
+      <div class="lx-seg" role="radiogroup" aria-label="How often">
+        <button type="button" role="radio" aria-checked="true" data-freq-tab="monthly">Monthly</button>
+        <button type="button" role="radio" aria-checked="false" data-freq-tab="once">One time</button>
+      </div>
+      <div class="lx-amts" role="radiogroup" aria-label="Monthly amount" data-amts="monthly">
+        <button type="button" role="radio" aria-checked="true" data-a="60" data-freq="monthly" data-t="Four nights on court every month for one athlete." aria-label="$60 a month">$60</button>
+        <button type="button" role="radio" aria-checked="false" data-a="129" data-freq="monthly" data-t="Unlimited sessions every month for one athlete to compete." aria-label="$129 a month">$129</button>
+        <button type="button" role="radio" aria-checked="false" data-a="900" data-freq="monthly" data-t="Four nights on court every month for up to 15 athletes." aria-label="$900 a month">$900</button>
+      </div>
+      <div class="lx-amts" role="radiogroup" aria-label="One time amount" data-amts="once" hidden>
+        <button type="button" role="radio" aria-checked="false" data-a="15" data-freq="once" data-t="One night on court for one athlete." aria-label="$15 one time">$15</button>
+        <button type="button" role="radio" aria-checked="false" data-a="60" data-freq="once" data-t="Four nights on court for one athlete." aria-label="$60 one time">$60</button>
+        <button type="button" role="radio" aria-checked="true" data-a="225" data-freq="once" data-t="One night on court for up to 15 athletes." aria-label="$225 one time">$225</button>
+      </div>
+      <p class="lx-impact" aria-live="polite" data-impact>Four nights on court every month for one athlete.</p>
+      <a class="btn" href="/donate?amount=60&amp;frequency=monthly&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=give" data-give-link>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+      <p class="lx-trust">Tax-deductible · Secure checkout by Givebutter · <a href="/numbers?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=numbers">Where it goes</a></p>
     </div>
   </section>
 
-  <div class="lx-flow">
+  <section class="lx-sec lx-reels" id="reels" data-key="reels" aria-labelledby="lxReelsH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxReelsH">Watch the reels</h2>
+    <p>Swipe through the crew on court, then pass one along.</p>
+    <ul class="lx-rail" role="list">
+        <li><a class="lx-reel" href="https://videos.adapttolife.org/watch/giving-tuesday-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-giving-tuesday-2026" target="_blank" rel="noopener" aria-label="Watch Giving Tuesday 2026, 0:48: The crew across Chicago’s Open Court clubs (opens in a new tab)">
+          <img src="/images/links/reel-gt-2026.bae662bc.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
+          <span class="lx-reel-dur">0:48</span>
+          <svg class="ix-svg lx-reel-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="fill"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m40.55 110.58l-52 36A8 8 0 0 1 104 164V92a8 8 0 0 1 12.55-6.58l52 36a8 8 0 0 1 0 13.16"/></svg>
+          <span class="lx-reel-cap"><b>Giving Tuesday 2026</b><span>The crew across Chicago’s Open Court clubs</span></span>
+        </a></li>
+        <li><a class="lx-reel" href="https://videos.adapttolife.org/watch/bob-giving-tuesday-24s?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-bob-giving-tuesday-24s" target="_blank" rel="noopener" aria-label="Watch Bob Swanson, 0:29: Doubles gold at Monster Smash (opens in a new tab)">
+          <img src="/images/links/reel-bob-gt.9e1d2481.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
+          <span class="lx-reel-dur">0:29</span>
+          <svg class="ix-svg lx-reel-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="fill"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m40.55 110.58l-52 36A8 8 0 0 1 104 164V92a8 8 0 0 1 12.55-6.58l52 36a8 8 0 0 1 0 13.16"/></svg>
+          <span class="lx-reel-cap"><b>Bob Swanson</b><span>Doubles gold at Monster Smash</span></span>
+        </a></li>
+        <li><a class="lx-reel" href="https://videos.adapttolife.org/watch/crew-hype-15s?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-crew-hype-15s" target="_blank" rel="noopener" aria-label="Watch Wheelie Big Dills, 0:15: A quick one to share (opens in a new tab)">
+          <img src="/images/links/reel-crew-15s.5e3f5eb1.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
+          <span class="lx-reel-dur">0:15</span>
+          <svg class="ix-svg lx-reel-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="fill"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m40.55 110.58l-52 36A8 8 0 0 1 104 164V92a8 8 0 0 1 12.55-6.58l52 36a8 8 0 0 1 0 13.16"/></svg>
+          <span class="lx-reel-cap"><b>Wheelie Big Dills</b><span>A quick one to share</span></span>
+        </a></li>
+    </ul>
+    <a class="lx-more" href="https://videos.adapttolife.org/?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reels-all" target="_blank" rel="noopener">All videos <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+  </section>
+
   <section class="lx-sec lx-crew" id="crew" data-key="crew" aria-labelledby="lxCrewH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxCrewH">Meet the crew</h2>
@@ -394,32 +482,6 @@ fill="currentColor" stroke="none">
     <a class="lx-more" href="/events/monster-smash-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=medals-story">Read the Monster Smash story <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
   </section>
 
-  <section class="lx-sec lx-give" id="give" data-key="give" aria-labelledby="lxGiveH">
-    <p class="lx-from-note">From the post you just saw</p>
-    <h2 id="lxGiveH">Put an athlete on the court</h2>
-    <div class="lx-giftcard" data-lx-give>
-      <img class="lx-crewpic" src="/images/events/monster-smash-2026/crew-lodge.webp" alt="Athletes in sport wheelchairs and grey Adapt To Life shirts fist-bump inside The Pickle Lodge in Cincinnati" width="720" height="1280" loading="lazy" decoding="async">
-      <p class="lx-road">A season of tournament travel for the crew, through the 2027 US Open. <a class="lx-inline" href="/road?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=road">See the road</a></p>
-      <div class="lx-seg" role="radiogroup" aria-label="How often">
-        <button type="button" role="radio" aria-checked="true" data-freq-tab="monthly">Monthly</button>
-        <button type="button" role="radio" aria-checked="false" data-freq-tab="once">One time</button>
-      </div>
-      <div class="lx-amts" role="radiogroup" aria-label="Monthly amount" data-amts="monthly">
-        <button type="button" role="radio" aria-checked="true" data-a="60" data-freq="monthly" data-t="Four nights on court every month for one athlete." aria-label="$60 a month">$60</button>
-        <button type="button" role="radio" aria-checked="false" data-a="129" data-freq="monthly" data-t="Unlimited sessions every month for one athlete to compete." aria-label="$129 a month">$129</button>
-        <button type="button" role="radio" aria-checked="false" data-a="900" data-freq="monthly" data-t="Four nights on court every month for up to 15 athletes." aria-label="$900 a month">$900</button>
-      </div>
-      <div class="lx-amts" role="radiogroup" aria-label="One time amount" data-amts="once" hidden>
-        <button type="button" role="radio" aria-checked="false" data-a="15" data-freq="once" data-t="One night on court for one athlete." aria-label="$15 one time">$15</button>
-        <button type="button" role="radio" aria-checked="false" data-a="60" data-freq="once" data-t="Four nights on court for one athlete." aria-label="$60 one time">$60</button>
-        <button type="button" role="radio" aria-checked="true" data-a="225" data-freq="once" data-t="One night on court for up to 15 athletes." aria-label="$225 one time">$225</button>
-      </div>
-      <p class="lx-impact" aria-live="polite" data-impact>Four nights on court every month for one athlete.</p>
-      <a class="btn" href="/donate?amount=60&amp;frequency=monthly&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=give" data-give-link>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
-      <p class="lx-trust">Tax-deductible · Secure checkout by Givebutter · <a href="/numbers?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=numbers">Where it goes</a></p>
-    </div>
-  </section>
-
   <section class="lx-sec lx-follow" id="follow" data-key="follow" aria-labelledby="lxFollowH">
     <h2 id="lxFollowH">Follow the road to the US Open</h2>
     <p>Results, photos and what comes next, in your inbox.</p>
@@ -442,8 +504,10 @@ fill="currentColor" stroke="none">
         <li><a class="lx-story" href="/events/app-vlasic-classic-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-1"><img src="/images/links/app-court.e96d1f7e.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>The APP Tour’s first wheelchair division</b><span>How Juan got the APP to say yes</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
         <li><a class="lx-story" href="/juan?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-2"><img src="/images/links/juan-face.3b2b05b6.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Juan Ortiz, on CBS News Chicago</b><span>His story, his press, his road to the US Open</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
         <li><a class="lx-story" href="/bread-and-butter?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-3"><img src="/images/links/bnb-loco.a731e45d.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Juan’s Bread &amp; Butter code</b><span>JuanitoLoco takes 10% off. The commission comes to the fund.</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/ace?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-4"><img src="/images/links/ace-court.ed4a355f.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>ACE Pickleball Club, Des Plaines</b><span>Our partner club</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/sponsor-adaptive-athletes?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-5"><img src="/images/links/sponsor-swing.680e5b35.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Sponsor an athlete</b><span>Court time, training and tournament travel</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/brickhouse?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-4"><img src="/images/links/brickhouse-net.c69abf82.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Brick House Pickleball, Lake Forest</b><span>An Open Court club, where the crew trains</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/ace?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-5"><img src="/images/links/ace-court.ed4a355f.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>ACE Pickleball Club, Des Plaines</b><span>An Open Court club, and Try Adaptive Night</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/picklr?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-6"><img src="/images/links/picklr-logo.e8b9601a.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>The Picklr, Mount Prospect</b><span>An Open Court club for open play</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/sponsor-adaptive-athletes?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-7"><img src="/images/links/sponsor-swing.680e5b35.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Sponsor an athlete</b><span>Court time, training and tournament travel</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
     </ul>
   </section>
 
@@ -471,11 +535,11 @@ fill="currentColor" stroke="none">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxPartnersH">With our partners</h2>
     <ul class="lx-logos" role="list">
-        <li><a class="is-cas" href="/chicago-adaptive-sports?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/partners/cas-mark.png" alt="Chicago Adaptive Sports" width="240" height="193" loading="lazy" decoding="async"></a></li>
-        <li><a class="" href="/amp?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/partners/amp-logo-white.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
-        <li><a class="" href="/ace?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/ace/ace-logo-white.png" alt="ACE Pickleball Club" width="760" height="105" loading="lazy" decoding="async"></a></li>
-        <li><a class="is-bh" href="/brickhouse?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
-        <li><a class="" href="/picklr?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li class="is-wide"><a class="is-cas" href="/chicago-adaptive-sports?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/partners/cas-mark.png" alt="Chicago Adaptive Sports" width="240" height="193" loading="lazy" decoding="async"></a></li>
+        <li class="is-wide"><a class="is-amp" href="/amp?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/partners/amp-logo-white.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li class="is-club"><a class="" href="/ace?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/ace/ace-logo-white.png" alt="ACE Pickleball Club" width="760" height="105" loading="lazy" decoding="async"></a></li>
+        <li class="is-club"><a class="is-bh" href="/brickhouse?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
+        <li class="is-club"><a class="" href="/picklr?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=partner"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
     </ul>
     <p class="lx-sponsor">Run a business? <a href="/sponsor-adaptive-athletes?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=sponsor">Sponsor a night of court time</a>.</p>
   </section>
@@ -624,7 +688,8 @@ fill="currentColor" stroke="none">
 <script>
 /* /links behaviour: the hero video, the gift picker, share, and ?from=<post>. */
 (function () {
-  var FROM = {"monster-smash":"medals","medals":"medals","crew":"crew","juan":"crew","app":"stories","bnb":"stories","bread-and-butter":"stories","road":"give","us-open":"give","give":"give","donate":"give","play":"play","rules":"play","sponsor":"partners"};
+  var FROM = {"monster-smash":"medals","medals":"medals","crew":"crew","juan":"crew","app":"stories","bnb":"stories","bread-and-butter":"stories","road":"give","giving-tuesday":"give","gt":"give","us-open":"give","give":"give","donate":"give","play":"play","rules":"play","sponsor":"partners","brickhouse":"partners","picklr":"partners","ace":"partners","bob":"reels","reels":"reels","video":"reels"};
+  var FROM_GIFT = {"giving-tuesday":15,"gt":15};
   var q = new URLSearchParams(location.search);
   var from = (q.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
 
@@ -690,6 +755,13 @@ fill="currentColor" stroke="none">
         if (on) choose(on);
       });
     });
+    // A Giving Tuesday post (?from=giving-tuesday or gt) asks for $15 one time.
+    var gift = from && FROM_GIFT[from];
+    var pick = gift && card.querySelector('[data-amts="once"] button[data-a="' + gift + '"]');
+    if (pick) {
+      card.querySelector('[data-freq-tab="once"]').click();
+      choose(pick);
+    }
   }
 
   // Share an athlete: the phone's share sheet, or copy the link.

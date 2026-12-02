@@ -129,10 +129,11 @@
     margin: 16px auto 115px;
     padding: 0 12px;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     align-items: start;
   }
+  .sidebar, .doc-main { min-width: 0; }
   @media (min-width: 1040px) {
     .workspace {
       grid-template-columns: 296px minmax(0, 1fr);
@@ -324,6 +325,8 @@
     box-shadow: 0 4px 20px rgba(23, 21, 19, 0.12);
     overflow: hidden;
     border: 1px solid rgba(23, 21, 19, 0.1);
+    scroll-margin-top: 110px;
+    scroll-margin-bottom: 96px;
   }
   .pdf-page-hdr {
     display: flex;
@@ -338,16 +341,31 @@
   }
   .pdf-page-hdr .has-fields { color: var(--orange-dark); }
   .pdf-page-hdr .all-done { color: var(--ok); }
+  .pdf-page-viewport {
+    width: 100%;
+    overflow: hidden;
+    overflow: clip;
+    background: var(--paper);
+  }
   .pdf-page-canvas-box {
     position: relative;
     width: 100%;
     background: var(--paper);
     aspect-ratio: 612 / 792;
+    transition: width 0.16s ease, margin-left 0.16s ease;
+  }
+  /* Mobile Smart Margin Trim: crops 7.6% blank paper margins on left & right so 100% of text fills the phone screen edge-to-edge with zero cutoff and +18% larger type! */
+  @media (max-width: 680px) {
+    .pdf-page-viewport.trimmed .pdf-page-canvas-box {
+      width: 118%;
+      margin-left: -9%;
+    }
   }
   .pdf-page-canvas-box canvas {
     display: block;
     width: 100%;
     height: 100%;
+    pointer-events: none;
   }
   .page-placeholder {
     position: absolute;
@@ -357,6 +375,7 @@
     justify-content: center;
     color: var(--muted);
     font-size: 0.88rem;
+    pointer-events: none;
   }
 
   /* Interactive PandaDoc / DocuSign / DocuSeal Overlays */
@@ -369,17 +388,25 @@
     justify-content: space-between;
     gap: 4px;
     padding: 0 5px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    scroll-margin-top: 120px;
+    scroll-margin-bottom: 100px;
+    transition: box-shadow 0.15s ease, background 0.15s ease;
   }
   .pdf-overlay.sig-box, .pdf-overlay.text-box {
     cursor: pointer;
-    border: 1.8px solid var(--orange);
+    border: 1.6px solid var(--orange);
     background: rgba(255, 92, 57, 0.15);
     box-shadow: 0 2px 7px rgba(255, 92, 57, 0.22);
   }
+  /* Expanded invisible touch halo so phone taps feel generous while the visible box stays razor-tight on the PDF line */
+  .pdf-overlay.sig-box::after, .pdf-overlay.text-box::after {
+    content: "";
+    position: absolute;
+    inset: -7px -4px;
+  }
   .pdf-overlay.sig-box:hover, .pdf-overlay.text-box:hover {
-    background: rgba(255, 92, 57, 0.25);
-    transform: translateY(-1px);
+    background: rgba(255, 92, 57, 0.26);
+    box-shadow: 0 3px 10px rgba(255, 92, 57, 0.3);
   }
   .pdf-overlay.pulse {
     animation: fieldPulse 1.05s ease 2;
@@ -393,6 +420,7 @@
     border: 1.5px solid rgba(31, 122, 76, 0.5);
     background: rgba(31, 122, 76, 0.08);
     box-shadow: none;
+    animation: none;
   }
   .pdf-overlay.date-box {
     pointer-events: none;
@@ -693,7 +721,7 @@
           <span class="zoom-val" id="zoomLabel">100%</span>
           <button type="button" class="zoom-btn" id="btnZoomIn" title="Zoom in">+</button>
         </div>
-        <button type="button" class="mob-zoom-btn" id="btnMobZoom" title="Toggle reading zoom">Zoom: Fit</button>
+        <button type="button" class="mob-zoom-btn" id="btnMobZoom" title="Toggle margin trim">Trim: On</button>
         <a class="btn btn-ghost btn-sm" href="/gov/s/source.pdf" target="_blank" rel="noopener">PDF</a>
         <button type="button" class="btn btn-sm" id="btnGuideTop">Start &darr;</button>
       </div>
@@ -762,7 +790,7 @@
 <main id="secDone" class="narrow hidden">
   <section class="card">
     <span class="pill" style="background:rgba(31,122,76,0.12);color:#1f7a4c">Signed &amp; Delivered</span>
-    <h1 id="doneTitle">Thank you — your signature is complete.</h1>
+    <h1 id="doneTitle">Thank you. Your signature is complete.</h1>
     <p class="sub" id="doneSub"></p>
     <div id="doneNextWrap" class="hidden" style="margin:14px 0">
       <a id="btnNextStep" class="btn" href="#">Continue to Next Signing Capacity &rarr;</a>
@@ -773,7 +801,7 @@
     </div>
     <div class="mono" id="doneHash"></div>
     <div id="doneConfirmWrap" class="hidden" style="margin-top:14px">
-      <p class="sub" style="margin-bottom:6px">Your signature is complete — nothing more is needed from you. For the corporate minute book, please reply to your emailed copy with this confirmation line:</p>
+      <p class="sub" style="margin-bottom:6px">Your signature is complete and nothing more is needed from you. For the corporate minute book, please reply to your emailed copy with this confirmation line:</p>
       <div class="quote-box" id="doneConfirmSentence"></div>
       <button type="button" class="btn btn-ghost btn-sm" id="btnCopyConfirm" style="margin-top:8px">Copy confirmation line</button>
     </div>
@@ -837,7 +865,7 @@
       <textarea id="modalTextInput" rows="3" autocomplete="off" placeholder='Type your answer (or tap the button below to enter "None")'></textarea>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
-      <button type="button" class="btn btn-ghost btn-sm" id="btnEnterNone">Nothing to list — enter &ldquo;None&rdquo;</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnEnterNone">Nothing to list (enter &ldquo;None&rdquo;)</button>
       <div style="display:flex;gap:8px">
         <button type="button" class="btn btn-ghost btn-sm" id="btnCancelText">Cancel</button>
         <button type="button" class="btn btn-sm" id="btnSaveText" disabled>Save &amp; Next &rarr;</button>
@@ -876,8 +904,7 @@ let maxPageSeen = 0;
 let lastReported = 0;
 let consentRecorded = false;
 let zoomPct = 100;
-const MOB_ZOOMS = [100, 135, 165];
-let mobZoomIdx = 0;
+let mobileTrimOn = true;
 let activeTextFieldKey = null;
 let pdfDocRef = null;
 const renderedPages = new Set();
@@ -894,13 +921,17 @@ function setMsg(id, text, cls = "") {
 }
 
 async function api(path, opts = {}) {
-  const res = await fetch(path, {
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
-    ...opts,
-  });
-  const data = await res.json().catch(() => ({ ok: false, error: "Unexpected response" }));
-  return { status: res.status, data };
+  try {
+    const res = await fetch(path, {
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+      ...opts,
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: "Unexpected response" }));
+    return { status: res.status, data };
+  } catch {
+    return { status: 0, data: { ok: false, error: "Network error. Please check your connection and try again." } };
+  }
 }
 
 async function init() {
@@ -1003,7 +1034,7 @@ function shortFieldLabel(f, idx) {
     const clean = (f.label || "").replace(/\s*\([^)]*\)/g, "").trim();
     return clean && clean !== f.key ? `Sign · ${clean}` : "Signature";
   }
-  const lbl = (f.label || f.key).replace(/^Page \d+\s*[—-]\s*/i, "");
+  const lbl = (f.label || f.key).replace(/^Page \d+\s*[:,-]\s*/i, "");
   return lbl.length > 26 ? lbl.slice(0, 25) + "…" : lbl;
 }
 
@@ -1110,13 +1141,24 @@ function buildPageMap() {
   }
 }
 
+function scrollCenterInViewport(el) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const topBarH = document.querySelector(".doc-toolbar")?.getBoundingClientRect().height || 64;
+  const botBar = $("bottomBar");
+  const botBarH = botBar && getComputedStyle(botBar).display !== "none" ? botBar.getBoundingClientRect().height : 0;
+  const usableH = Math.max(200, window.innerHeight - topBarH - botBarH);
+  const targetY = window.scrollY + rect.top - topBarH - (usableH - rect.height) / 2;
+  window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: "smooth" });
+}
+
 function jumpToField(f, openModal = false) {
   const ov = document.querySelector(`[data-overlay-key="${f.key}"]`);
   const pageEl = document.querySelector(`.pdf-page-card[data-page="${f.page}"]`);
   const target = ov || pageEl;
   if (target) {
     renderSinglePage(f.page);
-    target.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+    scrollCenterInViewport(target);
     if (ov) {
       ov.classList.remove("pulse");
       void ov.offsetWidth;
@@ -1176,7 +1218,7 @@ $("btnGuideTop").addEventListener("click", jumpToNextStep);
 $("btnGuideBottom").addEventListener("click", jumpToNextStep);
 $("btnEditSigFooter").addEventListener("click", () => openSigModal(null));
 
-// Desktop + Mobile Zoom Controls
+// Desktop Zoom + Mobile Smart Margin Trim (never cuts off PDF text!)
 function applyZoom() {
   $("zoomLabel").textContent = `${zoomPct}%`;
   const pages = $("pdfViewer");
@@ -1185,17 +1227,20 @@ function applyZoom() {
     pages.style.maxWidth = "840px";
   } else {
     pages.style.maxWidth = "none";
-    const baseW = window.innerWidth < 680 ? window.innerWidth - 24 : 840;
-    pages.style.width = `${Math.round(baseW * (zoomPct / 100))}px`;
+    pages.style.width = `${Math.round(840 * (zoomPct / 100))}px`;
   }
-  $("btnMobZoom").textContent = zoomPct === 100 ? "Zoom: Fit" : `Zoom: ${zoomPct}%`;
+}
+function applyMobileTrim() {
+  $("btnMobZoom").textContent = mobileTrimOn ? "Trim: On" : "Full Page";
+  for (const vp of document.querySelectorAll(".pdf-page-viewport")) {
+    vp.classList.toggle("trimmed", mobileTrimOn);
+  }
 }
 $("btnZoomIn").addEventListener("click", () => { zoomPct = Math.min(180, zoomPct + 15); applyZoom(); });
 $("btnZoomOut").addEventListener("click", () => { zoomPct = Math.max(70, zoomPct - 15); applyZoom(); });
 $("btnMobZoom").addEventListener("click", () => {
-  mobZoomIdx = (mobZoomIdx + 1) % MOB_ZOOMS.length;
-  zoomPct = MOB_ZOOMS[mobZoomIdx];
-  applyZoom();
+  mobileTrimOn = !mobileTrimOn;
+  applyMobileTrim();
 });
 
 // Full-page lazy PDF.js renderer with exact percentage overlays
@@ -1228,6 +1273,8 @@ async function renderPdfPages() {
       rightTag.dataset.pageHdrStatus = String(p);
       hdr.append(leftTag, rightTag);
 
+      const vpWrap = document.createElement("div");
+      vpWrap.className = "pdf-page-viewport" + (mobileTrimOn ? " trimmed" : "");
       const box = document.createElement("div");
       box.className = "pdf-page-canvas-box";
       box.style.aspectRatio = `${pdfW} / ${pdfH}`;
@@ -1242,7 +1289,8 @@ async function renderPdfPages() {
         if (!f.rect) continue;
         box.appendChild(createOverlayEl(f, pdfW, pdfH));
       }
-      card.append(hdr, box);
+      vpWrap.appendChild(box);
+      card.append(hdr, vpWrap);
       viewer.appendChild(card);
     }
 
@@ -1366,6 +1414,7 @@ function syncOverlayContent(ov, f) {
   if (f.kind === "signature") {
     if (adoptedSigPng && signedKeys.has(f.key)) {
       ov.classList.add("filled");
+      ov.classList.remove("pulse");
       const img = document.createElement("img");
       img.className = "ov-sig-img";
       img.src = adoptedSigPng;
@@ -1388,9 +1437,10 @@ function syncOverlayContent(ov, f) {
     const val = (textValues[f.key] || "").trim();
     if (val) {
       ov.classList.add("filled");
+      ov.classList.remove("pulse");
       const span = document.createElement("span");
       span.className = "ov-val";
-      span.textContent = val.length > 26 ? "See Audit Certificate" : val;
+      span.textContent = val.length > 26 ? "See full answer" : val;
       span.title = val;
       const ok = document.createElement("span");
       ok.className = "ov-badge ok";
@@ -1441,11 +1491,16 @@ function syncAllOverlays() {
   }
 }
 
+let viewedPromise = Promise.resolve();
 async function reportViewed(pages, total) {
   const done = pages >= total;
   if (pages > lastReported && (done || pages - lastReported >= 3)) {
+    const prev = lastReported;
     lastReported = pages;
-    await api("/gov/s/viewed", { method: "POST", body: JSON.stringify({ pages_viewed: pages }) });
+    const p = api("/gov/s/viewed", { method: "POST", body: JSON.stringify({ pages_viewed: pages }) });
+    viewedPromise = p;
+    const res = await p;
+    if (!res?.data?.ok) lastReported = prev;
   }
   updateAllState();
 }
@@ -1457,6 +1512,7 @@ function allConsentChecked() {
 
 async function onConsentChange() {
   if (allConsentChecked() && !consentRecorded) {
+    await viewedPromise;
     const res = await api("/gov/s/consent", { method: "POST", body: JSON.stringify({ accepted: true }) });
     if (res.data.ok) {
       consentRecorded = true;
@@ -1488,15 +1544,15 @@ function updateAllState() {
 
   const nextF = firstIncompleteField();
   let ctaLabel = "Review & Finish ✓";
-  let botText = "All fields & pages ready — confirm consent below to finish.";
+  let botText = "All fields and pages ready. Confirm consent below to finish.";
   let isReady = false;
   if (nextF) {
-    const verb = nextF.kind === "signature" ? (adoptedSigPng ? "Stamp Sign" : "Sign") : "Fill Blank";
+    const verb = nextF.kind === "signature" ? (adoptedSigPng ? "Apply Signature" : "Sign") : "Fill Blank";
     ctaLabel = doneCount === 0 ? `Start · ${verb} (p. ${nextF.page}) ↓` : `Next: ${verb} (p. ${nextF.page}) ↓`;
     botText = `${acts.length - doneCount} required field${acts.length - doneCount > 1 ? "s" : ""} left · Page ${currentPage}/${total}`;
   } else if (!viewedOk) {
     ctaLabel = `Review Final Page (p. ${total}) ↓`;
-    botText = `All fields done ✓ — scroll past page ${total} to unlock consent`;
+    botText = `All fields done ✓. Scroll past page ${total} to unlock consent.`;
   } else {
     isReady = true;
     ctaLabel = consentOk ? "Submit Document ↓" : "Confirm Consent ↓";
@@ -1584,7 +1640,7 @@ function resizeSigPadPreservingData() {
       minWidth: 1.2,
       maxWidth: 3.1,
       penColor: "#171513",
-      throttle: 8,
+      throttle: 0,
       velocityFilterWeight: 0.7,
     });
     sigPadInstance.addEventListener("endStroke", updateAdoptBtn);
@@ -1605,7 +1661,7 @@ function drawnStrokeLength() {
       dist += Math.hypot(arr[i].x - arr[i - 1].x, arr[i].y - arr[i - 1].y);
     }
   }
-  return pts >= 8 ? dist : 0;
+  return pts >= 2 ? dist : 0;
 }
 
 function setupSigModal() {
@@ -1639,10 +1695,15 @@ function setupSigModal() {
     $("paneType").classList.remove("hidden");
     $("paneDraw").classList.add("hidden");
     if (!$("sigTypeInput").value.trim() && meta?.person_name) {
-      $("sigTypeInput").placeholder = meta.person_name;
+      $("sigTypeInput").value = meta.person_name;
     }
     drawTypedSig();
     updateAdoptBtn();
+  });
+  window.addEventListener("resize", () => {
+    if (!$("modalSig").classList.contains("hidden") && sigMode === "draw") {
+      resizeSigPadPreservingData();
+    }
   });
   $("sigTypeInput").addEventListener("input", () => { drawTypedSig(); updateAdoptBtn(); });
   for (const b of document.querySelectorAll("[data-sig-style]")) {
@@ -1770,7 +1831,7 @@ function renderDone(d) {
   const recNote = d.delivered_at
     ? "delivered to corporate records"
     : "queued for delivery to corporate records";
-  $("doneSub").textContent = `${d.envelope_title} — signed as ${d.capacity_label}. A signed PDF copy has been emailed to ${d.email} and ${recNote}.`;
+  $("doneSub").textContent = `${d.envelope_title} (signed as ${d.capacity_label}). A signed PDF copy has been emailed to ${d.email} and ${recNote}.`;
   $("doneHash").textContent =
     `Signed Copy SHA-256: ${d.counterpart_sha256 || "recorded"}` +
     (d.executed_sha256 ? `\nFully Executed Packet SHA-256: ${d.executed_sha256}` : "");

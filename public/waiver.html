@@ -28,33 +28,45 @@
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-4-wide.4c52877e.webp');--pg-band-tall:url('/images/hero/panels/pg-band-4-tall.f6e94afc.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
 <script src="/js/attribution.js?v=bd94ad92" defer></script>
 <style>
-  .waiver-doc{background:var(--paper);border:1px solid rgba(59,59,70,.12);border-radius:14px;padding:1.6rem 1.5rem;max-height:360px;overflow-y:auto;margin-bottom:1.4rem;line-height:1.6}
-  .waiver-doc h2{margin:.2rem 0 .3rem;font-size:1.2rem}
+  .waiver-jump{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;background:var(--paper);border:1px solid rgba(59,59,70,.12);border-radius:12px;padding:.75rem 1rem;margin-bottom:1rem}
+  .waiver-jump-note{font-size:.88rem;color:#6a675e;font-weight:600}
+  .waiver-jump-btn{display:inline-flex;align-items:center;gap:.35rem;background:#FF5C39;color:var(--paper);border:0;border-radius:999px;padding:.48rem .95rem;font:700 .84rem/1 var(--font-body);cursor:pointer;text-decoration:none}
+  .waiver-jump-btn:hover{background:#b9391e}
+  .waiver-doc{background:var(--paper);border:1px solid rgba(59,59,70,.12);border-radius:14px;padding:1.6rem 1.5rem;margin-bottom:1.5rem;line-height:1.65}
+  .waiver-doc h2{margin:.2rem 0 .3rem;font-size:1.22rem}
   .waiver-doc .doc-domains{color:#6a675e;font-size:.8rem;margin:0 0 1rem}
-  .waiver-doc h3{margin:1.1rem 0 .35rem;font-size:.98rem;font-weight:700;letter-spacing:normal;line-height:1.3}
+  .waiver-doc h3{margin:1.15rem 0 .35rem;font-size:.98rem;font-weight:700;letter-spacing:normal;line-height:1.3}
   .waiver-doc p{margin:0 0 .7rem}
   .waiver-doc ul{margin:0 0 .7rem;padding-left:1.1rem}
   .waiver-doc li{margin:.15rem 0}
   .waiver-doc .intro{color:var(--ink)}
+  .waiver-form-card{background:var(--paper);border:1px solid rgba(59,59,70,.12);border-radius:14px;padding:1.5rem}
+  .waiver-form-card input[type="text"],.waiver-form-card input[type="email"]{font-size:16px}
   .who-row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 1rem}
-  .who{flex:1 1 220px;display:flex;gap:.55rem;align-items:center;border:1px solid rgba(59,59,70,.18);border-radius:10px;padding:.7rem .8rem;cursor:pointer;font-size:.92rem}
+  .who{flex:1 1 220px;display:flex;gap:.55rem;align-items:center;border:1px solid rgba(59,59,70,.18);border-radius:10px;padding:.7rem .8rem;cursor:pointer;font-size:.92rem;background:var(--paper)}
   .who input{width:18px;height:18px;flex:0 0 auto;accent-color:#FF5C39}
   .who:has(input:checked){border-color:#FF5C39;box-shadow:0 0 0 1px #FF5C39 inset}
   .sig-wrap{margin:.2rem 0 1rem}
   .sig-tabs{display:inline-flex;gap:.25rem;background:#efe8dc;border-radius:10px;padding:.25rem;margin:.4rem 0 .6rem}
-  .sig-tab{border:0;background:none;font:600 .9rem/1 var(--font-body);color:#6a675e;padding:.5rem .9rem;border-radius:8px;cursor:pointer}
+  .sig-tab{border:0;background:none;font:600 .9rem/1 var(--font-body);color:#6a675e;padding:.5rem .95rem;border-radius:8px;cursor:pointer}
   .sig-tab[aria-selected="true"]{background:var(--paper);color:#3b3b46;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .sig-pad{width:100%;height:180px;background:var(--paper);border:1px dashed rgba(59,59,70,.35);border-radius:12px;touch-action:none;cursor:crosshair;display:block}
+  .sig-pad{width:100%;height:180px;background:var(--paper);border:1.5px dashed rgba(59,59,70,.35);border-radius:12px;touch-action:none;cursor:crosshair;display:block}
   .sig-pad.locked{cursor:not-allowed}
   .sig-type{display:none}
-  .sig-type input{width:100%;height:80px;background:var(--paper);border:1px solid rgba(59,59,70,.18);border-radius:12px;padding:0 1rem;font-family:"Dancing Script",cursive;font-size:2.6rem;color:#3b3b46}
-  .sig-baseline{display:flex;align-items:center;gap:.5rem;color:#6a675e;font-size:.8rem;margin-top:.35rem}
-  .sig-row{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+  .sig-type input{width:100%;padding:.75rem .9rem;background:var(--paper);border:1px solid rgba(59,59,70,.22);border-radius:10px;font-size:16px;color:#3b3b46}
+  .sig-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+  .sig-style-btn{border:1px solid rgba(59,59,70,.2);background:var(--paper);color:#3b3b46;border-radius:9px;padding:.5rem .4rem;font-size:.82rem;font-weight:600;cursor:pointer}
+  .sig-style-btn[aria-pressed="true"]{border-color:#FF5C39;color:#b9391e;box-shadow:0 0 0 1px #FF5C39 inset}
+  .sig-preview{width:100%;aspect-ratio:620 / 140;height:auto;max-height:118px;background:var(--paper);border:1px solid rgba(59,59,70,.16);border-radius:10px;display:block}
+  .sig-baseline{display:flex;align-items:center;gap:.5rem;color:#6a675e;font-size:.82rem;margin-top:.4rem}
+  .sig-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.55rem}
+  .sig-actions{display:flex;gap:.85rem;align-items:center}
   .sig-hint{color:#6a675e;font-size:.85rem}
-  .sig-clear{background:none;border:0;color:#b9391e;font-family:var(--font-body);font-weight:600;cursor:pointer;font-size:.9rem}
-  @media (max-width:560px){ .sig-pad{height:150px} .sig-type input{font-size:2.1rem;height:70px} }
-  .agree{display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0 1.2rem;font-size:.95rem}
-  .agree input{margin-top:.25rem;width:18px;height:18px;flex:0 0 auto}
+  .sig-clear{background:none;border:0;color:#b9391e;font-family:var(--font-body);font-weight:600;cursor:pointer;font-size:.9rem;padding:.2rem .35rem}
+  .sig-undo{background:none;border:0;color:#3b3b46;font-family:var(--font-body);font-weight:600;cursor:pointer;font-size:.9rem;padding:.2rem .35rem}
+  @media (max-width:560px){ .waiver-doc,.waiver-form-card{padding:1.15rem 1rem} .sig-pad{height:160px} }
+  .agree{display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0 1.2rem;font-size:.95rem;cursor:pointer}
+  .agree input{margin-top:.25rem;width:19px;height:19px;flex:0 0 auto;accent-color:#FF5C39}
   .waiver-done{background:var(--paper);border:1px solid rgba(59,59,70,.12);border-radius:14px;padding:2rem 1.6rem;text-align:center}
   .waiver-done .big{font-size:1.3rem;font-weight:700;margin:.2rem 0 .6rem}
 </style>
@@ -156,11 +168,15 @@ fill="currentColor" stroke="none">
     <div class="wrap" style="max-width:720px">
 
       <div id="waiverFlow" class="reveal">
+        <div class="waiver-jump">
+          <span class="waiver-jump-note">Read the full release below, then sign at the bottom.</span>
+          <a href="#waiverForm" class="waiver-jump-btn">Jump to Sign &darr;</a>
+        </div>
         <div class="waiver-doc" id="waiverDoc" aria-busy="true">
           <p class="sig-hint">Loading the release…</p>
         </div>
 
-        <form id="waiverForm" novalidate>
+        <form id="waiverForm" class="waiver-form-card" novalidate>
           <input type="hidden" name="org" value="atl">
 
           <div class="who-row" role="radiogroup" aria-label="Who is signing">
@@ -191,12 +207,21 @@ fill="currentColor" stroke="none">
               <canvas id="sigPad" class="sig-pad" aria-label="Sign here with your mouse or finger"></canvas>
               <div class="sig-row">
                 <span class="sig-hint">Draw your signature with your mouse or finger.</span>
-                <button type="button" class="sig-clear" id="sigClear">Clear</button>
+                <div class="sig-actions">
+                  <button type="button" class="sig-undo" id="sigUndo">Undo</button>
+                  <button type="button" class="sig-clear" id="sigClear">Clear</button>
+                </div>
               </div>
             </div>
 
             <div id="typePane" class="sig-type">
               <input id="sigText" type="text" autocomplete="off" autocapitalize="words" placeholder="Type your full name" aria-label="Type your signature">
+              <div class="sig-styles" role="group" aria-label="Signature styles">
+                <button type="button" class="sig-style-btn" data-w-style="0" aria-pressed="true" style="font-family:Georgia,serif;font-style:italic">Classic</button>
+                <button type="button" class="sig-style-btn" data-w-style="1" aria-pressed="false" style="font-family:'Brush Script MT','Snell Roundhand',cursive">Script</button>
+                <button type="button" class="sig-style-btn" data-w-style="2" aria-pressed="false" style="font-family:'Palatino Linotype',Palatino,serif;font-style:italic">Formal</button>
+              </div>
+              <canvas id="sigPreview" class="sig-preview" aria-label="Typed signature preview"></canvas>
               <div class="sig-baseline">A typed name is a legally valid electronic signature.</div>
             </div>
           </div>
@@ -351,26 +376,36 @@ fill="currentColor" stroke="none">
     reveals.forEach(function(el){ el.classList.add('in'); });
   })();
 </script>
-<script>
+<script type="module">
+  import SignaturePad from "/js/vendor/signature_pad.min.mjs";
+
   (function(){
     var form = document.getElementById('waiverForm');
     if(!form) return;
     var statusEl = document.getElementById('waiverStatus');
     var btn = form.querySelector('button[type="submit"]');
     var canvas = document.getElementById('sigPad');
-    var ctx = canvas.getContext('2d');
-    var drawn = false;
-    var mode = 'drawn'; // 'drawn' | 'typed'
+    var sigPad = null;
+    var mode = 'drawn';
+    var styleIdx = 0;
+    var TYPED_FONTS = [
+      'italic 48px Georgia, "Times New Roman", serif',
+      '56px "Brush Script MT", "Snell Roundhand", "Apple Chancery", cursive',
+      'italic 44px "Palatino Linotype", Palatino, "Book Antiqua", serif'
+    ];
 
     function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
-    function setStatus(msg, ok){ if(statusEl){ statusEl.textContent = msg; statusEl.style.color = ok ? 'var(--ok)' : 'var(--err)'; } }
+    function setStatus(msg, ok, focusEl){
+      if(statusEl){ statusEl.textContent = msg; statusEl.style.color = ok ? 'var(--ok)' : 'var(--err)'; }
+      if(focusEl){ focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); if(focusEl.focus) focusEl.focus(); }
+    }
 
-    // ---- Which site did they come from? One universal release; ?source= tags it. ----
+    // Which site did they come from? One universal release; ?source= tags it.
     var ORG = 'atl';
     try { var sp = new URLSearchParams(location.search); if(sp.get('source')==='asnm' || sp.get('org')==='asnm') ORG = 'asnm'; } catch(e){}
     var orgInput = form.querySelector('[name="org"]'); if(orgInput) orgInput.value = ORG;
 
-    // ---- Render the release text from the Worker (one source of truth) ----
+    // Render the release text from the Worker (one source of truth)
     function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
     (function loadDoc(){
       var box = document.getElementById('waiverDoc');
@@ -393,7 +428,7 @@ fill="currentColor" stroke="none">
         .catch(function(){ box.innerHTML = '<p class="sig-hint">Could not load the release. Please reload.</p>'; });
     })();
 
-    // ---- Adult / guardian toggle ----
+    // Adult / guardian toggle
     var minorFields = document.getElementById('minorFields');
     var nameLabel = document.getElementById('nameLabel');
     function syncKind(){
@@ -404,58 +439,74 @@ fill="currentColor" stroke="none">
     form.querySelectorAll('[name="signer_kind"]').forEach(function(r){ r.addEventListener('change', syncKind); });
     syncKind();
 
-    // ---- Prefill from URL (?name= &email=) — personalized signing links ----
+    // Prefill from URL (?name= &email=) for personalized signing links
     try {
       var q = new URLSearchParams(location.search);
       if(q.get('name')) document.getElementById('name').value = q.get('name');
       if(q.get('email')) document.getElementById('em').value = q.get('email');
     } catch(e){}
 
-    // ---- Draw pad: smooth (midpoint quadratic) + crisp on HiDPI ----
+    // Draw pad powered by open-source signature_pad (Bezier smoothing + stroke-preserving resize)
     function sizeCanvas(){
-      var ratio = window.devicePixelRatio || 1;
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
       var rect = canvas.getBoundingClientRect();
-      canvas.width = Math.round(rect.width * ratio);
-      canvas.height = Math.round(rect.height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#3b3b46';
+      var w = Math.max(Math.round(rect.width * ratio), 260);
+      var h = Math.max(Math.round(rect.height * ratio), 140);
+      if(canvas.width === w && canvas.height === h && sigPad) return;
+      var saved = sigPad && !sigPad.isEmpty() ? sigPad.toData() : null;
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
+      if(!sigPad){
+        sigPad = new SignaturePad(canvas, {
+          minWidth: 1.2,
+          maxWidth: 3.0,
+          penColor: '#3b3b46',
+          throttle: 0,
+          velocityFilterWeight: 0.7
+        });
+      } else {
+        sigPad.clear();
+        if(saved) sigPad.fromData(saved);
+      }
     }
     sizeCanvas();
-    window.addEventListener('resize', function(){
-      var keep = drawn ? canvas.toDataURL() : null;
-      sizeCanvas();
-      if(keep){ var img=new Image(); img.onload=function(){ var r=canvas.getBoundingClientRect(); ctx.drawImage(img,0,0,r.width,r.height); }; img.src=keep; }
+    window.addEventListener('resize', sizeCanvas);
+    canvas.addEventListener('touchmove', function(e){ e.preventDefault(); }, { passive: false });
+    document.getElementById('sigClear').addEventListener('click', function(){ if(sigPad) sigPad.clear(); });
+    document.getElementById('sigUndo').addEventListener('click', function(){
+      if(!sigPad) return;
+      var data = sigPad.toData();
+      if(data.length){ data.pop(); sigPad.fromData(data); }
     });
 
-    var drawing=false, pts=[];
-    function pos(e){ var r=canvas.getBoundingClientRect(); return { x:e.clientX-r.left, y:e.clientY-r.top }; }
-    canvas.addEventListener('pointerdown', function(e){ e.preventDefault(); drawing=true; pts=[pos(e)]; canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', function(e){
-      if(!drawing) return; e.preventDefault();
-      pts.push(pos(e));
-      if(pts.length>=3){
-        var n=pts.length, p0=pts[n-3], p1=pts[n-2], p2=pts[n-1];
-        var m1={x:(p0.x+p1.x)/2,y:(p0.y+p1.y)/2}, m2={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
-        ctx.beginPath(); ctx.moveTo(m1.x,m1.y); ctx.quadraticCurveTo(p1.x,p1.y,m2.x,m2.y); ctx.stroke();
-        drawn=true;
-      }
-    });
-    function endDraw(){ drawing=false; }
-    window.addEventListener('pointerup', endDraw);
-    canvas.addEventListener('pointercancel', endDraw);
-    document.getElementById('sigClear').addEventListener('click', function(){ ctx.clearRect(0,0,canvas.width,canvas.height); drawn=false; pts=[]; });
-
-    // ---- Type pad: render typed name to a canvas so the PDF gets a real image ----
+    // Type pad with 3 selectable signature styles and live preview
     var sigText = document.getElementById('sigText');
-    function typedDataUrl(){
-      var c=document.createElement('canvas'); c.width=600; c.height=160;
-      var x=c.getContext('2d'); x.fillStyle='#3b3b46'; x.textBaseline='middle';
-      x.font='64px "Dancing Script", cursive';
-      x.fillText(sigText.value.trim() || ' ', 12, 92);
-      return c.toDataURL('image/png');
+    var sigPreview = document.getElementById('sigPreview');
+    function drawTypedPreview(){
+      var c = sigPreview;
+      c.width = 620; c.height = 140;
+      var x = c.getContext('2d');
+      x.clearRect(0, 0, c.width, c.height);
+      var t = sigText.value.trim();
+      if(!t) return;
+      x.fillStyle = '#3b3b46';
+      x.textBaseline = 'middle';
+      x.font = TYPED_FONTS[styleIdx] || TYPED_FONTS[0];
+      x.fillText(t, 16, 74, c.width - 32);
     }
+    sigText.addEventListener('input', drawTypedPreview);
+    document.querySelectorAll('[data-w-style]').forEach(function(b){
+      b.addEventListener('click', function(){
+        styleIdx = Number(b.getAttribute('data-w-style'));
+        document.querySelectorAll('[data-w-style]').forEach(function(x){
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        drawTypedPreview();
+      });
+    });
 
-    // ---- Tabs ----
+    // Tabs
     var tabDraw=document.getElementById('tabDraw'), tabType=document.getElementById('tabType');
     var drawPane=document.getElementById('drawPane'), typePane=document.getElementById('typePane');
     function select(which){
@@ -466,6 +517,10 @@ fill="currentColor" stroke="none">
       drawPane.style.display = d?'block':'none';
       typePane.style.display = d?'none':'block';
       if(d) sizeCanvas();
+      else {
+        if(!sigText.value.trim() && val('name')) sigText.value = val('name');
+        drawTypedPreview();
+      }
     }
     tabDraw.addEventListener('click', function(){ select('drawn'); });
     tabType.addEventListener('click', function(){ select('typed'); });
@@ -473,23 +528,33 @@ fill="currentColor" stroke="none">
     function signaturePayload(){
       if(mode==='typed'){
         if(!sigText.value.trim()) return null;
-        return { signature: typedDataUrl(), signature_type: 'typed' };
+        drawTypedPreview();
+        return { signature: sigPreview.toDataURL('image/png'), signature_type: 'typed' };
       }
-      if(!drawn) return null;
-      return { signature: canvas.toDataURL('image/png'), signature_type: 'drawn' };
+      if(!sigPad || sigPad.isEmpty()) return null;
+      var dist = 0, pts = 0;
+      sigPad.toData().forEach(function(g){
+        var arr = g.points || [];
+        pts += arr.length;
+        for(var i = 1; i < arr.length; i++){
+          dist += Math.hypot(arr[i].x - arr[i-1].x, arr[i].y - arr[i-1].y);
+        }
+      });
+      if(pts < 2 || dist < 24) return null;
+      return { signature: sigPad.toDataURL('image/png'), signature_type: 'drawn' };
     }
 
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(val('company')) return; // honeypot
       var guardian = (form.querySelector('[name="signer_kind"]:checked')||{}).value === 'guardian';
-      if(!val('name')){ setStatus(guardian ? "Please enter the parent or guardian’s name." : 'Please type your full name.', false); return; }
-      if(!val('em')){ setStatus('Please enter your email.', false); return; }
-      if(guardian && !val('minor_name')){ setStatus("Please enter the minor participant’s name.", false); return; }
-      if(guardian && !val('relationship')){ setStatus('Please enter your relationship to the minor.', false); return; }
-      if(!document.getElementById('agree').checked){ setStatus('Please check the box to agree to the release.', false); return; }
+      if(!val('name')){ setStatus(guardian ? "Please enter the parent or guardian’s name." : 'Please type your full name.', false, document.getElementById('name')); return; }
+      if(!val('em')){ setStatus('Please enter your email.', false, document.getElementById('em')); return; }
+      if(guardian && !val('minor_name')){ setStatus("Please enter the minor participant’s name.", false, document.getElementById('minor_name')); return; }
+      if(guardian && !val('relationship')){ setStatus('Please enter your relationship to the minor.', false, document.getElementById('relationship')); return; }
+      if(!document.getElementById('agree').checked){ setStatus('Please check the box to agree to the release.', false, document.getElementById('agree')); return; }
       var sig = signaturePayload();
-      if(!sig){ setStatus(mode==='typed' ? 'Please type your signature.' : 'Please draw your signature.', false); return; }
+      if(!sig){ setStatus(mode==='typed' ? 'Please type your signature.' : 'Please draw your signature.', false, mode==='typed' ? sigText : canvas); return; }
 
       var tk = form.querySelector('[name="cf-turnstile-response"]');
       var payload = {

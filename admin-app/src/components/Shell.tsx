@@ -22,11 +22,22 @@ export const NAV: NavItem[] = [
     hint: "organizations, programs, events, grants and posts",
     ready: true,
   },
+  {
+    id: "feedback",
+    label: "Feedback",
+    hint: "bug reports, feature requests and community board",
+    ready: true,
+  },
   { id: "money", label: "Money", hint: "gifts and funds", ready: false },
   { id: "applications", label: "Applications", hint: "Hustle & Heart", ready: false },
   { id: "waivers", label: "Waivers", ready: false },
   { id: "content", label: "Content", hint: "campaigns", ready: false },
-  { id: "traffic", label: "Traffic", ready: false },
+  {
+    id: "traffic",
+    label: "Traffic",
+    hint: "ASNM analytics, beta activity and feedback loop",
+    ready: true,
+  },
 ];
 
 export function Shell({

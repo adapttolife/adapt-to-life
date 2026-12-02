@@ -115,6 +115,13 @@
     // because a bcc to an address that does not resolve is worse than a shared
     // one: it would bounce the applicant's own receipt.
     "GRANTS_INBOX": "hello@adapttolife.org",
+    // Mission Control's Traffic page reads ASNM's Umami (src/asnm_analytics.js).
+    // Host and site id are not secret. The Cloudflare Access service token
+    // (UMAMI_ACCESS_CLIENT_ID, UMAMI_ACCESS_CLIENT_SECRET) and UMAMI_API_TOKEN
+    // are Worker secrets on production only: staging holds no extra credentials,
+    // so its Traffic page shows "Umami not connected" and the D1 numbers.
+    "UMAMI_HOST": "https://analytics.adaptivesportsnearme.com",
+    "UMAMI_WEBSITE_ID": "f8135ae5-03e3-439a-82d7-17799fb09dab",
     // Fundraising thermometer and donor reconciliation. API key is a secret.
     "GIVEBUTTER_CAMPAIGN_ID": "683765",
     // Exact creation time of ATL's donor-journey activation webhook. Scheduled
@@ -210,6 +217,11 @@
         "AGENT_MAIL_DOMAIN": "agents.adapttolife.org",
         "REPORT_LINK_BASE": "https://reports.amelioration.is",
         "GRANTS_INBOX": "hello@adapttolife.org",
+        // Not credentials, and staging mirrors production's vars
+        // (scripts/staging-live.test.mjs). The Umami secrets are NOT set on
+        // staging, so its Traffic page reads "Umami not connected".
+        "UMAMI_HOST": "https://analytics.adaptivesportsnearme.com",
+        "UMAMI_WEBSITE_ID": "f8135ae5-03e3-439a-82d7-17799fb09dab",
         "GIVEBUTTER_CAMPAIGN_ID": "683765",
         "GIVEBUTTER_DONOR_CUTOFF": "2026-08-08T22:40:55Z",
         "SEND6_SET_ASIDE": "4979",

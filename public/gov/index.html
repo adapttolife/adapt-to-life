@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0e0d">
+<title>Corporate Document Signing | Adapt To Life NFP</title>
+<link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
+<style>
+  :root {
+    --bg: #EFE8DC;
+    --card: #F9F7F2;
+    --paper: #F9F7F2;
+    --ink: #171513;
+    --muted: #5c5952;
+    --orange: #FF5C39;
+    --orange-dark: #d94624;
+    --border: rgba(23, 21, 19, 0.14);
+    --ok: #1f7a4c;
+    --err: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 20px;
+    border-bottom: 3px solid var(--orange);
+  }
+  .h-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.95rem; color: var(--orange); }
+  .badge { font-size: 0.78rem; color: #d8d4cc; }
+  main { max-width: 820px; margin: 24px auto 64px; padding: 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(23, 21, 19, 0.04);
+  }
+  h1 { margin: 0 0 6px; font-size: 1.38rem; line-height: 1.25; }
+  h2 { margin: 0 0 10px; font-size: 1.08rem; }
+  .sub { color: var(--muted); font-size: 0.93rem; margin: 0 0 14px; }
+  .pill {
+    display: inline-block;
+    background: rgba(255, 92, 57, 0.12);
+    color: var(--orange-dark);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .summary-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+  }
+  .summary-box p { margin: 4px 0; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--orange);
+    color: var(--paper);
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) { background: var(--orange-dark); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover:not(:disabled) { background: rgba(23, 21, 19, 0.05); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid rgba(23, 21, 19, 0.24);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 0.96rem;
+    background: var(--paper);
+  }
+  .otp-input {
+    max-width: 220px;
+    letter-spacing: 6px;
+    font-size: 1.35rem !important;
+    font-weight: 700;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .msg { font-size: 0.92rem; margin-top: 10px; font-weight: 600; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+  .pdf-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .pdf-viewer {
+    max-height: 540px;
+    overflow-y: auto;
+    background: #d9d4cb;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .pdf-page-wrap {
+    margin: 0 auto 14px;
+    background: var(--paper);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    max-width: 100%;
+  }
+  .pdf-page-wrap canvas { display: block; width: 100%; height: auto; }
+  .page-tag {
+    text-align: center;
+    font-size: 0.76rem;
+    color: #444;
+    padding: 4px 0 6px;
+    background: var(--bg);
+    border-top: 1px solid #e6e2da;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: #e7dfd1;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .sig-pad {
+    width: 100%;
+    height: 170px;
+    background: var(--paper);
+    border: 1.5px dashed rgba(23, 21, 19, 0.32);
+    border-radius: 10px;
+    touch-action: none;
+    cursor: crosshair;
+    display: block;
+  }
+  .sig-typed-preview {
+    width: 100%;
+    height: 90px;
+    background: var(--paper);
+    border: 1px solid rgba(23, 21, 19, 0.2);
+    border-radius: 10px;
+    display: block;
+    margin-top: 8px;
+  }
+  .agree {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .agree.locked { opacity: 0.65; cursor: not-allowed; }
+  .agree input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--orange); flex: 0 0 auto; }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    word-break: break-all;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 8px 10px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+  }
+  .quote-box {
+    background: var(--bg);
+    border-left: 3px solid var(--orange);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-inner">
+    <div class="brand">Adapt To Life NFP</div>
+    <div class="badge">Corporate Document Signing &middot; Private &amp; Verified</div>
+  </div>
+</header>
+
+<main>
+  <!-- Step 0: Loading / Error -->
+  <section id="secLoading" class="card">
+    <h1 id="loadTitle">Verifying your signing link&hellip;</h1>
+    <p id="loadMsg" class="sub">Please wait a moment.</p>
+  </section>
+
+  <!-- Step 1: Email OTP Verification (scanner-safe: never sends on GET) -->
+  <section id="secAuth" class="card hidden">
+    <span class="pill" id="authRole">Signer</span>
+    <h1 id="authTitle">Document</h1>
+    <p class="sub" id="authDesc"></p>
+    <div id="authSummary" class="summary-box hidden"></div>
+
+    <div id="authStepSend">
+      <button type="button" class="btn" id="btnSendCode">Send 6-Digit Verification Code</button>
+    </div>
+
+    <div id="authStepVerify" class="hidden" style="margin-top:16px">
+      <div class="field">
+        <label for="otpInput">Enter the 6-digit code emailed to <span id="otpMask"></span></label>
+        <input id="otpInput" class="otp-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnVerifyCode">Verify &amp; Open Document</button>
+        <button type="button" class="btn btn-ghost" id="btnResendCode">Resend Code</button>
+      </div>
+    </div>
+    <div id="authMsg" class="msg"></div>
+  </section>
+
+  <!-- Step 2 & 3: Document Review + Fill-In Disclosures + Signature -->
+  <section id="secSign" class="hidden">
+    <div class="card">
+      <span class="pill" id="signRole">Signer</span>
+      <h1 id="signTitle">Document</h1>
+      <p class="sub">Please read every page of the document below. Scroll to the last page to enable consent and signing.</p>
+      <div class="pdf-toolbar">
+        <span id="viewProgress">Loading PDF pages&hellip;</span>
+        <a class="btn btn-ghost" style="padding:6px 12px;font-size:0.84rem" href="/gov/s/source.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+      </div>
+      <div id="pdfViewer" class="pdf-viewer" aria-label="Document pages"></div>
+      <div class="mono" style="margin-top:10px">Document fingerprint (SHA-256): <span id="srcSha"></span></div>
+    </div>
+
+    <div class="card" id="signFormCard">
+      <h2>Complete &amp; Sign</h2>
+      <div class="summary-box">
+        <p><strong>Signing as:</strong> <span id="signerIdentity"></span></p>
+        <p><strong>Date that will be stamped:</strong> <span id="stampDate"></span> (Central Time)</p>
+        <p id="signSummaryRow" class="hidden"><strong>What your signature executes:</strong> <span id="signSummaryText"></span></p>
+      </div>
+
+      <div id="dynamicFields"></div>
+
+      <div id="consentWrap">
+        <p class="sub" id="consentHint" style="margin-bottom:6px">Scroll to the last page of the document above to enable these checkboxes.</p>
+        <div id="consentBoxes"></div>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label>Your Signature</label>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" id="tabDraw" aria-selected="true">Draw</button>
+          <button type="button" class="tab" id="tabType" aria-selected="false">Type</button>
+        </div>
+
+        <div id="paneDraw">
+          <canvas id="sigPad" class="sig-pad"></canvas>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+            <span style="font-size:0.84rem;color:var(--muted)">Sign with your finger or mouse</span>
+            <button type="button" class="btn btn-ghost" id="btnClearSig" style="padding:6px 12px;font-size:0.84rem">Clear</button>
+          </div>
+        </div>
+
+        <div id="paneType" class="hidden">
+          <input id="sigTypeInput" type="text" placeholder="Type your full legal name">
+          <canvas id="sigTypeCanvas" class="sig-typed-preview"></canvas>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="btnSubmitSign" disabled>Sign &amp; Deliver Document</button>
+      <div id="signMsg" class="msg"></div>
+    </div>
+  </section>
+
+  <!-- Step 4: Completed -->
+  <section id="secDone" class="card hidden">
+    <span class="pill" style="background:rgba(31,122,76,0.12);color:#1f7a4c">Signed &amp; Delivered</span>
+    <h1 id="doneTitle">Thank you — your signature is complete.</h1>
+    <p class="sub" id="doneSub"></p>
+    <div id="doneNextWrap" class="hidden" style="margin:14px 0">
+      <a id="btnNextStep" class="btn" href="#">Continue to Next Signing Capacity &rarr;</a>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+      <a class="btn btn-ghost" href="/gov/s/counterpart.pdf">Download Your Signed Copy (PDF)</a>
+      <a id="btnExecPdf" class="btn hidden" href="/gov/s/executed.pdf">Download Fully Executed Packet (PDF)</a>
+    </div>
+    <div class="mono" id="doneHash"></div>
+    <div id="doneConfirmWrap" class="hidden" style="margin-top:14px">
+      <p class="sub" style="margin-bottom:6px">Your signature is complete — nothing more is needed from you. For the corporate minute book, please reply to your emailed copy with this confirmation line:</p>
+      <div class="quote-box" id="doneConfirmSentence"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+const tokenMatch = location.pathname.match(/^\/gov\/i\/([0-9a-f]{64})$/);
+const inviteToken = tokenMatch ? tokenMatch[1] : null;
+const $ = (id) => document.getElementById(id);
+
+let meta = null;
+let sigMode = "draw";
+let strokePoints = 0;
+let strokeDistance = 0;
+let maxPageSeen = 0;
+let consentRecorded = false;
+let sigPadWired = false;
+let lastReported = 0;
+
+function show(id) {
+  for (const s of ["secLoading", "secAuth", "secSign", "secDone"]) $(s).classList.add("hidden");
+  $(id).classList.remove("hidden");
+}
+
+function setMsg(id, text, cls = "") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "msg " + cls;
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+    ...opts,
+  });
+  const data = await res.json().catch(() => ({ ok: false, error: "Unexpected response" }));
+  return { status: res.status, data };
+}
+
+async function init() {
+  // Always check the specific invite link FIRST when a token is in the URL.
+  // Only reuse an existing cookie session if the server confirms it matches THIS link's signer role
+  // (critical when the same person signs multiple capacities in one browser, e.g. Step 2 -> Step 3).
+  if (inviteToken) {
+    const info = await api(`/gov/i/${inviteToken}/info`);
+    if (!info.data.ok) {
+      $("loadTitle").textContent = "Link unavailable";
+      $("loadMsg").textContent = info.data.error || "This link is invalid or expired.";
+      return;
+    }
+    const d = info.data;
+    if (d.session_matches) {
+      const sessCheck = await api("/gov/s/meta");
+      if (sessCheck.status === 200 && sessCheck.data.ok) {
+        meta = sessCheck.data;
+        if (meta.status === "signed") return renderDone(meta);
+        return enterSigningFlow();
+      }
+    }
+    $("authRole").textContent = d.capacity_label;
+    $("authTitle").textContent = d.envelope_title;
+    $("otpMask").textContent = d.masked_email;
+    if (d.signing_summary) {
+      $("authSummary").textContent = d.signing_summary;
+      $("authSummary").classList.remove("hidden");
+    }
+    if (!d.step_ready) {
+      $("authDesc").textContent = `Hi ${d.person_name}. Earlier signers must complete their step before this link unlocks. You will receive an email as soon as it is your turn.`;
+      $("btnSendCode").disabled = true;
+    } else if (d.status === "signed") {
+      $("authDesc").textContent = `Hi ${d.person_name}. You have already signed as ${d.capacity_label}. Confirm your email (${d.masked_email}) with a 6-digit code to download your signed copy.`;
+    } else {
+      $("authDesc").textContent = `Hi ${d.person_name}. To protect Adapt To Life corporate records, confirm your email (${d.masked_email}) with a one-time 6-digit code before viewing or signing.`;
+    }
+    show("secAuth");
+    return;
+  }
+
+  // Direct visit to /gov/ without an invite token: check active session
+  const sessCheck = await api("/gov/s/meta");
+  if (sessCheck.status === 200 && sessCheck.data.ok) {
+    meta = sessCheck.data;
+    if (meta.status === "signed") return renderDone(meta);
+    return enterSigningFlow();
+  }
+  $("loadTitle").textContent = "Invalid signing link";
+  $("loadMsg").textContent = "Please open the exact link from your Adapt To Life invitation email.";
+}
+
+async function sendCode() {
+  $("btnSendCode").disabled = true;
+  setMsg("authMsg", "Sending 6-digit code…");
+  const { data } = await api(`/gov/i/${inviteToken}/code`, { method: "POST", body: JSON.stringify({}) });
+  if (!data.ok) {
+    $("btnSendCode").disabled = false;
+    return setMsg("authMsg", data.error || "Could not send code.", "err");
+  }
+  $("authStepVerify").classList.remove("hidden");
+  setMsg("authMsg", `Code sent to ${data.masked_email}. Check your inbox (and spam folder).`, "ok");
+  $("otpInput").focus();
+}
+
+$("btnSendCode").addEventListener("click", sendCode);
+$("btnResendCode").addEventListener("click", sendCode);
+
+async function verifyCode() {
+  const code = $("otpInput").value.trim();
+  if (!/^\d{6}$/.test(code)) return setMsg("authMsg", "Please enter the 6-digit code.", "err");
+  $("btnVerifyCode").disabled = true;
+  setMsg("authMsg", "Verifying code…");
+  const { data } = await api(`/gov/i/${inviteToken}/verify`, {
+    method: "POST",
+    body: JSON.stringify({ code }),
+  });
+  if (!data.ok) {
+    $("btnVerifyCode").disabled = false;
+    return setMsg("authMsg", data.error || "Verification failed.", "err");
+  }
+  const m = await api("/gov/s/meta");
+  if (!m.data.ok) {
+    $("btnVerifyCode").disabled = false;
+    return setMsg("authMsg", "Could not load document.", "err");
+  }
+  meta = m.data;
+  if (meta.status === "signed") return renderDone(meta);
+  enterSigningFlow();
+}
+
+$("btnVerifyCode").addEventListener("click", verifyCode);
+$("otpInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") verifyCode();
+});
+
+async function enterSigningFlow() {
+  $("signRole").textContent = `${meta.capacity_label} · Step ${meta.step}`;
+  $("signTitle").textContent = meta.envelope_title;
+  $("signerIdentity").textContent = `${meta.person_name} <${meta.email}> — ${meta.capacity_label}`;
+  $("stampDate").textContent = meta.current_central_date || "Today";
+  if (meta.signing_summary) {
+    $("signSummaryText").textContent = meta.signing_summary;
+    $("signSummaryRow").classList.remove("hidden");
+  }
+  $("srcSha").textContent = meta.source_sha256;
+
+  // Build required fill-in disclosure inputs (NEVER prefilled)
+  const container = $("dynamicFields");
+  container.innerHTML = "";
+  for (const f of meta.text_fields || []) {
+    const div = document.createElement("div");
+    div.className = "field";
+    const lbl = document.createElement("label");
+    lbl.htmlFor = "fld_" + f.key;
+    lbl.textContent = f.label;
+    const inp = document.createElement("input");
+    inp.id = "fld_" + f.key;
+    inp.dataset.fieldKey = f.key;
+    inp.type = "text";
+    inp.autocomplete = "off";
+    inp.placeholder = f.placeholder || 'Write "None" if none';
+    inp.addEventListener("input", updateSubmitState);
+    div.append(lbl, inp);
+    container.appendChild(div);
+  }
+
+  // Build two separate unchecked consent checkboxes from server-provided statements
+  const statements = Array.isArray(meta.consent_statements) && meta.consent_statements.length
+    ? meta.consent_statements
+    : [
+        "I have read every page of this document.",
+        "I agree to sign electronically and receive copies by email. My electronic signature has the same legal effect as a handwritten one.",
+      ];
+  const consentBoxWrap = $("consentBoxes");
+  consentBoxWrap.innerHTML = "";
+  consentRecorded = Boolean(meta.consent_at);
+  statements.forEach((stmt, idx) => {
+    const lbl = document.createElement("label");
+    lbl.className = "agree locked";
+    lbl.dataset.consentLabel = "1";
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.id = "chkConsent_" + idx;
+    chk.dataset.consentBox = "1";
+    chk.checked = Boolean(meta.consent_at);
+    chk.disabled = !Boolean(meta.viewed_at);
+    chk.addEventListener("change", onConsentChange);
+    const span = document.createElement("span");
+    span.textContent = stmt;
+    lbl.append(chk, span);
+    consentBoxWrap.appendChild(lbl);
+  });
+
+  show("secSign");
+  setupSigPad();
+  await renderPdfPages();
+  syncConsentLocks();
+  updateSubmitState();
+}
+
+function allConsentChecked() {
+  const boxes = [...document.querySelectorAll("[data-consent-box]")];
+  return boxes.length > 0 && boxes.every((b) => b.checked);
+}
+
+function syncConsentLocks() {
+  const unlocked = maxPageSeen >= (meta?.source_pages || 1);
+  $("consentHint").classList.toggle("hidden", unlocked);
+  for (const lbl of document.querySelectorAll("[data-consent-label]")) {
+    lbl.classList.toggle("locked", !unlocked);
+  }
+  for (const box of document.querySelectorAll("[data-consent-box]")) {
+    box.disabled = !unlocked;
+  }
+}
+
+async function onConsentChange() {
+  if (allConsentChecked() && !consentRecorded) {
+    const res = await api("/gov/s/consent", { method: "POST", body: JSON.stringify({ accepted: true }) });
+    if (res.data.ok) {
+      consentRecorded = true;
+      setMsg("signMsg", "");
+    } else {
+      setMsg("signMsg", res.data.error || "Please scroll to the last page first.", "err");
+      for (const box of document.querySelectorAll("[data-consent-box]")) box.checked = false;
+    }
+  }
+  updateSubmitState();
+}
+
+async function renderPdfPages() {
+  const viewer = $("pdfViewer");
+  viewer.innerHTML = "";
+  try {
+    // Self-hosted pinned PDF.js (zero third-party CDN execution)
+    const pdfjs = await import("/gov/vendor/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "/gov/vendor/pdf.worker.min.mjs";
+    const pdfDoc = await pdfjs.getDocument({ url: "/gov/s/source.pdf", withCredentials: true }).promise;
+    const total = pdfDoc.numPages;
+    $("viewProgress").textContent = `Rendering ${total} pages…`;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const p = Number(e.target.dataset.page);
+            if (p > maxPageSeen) {
+              maxPageSeen = p;
+              reportViewed(maxPageSeen, total);
+            }
+          }
+        }
+      },
+      { root: viewer, threshold: 0.45 },
+    );
+
+    for (let p = 1; p <= total; p++) {
+      const page = await pdfDoc.getPage(p);
+      const vp = page.getViewport({ scale: 1.45 });
+      const wrap = document.createElement("div");
+      wrap.className = "pdf-page-wrap";
+      wrap.dataset.page = String(p);
+      const canvas = document.createElement("canvas");
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      const tag = document.createElement("div");
+      tag.className = "page-tag";
+      tag.textContent = `Page ${p} of ${total}`;
+      wrap.append(canvas, tag);
+      viewer.appendChild(wrap);
+      io.observe(wrap);
+    }
+    maxPageSeen = Math.max(maxPageSeen, meta.pages_viewed || 1);
+    await reportViewed(maxPageSeen, total);
+  } catch {
+    viewer.innerHTML =
+      `<div style="padding:20px;background:var(--paper);border-radius:8px;text-align:center">` +
+      `<p>Your browser could not display the inline PDF viewer. Please open the full document in a new tab to read all ${meta.source_pages} pages, then click below once you have read through the final page.</p>` +
+      `<p><a class="btn" href="/gov/s/source.pdf" target="_blank" rel="noopener">Open Full Document (${meta.source_pages} pages)</a></p>` +
+      `<button type="button" class="btn btn-ghost" id="btnManualViewed">I have read all ${meta.source_pages} pages</button>` +
+      `</div>`;
+    $("btnManualViewed").addEventListener("click", async () => {
+      maxPageSeen = meta.source_pages;
+      await reportViewed(meta.source_pages, meta.source_pages);
+    });
+  }
+}
+
+async function reportViewed(pages, total) {
+  const done = pages >= total;
+  $("viewProgress").textContent = done
+    ? `Viewed all ${total} of ${total} pages ✓`
+    : `Viewed ${pages} of ${total} pages (scroll to page ${total})`;
+  if (pages > lastReported && (done || pages - lastReported >= 3)) {
+    lastReported = pages;
+    await api("/gov/s/viewed", { method: "POST", body: JSON.stringify({ pages_viewed: pages }) });
+  }
+  syncConsentLocks();
+  updateSubmitState();
+}
+
+// Signature Pad (Draw + Type) with minimum stroke length & resize resilience
+function resizeSigCanvas(pad) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(pad.clientWidth || 300, 260);
+  const h = Math.max(pad.clientHeight || 170, 140);
+  if (pad.width === Math.round(w * dpr) && pad.height === Math.round(h * dpr)) return pad.getContext("2d");
+  pad.width = Math.round(w * dpr);
+  pad.height = Math.round(h * dpr);
+  const ctx = pad.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#171513";
+  strokePoints = 0;
+  strokeDistance = 0;
+  return ctx;
+}
+
+function setupSigPad() {
+  const pad = $("sigPad");
+  let ctx = resizeSigCanvas(pad);
+  if (sigPadWired) return;
+  sigPadWired = true;
+
+  let drawing = false;
+  let lastPt = null;
+  const pos = (e) => {
+    const r = pad.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  pad.addEventListener("pointerdown", (e) => {
+    ctx = resizeSigCanvas(pad);
+    drawing = true;
+    pad.setPointerCapture(e.pointerId);
+    const p = pos(e);
+    lastPt = p;
+    strokePoints += 1;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  });
+  pad.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const p = pos(e);
+    if (lastPt) strokeDistance += Math.hypot(p.x - lastPt.x, p.y - lastPt.y);
+    lastPt = p;
+    strokePoints += 1;
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    updateSubmitState();
+  });
+  pad.addEventListener("pointerup", () => {
+    drawing = false;
+    lastPt = null;
+    updateSubmitState();
+  });
+  pad.addEventListener("pointercancel", () => {
+    drawing = false;
+    lastPt = null;
+  });
+  window.addEventListener("resize", () => {
+    if (sigMode === "draw" && strokePoints === 0) ctx = resizeSigCanvas(pad);
+  });
+
+  $("btnClearSig").addEventListener("click", () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    strokePoints = 0;
+    strokeDistance = 0;
+    updateSubmitState();
+  });
+
+  $("tabDraw").addEventListener("click", () => {
+    sigMode = "draw";
+    $("tabDraw").setAttribute("aria-selected", "true");
+    $("tabType").setAttribute("aria-selected", "false");
+    $("paneDraw").classList.remove("hidden");
+    $("paneType").classList.add("hidden");
+    updateSubmitState();
+  });
+  $("tabType").addEventListener("click", () => {
+    sigMode = "typed";
+    $("tabType").setAttribute("aria-selected", "true");
+    $("tabDraw").setAttribute("aria-selected", "false");
+    $("paneType").classList.remove("hidden");
+    $("paneDraw").classList.add("hidden");
+    drawTypedSig();
+    updateSubmitState();
+  });
+  $("sigTypeInput").addEventListener("input", () => {
+    drawTypedSig();
+    updateSubmitState();
+  });
+}
+
+function drawTypedSig() {
+  const c = $("sigTypeCanvas");
+  const text = $("sigTypeInput").value.trim();
+  c.width = 600;
+  c.height = 140;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!text) return;
+  ctx.fillStyle = "#171513";
+  ctx.font = 'italic 46px Georgia, "Times New Roman", serif';
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, 20, 74);
+}
+
+function updateSubmitState() {
+  const viewedOk = maxPageSeen >= (meta?.source_pages || 1);
+  const consentOk = allConsentChecked() && consentRecorded;
+  const sigOk =
+    sigMode === "draw"
+      ? strokePoints >= 10 && strokeDistance >= 20
+      : $("sigTypeInput").value.trim().length >= 2;
+  let fieldsOk = true;
+  for (const inp of document.querySelectorAll("[data-field-key]")) {
+    if (!inp.value.trim()) fieldsOk = false;
+  }
+  $("btnSubmitSign").disabled = !(viewedOk && consentOk && sigOk && fieldsOk);
+}
+
+$("btnSubmitSign").addEventListener("click", async () => {
+  $("btnSubmitSign").disabled = true;
+  setMsg("signMsg", "Recording your signature and delivering your signed PDF…");
+  const fields = {};
+  for (const inp of document.querySelectorAll("[data-field-key]")) {
+    fields[inp.dataset.fieldKey] = inp.value.trim();
+  }
+  const typedText = $("sigTypeInput").value.trim();
+  const sigPng =
+    sigMode === "draw"
+      ? $("sigPad").toDataURL("image/png")
+      : (drawTypedSig(), $("sigTypeCanvas").toDataURL("image/png"));
+
+  const { data } = await api("/gov/s/sign", {
+    method: "POST",
+    body: JSON.stringify({
+      source_sha256: meta.source_sha256,
+      fields,
+      signature_png: sigPng,
+      signature_type: sigMode === "draw" ? "drawn" : "typed",
+      typed_signature_text: sigMode === "typed" ? typedText : "",
+    }),
+  });
+  if (!data.ok) {
+    $("btnSubmitSign").disabled = false;
+    return setMsg("signMsg", data.error || "Could not record signature.", "err");
+  }
+  renderDone({
+    ...meta,
+    signed_at: data.signed_at,
+    delivered_at: data.delivered_at,
+    counterpart_sha256: data.counterpart_sha256,
+    executed_sha256: data.executed_sha256,
+    next_step_url: data.next_step_url,
+    confirm_sentence: data.confirm_sentence,
+  });
+});
+
+function renderDone(d) {
+  const recNote = d.delivered_at
+    ? "delivered to corporate records"
+    : "queued for delivery to corporate records";
+  $("doneSub").textContent = `${d.envelope_title} — signed as ${d.capacity_label}. A signed PDF copy has been emailed to ${d.email} and ${recNote}.`;
+  $("doneHash").textContent =
+    `Signed Copy SHA-256: ${d.counterpart_sha256 || "recorded"}` +
+    (d.executed_sha256 ? `\nFully Executed Packet SHA-256: ${d.executed_sha256}` : "");
+  if (d.executed_sha256) $("btnExecPdf").classList.remove("hidden");
+  if (d.next_step_url) {
+    $("btnNextStep").href = d.next_step_url;
+    $("doneNextWrap").classList.remove("hidden");
+  }
+  if (d.confirm_sentence) {
+    $("doneConfirmSentence").textContent = `"${d.confirm_sentence}"`;
+    $("doneConfirmWrap").classList.remove("hidden");
+  }
+  show("secDone");
+}
+
+init();
+</script>
+</body>
+</html>

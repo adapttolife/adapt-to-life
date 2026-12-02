@@ -1,0 +1,884 @@
+// End-to-end & concurrency tests for Adapt To Life's Corporate Governance E-Signature Engine
+// (src/governance.js + schema/governance.sql + src/staging.js isolation).
+// Offline: in-memory SQLite D1, real pdf-lib PDFs, real Ed25519 Web Crypto keys,
+// mocked Resend + Google Drive fetch. Zero network calls.
+
+import { test, beforeEach, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+import { PDFDocument } from "pdf-lib";
+import worker from "../src/index.js";
+import stagingWorker from "../src/staging.js";
+import {
+  verifyEventChain,
+  verifySignedManifest,
+  sweepGovernance,
+  sha256Hex,
+} from "../src/governance.js";
+import { sqliteD1 } from "./helpers/form-db.js";
+
+const SCHEMA_SQL = readFileSync(new URL("../schema/governance.sql", import.meta.url), "utf8");
+const PNG_1X1 =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+// Valid PNG header + IHDR (10x10) followed by corrupt IDAT payload so pdf-lib.embedPng fails cleanly
+const CORRUPT_PNG_WITH_IHDR =
+  "data:image/png;base64," +
+  Buffer.from([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0a,
+    0x08, 0x02, 0x00, 0x00, 0x00, 0x02, 0x50, 0x58, 0xea,
+    0x00, 0x00, 0x00, 0x04, 0x49, 0x44, 0x41, 0x54, 0xde, 0xad, 0xbe, 0xef,
+  ]).toString("base64");
+const LEGAL_FOLDER = "legal-folder-test";
+
+const { privateKey: rsaPriv } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+const FAKE_SA = JSON.stringify({
+  client_email: "sa@example.iam.gserviceaccount.com",
+  token_uri: "https://oauth2.example/token",
+  private_key: rsaPriv.export({ type: "pkcs8", format: "pem" }),
+});
+
+async function makeEd25519Pair() {
+  const kp = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+  const privJwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+  const pubJwk = await crypto.subtle.exportKey("jwk", kp.publicKey);
+  return { privJwk, pubJwk };
+}
+
+async function makeDummyPdf(pageCount = 3) {
+  const pdf = await PDFDocument.create();
+  for (let i = 0; i < pageCount; i++) {
+    const p = pdf.addPage([612, 792]);
+    p.drawText(`Adapt To Life NFP — Test Governance Page ${i + 1}`, { x: 60, y: 720, size: 12 });
+  }
+  return await pdf.save();
+}
+
+function makeEnv(db, privJwk) {
+  return {
+    ENV_NAME: "production",
+    MAIL_TRANSPORT: "resend",
+    MAIL_FROM_DOMAINS: "mail.adapttolife.org",
+    RESEND_API_KEY: "re_test_key",
+    GOV_DB: db,
+    GOV_ADMIN_TOKEN: "super-secret-gov-admin-token-1234567890",
+    GOV_PEPPER: "super-secret-gov-pepper-abcdef123456",
+    GOV_ED25519_PRIVATE: privJwk ? JSON.stringify(privJwk) : "",
+    GOV_DRIVE_ID: LEGAL_FOLDER,
+    GOOGLE_SA_JSON: FAKE_SA,
+    TURNSTILE_MODE: "off",
+    CODE_VERSION: "test-commit-abc123",
+    FORM_LIMITER: { limit: async () => ({ success: true }) },
+    ASSETS: {
+      fetch: async (request) => {
+        const u = new URL(request.url);
+        if (u.pathname === "/gov/index.html") {
+          // Simulate Cloudflare Assets' real 307 canonical redirect on /gov/index.html -> /gov/
+          return new Response(null, { status: 307, headers: { Location: "/gov/" } });
+        }
+        return new Response("<html><body>Signer UI</body></html>", { status: 200 });
+      },
+    },
+  };
+}
+
+let origFetch;
+let sentEmails;
+let driveFiles;
+let driveUploads;
+
+beforeEach(() => {
+  origFetch = globalThis.fetch;
+  sentEmails = [];
+  driveFiles = new Map();
+  driveUploads = 0;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    if (url === "https://api.resend.com/emails") {
+      const body = JSON.parse(init.body);
+      sentEmails.push({ headers: init.headers, body });
+      return Response.json({ id: `resend-${sentEmails.length}` });
+    }
+    if (url === "https://oauth2.example/token") {
+      return Response.json({ access_token: "drive-tok" });
+    }
+    if (url.startsWith("https://www.googleapis.com/drive/v3/files?")) {
+      const q = new URL(url).searchParams.get("q") || "";
+      const m = q.match(/name = '([^']+)'/);
+      const name = m ? m[1] : "";
+      const hits = [...driveFiles.values()].filter((f) => f.name === name);
+      return Response.json({ files: hits.map((f) => ({ id: f.id, webViewLink: `https://drive.example/${f.id}` })) });
+    }
+    if (url.startsWith("https://www.googleapis.com/upload/drive/v3/files")) {
+      driveUploads++;
+      const id = `drive-file-${driveFiles.size + 1}`;
+      const buf = init.body instanceof Blob ? new Uint8Array(await init.body.arrayBuffer()) : new Uint8Array(init.body);
+      const txt = new TextDecoder("latin1").decode(buf);
+      const nameMatch = txt.match(/"name":"([^"]+)"/);
+      driveFiles.set(id, { id, name: nameMatch ? nameMatch[1] : id, size: buf.byteLength });
+      return Response.json({ id, webViewLink: `https://drive.example/${id}` });
+    }
+    throw new Error(`Unexpected fetch in governance test: ${url}`);
+  };
+});
+
+afterEach(() => {
+  globalThis.fetch = origFetch;
+});
+
+async function req(env, path, { method = "GET", body, headers = {} } = {}) {
+  const init = { method, headers: { ...headers } };
+  if (body !== undefined) {
+    init.body = typeof body === "string" ? body : JSON.stringify(body);
+    if (!init.headers["Content-Type"]) init.headers["Content-Type"] = "application/json";
+  }
+  const request = new Request(`https://sign.adapttolife.org${path}`, init);
+  return worker.fetch(request, env, { waitUntil: () => {} });
+}
+
+function extractLastOtp(email) {
+  const hits = sentEmails.filter((m) => m.body.to.includes(email) && /verification code:/i.test(m.body.subject));
+  assert.ok(hits.length > 0, `Expected OTP email to ${email}`);
+  const match = hits[hits.length - 1].body.subject.match(/(\d{6})/);
+  assert.ok(match, "Expected 6-digit code in subject");
+  return match[1];
+}
+
+function extractLastInviteToken(email) {
+  const hits = sentEmails.filter((m) => m.body.to.includes(email) && /Signature requested:/i.test(m.body.subject));
+  assert.ok(hits.length > 0, `Expected invite email to ${email}`);
+  const match = hits[hits.length - 1].body.text.match(/\/gov\/i\/([0-9a-f]{64})/);
+  assert.ok(match, "Expected 64-hex invite token in invite email");
+  return match[1];
+}
+
+async function verifySession(env, token, email) {
+  // Scanner-safe GET fetches /gov/ cleanly (200, never 307, never sends email)
+  const beforeCount = sentEmails.length;
+  const g1 = await req(env, `/gov/i/${token}`);
+  assert.equal(g1.status, 200);
+  assert.match(g1.headers.get("X-Robots-Tag") || "", /noindex/);
+  assert.equal(sentEmails.length, beforeCount, "GET /gov/i/:token must never send emails or mutate state");
+
+  const codeRes = await req(env, `/gov/i/${token}/code`, { method: "POST", body: {} });
+  assert.equal(codeRes.status, 200, `code send failed for ${email}`);
+  const otp = extractLastOtp(email);
+
+  const verRes = await req(env, `/gov/i/${token}/verify`, { method: "POST", body: { code: otp } });
+  assert.equal(verRes.status, 200, `OTP verify failed for ${email}`);
+  const setCookie = verRes.headers.get("Set-Cookie") || "";
+  assert.match(setCookie, /__Host-gov=/);
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(setCookie, /SameSite=Strict/);
+  return setCookie.split(";")[0];
+}
+
+async function verifyAndSign(env, token, email, sourceSha, totalPages, fields = {}) {
+  const cookieHeader = await verifySession(env, token, email);
+
+  // Fetch frozen PDF bytes & confirm exact SHA-256
+  const pdfRes = await req(env, "/gov/s/source.pdf", { headers: { Cookie: cookieHeader } });
+  assert.equal(pdfRes.status, 200);
+  const gotSha = await sha256Hex(new Uint8Array(await pdfRes.arrayBuffer()));
+  assert.equal(gotSha, sourceSha);
+
+  // Mark viewed through last page + e-sign consent
+  const vRes = await req(env, "/gov/s/viewed", {
+    method: "POST",
+    headers: { Cookie: cookieHeader },
+    body: { pages_viewed: totalPages },
+  });
+  assert.equal(vRes.status, 200);
+  const cRes = await req(env, "/gov/s/consent", {
+    method: "POST",
+    headers: { Cookie: cookieHeader },
+    body: { accepted: true },
+  });
+  assert.equal(cRes.status, 200);
+
+  // Sign!
+  const sRes = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: cookieHeader },
+    body: {
+      source_sha256: sourceSha,
+      fields,
+      signature_png: PNG_1X1,
+      signature_type: "drawn",
+    },
+  });
+  const sData = await sRes.json();
+  return { status: sRes.status, data: sData, cookieHeader };
+}
+
+test("full board transition flow: Mike & Tom -> Alec Director -> Alec Founder Member -> Karen & Doug Transition Time", async () => {
+  const db = sqliteD1(SCHEMA_SQL);
+  const { privJwk, pubJwk } = await makeEd25519Pair();
+  const env = makeEnv(db, privJwk);
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+
+  // Unauthenticated admin request fails closed
+  const unauth = await req(env, "/gov/admin/envelopes", { method: "POST", body: {} });
+  assert.equal(unauth.status, 401);
+
+  // Public Ed25519 key endpoint serves public JWK + fingerprint
+  const pubKeyRes = await req(env, "/gov/pubkey.json");
+  assert.equal(pubKeyRes.status, 200);
+  const pubKeyData = await pubKeyRes.json();
+  assert.equal(pubKeyData.algorithm, "Ed25519");
+  assert.equal(pubKeyData.jwk.x, pubJwk.x);
+  assert.equal(pubKeyData.jwk.d, undefined, "Public key endpoint must never expose private component");
+
+  // Build Envelope A (Joint Consent + Resignations)
+  const pdfA = await makeDummyPdf(3);
+  const fieldMapA = [
+    { role: "mike_director", page: 1, kind: "signature", key: "mike_sig", rect: { x: 60, y: 500, w: 160, h: 30 } },
+    { role: "mike_director", page: 1, kind: "date", key: "mike_date", rect: { x: 350, y: 505, w: 120, h: 20 } },
+    { role: "mike_director", page: 2, kind: "text", key: "mike_property", label: "Property held", rect: { x: 60, y: 400, w: 300, h: 20 } },
+    { role: "mike_director", page: 2, kind: "text", key: "mike_concerns", label: "Known concerns", rect: { x: 60, y: 340, w: 300, h: 20 } },
+    { role: "tom_director", page: 1, kind: "signature", key: "tom_sig", rect: { x: 60, y: 440, w: 160, h: 30 } },
+    { role: "tom_director", page: 1, kind: "date", key: "tom_date", rect: { x: 350, y: 445, w: 120, h: 20 } },
+    { role: "tom_director", page: 3, kind: "text", key: "tom_property", label: "Property held", rect: { x: 60, y: 400, w: 300, h: 20 } },
+    { role: "tom_director", page: 3, kind: "text", key: "tom_concerns", label: "Known concerns", rect: { x: 60, y: 340, w: 300, h: 20 } },
+    { role: "alec_director", page: 1, kind: "signature", key: "alec_dir_sig", rect: { x: 60, y: 380, w: 160, h: 30 } },
+    { role: "alec_director", page: 1, kind: "date", key: "alec_dir_date", rect: { x: 350, y: 385, w: 120, h: 20 } },
+    { role: "alec_founder", page: 1, kind: "signature", key: "alec_fm_sig", rect: { x: 60, y: 310, w: 160, h: 30 } },
+    { role: "alec_founder", page: 1, kind: "date", key: "alec_fm_date", rect: { x: 350, y: 315, w: 120, h: 20 } },
+  ];
+
+  const createA = await req(env, "/gov/admin/envelopes", {
+    method: "POST",
+    headers: adminHdr,
+    body: {
+      title: "Adapt To Life NFP — Joint Organizational Consent",
+      records_email: "cindy@adapttolife.org",
+      president_email: "alec@example.com",
+      secretary_email: "cindy@adapttolife.org",
+      legal_authority_line: "805 ILCS 105/108.45 (Board consent) & 805 ILCS 105/107.10 (Founder Member consent)",
+      source_pdf_base64: Buffer.from(pdfA).toString("base64"),
+      field_map: fieldMapA,
+      signers: [
+        { role_key: "mike_director", person_name: "Mike Carrico", email: "mike@example.com", capacity_label: "Director", signing_summary: "Joint Consent (Page 1) & Resignation Letter (Page 2)", step: 1 },
+        { role_key: "tom_director", person_name: "Tom Daily", email: "tom@example.com", capacity_label: "Director", signing_summary: "Joint Consent (Page 1) & Resignation Letter (Page 3)", step: 1 },
+        { role_key: "alec_director", person_name: "Alec Tranel", email: "alec@example.com", capacity_label: "Director", signing_summary: "Joint Consent Part A (Page 1)", step: 2 },
+        { role_key: "alec_founder", person_name: "Alec Tranel", email: "alec@example.com", capacity_label: "Founder Member", signing_summary: "Joint Consent Part B (Page 1)", step: 3 },
+      ],
+    },
+  });
+  assert.equal(createA.status, 201);
+  const envA = await createA.json();
+
+  // Build Envelope B (Karen & Doug Acceptances), gated on Envelope A completing
+  const pdfB = await makeDummyPdf(2);
+  const createB = await req(env, "/gov/admin/envelopes", {
+    method: "POST",
+    headers: adminHdr,
+    body: {
+      title: "Adapt To Life NFP — Incoming Director Acceptances",
+      records_email: "cindy@adapttolife.org",
+      president_email: "alec@example.com",
+      secretary_email: "cindy@adapttolife.org",
+      notify_on_transition: ["mike@example.com", "tom@example.com"],
+      depends_on_envelope_id: envA.envelope_id,
+      gate: "after_part_b",
+      source_pdf_base64: Buffer.from(pdfB).toString("base64"),
+      field_map: [
+        { role: "karen_director", page: 1, kind: "signature", key: "k_sig", rect: { x: 60, y: 400, w: 160, h: 30 } },
+        { role: "karen_director", page: 1, kind: "text", key: "k_roles", label: "Other roles", rect: { x: 60, y: 460, w: 300, h: 20 } },
+        { role: "doug_director", page: 2, kind: "signature", key: "d_sig", rect: { x: 60, y: 400, w: 160, h: 30 } },
+        { role: "doug_director", page: 2, kind: "text", key: "d_roles", label: "Other roles", rect: { x: 60, y: 460, w: 300, h: 20 } },
+      ],
+      signers: [
+        { role_key: "karen_director", person_name: "Karen Atkinson", email: "karen@example.com", capacity_label: "Incoming Director", step: 1 },
+        { role_key: "doug_director", person_name: "Doug Salcedo", email: "doug@example.com", capacity_label: "Incoming Director", step: 1 },
+      ],
+    },
+  });
+  assert.equal(createB.status, 201);
+  const envB = await createB.json();
+
+  // Sending Envelope B BEFORE Envelope A finishes MUST fail with 409
+  const earlySendB = await req(env, `/gov/admin/envelopes/${envB.envelope_id}/send`, {
+    method: "POST",
+    headers: adminHdr,
+  });
+  assert.equal(earlySendB.status, 409);
+
+  // Record outside phone identity attestation for Mike & Tom
+  const attRes = await req(env, `/gov/admin/envelopes/${envA.envelope_id}/attest`, {
+    method: "POST",
+    headers: adminHdr,
+    body: { note: "Confirmed Mike Carrico and Tom Daily by phone Dec 3, 2026", attested_by: "Alec Tranel" },
+  });
+  assert.equal(attRes.status, 200);
+
+  // Send Envelope A -> ONLY Step 1 (Mike & Tom) invited, NOT Alec yet!
+  const sendA = await req(env, `/gov/admin/envelopes/${envA.envelope_id}/send`, {
+    method: "POST",
+    headers: adminHdr,
+  });
+  assert.equal(sendA.status, 200);
+  const sendAData = await sendA.json();
+  assert.equal(sendAData.invited.length, 2);
+  assert.equal(sentEmails.filter((m) => m.body.to.includes("alec@example.com") && /Signature requested/.test(m.body.subject)).length, 0);
+
+  // Mike signs Step 1 -> triggers real records_delivery to President & Secretary!
+  const mikeTok = extractLastInviteToken("mike@example.com");
+  const mikeOut = await verifyAndSign(env, mikeTok, "mike@example.com", envA.source_sha256, 3, {
+    mike_property: "None",
+    mike_concerns: "None",
+  });
+  assert.equal(mikeOut.status, 200);
+  assert.equal(mikeOut.data.envelope_completed, false);
+  assert.ok(mikeOut.data.confirm_sentence.includes("Mike Carrico"), "Returns past-tense confirmation sentence");
+  assert.ok(
+    sentEmails.some((m) => m.body.to.includes("cindy@adapttolife.org") && /Corporate Record Delivery: Mike Carrico/.test(m.body.subject)),
+    "Secretary must receive real records_delivery email at signing time",
+  );
+  assert.ok(
+    sentEmails.some((m) => m.body.to.includes("alec@example.com") && /Corporate Record Delivery: Mike Carrico/.test(m.body.subject)),
+    "President must receive real records_delivery email at signing time",
+  );
+  // Alec STILL not invited as Step 2 signer because Tom hasn't signed!
+  assert.equal(sentEmails.filter((m) => m.body.to.includes("alec@example.com") && /Signature requested/.test(m.body.subject)).length, 0);
+
+  // Tom signs Step 1 -> automatically invites Step 2 (Alec as Director)
+  const tomTok = extractLastInviteToken("tom@example.com");
+  const tomOut = await verifyAndSign(env, tomTok, "tom@example.com", envA.source_sha256, 3, {
+    tom_property: "None",
+    tom_concerns: "None",
+  });
+  assert.equal(tomOut.status, 200);
+  const alecDirTok = extractLastInviteToken("alec@example.com");
+
+  // Alec signs Step 2 (Director) -> unlocks Step 3 (Founder Member) & returns next_step_url
+  const alecDirOut = await verifyAndSign(env, alecDirTok, "alec@example.com", envA.source_sha256, 3, {});
+  assert.equal(alecDirOut.status, 200);
+  assert.equal(alecDirOut.data.envelope_completed, false);
+  assert.ok(alecDirOut.data.next_step_url, "Expected next_step_url for Alec Founder Member");
+  const alecFmTok = alecDirOut.data.next_step_url.split("/gov/i/")[1];
+
+  // CRITICAL (Opus M5 / Fable #9): Alec's Step 2 cookie hitting Step 3 /info MUST say session_matches: false!
+  const step3InfoRes = await req(env, `/gov/i/${alecFmTok}/info`, {
+    headers: { Cookie: alecDirOut.cookieHeader },
+  });
+  const step3Info = await step3InfoRes.json();
+  assert.equal(step3Info.ok, true);
+  assert.equal(step3Info.session_matches, false, "Stale Step 2 cookie must not match Step 3 invite");
+
+  // Alec signs Step 3 (Founder Member) -> Envelope A COMPLETES!
+  const alecFmOut = await verifyAndSign(env, alecFmTok, "alec@example.com", envA.source_sha256, 3, {});
+  assert.equal(alecFmOut.status, 200);
+  assert.equal(alecFmOut.data.envelope_completed, true);
+  assert.match(alecFmOut.data.executed_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(driveUploads, 1, "Executed PDF should be archived to Legal Drive folder");
+
+  // Completion email to Secretary must attach executed PDF + manifest.json + manifest.sig + ed25519-public-key.jwk.json!
+  const compToCindy = sentEmails.find(
+    (m) => m.body.to.includes("cindy@adapttolife.org") && /Fully Executed: Adapt To Life NFP — Joint Organizational Consent/.test(m.body.subject),
+  );
+  assert.ok(compToCindy, "Secretary must receive completion email");
+  const attNames = (compToCindy.body.attachments || []).map((a) => a.filename);
+  assert.ok(attNames.some((n) => /^manifest-.*\.json$/.test(n)), "Completion email must attach manifest.json");
+  assert.ok(attNames.some((n) => /^manifest-.*\.sig$/.test(n)), "Completion email must attach manifest.sig");
+  assert.ok(attNames.includes("ed25519-public-key.jwk.json"), "Completion email must attach ed25519-public-key.jwk.json");
+
+  // Verify Part A & Part B timestamps recorded on envelope
+  const envARow = await db
+    .prepare("SELECT manifest_json, manifest_sig, part_a_effective_at, part_b_effective_at FROM gov_envelopes WHERE id=?")
+    .bind(envA.envelope_id)
+    .first();
+  assert.ok(envARow.part_a_effective_at, "part_a_effective_at must be stamped");
+  assert.ok(envARow.part_b_effective_at, "part_b_effective_at must be stamped");
+  assert.equal(await verifySignedManifest(envARow.manifest_json, envARow.manifest_sig, pubJwk), true);
+  assert.equal(await verifySignedManifest(envARow.manifest_json + " ", envARow.manifest_sig, pubJwk), false);
+
+  // Verify outbox scrubbed raw invite tokens & OTP codes after status='sent' (Fable #8)
+  const sensitiveOutbox = (
+    await db
+      .prepare("SELECT kind, subject, text_body, html_body FROM gov_email_outbox WHERE status='sent' AND kind IN ('invite','code')")
+      .all()
+  ).results;
+  assert.ok(sensitiveOutbox.length >= 8);
+  for (const row of sensitiveOutbox) {
+    assert.ok(!/\/gov\/i\/[0-9a-f]{64}/.test(row.text_body), "Sent invite outbox must scrub raw invite token");
+    assert.ok(!/\b\d{6}\b/.test(row.text_body), "Sent OTP outbox must scrub 6-digit code");
+    assert.ok(!/\b\d{6}\b/.test(row.subject), "Sent OTP outbox must scrub 6-digit code from subject");
+  }
+
+  // Verify executed PDF is valid, matches SHA-256, and includes audit certificate pages
+  const execRes = await req(env, `/gov/admin/envelopes/${envA.envelope_id}/executed.pdf`, { headers: adminHdr });
+  assert.equal(execRes.status, 200);
+  const execBytes = new Uint8Array(await execRes.arrayBuffer());
+  assert.equal(await sha256Hex(execBytes), alecFmOut.data.executed_sha256);
+  const loadedExec = await PDFDocument.load(execBytes);
+  assert.ok(loadedExec.getPageCount() > 3, "Executed PDF must append audit certificate pages");
+
+  // Verify hash chain & privacy-free public POST /gov/verify returns ZERO PII
+  const chainA = await verifyEventChain(db, envA.envelope_id);
+  assert.equal(chainA.ok, true);
+  const pubVer = await req(env, "/gov/verify", { method: "POST", body: { sha256: alecFmOut.data.executed_sha256 } });
+  assert.equal(pubVer.status, 200);
+  const pubData = await pubVer.json();
+  assert.equal(pubData.matched, true);
+  assert.equal(pubData.kind, "executed_packet");
+  assert.equal(pubData.event_chain_intact, true);
+  const pubStr = JSON.stringify(pubData);
+  assert.ok(!pubStr.includes("mike@example.com") && !pubStr.includes("Carrico") && !pubStr.includes("Tranel"), "Public verify must leak zero PII");
+
+  // Verify NEVER BCC'd hello@adapttolife.org
+  for (const m of sentEmails) {
+    assert.ok(!JSON.stringify(m.body.bcc || "").includes("hello@adapttolife.org"), "Governance emails must never BCC hello@");
+  }
+
+  // NOW Envelope B unlocks! Send Karen & Doug acceptances
+  const sendB = await req(env, `/gov/admin/envelopes/${envB.envelope_id}/send`, {
+    method: "POST",
+    headers: adminHdr,
+  });
+  assert.equal(sendB.status, 200);
+  const karenTok = extractLastInviteToken("karen@example.com");
+  const dougTok = extractLastInviteToken("doug@example.com");
+
+  const kOut = await verifyAndSign(env, karenTok, "karen@example.com", envB.source_sha256, 2, {
+    k_roles: "Board member, AMP Adaptive Sports",
+  });
+  assert.equal(kOut.status, 200);
+  assert.equal(kOut.data.transition_time, null);
+
+  const dOut = await verifyAndSign(env, dougTok, "doug@example.com", envB.source_sha256, 2, {
+    d_roles: "None",
+  });
+  assert.equal(dOut.status, 200);
+  assert.equal(dOut.data.envelope_completed, true);
+  assert.ok(dOut.data.transition_time, "Second incoming director delivery must fix Transition Time");
+
+  // Verify outgoing directors Mike & Tom received Transition Time notice!
+  assert.ok(
+    sentEmails.some((m) => m.body.to.includes("mike@example.com") && /Board Transition Complete/.test(m.body.subject)),
+    "Mike must receive Transition Time notice",
+  );
+  assert.ok(
+    sentEmails.some((m) => m.body.to.includes("tom@example.com") && /Board Transition Complete/.test(m.body.subject)),
+    "Tom must receive Transition Time notice",
+  );
+
+  const chainB = await verifyEventChain(db, envB.envelope_id);
+  assert.equal(chainB.ok, true);
+
+  // Cron sweep is idempotent (zero duplicate uploads)
+  const swept = await sweepGovernance(env);
+  assert.equal(swept.archives, 0);
+  assert.equal(driveUploads, 2);
+});
+
+test("security & legal guards: OTP lock, consent-before-viewed, bad-PNG retry without lockout, fill-in overflow, preflight 409, gate validation, triggers", async () => {
+  const db = sqliteD1(SCHEMA_SQL);
+  const { privJwk } = await makeEd25519Pair();
+  const envNoKey = makeEnv(db, null);
+  const env = makeEnv(db, privJwk);
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+
+  const pdfBytes = await makeDummyPdf(2);
+
+  // Gate without prerequisite rejected (422)
+  const badGate = await req(env, "/gov/admin/envelopes", {
+    method: "POST",
+    headers: adminHdr,
+    body: {
+      title: "Bad Gate Envelope",
+      records_email: "cindy@adapttolife.org",
+      gate: "after_part_b",
+      source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+      field_map: [{ role: "s1", page: 1, kind: "signature", key: "sig1", rect: { x: 60, y: 400, w: 160, h: 30 } }],
+      signers: [{ role_key: "s1", person_name: "Test Signer", email: "s1@example.com", capacity_label: "Director", step: 1 }],
+    },
+  });
+  assert.equal(badGate.status, 422);
+
+  const createRes = await req(env, "/gov/admin/envelopes", {
+    method: "POST",
+    headers: adminHdr,
+    body: {
+      title: "Guard Test Envelope",
+      records_email: "cindy@adapttolife.org",
+      source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+      field_map: [
+        { role: "s1", page: 1, kind: "signature", key: "sig1", rect: { x: 60, y: 400, w: 160, h: 30 } },
+        { role: "s1", page: 1, kind: "text", key: "req1", label: "Disclosures", rect: { x: 60, y: 350, w: 140, h: 16 } },
+      ],
+      signers: [{ role_key: "s1", person_name: "Test Signer", email: "s1@example.com", capacity_label: "Director", step: 1 }],
+    },
+  });
+  const envRow = await createRes.json();
+
+  // Preflight blocks /send when GOV_ED25519_PRIVATE is missing (Opus M7) and leaves envelope in draft!
+  const missingKeySend = await req(envNoKey, `/gov/admin/envelopes/${envRow.envelope_id}/send`, {
+    method: "POST",
+    headers: adminHdr,
+  });
+  assert.equal(missingKeySend.status, 409);
+
+  // Now send cleanly with valid key
+  const okSend = await req(env, `/gov/admin/envelopes/${envRow.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  assert.equal(okSend.status, 200);
+  const tok = extractLastInviteToken("s1@example.com");
+
+  // Send OTP & test 5 wrong tries -> 6th try locked with 429
+  await req(env, `/gov/i/${tok}/code`, { method: "POST", body: {} });
+  for (let i = 0; i < 5; i++) {
+    const bad = await req(env, `/gov/i/${tok}/verify`, { method: "POST", body: { code: "000000" } });
+    assert.equal(bad.status, 401);
+  }
+  const locked = await req(env, `/gov/i/${tok}/verify`, { method: "POST", body: { code: "000000" } });
+  assert.equal(locked.status, 429);
+
+  // Request fresh OTP and verify cleanly
+  await req(env, `/gov/i/${tok}/code`, { method: "POST", body: {} });
+  const otp = extractLastOtp("s1@example.com");
+  const okVer = await req(env, `/gov/i/${tok}/verify`, { method: "POST", body: { code: otp } });
+  assert.equal(okVer.status, 200);
+  const cookie = okVer.headers.get("Set-Cookie").split(";")[0];
+
+  // Consent BEFORE viewing final page is rejected (422) (Fable #4)
+  await req(env, "/gov/s/viewed", { method: "POST", headers: { Cookie: cookie }, body: { pages_viewed: 1 } });
+  const earlyConsent = await req(env, "/gov/s/consent", { method: "POST", headers: { Cookie: cookie }, body: { accepted: true } });
+  assert.equal(earlyConsent.status, 422);
+
+  // View final page (page 2) -> consent succeeds
+  await req(env, "/gov/s/viewed", { method: "POST", headers: { Cookie: cookie }, body: { pages_viewed: 2 } });
+  const okConsent = await req(env, "/gov/s/consent", { method: "POST", headers: { Cookie: cookie }, body: { accepted: true } });
+  assert.equal(okConsent.status, 200);
+
+  // Tampered source_sha256 rejected (409)
+  const badSha = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: cookie },
+    body: { source_sha256: "f".repeat(64), fields: { req1: "None" }, signature_png: PNG_1X1 },
+  });
+  assert.equal(badSha.status, 409);
+
+  // Missing required field rejected (422)
+  const emptyFld = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: cookie },
+    body: { source_sha256: envRow.source_sha256, fields: { req1: "   " }, signature_png: PNG_1X1 },
+  });
+  assert.equal(emptyFld.status, 422);
+
+  // Corrupt PNG (even with valid PNG IHDR magic!) fails closed (422) AND DOES NOT LOCK OUT RETRY (Opus M1)!
+  const badPng = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: cookie },
+    body: {
+      source_sha256: envRow.source_sha256,
+      fields: { req1: "None" },
+      signature_png: CORRUPT_PNG_WITH_IHDR,
+    },
+  });
+  assert.equal(badPng.status, 422);
+
+  // Immediate retry with valid PNG + long overflowing disclosure text succeeds cleanly (Opus M1 + Fable #6)!
+  const longDisclosure =
+    "I serve on the board of AMP Adaptive Sports, coach wheelchair basketball on Tuesdays, and advise two local park districts on accessible court resurfacing.";
+  const retryOk = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: cookie },
+    body: {
+      source_sha256: envRow.source_sha256,
+      fields: { req1: longDisclosure },
+      signature_png: PNG_1X1,
+      signature_type: "typed",
+      typed_signature_text: "Test Signer",
+    },
+  });
+  assert.equal(retryOk.status, 200, "Retry after bad PNG must succeed without UNIQUE blob lockout");
+  const retryData = await retryOk.json();
+  assert.equal(retryData.envelope_completed, true);
+
+  // Append-only & no-delete triggers block tampering on events, blobs, envelopes, signers
+  await assert.rejects(async () => db.prepare("UPDATE gov_events SET type='hacked'").run(), /append-only/);
+  await assert.rejects(async () => db.prepare("DELETE FROM gov_events").run(), /append-only/);
+  await assert.rejects(async () => db.prepare("DELETE FROM gov_blobs").run(), /write-once/);
+  await assert.rejects(async () => db.prepare("DELETE FROM gov_envelopes").run(), /cannot be deleted/);
+  await assert.rejects(async () => db.prepare("DELETE FROM gov_signers").run(), /cannot be deleted/);
+});
+
+test("concurrency, reissue, stuck-finalize recovery, and staging 404 isolation", async () => {
+  const db = sqliteD1(SCHEMA_SQL);
+  const { privJwk } = await makeEd25519Pair();
+  const env = makeEnv(db, privJwk);
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+
+  const pdfBytes = await makeDummyPdf(1);
+  const createRes = await req(env, "/gov/admin/envelopes", {
+    method: "POST",
+    headers: adminHdr,
+    body: {
+      title: "Concurrency Test Envelope",
+      records_email: "cindy@adapttolife.org",
+      source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+      field_map: [
+        { role: "s1", page: 1, kind: "signature", key: "sig1", rect: { x: 60, y: 500, w: 160, h: 30 } },
+        { role: "s2", page: 1, kind: "signature", key: "sig2", rect: { x: 60, y: 440, w: 160, h: 30 } },
+        { role: "s3", page: 1, kind: "signature", key: "sig3", rect: { x: 60, y: 380, w: 160, h: 30 } },
+      ],
+      signers: [
+        { role_key: "s1", person_name: "Signer One", email: "s1@example.com", capacity_label: "Director", step: 1 },
+        { role_key: "s2", person_name: "Signer Two", email: "s2@example.com", capacity_label: "Director", step: 1 },
+        { role_key: "s3", person_name: "Signer Three", email: "s3@example.com", capacity_label: "Director", step: 2 },
+      ],
+    },
+  });
+  const envRow = await createRes.json();
+  await req(env, `/gov/admin/envelopes/${envRow.envelope_id}/send`, { method: "POST", headers: adminHdr });
+
+  // Test admin reissue on s1 before signing
+  const reissueRes = await req(env, `/gov/admin/envelopes/${envRow.envelope_id}/reissue`, {
+    method: "POST",
+    headers: adminHdr,
+    body: { role_key: "s1" },
+  });
+  assert.equal(reissueRes.status, 200);
+
+  const tok1 = extractLastInviteToken("s1@example.com");
+  const tok2 = extractLastInviteToken("s2@example.com");
+  const cookie1 = await verifySession(env, tok1, "s1@example.com");
+  const cookie2 = await verifySession(env, tok2, "s2@example.com");
+
+  for (const c of [cookie1, cookie2]) {
+    await req(env, "/gov/s/viewed", { method: "POST", headers: { Cookie: c }, body: { pages_viewed: 1 } });
+    await req(env, "/gov/s/consent", { method: "POST", headers: { Cookie: c }, body: { accepted: true } });
+  }
+
+  // Concurrent Step 1 signing (Opus M2 & M3): BOTH must succeed, zero hash-chain fork, SINGLE invite to s3!
+  const [r1, r2] = await Promise.all([
+    req(env, "/gov/s/sign", {
+      method: "POST",
+      headers: { Cookie: cookie1 },
+      body: { source_sha256: envRow.source_sha256, fields: {}, signature_png: PNG_1X1 },
+    }),
+    req(env, "/gov/s/sign", {
+      method: "POST",
+      headers: { Cookie: cookie2 },
+      body: { source_sha256: envRow.source_sha256, fields: {}, signature_png: PNG_1X1 },
+    }),
+  ]);
+  assert.equal(r1.status, 200);
+  assert.equal(r2.status, 200);
+
+  const chain = await verifyEventChain(db, envRow.envelope_id);
+  assert.equal(chain.ok, true, `Concurrent signing must never fork event chain: ${JSON.stringify(chain)}`);
+
+  const s3Invites = sentEmails.filter((m) => m.body.to.includes("s3@example.com") && /Signature requested/.test(m.body.subject));
+  assert.equal(s3Invites.length, 1, "Concurrent Step 1 completion must invite Step 2 EXACTLY ONCE");
+
+  // Simulate stuck 'finalizing' recovery via sweepGovernance (Opus M4):
+  const tok3 = extractLastInviteToken("s3@example.com");
+  const r3 = await verifyAndSign(env, tok3, "s3@example.com", envRow.source_sha256, 1, {});
+  assert.equal(r3.status, 200);
+  assert.equal(r3.data.envelope_completed, true);
+
+  // Create a second envelope, sign its sole signer, then force it back to stale 'finalizing' and verify sweepGovernance finishes it
+  const createStuck = await req(env, "/gov/admin/envelopes", {
+    method: "POST",
+    headers: adminHdr,
+    body: {
+      title: "Stuck Finalize Recovery Test",
+      records_email: "cindy@adapttolife.org",
+      source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+      field_map: [{ role: "only", page: 1, kind: "signature", key: "sig_only", rect: { x: 60, y: 500, w: 160, h: 30 } }],
+      signers: [{ role_key: "only", person_name: "Only Signer", email: "only@example.com", capacity_label: "Director", step: 1 }],
+    },
+  });
+  const stuckRow = await createStuck.json();
+  await req(env, `/gov/admin/envelopes/${stuckRow.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  const tokOnly = extractLastInviteToken("only@example.com");
+  await verifyAndSign(env, tokOnly, "only@example.com", stuckRow.source_sha256, 1, {});
+  const oldTs = new Date(Date.now() - 20 * 60 * 1000).toISOString();
+  await db
+    .prepare("UPDATE gov_envelopes SET status='finalizing', finalizing_started_at=?, executed_key=NULL, executed_sha256=NULL WHERE id=?")
+    .bind(oldTs, stuckRow.envelope_id)
+    .run();
+  const swept = await sweepGovernance(env);
+  assert.equal(swept.finalized, 1, "sweepGovernance must reclaim stale finalizing envelopes");
+  const recovered = await db.prepare("SELECT status, executed_sha256 FROM gov_envelopes WHERE id=?").bind(stuckRow.envelope_id).first();
+  assert.equal(recovered.status, "completed");
+  assert.match(recovered.executed_sha256, /^[0-9a-f]{64}$/);
+
+  // Test staging Worker blocks ALL /gov/* paths with 404 before touching app or DB
+  for (const path of ["/gov", "/gov/", "/gov/verify", "/gov/pubkey.json", "/gov/admin/envelopes", "/gov/i/" + "a".repeat(64)]) {
+    const stRes = await stagingWorker.fetch(
+      new Request(`https://adapt-to-life-staging.example${path}`, { method: "GET" }),
+      { STAGING: "1", GOV_DB: db, ASSETS: env.ASSETS },
+      {},
+    );
+    assert.equal(stRes.status, 404, `Staging must return 404 for ${path}`);
+  }
+});
+
+test("v2.1 regression guards: failed records delivery blocks Transition Time until sweep succeeds, stranded waiting-step recovery, and overlapping finalize race", async () => {
+  const db = sqliteD1(SCHEMA_SQL);
+  const { privJwk } = await makeEd25519Pair();
+  const env = makeEnv(db, privJwk);
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+  const pdfBytes = await makeDummyPdf(1);
+
+  // 1. Prerequisite Envelope A completed cleanly
+  const envA = await (
+    await req(env, "/gov/admin/envelopes", {
+      method: "POST",
+      headers: adminHdr,
+      body: {
+        title: "Prereq Part B",
+        records_email: "cindy@adapttolife.org",
+        source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+        field_map: [{ role: "alec_founder", page: 1, kind: "signature", key: "af_sig", rect: { x: 60, y: 500, w: 160, h: 30 } }],
+        signers: [{ role_key: "alec_founder", person_name: "Alec Tranel", email: "alec@example.com", capacity_label: "Founder Member", step: 1 }],
+      },
+    })
+  ).json();
+  await req(env, `/gov/admin/envelopes/${envA.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  await verifyAndSign(env, extractLastInviteToken("alec@example.com"), "alec@example.com", envA.source_sha256, 1, {});
+
+  // 2. Gated Envelope B: fail Resend 500 on records_delivery ONLY!
+  const envB = await (
+    await req(env, "/gov/admin/envelopes", {
+      method: "POST",
+      headers: adminHdr,
+      body: {
+        title: "Gated Acceptances",
+        records_email: "cindy@adapttolife.org",
+        president_email: "alec@example.com",
+        secretary_email: "cindy@adapttolife.org",
+        notify_on_transition: ["mike@example.com"],
+        depends_on_envelope_id: envA.envelope_id,
+        gate: "after_part_b",
+        source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+        field_map: [{ role: "karen", page: 1, kind: "signature", key: "k_sig", rect: { x: 60, y: 500, w: 160, h: 30 } }],
+        signers: [{ role_key: "karen", person_name: "Karen Atkinson", email: "karen@example.com", capacity_label: "Incoming Director", step: 1 }],
+      },
+    })
+  ).json();
+  await req(env, `/gov/admin/envelopes/${envB.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  const kTok = extractLastInviteToken("karen@example.com");
+  const kCookie = await verifySession(env, kTok, "karen@example.com");
+  await req(env, "/gov/s/viewed", { method: "POST", headers: { Cookie: kCookie }, body: { pages_viewed: 1 } });
+  await req(env, "/gov/s/consent", { method: "POST", headers: { Cookie: kCookie }, body: { accepted: true } });
+
+  // Intercept Resend: return 500 on Corporate Record Delivery!
+  let failRecordsMail = true;
+  const baseFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    if (String(input) === "https://api.resend.com/emails") {
+      const b = JSON.parse(init.body);
+      if (failRecordsMail && /Corporate Record Delivery/.test(b.subject)) {
+        return new Response(JSON.stringify({ message: "simulated resend outage" }), { status: 500 });
+      }
+    }
+    return baseFetch(input, init);
+  };
+
+  const kSignRes = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: kCookie },
+    body: { source_sha256: envB.source_sha256, fields: {}, signature_png: PNG_1X1 },
+  });
+  assert.equal(kSignRes.status, 200);
+  const kSignData = await kSignRes.json();
+  assert.equal(kSignData.delivered_at, null, "Failed records email must NEVER stamp delivered_at");
+  assert.equal(kSignData.envelope_completed, false, "Gated envelope must NOT finalize when records delivery failed");
+  assert.equal(kSignData.transition_time, null, "Transition Time must remain NULL until records mail is accepted");
+  assert.equal(
+    sentEmails.filter((m) => m.body.to.includes("mike@example.com") && /Board Transition Complete/.test(m.body.subject)).length,
+    0,
+    "Outgoing director must NOT be notified before records mail succeeds",
+  );
+
+  // Now Resend recovers & backoff window elapses -> sweepGovernance delivers records, backfills delivered_at, and finalizes!
+  failRecordsMail = false;
+  await db.prepare("UPDATE gov_email_outbox SET next_attempt_at = NULL WHERE envelope_id = ?").bind(envB.envelope_id).run();
+  const sw1 = await sweepGovernance(env);
+  assert.ok(sw1.emails >= 2, "Sweep must deliver both pending records_delivery emails");
+  assert.equal(sw1.finalized, 1, "Sweep must finalize gated envelope once real delivery succeeds");
+
+  const envBFinal = await db.prepare("SELECT status, transition_time FROM gov_envelopes WHERE id = ?").bind(envB.envelope_id).first();
+  assert.equal(envBFinal.status, "completed");
+  assert.ok(envBFinal.transition_time, "Real Transition Time stamped after mail-provider acceptance");
+  assert.equal(
+    sentEmails.filter((m) => m.body.to.includes("mike@example.com") && /Board Transition Complete/.test(m.body.subject)).length,
+    1,
+    "Mike receives Transition Time notice once real delivery succeeds",
+  );
+
+  // 3. Stranded 'waiting' next-step signer recovery + reissue revokes old sessions (Opus #2)
+  const envStranded = await (
+    await req(env, "/gov/admin/envelopes", {
+      method: "POST",
+      headers: adminHdr,
+      body: {
+        title: "Stranded Next Step Test",
+        records_email: "cindy@adapttolife.org",
+        source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+        field_map: [
+          { role: "a", page: 1, kind: "signature", key: "a_sig", rect: { x: 60, y: 500, w: 160, h: 30 } },
+          { role: "b", page: 1, kind: "signature", key: "b_sig", rect: { x: 60, y: 440, w: 160, h: 30 } },
+        ],
+        signers: [
+          { role_key: "a", person_name: "First", email: "first@example.com", capacity_label: "Dir", step: 1 },
+          { role_key: "b", person_name: "Second", email: "second@example.com", capacity_label: "Dir", step: 2 },
+        ],
+      },
+    })
+  ).json();
+  await req(env, `/gov/admin/envelopes/${envStranded.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  const aTok = extractLastInviteToken("first@example.com");
+  const aCookie = await verifySession(env, aTok, "first@example.com");
+  // Reissue revokes aCookie immediately!
+  const reiss = await req(env, `/gov/admin/envelopes/${envStranded.envelope_id}/reissue`, {
+    method: "POST",
+    headers: adminHdr,
+    body: { role_key: "a" },
+  });
+  assert.equal(reiss.status, 200);
+  const oldSessCheck = await req(env, "/gov/s/meta", { headers: { Cookie: aCookie } });
+  assert.equal(oldSessCheck.status, 401, "Reissue must revoke prior signer sessions");
+
+  // Simulate crash right after Step 1 committed 'signed' before Step 2 was invited:
+  await db.prepare("UPDATE gov_signers SET status='signed', signed_at=? WHERE envelope_id=? AND role_key='a'")
+    .bind(new Date().toISOString(), envStranded.envelope_id)
+    .run();
+  const sw2 = await sweepGovernance(env);
+  assert.equal(sw2.invited, 1, "Sweep must invite stranded 'waiting' Step 2 signer");
+  assert.ok(extractLastInviteToken("second@example.com"), "Second signer received invite via sweep");
+
+  // 4. Overlapping retry-finalize race -> SINGLE winner, SINGLE Fully Executed email per recipient (Opus #3)
+  const envRace = await (
+    await req(env, "/gov/admin/envelopes", {
+      method: "POST",
+      headers: adminHdr,
+      body: {
+        title: "Finalize Race Test",
+        records_email: "cindy@adapttolife.org",
+        source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+        field_map: [{ role: "r1", page: 1, kind: "signature", key: "r1_sig", rect: { x: 60, y: 500, w: 160, h: 30 } }],
+        signers: [{ role_key: "r1", person_name: "Racer", email: "racer@example.com", capacity_label: "Dir", step: 1 }],
+      },
+    })
+  ).json();
+  await req(env, `/gov/admin/envelopes/${envRace.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  await verifyAndSign(env, extractLastInviteToken("racer@example.com"), "racer@example.com", envRace.source_sha256, 1, {});
+  // Reset back to in_progress & clear executed outbox rows so two retry-finalize calls race simultaneously
+  await db.prepare("UPDATE gov_envelopes SET status='in_progress', executed_key=NULL, executed_sha256=NULL WHERE id=?").bind(envRace.envelope_id).run();
+  await db.prepare("DELETE FROM gov_email_outbox WHERE envelope_id=? AND kind='executed'").bind(envRace.envelope_id).run();
+  const beforeExecSent = sentEmails.filter((m) => /Fully Executed: Finalize Race Test/.test(m.body.subject)).length;
+  await Promise.all([
+    req(env, `/gov/admin/envelopes/${envRace.envelope_id}/retry-finalize`, { method: "POST", headers: adminHdr }),
+    req(env, `/gov/admin/envelopes/${envRace.envelope_id}/retry-finalize`, { method: "POST", headers: adminHdr }),
+  ]);
+  const afterExecSent = sentEmails.filter((m) => /Fully Executed: Finalize Race Test/.test(m.body.subject)).length;
+  // Exactly 2 unique recipients (racer@example.com + cindy@adapttolife.org) -> MUST be 2 emails, NEVER 4!
+  assert.equal(afterExecSent - beforeExecSent, 2, "Overlapping finalize runs must send each recipient EXACTLY ONE executed packet");
+});

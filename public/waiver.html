@@ -237,7 +237,8 @@ fill="currentColor" stroke="none">
 
       <div id="waiverDone" class="waiver-done reveal" style="display:none">
         <div class="big">Thank you, your release is signed.</div>
-        <p>A signed copy has been recorded. Here&rsquo;s your document.</p>
+        <p>A signed copy with its audit certificate has been recorded and emailed to you.</p>
+        <p id="waiverShaWrap" style="display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;background:#efe8dc;border-radius:8px;padding:.55rem .75rem;margin:.7rem 0;overflow-wrap:anywhere;word-break:break-word;text-align:left">Document SHA-256: <span id="waiverSha"></span></p>
         <iframe id="waiverFrame" title="Your signed release" style="width:100%;height:420px;border:1px solid rgba(59,59,70,.12);border-radius:12px;margin:1.2rem 0"></iframe>
         <p style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
           <a id="waiverDownload" class="btn" href="#" target="_blank" rel="noopener">Download signed PDF</a>
@@ -576,6 +577,9 @@ fill="currentColor" stroke="none">
             if(dl && d.download){ dl.href = d.download; }
             var vf = document.getElementById('waiverVerify');
             if(vf && d.verify){ vf.href = d.verify; }
+            var shaEl = document.getElementById('waiverSha');
+            var shaWrap = document.getElementById('waiverShaWrap');
+            if(shaEl && shaWrap && d.pdf_sha256){ shaEl.textContent = d.pdf_sha256; shaWrap.style.display = 'block'; }
             var fr = document.getElementById('waiverFrame');
             if(fr && d.download){ fr.src = d.download; }
             document.getElementById('waiverFlow').style.display = 'none';

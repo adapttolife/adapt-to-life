@@ -16,6 +16,7 @@ import { cfSend, houseShell } from "./email.js";
 import { mailConfigured } from "./mail-transport.js";
 import { overFormLimit } from "./turnstile.js";
 import { getGoogleAccessToken } from "./google.js";
+import { fetchWaiverPdfBytes } from "./waiver.js";
 
 const COOKIE_HTTPS = "__Host-gov";
 const COOKIE_LOCAL = "gov_sess";
@@ -1831,6 +1832,28 @@ export async function handleGovernance(request, env, url, ctx) {
         completed_at: cpHit.completed_at || null,
       });
     }
+    // Also verify signed Photo & Media Waivers by SHA-256 (zero PII exposed).
+    if (env.WAIVERS_DB) {
+      const wHit = await env.WAIVERS_DB.prepare(
+        `SELECT id, org, waiver_version, signed_at, pdf_sha256, doc_sha256
+         FROM waivers WHERE pdf_sha256 = ? LIMIT 1`,
+      )
+        .bind(sha)
+        .first()
+        .catch(() => null);
+      if (wHit) {
+        return json({
+          ok: true,
+          matched: true,
+          kind: "photo_media_waiver",
+          document_id: wHit.id,
+          org: wHit.org,
+          waiver_version: wHit.waiver_version,
+          signed_at: wHit.signed_at,
+          document_text_sha256: wHit.doc_sha256 || null,
+        });
+      }
+    }
     return json({ ok: true, matched: false });
   }
 
@@ -2016,6 +2039,152 @@ export async function handleGovernance(request, env, url, ctx) {
 // ---------------------------------------------------------------------------
 async function handleAdminRoutes(request, env, url, path, method, ip, ua) {
   const db = env.GOV_DB;
+
+  // GET /gov/admin/waivers: list signed photo & media waivers for the unified Document Vault
+  if (path === "/gov/admin/waivers" && method === "GET") {
+    if (!env.WAIVERS_DB) return json({ ok: true, waivers: [] });
+    const rows =
+      (
+        await env.WAIVERS_DB.prepare(
+          `SELECT w.id, w.org, w.waiver_version, w.signer_name, w.signer_email, w.signed_at,
+                  w.signature_type, w.signer_kind, w.minor_name, w.relationship, w.program,
+                  w.ip, w.country, w.region, w.city, w.doc_sha256, w.pdf_sha256,
+                  w.drive_file_id, w.drive_link, w.drive_status, w.drive_done_at,
+                  e.state AS email_state, e.completed_at AS email_sent_at, e.receipt AS email_receipt
+           FROM waivers w
+           LEFT JOIN waiver_emails e ON e.waiver_id = w.id
+           ORDER BY w.signed_at DESC LIMIT 200`,
+        ).all()
+      ).results || [];
+    return json({ ok: true, waivers: rows });
+  }
+
+  // GET /gov/admin/waivers/:id/(pdf|audit): download signed waiver PDF or Ed25519-signed audit trail
+  const waiverMatch = path.match(/^\/gov\/admin\/waivers\/([^/]+)\/(pdf|audit)$/);
+  if (waiverMatch && method === "GET") {
+    if (!env.WAIVERS_DB) return json({ ok: false, error: "Waiver database not configured." }, 503);
+    const [, waiverId, wAction] = waiverMatch;
+    if (!UUID_RE.test(waiverId)) return json({ ok: false, error: "Invalid waiver id" }, 400);
+    const w = await env.WAIVERS_DB.prepare(
+      `SELECT w.*, e.state AS email_state, e.completed_at AS email_sent_at, e.receipt AS email_receipt
+       FROM waivers w
+       LEFT JOIN waiver_emails e ON e.waiver_id = w.id
+       WHERE w.id = ?`,
+    )
+      .bind(waiverId)
+      .first();
+    if (!w) return json({ ok: false, error: "Waiver not found" }, 404);
+
+    if (wAction === "pdf") {
+      const fetched = await fetchWaiverPdfBytes(env, waiverId);
+      if (!fetched.bytes) return json({ ok: false, error: "Waiver PDF unavailable" }, fetched.status);
+      return new Response(fetched.bytes, {
+        headers: secHeaders({
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="waiver-${waiverId.slice(0, 8)}.pdf"`,
+        }),
+      });
+    }
+
+    const recordObj = {
+      schema: "atl-waiver-audit-v1",
+      document_id: w.id,
+      org: w.org,
+      waiver_version: w.waiver_version,
+      legal_framework: "Federal ESIGN Act (15 U.S.C. 7001) and Illinois UETA (815 ILCS 333)",
+      signer_kind: w.signer_kind || "adult",
+      signer_name: w.signer_name,
+      signer_email: w.signer_email,
+      minor_name: w.minor_name || "",
+      relationship: w.relationship || "",
+      program: w.program || "",
+      signature_type: w.signature_type || "drawn",
+      consent: Boolean(w.consent),
+      signed_at_utc: w.signed_at,
+      signed_at_central: formatCentral(w.signed_at),
+      ip: w.ip || "",
+      user_agent: w.user_agent || "",
+      location: [w.city, w.region, w.country].filter(Boolean).join(", "),
+      doc_sha256: w.doc_sha256 || "",
+      pdf_sha256: w.pdf_sha256 || "",
+      drive_status: w.drive_status || "",
+      drive_file_id: w.drive_file_id || "",
+      drive_link: w.drive_link || "",
+      drive_done_at: w.drive_done_at || "",
+      email_state: w.email_state || "",
+      email_sent_at: w.email_sent_at || "",
+      email_receipt: w.email_receipt || "",
+    };
+
+    let signedBlock = { manifest_json: canonicalJson(recordObj), manifest_sig: null, manifest_pub_fp: null, manifest_pub_jwk: null };
+    if (env.GOV_ED25519_PRIVATE) {
+      try {
+        const s = await signManifest(env, recordObj);
+        signedBlock = {
+          manifest_json: s.manifestJson,
+          manifest_sig: s.manifestSig,
+          manifest_pub_fp: s.pubFingerprint,
+          manifest_pub_jwk: JSON.parse(s.pubJwkJson),
+        };
+      } catch {}
+    }
+
+    if (url.searchParams.get("format") === "txt") {
+      const lines = [
+        "ADAPT TO LIFE NFP (ILLINOIS 501(C)(3) NONPROFIT, EIN 41-3213344)",
+        "PHOTO & MEDIA RELEASE ELECTRONIC SIGNATURE AUDIT TRAIL REPORT",
+        "========================================================================",
+        "",
+        `Document ID:            ${w.id}`,
+        `Site / Organization:    ${w.org} (Adapt To Life NFP)`,
+        `Release Version:        ${w.waiver_version}`,
+        "Legal Authority:        Federal ESIGN Act (15 U.S.C. 7001) and Illinois UETA (815 ILCS 333)",
+        `Signer Kind:            ${w.signer_kind || "adult"}`,
+        `Signer Name:            ${w.signer_name}`,
+        `Signer Email:           ${w.signer_email}`,
+        ...(w.minor_name ? [`Minor Participant:      ${w.minor_name}`, `Guardian Relationship:  ${w.relationship || "n/a"}`] : []),
+        ...(w.program ? [`Event / Program:        ${w.program}`] : []),
+        `Signature Method:       ${w.signature_type || "drawn"}`,
+        `Signed (Central Time):  ${formatCentral(w.signed_at)}`,
+        `Signed (UTC):           ${w.signed_at}`,
+        "Consent:                Affirmatively agreed to release and electronic signing",
+        `IP Address:             ${w.ip || "n/a"}`,
+        `Location:               ${recordObj.location || "n/a"}`,
+        `User-Agent:             ${w.user_agent || "n/a"}`,
+        `Release Text SHA-256:   ${w.doc_sha256 || "n/a"}`,
+        `Signed PDF SHA-256:     ${w.pdf_sha256 || "n/a"}`,
+        `Google Drive Status:    ${w.drive_status || "n/a"} (${w.drive_file_id || "pending"})`,
+        `Google Drive Link:      ${w.drive_link || "pending"}`,
+        `Email Receipt Status:   ${w.email_state || "n/a"} (${w.email_receipt || "n/a"})`,
+        ...(signedBlock.manifest_pub_fp
+          ? [
+              `Ed25519 Key FP:         ${signedBlock.manifest_pub_fp}`,
+              `Ed25519 Signature:      ${signedBlock.manifest_sig}`,
+            ]
+          : []),
+        "",
+        "Public Verification:    Drop the signed PDF at https://adapttolife.org/gov/verify",
+        "                        to verify its SHA-256 hash with zero personal data exposed.",
+        "",
+      ];
+      return new Response(lines.join("\n"), {
+        headers: secHeaders({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition": `attachment; filename="waiver-audit-${waiverId.slice(0, 8)}.txt"`,
+        }),
+      });
+    }
+
+    return new Response(
+      JSON.stringify({ schema: "atl-waiver-audit-bundle-v1", exported_at: new Date().toISOString(), record: recordObj, ...signedBlock }, null, 2) + "\n",
+      {
+        headers: secHeaders({
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Disposition": `attachment; filename="waiver-audit-${waiverId.slice(0, 8)}.json"`,
+        }),
+      },
+    );
+  }
 
   // GET /gov/admin/envelopes: list all envelopes newest-first with signer status for the Document Vault
   if (path === "/gov/admin/envelopes" && method === "GET") {

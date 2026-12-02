@@ -1036,3 +1036,94 @@ test("Audit Defense Package: 7-part Google Drive folder, Document Vault APIs, an
     rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("Waiver Audit Parity: corrupt PNG rejected, unified /gov/verify (zero PII), and unified Document Vault Ed25519 audit trail", async () => {
+  const govDb = sqliteD1(SCHEMA_SQL);
+  const waiverSchema = readFileSync(new URL("../schema/waivers.sql", import.meta.url), "utf8");
+  const waiversDb = sqliteD1(waiverSchema);
+  const { privJwk, pubJwk } = await makeEd25519Pair();
+  const env = {
+    ...makeEnv(govDb, privJwk),
+    WAIVERS_DB: waiversDb,
+    WAIVERS_DRIVE_ID: LEGAL_FOLDER,
+  };
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+
+  // 1. Corrupt PNG signature must fail closed with 422 (never silently create a blank-signature waiver PDF)
+  const badRes = await req(env, "/api/waiver", {
+    method: "POST",
+    body: {
+      org: "atl",
+      name: "Jordan Athlete",
+      em: "jordan@example.com",
+      agree: true,
+      signature: CORRUPT_PNG_WITH_IHDR,
+      signature_type: "drawn",
+    },
+  });
+  assert.equal(badRes.status, 422, "Corrupt PNG signature must be rejected cleanly with 422");
+
+  // 2. Valid waiver sign returns pdf_sha256 and archives cleanly
+  const okRes = await req(env, "/api/waiver", {
+    method: "POST",
+    body: {
+      org: "atl",
+      name: "Jordan Athlete",
+      em: "jordan@example.com",
+      program: "Chicago Classic",
+      agree: true,
+      signature: PNG_1X1,
+      signature_type: "drawn",
+    },
+  });
+  assert.equal(okRes.status, 200);
+  const signed = await okRes.json();
+  assert.equal(signed.ok, true);
+  assert.match(signed.pdf_sha256, /^[0-9a-f]{64}$/);
+
+  // 3. Unified public verifier (/gov/verify) verifies signed waiver PDF SHA-256 with ZERO PII!
+  const verRes = await req(env, "/gov/verify", {
+    method: "POST",
+    body: { sha256: signed.pdf_sha256 },
+  });
+  assert.equal(verRes.status, 200);
+  const ver = await verRes.json();
+  assert.equal(ver.matched, true);
+  assert.equal(ver.kind, "photo_media_waiver");
+  assert.equal(ver.document_id, signed.id);
+  const verStr = JSON.stringify(ver);
+  assert.ok(!verStr.includes("jordan@example.com") && !verStr.includes("Jordan Athlete"), "Public /gov/verify must expose zero waiver PII");
+
+  // 4. Unified Document Vault waiver endpoints require GOV_ADMIN_TOKEN
+  const unauth = await req(env, "/gov/admin/waivers");
+  assert.equal(unauth.status, 401);
+
+  const listRes = await req(env, "/gov/admin/waivers", { headers: adminHdr });
+  assert.equal(listRes.status, 200);
+  const listJson = await listRes.json();
+  assert.equal(listJson.waivers.length, 1);
+  assert.equal(listJson.waivers[0].id, signed.id);
+
+  // 5. Vault PDF download matches exact pdf_sha256
+  const pdfRes = await req(env, `/gov/admin/waivers/${signed.id}/pdf`, { headers: adminHdr });
+  assert.equal(pdfRes.status, 200);
+  const pdfBytes = new Uint8Array(await pdfRes.arrayBuffer());
+  assert.equal(await sha256Hex(pdfBytes), signed.pdf_sha256);
+
+  // 6. Vault Ed25519-signed JSON audit trail verifies cryptographically + plain-text report has zero dashes
+  const auditJsonRes = await req(env, `/gov/admin/waivers/${signed.id}/audit`, { headers: adminHdr });
+  assert.equal(auditJsonRes.status, 200);
+  const auditBundle = await auditJsonRes.json();
+  assert.ok(auditBundle.manifest_sig, "Waiver audit bundle must carry Ed25519 signature");
+  assert.equal(
+    await verifySignedManifest(auditBundle.manifest_json, auditBundle.manifest_sig, pubJwk),
+    true,
+    "Waiver audit bundle Ed25519 signature must verify",
+  );
+
+  const auditTxtRes = await req(env, `/gov/admin/waivers/${signed.id}/audit?format=txt`, { headers: adminHdr });
+  assert.equal(auditTxtRes.status, 200);
+  const auditTxt = await auditTxtRes.text();
+  assert.ok(auditTxt.includes("Federal ESIGN Act") && auditTxt.includes(signed.pdf_sha256));
+  assert.ok(!/[\u2014\u2013]| - /.test(auditTxt), "Waiver Audit Trail Report must contain zero em-dashes or spaced hyphens");
+});

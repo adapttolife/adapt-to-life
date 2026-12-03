@@ -2964,7 +2964,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: 4;
   background-image: var(--paint-grain);
   background-size: 256px;
   background-blend-mode: soft-light;
@@ -3205,7 +3205,15 @@
     animation: asnm-dawn-lift 2.8s var(--asnm-ease-io) 0.7s both;
   }
   .asnm-hero__glow {
-    animation: asnm-glow-in 2.8s var(--asnm-ease-io) 0.7s both, asnm-glow-breathe 9s ease-in-out 3.5s infinite alternate;
+    animation: asnm-glow-in 2.8s var(--asnm-ease-io) 0.7s both, asnm-glow-breathe 11s ease-in-out 3.5s infinite alternate;
+  }
+  .asnm-hero.is-seen .asnm-hero__dawn {
+    animation: none;
+    opacity: 0;
+  }
+  .asnm-hero.is-seen .asnm-hero__glow {
+    opacity: 1;
+    animation: asnm-glow-breathe 11s ease-in-out infinite alternate;
   }
   .asnm-hero__mist {
     animation: asnm-mist 90s linear infinite;
@@ -3229,7 +3237,7 @@
 }
 @keyframes asnm-dawn-lift { to { opacity: 0; } }
 @keyframes asnm-glow-in { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
-@keyframes asnm-glow-breathe { from { opacity: 1; scale: 1; } to { opacity: 0.78; scale: 1.06; } }
+@keyframes asnm-glow-breathe { from { opacity: 1; scale: 1; } to { opacity: 0.88; scale: 1.03; } }
 @keyframes asnm-mist { to { transform: translate3d(-50%, 0, 0); } }
 @keyframes asnm-shimmer { from { transform: translate3d(-12px, 0, 0); } to { transform: translate3d(12px, 2px, 0); } }
 @keyframes asnm-hero-sink { to { transform: translate3d(0, 6%, 0); } }
@@ -3797,8 +3805,9 @@
   }
 }
 
-/* ---- Hero Living Canvas (Lauderdale Lakes boat, sit-skier, spray & breeze) */
-.asnm-hero__live {
+/* ---- Hero Living Canvas & Ardia WebGL2 Grass (Lauderdale Lakes cinemagraph) */
+.asnm-hero__live,
+.asnm-hero__grass {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -3809,11 +3818,18 @@
   pointer-events: none;
   transition: opacity 0.45s var(--asnm-ease-out);
 }
+.asnm-hero__grass {
+  z-index: 3;
+}
 .asnm-hero.is-live .asnm-hero__live {
   opacity: 1;
 }
+.asnm-hero.is-grass .asnm-hero__grass {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: reduce) {
-  .asnm-hero__live {
+  .asnm-hero__live,
+  .asnm-hero__grass {
     display: none !important;
   }
 }

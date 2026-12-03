@@ -639,6 +639,10 @@ def main(argv=None) -> int:
                 except D1Error as e:
                     print(cli_error_text("D1 APPLY/VERIFY FAILED", e), file=sys.stderr)
                     return 4
+                except Exception as e:
+                    # Writes are idempotent but may already have landed. Label and type only.
+                    print(f"APPLY/VERIFY FAILED, writes may have landed: {type(e).__name__}", file=sys.stderr)
+                    return 5
                 if not args.json:
                     print(f"  applied and verified ({len(after_rows)} total beta_testers in D1)")
             return 0
@@ -647,7 +651,8 @@ def main(argv=None) -> int:
         return 3
     except Exception as e:
         # Label and type only: never args or a traceback (those can carry row data).
-        print(f"UNEXPECTED ERROR, nothing written: {type(e).__name__}", file=sys.stderr)
+        # No "nothing written" claim: this can fire after the apply step started.
+        print(f"UNEXPECTED ERROR: {type(e).__name__}", file=sys.stderr)
         return 5
 
 

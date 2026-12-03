@@ -581,7 +581,77 @@ class CountsOnlyOutputTests(unittest.TestCase):
             self.assertNotIn("planner boom", err)
             self.assertNotIn("Traceback", err)
             self.assertNotIn("Traceback", out)
-            self.assertEqual(err.strip(), "UNEXPECTED ERROR, nothing written: RuntimeError")
+            self.assertEqual(err.strip(), "UNEXPECTED ERROR: RuntimeError")
+            self.assertNotIn("nothing written", err)
+
+    def _run_apply_with(self, **patches):
+        plan, existing = self.sample_plan()
+        karen_head = [list(ks.KAREN_HEADERS)]
+        karen_rows = [
+            krow(self.INSERT_EMAIL, self.INSERT_NAME, "Beta tester", self.INSERT_ORG, "", self.INSERT_PHONE),
+        ]
+
+        def fake_read_range(range_a1, **kwargs):
+            return karen_head if "A2:N2" in range_a1 else karen_rows
+
+        with tempfile.TemporaryDirectory() as td:
+            lock_path = os.path.join(td, "beta.lock")
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with mock.patch.object(ks, "read_range", side_effect=fake_read_range), \
+                    mock.patch.object(kbs, "fetch_beta_testers", return_value=existing), \
+                    mock.patch.dict(os.environ, {"KAREN_BETA_SYNC_LOCK": lock_path}), \
+                    contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                with contextlib.ExitStack() as stack:
+                    for name, fn in patches.items():
+                        stack.enter_context(mock.patch.object(kbs, name, side_effect=fn))
+                    rc = kbs.main(["--apply"])
+        return rc, stdout.getvalue(), stderr.getvalue()
+
+    def test_non_d1_error_after_apply_started_says_writes_may_have_landed(self):
+        leak = (
+            f"boom {self.INSERT_EMAIL} {self.INSERT_NAME} "
+            f"{self.INSERT_ORG} {self.INSERT_PHONE}"
+        )
+        started = []
+
+        def apply_then_boom(*args, **kwargs):
+            started.append(True)  # the first write has gone out
+            raise RuntimeError(leak)
+
+        def apply_ok(*args, **kwargs):
+            started.append(True)
+
+        def readback_boom(*args, **kwargs):
+            raise ValueError(leak)
+
+        for patches, typ in (
+            (dict(apply_plan=apply_then_boom), "RuntimeError"),
+            (dict(apply_plan=apply_ok, verify_readback=readback_boom), "ValueError"),
+        ):
+            del started[:]
+            rc, out, err = self._run_apply_with(**patches)
+            self.assertTrue(started, "apply step must have started")
+            self.assertEqual(rc, 5)
+            self.assertEqual(err.strip(), f"APPLY/VERIFY FAILED, writes may have landed: {typ}")
+            self.assertNotIn("nothing written", err)
+            self.assertNotIn("nothing written", out)
+            self.assertNotIn("Traceback", err + out)
+            self.assertNotIn("boom", err + out)
+            self.assert_no_contact_details(out + err)
+
+    def test_final_catch_after_apply_never_claims_nothing_written(self):
+        leak = f"boom {self.INSERT_EMAIL} {self.INSERT_PHONE}"
+
+        def print_boom(*args, **kwargs):
+            raise KeyError(leak)
+
+        # print_plan raising happens outside the apply block and reaches the final catch.
+        rc, out, err = self._run_apply_with(print_plan=print_boom)
+        self.assertEqual(rc, 5)
+        self.assertEqual(err.strip(), "UNEXPECTED ERROR: KeyError")
+        self.assertNotIn("nothing written", err + out)
+        self.assert_no_contact_details(out + err)
 
     def test_d1_http_error_keeps_status_and_reason_never_the_body(self):
         body = (

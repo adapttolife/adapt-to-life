@@ -90,7 +90,7 @@ const ALT = {
   "spooky-spokes-proposal":
     "Adapt To Life and Spooky Spokes. The two logos, one above the other, with a yellow X between them, on a dark background.",
   juan: "Juan Ortiz. Adapt To Life. Juan, a wheelchair pickleball player in glasses, tosses the ball to serve from his sport wheelchair.",
-  asnm: "Find your place in adaptive sports. Adapt To Life, Adaptive Sports Near Me. A sunlit oil painting of an adaptive sit-skier gliding behind a ski boat on Lauderdale Lakes above lush green meadow grass.",
+  asnm: "Adaptive Sports Near Me: Find your place in adaptive sports. Four adaptive athletes in coral, gold, teal, and orange panels: wheelchair basketball, blade running, sled hockey, and wheelchair tennis.",
 };
 
 // Cards live under /images/og/ on their own paths, including the default one.
@@ -124,7 +124,7 @@ const FILE = {
   amp: "amp-v1-partner.jpg",
   popcorn: "popcorn-v4-content.jpg",
   "hustle-and-heart": "hustle-and-heart-v5-check.jpg",
-  asnm: "asnm-v2-lauderdale.jpg",
+  asnm: "asnm-v2-lineup.jpg",
 };
 const fileFor = (card) =>
   FILE[card] ?? `${card === "_default" ? "home" : card}-v3-athlete.jpg`;

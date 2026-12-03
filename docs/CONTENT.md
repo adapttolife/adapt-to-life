@@ -10,7 +10,13 @@ This is the current editorial standard for adapttolife.org. It replaces the form
 
 **We build more ways into adaptive sports.** Sport is also belonging, choice, a regular part of life, and something to work toward. ATL connects and supports an existing community; it does not claim to create or operate every program. Current initiatives demonstrate the mission but do not define its limits.
 
-The directory, fund, shop, and future work serve that purpose. Do not organize the mission as an inventory of initiatives, a choice between access and finance, or two boxes renamed to sound more connected.
+The directory, fund, shop, and future work serve that purpose.
+
+**Two ways, one story (Alec, Dec 3 2026).** We do the work two ways. Funding: the Hustle & Heart Fund, which works through ambassadors, crews, and local programs (Juan Ortiz is the ambassador in this lane). Free tools: Adaptive Sports Near Me first, then what comes next (Karen Atkinson is the ambassador in this lane). Internally these are the capital deployment engine and the tools and infrastructure engine; on the site say "funding" and "free tools". They are one story, not two programs: funding helps athletes play, and free tools help them find a place. Each page tells it from its own angle, and a little repetition across pages is intended ("where it will do the most", "free tools", "each in their own lane"). Still do not write the mission as an inventory of initiatives or as a choice between access and finance.
+
+**Ambassadors choose their own lane (Alec, Dec 3 2026).** Never write that each ambassador owns, starts, or invents an initiative. Some champion crews and the Hustle & Heart Fund (Juan), some help build free tools (Karen), and many join what is already working and help it grow. Ambassadors show us where support will do the most; they never hold money.
+
+**Team names (Alec, Dec 3 2026).** The four groups, in this order everywhere: Board of Directors, Leadership Team, Ambassadors, Admin. "Admin" replaced "Operations Team" because operations is shared by volunteers, not a fixed two person label. The org chart lives on `/about`; other pages give a group one line and a link.
 
 A first game, regular practice, and competition all belong in the story. Do not imply that participation must lead to elite achievement. Athletes have their own goals.
 
@@ -50,7 +56,7 @@ The giving page explains the approach, not every application contingency. Keep d
 
 Put the general funding limitation and the past-expense answer beside the application. State each clearly, once; do not append a no-guarantee sentence to every FAQ or campaign paragraph. Keep the campaign target and cost variation together on the campaign page. About tells the human story and links to How Giving Works rather than restating payment mechanics.
 
-Do not confuse less defensive copy with fewer safeguards. Preserve material donor terms, tax disclosures, unpaid volunteer status, and relevant professional qualifications/consent. Unpaid volunteer status is a fact about today, not the team's identity: state it in the present ("Today, everyone here serves as an unpaid volunteer") on `/about`, `/promise` and `/donate`, and let headlines say what the team does. Keep detailed grant procedures in the internal guidance. Tests should protect these meanings, not require the old defensive sentences word for word.
+Do not confuse less defensive copy with fewer safeguards. Preserve material donor terms, tax disclosures, unpaid volunteer status, and relevant professional qualifications/consent. Unpaid volunteer status is a fact about today, not the team's identity: state it in the present ("Today, everyone here serves as an unpaid volunteer") on `/about`, `/promise` and `/donate`, and let headlines say what the team does. Keep detailed grant procedures in the internal guidance. Tests should protect these meanings, not require the old defensive sentences word for word. Note: the `/donate` lead sentence is shared word for word with the donor thank-you email (`src/givebutter_webhook.js`), so changing one requires updating both and `test/givebutter_webhook.test.js`.
 
 ## Page responsibilities
 
@@ -58,21 +64,21 @@ Do not confuse less defensive copy with fewer safeguards. Preserve material dono
 | --- | --- | --- |
 | `/` | Enduring mission, belonging, human context, and current proof | Find a place to play, meet the team, or help an athlete |
 | `/hustle-and-heart` | Fund purpose and equipment, training, and travel | Give or explore the application |
-| `/apply` | Eligibility, review, limitations, payment methods, past-expense questions, and application | Apply for support |
-| `/donate` | Giving choices, checkout, and donor administration details | Give |
+| `/apply` | Eligibility, review, limitations, payment methods, past-expense questions, the application, and the invitation to people growing a sport (never a condition of a grant) | Apply for support |
+| `/donate` | Giving choices, checkout, donor administration details, and one line on how the fund works through ambassadors and crews | Give |
 | `/promise` | How giving works and the relationship between support and sustainability | Understand the terms before giving |
 | `/road` (`/send-6` redirects here since Nov 11 2026) | The Road to the US Open: a season of tournament travel, its stops with the US Open last, what it pays for, the lottery, and progress. No selection process and no seats | Give (every week first, then the road) |
 | `/popcorn` | Drive status, vendor sales model, ordering, participation, and past results | Buy during a drive; otherwise give or subscribe |
 | `/events` | The index of every dated event, from our fundraisers to the tournaments the athletes we support play (the road's included): upcoming (soonest featured) and past, each linking to its own page when it has one | Attend, or join the list for new dates |
-| `/adaptive-sports-near-me` | Directory utility and the first step into a program | Browse the directory |
-| `/about` | People, origins, shared purpose, and current work at `#our-work` | Meet the community and explore the work |
+| `/adaptive-sports-near-me` | Directory utility, the first step into a program, how free tools and people work together (one line per group, linking out), and the next tools as plans | Browse the directory |
+| `/about` | People (board, leadership, ambassadors, admin, in that order), origins, shared purpose, and current work at `#our-work` | Meet the community and explore the work |
 | `/adapt-body-shop` | Truthful coming-soon shop context within the same mission | Share an idea, get ATL updates, or find a role |
 | `/tim` | Tim's story and why the fund carries his name | Explore or support the fund |
 | `/karen` | Karen's role and connection to finding programs | Continue the conversation |
 | `/sponsorship` (nav: Partners) | The mission for partners, our partners (one card each, linking to their page), what support makes possible, levels, recognition, and conditions | Start a conversation |
 | `/brickhouse` (and each future partner page) | One partner's story: who they are, what we do together, their events | Visit, attend, or explore partnering |
 | `/volunteer` | Ambassadors first (a band linking to `/ambassadors`), then roles and the terms of contributing | Explore a role or offer another idea |
-| `/ambassadors` | The program: who ambassadors are, the three ways in (athlete, coach or program builder, community connector), what we give and ask, one card per ambassador linking to their page | Raise your hand (`/contact?rsn=ambassador`) |
+| `/ambassadors` | The program: who ambassadors are, the lanes (crews and the fund, free tools, what is already working), what we give and ask, one card per ambassador linking to their page | Raise your hand (`/contact?rsn=ambassador`) |
 | `/blog` | The hub for stories, tournament recaps, guides and building in public. It collects pages that live at their own URL (people pages, event stories, guides, `/numbers`) and the posts at `/blog/<slug>` | Read a story, or follow by email |
 | `/blog/<slug>` | One post: the short version first ("In short"), the story, its sources, and more to read. Facts carry their source; quotes are verbatim and approved | Follow by email, or the post's one relevant action |
 | `/juan` (and each future athlete or ambassador page) | One person's story in their own words, their role and their part of the road, and a share link | Give, or share |
@@ -129,6 +135,7 @@ The footer keeps the brand promise, useful routes, newsletter entry, social link
 - The directory's generated statistics come from its current API through `scripts/build-asnm.mjs`. Distinguish states from D.C. and do not describe the database as nationally complete or every listing as independently verified.
 - The directory is a starting point. Readers confirm schedules, eligibility, equipment, and accessibility with providers.
 - Adaptive Sports Near Me and Adapt Body Shop contribute to the organization's longer term sustainability story. Finding a program in the directory stays free for athletes, with planned revenue from directory sponsorships, partnerships, and ads alongside the upcoming store. Do not invent products already for sale, launch dates, a profit-transfer percentage, or purchase deductibility. Describe revenue development as a plan, not proof of current earnings.
+- The next free tools (a deeper directory, a newsletter, grant resources and a grant helper, education and courses, videos made with partners) are plans. Name them as plans, without dates, prices, sponsors or counts, on `/adaptive-sports-near-me` and `/roadmap` only.
 - Tax language, legal entity details, restricted gifts, and grant policy require evidence and the appropriate decision-maker. A staging copy edit is not authority to establish a new policy.
 - Named sponsorships (the owner's decision, Nov 12 2026): a level that puts a sponsor's name on a part pays for that part (Captain court time, Train to Compete ten memberships, Champion the road, Founding Partner the year ahead), and each part carries one sponsor's name at a time, held by the first to sign. If a part is already paid for, in full or in part, the money it doesn't need goes to the rest of the goal, and the sponsor hears where before giving. Other sponsorships and gifts fill every week first, then the road. The `/sponsorship` fine print owns the wording, `docs/sponsor-letter.md` is the record for each deal, and `ROAD_NAMED` in `src/fund.js` puts a Champion's money on the road.
 

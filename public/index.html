@@ -94,11 +94,11 @@
 <meta name="twitter:description" content="Adapt To Life is a Chicago area 501(c)(3) that expands access to adaptive sports. We fund athletes and the clubs that make room for them, and we built Adaptive Sports Near Me, a free directory of adaptive sports programs.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/home-v5-wall.jpg">
 <meta name="twitter:image:alt" content="Adapt To Life. Your place in adaptive sports. A wall of black and white photographs of wheelchair pickleball players, smiling and playing on indoor courts.">
-<link rel="preload" href="/css/site.css?v=51b10840" as="style">
+<link rel="preload" href="/css/site.css?v=306b2ec8" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=51b10840">
+<link rel="stylesheet" href="/css/site.css?v=306b2ec8">
 <link rel="stylesheet" href="/css/roll-band.css?v=1f3b1bd1">
 <!-- hero:sheet -->
 <link rel="stylesheet" href="/css/hero-mosaic.css?v=1abe1e15">
@@ -539,31 +539,41 @@ fill="currentColor" stroke="none">
        into a calm people chapter (Karen, team, partners) before the ask. -->
   <section class="band hm-tools" aria-labelledby="hmToolsTitle">
     <style>
-      .hm-tools-grid{ display:grid; grid-template-columns:1fr; gap:1.8rem; align-items:center; }
+      .hm-tools-grid{ display:grid; grid-template-columns:1fr; row-gap:1.4rem; grid-template-areas:"head" "photo" "body"; }
       @media (min-width:841px){
-        .hm-tools-grid{ grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); gap:clamp(2rem,5vw,4.5rem); }
-        .hm-tools figure{ grid-column:2; grid-row:1; }
+        .hm-tools-grid{ grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); grid-template-areas:"head photo" "body photo"; column-gap:clamp(2rem,5vw,4.5rem); row-gap:1.25rem; align-items:start; }
+        .hm-tools-head{ align-self:end; }
+        .hm-tools figure{ align-self:center; }
       }
-      .hm-tools figure{ margin:0; }
+      .hm-tools-head{ grid-area:head; display:flex; align-items:center; gap:clamp(0.9rem,2vw,1.4rem); }
+      .hm-tools-head h2{ margin:0; }
+      .hm-tools-head h2 span{ display:block; }
+      .hm-tools-head h2 span:first-child{ font-size:0.6em; font-weight:600; letter-spacing:-0.01em; color:var(--muted); margin-bottom:0.15em; }
+      .hm-tools-head h2 span:last-child{ line-height:1.04; }
+      .hm-tools figure{ grid-area:photo; margin:0; }
+      .hm-tools-body{ grid-area:body; }
       .hm-tools-photo{ border-radius:var(--r-xl); overflow:hidden; aspect-ratio:4/3; box-shadow:0 0 0 1px var(--hairline), 0 24px 48px -30px rgba(15,14,13,0.45); }
       .hm-tools-photo img{ display:block; width:100%; height:100%; object-fit:cover; object-position:62% 24%; }
       .hm-tools figcaption{ margin-top:0.75rem; font-size:0.8rem; color:var(--muted); }
       .hm-tools figcaption a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
-      .hm-tools blockquote{ margin:0.9rem 0 0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,3vw,2.2rem); line-height:1.12; letter-spacing:-0.025em; color:var(--ink); max-width:22ch; }
+      .hm-tools blockquote{ margin:0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.35rem,2.7vw,2.05rem); line-height:1.12; letter-spacing:-0.025em; color:var(--ink); max-width:22ch; }
       .hm-tools blockquote em{ color:var(--orange-ink); }
       .hm-tools .who{ margin-top:1.25rem; font-weight:700; color:var(--ink); }
-      .hm-tools .who span{ display:block; margin-top:0.3rem; font-weight:400; color:var(--muted); max-width:40ch; line-height:1.55; }
+      .hm-tools .who span{ display:block; margin-top:0.3rem; font-weight:400; color:var(--muted); max-width:44ch; line-height:1.55; }
       .hm-tools .textlink{ margin-top:1.5rem; }
     </style>
     <div class="wrap hm-tools-grid">
+      <div class="hm-tools-head reveal">
+        <span class="ix-tile" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="search" data-style="duotone"><g fill="currentColor"><path d="M192 112a80 80 0 1 1-80-80a80 80 0 0 1 80 80" opacity=".2"/><path d="m229.66 218.34l-50.06-50.06a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></g></svg></span>
+        <h2 id="hmToolsTitle" class="serif h2"><span>Our free directory:</span> <span>Adaptive Sports Near Me</span></h2>
+      </div>
       <figure class="reveal">
         <div class="hm-tools-photo"><img src="/images/karen/ski-spectacular.webp" alt="Karen Atkinson laughing in a sit ski at The Hartford Ski Spectacular in Breckenridge, her name on her blue bib" width="1400" height="934" loading="lazy" decoding="async"></div>
         <figcaption>The Hartford Ski Spectacular, Breckenridge &middot; Photo: <a href="https://facebook.com/100064317086209/posts/pfbid02bPc5qY5td3yw19D9YS8TSG3DfJ8SD1DQycGxvk5VKd6h9QhFGEodbtLNvo2bvQQgl" target="_blank" rel="noopener">Move United</a></figcaption>
       </figure>
-      <div class="reveal">
-        <span class="eyebrow orange" id="hmToolsTitle"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="search" data-style="regular"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg>Nobody handed Karen a brochure</span>
+      <div class="hm-tools-body reveal">
         <blockquote>&ldquo;Programs like these change my life. Normally, <em class="italic">my life ends at the pavement.</em>&rdquo;</blockquote>
-        <p class="who">Karen Atkinson<span>Retired Army captain. She found adaptive sports on her own, then cofounded Adaptive Sports Near Me with Alec to help others find their way in too.</span></p>
+        <p class="who">Karen Atkinson<span>Retired Army captain. Nobody handed Karen a brochure. She spent six years finding adaptive sports on her own, then cofounded our free directory with Alec so the next athlete finds a place sooner.</span></p>
         <a href="/adaptive-sports-near-me" class="textlink">See the directory <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
       </div>
     </div>
@@ -601,9 +611,9 @@ fill="currentColor" stroke="none">
         <li><img src="/images/team/ryan-anthony.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Ryan <span>Anthony</span></span></li>
         <li><img src="/images/team/mike-carrico.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Mike <span>Carrico</span></span></li>
         <li><img src="/images/team/faisal-nageer.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Faisal <span>Nageer</span></span></li>
+        <li><img src="/images/team/juan-ortiz.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Juan <span>Ortiz</span></span></li>
         <li><img src="/images/team/matt-adamski.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Matt <span>Adamski</span></span></li>
         <li><img src="/images/team/cindy-siegel.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Cindy <span>Siegel</span></span></li>
-        <li><img src="/images/team/juan-ortiz.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Juan <span>Ortiz</span></span></li>
       </ul>
       <a href="/about#team" class="textlink reveal">Meet the team <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
     </div>

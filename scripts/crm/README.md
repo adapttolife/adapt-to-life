@@ -36,6 +36,28 @@ lock and checks that another non-blocking acquire fails until the first one rele
 
 Tests (no network): `python3 -m unittest scripts/crm/test_karen_sync.py`
 
+## Karen tab to ASNM beta_testers sync (`karen_beta_sync.py`)
+
+`karen_beta_sync.py` is a separate sibling script that reads the `Karen` tab (read-only, reusing
+`karen_sync.py`'s header contract and `is_beta` filter) and syncs beta tester rows into Adaptive
+Sports Near Me's Cloudflare D1 `beta_testers` table via the parameterized D1 REST API.
+
+Rules:
+- Dry run by default (`--apply` is required to write).
+- Additive only: never deletes or disables a tester, and never re-enables a tester disabled by an
+  admin on `/admin` (`enabled` is never overwritten on conflict).
+- Production testers not on the `Karen` tab stay untouched.
+- The Sheet stays strictly read-only (no writes to `Beta invite` col E or any cell).
+- Zero outbound mail (no invitation emails or magic links).
+- Exclusive lock (`KAREN_BETA_SYNC_LOCK`) and post-apply readback verification.
+
+```sh
+cfrun python3 scripts/crm/karen_beta_sync.py            # dry run: prints diff, writes nothing
+cfrun python3 scripts/crm/karen_beta_sync.py --apply    # applies additive upserts and verifies
+```
+
+Tests (no network): `python3 -m unittest scripts/crm/test_karen_beta_sync.py`
+
 ## What it reads
 
 `Karen!A2:N1000`, `People!A1:AD` (plus the Quality flags formulas), `Organizations!A1:Z`,

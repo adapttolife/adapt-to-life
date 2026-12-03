@@ -122,6 +122,7 @@ Drawn from `@iconify-json/simple-icons@1.2.101`, `@iconify-json/material-symbols
 | Preview | Meaning | What it means | Drawn from | Files |
 |---|---|---|---|---|
 | <img src="svg/share.svg" width="24" height="24" alt="share regular"> <img src="svg/share-duotone.svg" width="24" height="24" alt="share duotone"> <img src="svg/share-bold.svg" width="24" height="24" alt="share bold"> <img src="svg/share-fill.svg" width="24" height="24" alt="share fill"> | `share` | Share this page or person with someone (the phone share sheet) | Phosphor `export` | [regular](svg/share.svg) · [duotone](svg/share-duotone.svg) · [bold](svg/share-bold.svg) · [fill](svg/share-fill.svg) |
+| <img src="svg/asnm-grid.svg" width="24" height="24" alt="asnm-grid regular"> <img src="svg/asnm-grid-duotone.svg" width="24" height="24" alt="asnm-grid duotone"> <img src="svg/asnm-grid-bold.svg" width="24" height="24" alt="asnm-grid bold"> <img src="svg/asnm-grid-fill.svg" width="24" height="24" alt="asnm-grid fill"> | `asnm-grid` | Browse all sport filters in the directory preview | Phosphor `grid-four` | [regular](svg/asnm-grid.svg) · [duotone](svg/asnm-grid-duotone.svg) · [bold](svg/asnm-grid-bold.svg) · [fill](svg/asnm-grid-fill.svg) |
 
 ## Logos
 

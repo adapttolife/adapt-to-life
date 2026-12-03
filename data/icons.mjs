@@ -275,6 +275,13 @@ export const MEANINGS = {
     icon: "play",
     means: "Resume moving pictures (not a video: that is play)",
   },
+
+  // Sport filter grid icon for the Adaptive Sports Near Me interactive directory preview.
+  "asnm-grid": {
+    src: "ph",
+    icon: "grid-four",
+    means: "Browse all sport filters in the directory preview",
+  },
 };
 
 // Logos for the "Works in" tool chips and social links. Only tools Simple

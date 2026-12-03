@@ -113,6 +113,9 @@ const walk = (dir) => {
     // homepage hero, and its pure-white headline slipped through this skip
     // until Nov 2026.
     if (/^hero-(\d|review|spectrum)/.test(e.name)) continue;
+    // Adaptive Sports Near Me owns its own sunlit impasto product brand style
+    // (Alec, Dec 3 2026: separate from Adapt To Life's Night & Orange look).
+    if (e.name === "asnm-paint.css") continue;
     // The admin app's stylesheet is a Vite build artefact — the palette has to
     // be fixed in src/ and rebuilt, not edited here, so checking the output
     // would only ever report a file nobody should touch. The hand-written admin
@@ -247,7 +250,7 @@ function offSystem(text) {
 }
 const STRICT = [
   ...readdirSync(new URL("../src/css/", import.meta.url))
-    .filter((f) => f.endsWith(".css") && !/^hero-spectrum/.test(f))
+    .filter((f) => f.endsWith(".css") && !/^(hero-spectrum|asnm-paint)/.test(f))
     .map((f) => new URL(`../src/css/${f}`, import.meta.url)),
   ...readdirSync(ROOT)
     .filter(

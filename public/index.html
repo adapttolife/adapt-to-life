@@ -97,7 +97,7 @@
 <link rel="preload" href="/css/site.css?v=306b2ec8" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=306b2ec8">
 <link rel="stylesheet" href="/css/roll-band.css?v=1f3b1bd1">
 <!-- hero:sheet -->
@@ -447,231 +447,339 @@ fill="currentColor" stroke="none">
 
   <!-- /1 · HERO -->
 
-  <!-- A lived reason for the work, not an inventory of programs. -->
-  <section class="band" id="participation" aria-labelledby="participationTitle">
-    <div class="wrap home-story">
-      <div class="reveal">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="regular"><path fill="currentColor" d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></svg>Why we&rsquo;re here</span>
-        <h2 id="participationTitle" class="serif h2">A chance to play should not come down to luck.</h2>
-      </div>
-      <div class="home-story-body reveal">
-        <p class="prose">A brochure introduced our founder, Alec, to adaptive sports when he was six. Sport gave him somewhere to belong and something to work toward. He went on to become a coach in the community that helped raise him.</p>
-        <p class="prose">That first introduction should not depend on luck. Neither should having the support to keep playing. Adapt To Life is built by people who know what that opportunity can mean.</p>
+  <!-- Variant B (Night & Orange): distilled alternating dark/light flow on Alec's locked Night & Orange palette. -->
+  <style>
+    :root{
+      --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-6:24px; --s-8:32px; --s-12:48px;
+      --chapter-y:clamp(3.25rem, 5.5vw, 5rem);
+      --group:clamp(1.4rem, 2.2vw, 2rem);
+      --font-cond:"Sofia Sans Condensed", var(--font-display);
+    }
+    a:focus-visible, button:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+    .textlink{ text-underline-offset:0.18em; text-decoration-thickness:2px; }
+
+    /* 1 · Manifesto (#participation) on warm light canvas — crisp 7/5 split, zero eyebrow */
+    #participation{ background:var(--canvas); color:var(--ink); padding-block:var(--chapter-y); }
+    .nc-why{ display:grid; grid-template-columns:1fr; gap:var(--s-6); align-items:end; }
+    .nc-why h2{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(2.5rem, 5.4vw, 4.75rem); line-height:0.95; letter-spacing:-0.025em; color:var(--ink); max-width:16ch; text-wrap:balance; }
+    .nc-why-body p{ margin:0; font-size:1.0625rem; line-height:1.6; color:var(--ink-soft); max-width:52ch; }
+    .nc-why-body p + p{ margin-top:var(--s-4); }
+    .nc-why-body .textlink{ margin-top:var(--s-6); color:var(--orange-ink); border-color:var(--orange-ink); }
+    @media (min-width:840px){ .nc-why{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,5vw,4.5rem); } }
+
+    /* 2 · The Work (.tw): full-bleed 7fr | 5fr subgrid diptych (Funding night | Free tools paper-canvas contrast) */
+    .tw{ container-type:inline-size; display:grid; grid-template-columns:minmax(0,1fr); }
+    .tw-p{ display:grid; align-content:start; gap:var(--s-6); padding:var(--chapter-y) var(--gutter); }
+    .tw-fund{ background:var(--night); color:var(--cream); }
+    .tw-tools{ background:var(--paper); color:var(--ink); border-top:1px solid var(--hairline); }
+    .tw-head{ display:flex; align-items:center; gap:var(--s-4); flex-wrap:wrap; }
+    .tw h2{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(2.1rem,3.6vw,3.35rem); line-height:0.96; letter-spacing:-0.02em; }
+    .tw-fund h2{ color:var(--cream); }
+    .tw-tools h2{ color:var(--ink); }
+    .tw-beta{ display:inline-flex; align-items:center; padding:0.26rem 0.6rem; border-radius:999px; background:var(--ink); color:var(--cream); font-family:var(--font-label); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; }
+    .tw-reel-wrap{ display:grid; gap:var(--s-2); align-content:start; }
+    .tw-reel{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-3); }
+    .tw-reel .clip{ aspect-ratio:9/16; border-radius:var(--r-md); overflow:hidden; transform:none !important; margin:0 !important; box-shadow:0 18px 36px -22px rgba(0,0,0,0.75); }
+    .tw-reel .clip-cap{ padding:1.8rem 0.6rem 0.6rem; }
+    .tw-reel .clip-cap b{ font-size:0.92rem; color:var(--cream); }
+    .tw-reel .clip-cap .tw-medal{ display:inline-block; color:var(--yellow); font-weight:800; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .tw-reel-cap{ margin:0; font-size:0.8125rem; font-weight:600; color:var(--cream-mute); }
+    .tw-tools .tw-media{ margin:0; display:grid; gap:var(--s-2); align-content:start; }
+    .tw-tools .tw-photo{ border-radius:var(--r-md); overflow:hidden; aspect-ratio:4/3; box-shadow:0 18px 36px -24px rgba(15,14,13,0.35); }
+    .tw-tools .tw-photo img{ display:block; width:100%; height:100%; object-fit:cover; object-position:62% 24%; }
+    .tw-tools figcaption{ margin:0; font-size:0.8125rem; font-weight:600; color:var(--muted); }
+    .tw-tools figcaption a{ color:inherit; text-decoration:underline; text-underline-offset:0.18em; }
+    .tw-words{ display:grid; gap:var(--s-4); align-content:start; }
+    .tw blockquote{ margin:0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.4rem,2.3vw,2rem); line-height:1.12; letter-spacing:-0.02em; max-width:22ch; }
+    .tw-fund blockquote{ color:var(--cream); }
+    .tw-fund blockquote em{ color:var(--orange); font-style:italic; }
+    .tw-tools blockquote{ color:var(--ink); }
+    .tw-tools blockquote em{ color:var(--orange-ink); font-style:italic; }
+    .tw-who{ margin:0; font-size:1rem; line-height:1.6; max-width:46ch; }
+    .tw-fund .tw-who{ color:var(--cream-mute); }
+    .tw-fund .tw-who b{ color:var(--cream); font-weight:700; }
+    .tw-tools .tw-who{ color:var(--ink-soft); }
+    .tw-tools .tw-who b{ color:var(--ink); font-weight:800; }
+    .tw-line{ margin:0; font-size:0.98rem; line-height:1.55; max-width:46ch; }
+    .tw-fund .tw-line{ color:var(--cream-mute); }
+    .tw-fund .tw-line a{ color:var(--cream); text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:0.18em; }
+    .tw-tools .tw-line{ color:var(--ink); font-weight:600; }
+    .tw-go{ margin:0; display:flex; flex-wrap:wrap; gap:var(--s-3) var(--s-6); align-self:end; }
+    .tw-fund .tw-go .textlink{ color:var(--orange); border-color:var(--orange); }
+    .tw-tools .tw-go .textlink{ color:var(--orange-ink); border-color:var(--orange-ink); }
+    @media (min-width:640px) and (max-width:899px){ .tw-reel{ max-width:560px; } }
+    @media (min-width:900px){
+      .tw{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); grid-template-rows:auto auto auto 1fr; }
+      .tw-p{ grid-row:1 / span 4; grid-template-rows:subgrid; row-gap:var(--s-6); }
+      .tw-fund{ grid-column:1; padding-inline-start:max(var(--gutter), calc((100cqw - var(--wrap)) / 2 + var(--gutter))); padding-inline-end:clamp(1.75rem,3.5vw,3.5rem); }
+      .tw-tools{ grid-column:2; border-top:0; padding-inline-start:clamp(1.75rem,3vw,3rem); padding-inline-end:max(var(--gutter), calc((100cqw - var(--wrap)) / 2 + var(--gutter))); }
+      .tw-tools .tw-media{ grid-template-rows:minmax(0,1fr) auto; }
+      .tw-tools .tw-photo{ aspect-ratio:auto; height:100%; min-height:240px; }
+    }
+    @supports not (grid-template-rows:subgrid){ .tw-p{ grid-template-rows:none; } }
+
+    /* 3 · Our Team (.tm) on DARK NIGHT (#171513) — full-color portraits lit against dark, 3/9 grid */
+    .tm{ background:var(--night); color:var(--cream); padding-block:var(--chapter-y); border-top:1px solid rgba(249,247,242,0.08); }
+    .tm-grid{ display:grid; gap:var(--group); }
+    .tm-head h2{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(2.25rem,3.8vw,3.5rem); line-height:0.96; letter-spacing:-0.025em; color:var(--cream); max-width:12ch; }
+    .tm-sub{ margin:var(--s-3) 0 0; font-size:0.96rem; line-height:1.6; color:var(--cream-mute); max-width:34ch; }
+    .tm-go{ margin:var(--s-4) 0 0; }
+    .tm-go .textlink{ color:var(--orange); border-color:var(--orange); }
+    .tm-roster{ list-style:none; margin:0; padding:0; }
+    .tm-roster img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r-md); background:#23201d; box-shadow:0 16px 32px -22px rgba(0,0,0,0.75); }
+    .tm-n{ display:block; margin-top:var(--s-2); font-family:var(--font-cond); font-weight:800; font-size:clamp(1.02rem,1.2vw,1.18rem); line-height:1.08; letter-spacing:-0.01em; color:var(--cream); white-space:nowrap; }
+    .tm-r{ display:block; margin-top:2px; font-size:0.8125rem; font-weight:600; line-height:1.25; color:var(--orange); }
+    @media (max-width:639px){
+      .tm-roster{ display:grid; grid-auto-flow:column; grid-auto-columns:38%; gap:var(--s-3); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; margin-inline:calc(-1 * var(--gutter)); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter); scrollbar-width:none; }
+      .tm-roster::-webkit-scrollbar{ display:none; }
+      .tm-roster li{ scroll-snap-align:start; }
+    }
+    @media (min-width:640px){
+      .tm-head{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--s-4) var(--s-6); }
+      .tm-head h2{ max-width:none; }
+      .tm-sub{ max-width:46ch; }
+      .tm-roster{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--s-6) var(--s-3); }
+    }
+    @media (min-width:1024px){
+      .tm-grid{ grid-template-columns:minmax(0,3fr) minmax(0,9fr); column-gap:clamp(2rem,4vw,4rem); align-items:start; }
+      .tm-head{ display:block; }
+      .tm-head h2{ max-width:9ch; }
+      .tm-roster{ gap:var(--s-6) var(--s-4); }
+    }
+
+    /* 4 · Partners (.hm-partners): crisp single light beige strip separating Dark Team from Dark Give */
+    .hm-partners{ padding:clamp(2.2rem,5vw,3.4rem) 0; background:var(--canvas); color:var(--ink); }
+    .hp-grid{ display:grid; gap:var(--s-4); }
+    .hp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-4); }
+    .hp-h{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(1.45rem,1.9vw,1.8rem); line-height:1; letter-spacing:-0.02em; color:var(--ink); }
+    .hp-head .textlink{ color:var(--orange-ink); border-color:var(--orange-ink); font-size:0.95rem; }
+    .hm-partners ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .hm-partners li{ display:flex; grid-column:span 2; }
+    .hm-partners li:nth-child(4){ grid-column:2 / span 2; }
+    .hm-partners li + li{ border-left:1px solid rgba(59,59,70,0.22); }
+    .hm-partners li:nth-child(4){ border-left:0; }
+    .hm-partners li:nth-child(n+4){ border-top:1px solid rgba(59,59,70,0.22); }
+    .hm-partners li a{ flex:1; display:flex; align-items:center; justify-content:center; gap:0.5rem; min-height:76px; padding:var(--s-2); opacity:0.92; transition:opacity .2s ease, transform .2s ease; color:var(--ink); text-decoration:none; }
+    .hm-partners li a:hover{ opacity:1; transform:translateY(-2px); }
+    .hm-partners img{ height:clamp(32px,3vw,42px); width:auto; }
+    .hm-partners img.is-picklr{ height:clamp(28px,2.7vw,36px); }
+    .hm-partners img.is-bh{ height:clamp(44px,4vw,54px); }
+    .hm-partners img.is-cas{ height:clamp(28px,2.6vw,34px); }
+    .hm-partners img.is-amp{ height:clamp(34px,3.2vw,42px); }
+    .hm-partners a[href="/chicago-adaptive-sports"]{ flex-direction:column; gap:0.25rem; }
+    .hm-partners .hm-p-name{ font-family:var(--font-display); font-weight:800; font-size:0.78rem; line-height:1.05; text-align:center; white-space:nowrap; }
+    @media (min-width:640px){
+      .hm-partners ul{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+      .hm-partners li, .hm-partners li:nth-child(4){ grid-column:auto; }
+      .hm-partners li:nth-child(4){ border-left:1px solid rgba(59,59,70,0.22); }
+      .hm-partners li:nth-child(n+4){ border-top:0; }
+    }
+    @media (min-width:1024px){
+      .hp-grid{ grid-template-columns:minmax(0,3fr) minmax(0,9fr); column-gap:clamp(2rem,4vw,4rem); align-items:center; }
+      .hp-head{ display:block; }
+      .hp-head .textlink{ display:inline-flex; margin-top:var(--s-2); }
+    }
+
+    /* 5 · Tim on dark night with gold rule, zero eyebrow */
+    #tim.home-tim{ background:var(--night); color:var(--cream); padding-block:var(--chapter-y); border-top:1px solid rgba(249,247,242,0.08); }
+    #tim h2{ margin:0; font-family:var(--font-cond); font-weight:900; font-style:italic; font-size:clamp(2.5rem,5.4vw,4.75rem); line-height:0.95; letter-spacing:-0.02em; color:var(--cream); max-width:16ch; }
+    #tim .nc-rule{ border:0; height:2px; width:44px; background:var(--gold); margin:var(--s-6) 0; }
+    #tim .prose{ color:var(--cream-mute); font-size:1.0625rem; line-height:1.65; max-width:48ch; }
+    #tim .textlink{ margin-top:var(--s-6); color:var(--orange); border-color:var(--orange); }
+    @media (max-width:1100px){ #tim.home-tim{ padding-top:clamp(10rem, 34vw, 13.5rem); } }
+
+    /* 6 · Closing on photo-black with B&W strip & orange Donate button, zero eyebrow */
+    /* ===== Editorial elevation (Dec 3 2026): print edges, one rule system,
+       orange held for actions, the crest as a ghost. ===== */
+    :root{
+      --rule-dark: rgba(249,247,242,0.14);
+      --rule-light: rgba(59,59,70,0.18);
+      --r-photo: 2px;
+      --crest-o: 0.09;
+      --chapter-gap: clamp(1.25rem, 2vw, 1.75rem);
+    }
+
+    /* Manifesto: the masthead */
+    #participation{ padding-block:clamp(2.75rem,4.6vw,4.25rem) clamp(3rem,5vw,4.5rem); }
+    #participation .nc-why{ border-top:1px solid var(--rule-light); padding-top:var(--chapter-gap); }
+    .nc-why h2{ font-size:clamp(2.6rem,5.8vw,5.25rem); line-height:0.92; letter-spacing:-0.03em; max-width:14ch; }
+    .nc-why-body p:first-child{ font-size:clamp(1.125rem,0.4vw + 1rem,1.25rem); line-height:1.5; font-weight:500; color:var(--ink); }
+
+    /* The Work: shared */
+    .tw-head{ border-top:1px solid var(--rule-dark); padding-top:var(--chapter-gap); }
+    .tw-tools .tw-head{ border-top-color:var(--rule-light); }
+    .tw h2{ font-weight:800; }
+    .tw-fund h2{ font-size:clamp(2.25rem,4vw,3.6rem); max-width:13ch; text-wrap:balance; }
+    .tw blockquote{ font-size:clamp(1.5rem,2.5vw,2.25rem); line-height:1.08; max-width:20ch; text-indent:-0.42em; text-wrap:balance; }
+    .tw-reel-cap{ font-variant-numeric:tabular-nums; letter-spacing:0.01em; }
+
+    /* Funding: clips as prints */
+    .tw-reel{ gap:var(--s-2); }
+    .tw-reel .clip{ border-radius:var(--r-photo); box-shadow:none; outline:1px solid rgba(249,247,242,0.10); outline-offset:-1px; }
+    .tw-reel .clip-cap{ padding:2.4rem 0.6rem 0.55rem; background:linear-gradient(180deg, transparent, rgba(15,14,13,0.78)); }
+    .tw-reel .clip-cap b{ font-family:var(--font-body); font-style:normal; font-weight:700; font-size:0.875rem; letter-spacing:0; }
+    .tw-reel .clip-cap .tw-medal{ font-size:0.6875rem; letter-spacing:0.1em; }
+    .tw-reel .clip-btn{ top:0.45rem; right:0.45rem; width:36px; height:36px; background:rgba(15,14,13,0.42); border-color:rgba(249,247,242,0.22); }
+    .tw-reel .clip-btn::before{ content:""; position:absolute; inset:-4px; }
+    .tw-reel .clip-btn .ix-svg{ width:14px; height:14px; }
+
+    /* Funding: the crest ghost */
+    .tw-fund{ position:relative; isolation:isolate; overflow:hidden; }
+    .tw-fund > *{ position:relative; z-index:1; }
+    .tw-fund::before{
+      content:""; position:absolute; z-index:0; pointer-events:none;
+      aspect-ratio:1; width:min(112%,520px);
+      left:50%; bottom:clamp(2.5rem,9vw,4rem); transform:translateX(-50%);
+      background:no-repeat center / contain;
+      opacity:var(--crest-o); mix-blend-mode:screen;
+      -webkit-mask-image:radial-gradient(closest-side, #000 82%, transparent 100%);
+              mask-image:radial-gradient(closest-side, #000 82%, transparent 100%);
+    }
+    .tw-fund.is-near::before{ background-image:url(/images/pickleball/ghost/wheelie-big-dills-crest.webp); }
+    @media (min-width:900px){
+      .tw-fund::before{
+        width:min(72%,640px); left:auto; right:-12%; bottom:-6%; transform:none;
+        -webkit-mask-image:radial-gradient(closest-side, #000 82%, transparent 100%), linear-gradient(to left, transparent 0, #000 22%);
+        -webkit-mask-composite:source-in;
+                mask-image:radial-gradient(closest-side, #000 82%, transparent 100%), linear-gradient(to left, transparent 0, #000 22%);
+                mask-composite:intersect;
+      }
+    }
+
+    /* Free tools: facing page on off-white in the spread, beige when it is a full band */
+    @media (max-width:899px){ .tw-tools{ background:var(--canvas); } }
+    .tw-tools .tw-photo{ border-radius:var(--r-photo); box-shadow:none; outline:1px solid rgba(59,59,70,0.12); outline-offset:-1px; }
+    .tw-beta{ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(59,59,70,0.45); }
+
+    /* Team: portrait sheet */
+    .tm{ border-top:0; }
+    .tm-grid{ border-top:1px solid var(--rule-dark); padding-top:var(--chapter-gap); }
+    .tm-head h2{ font-weight:800; text-wrap:balance; }
+    .tm-roster img{ border-radius:var(--r-photo); box-shadow:none; outline:1px solid rgba(249,247,242,0.08); outline-offset:-1px; filter:saturate(0.9) contrast(1.03); }
+    .tm-r{ color:var(--cream-mute); font-weight:500; }
+    @media (max-width:639px){ .tm-roster{ grid-auto-columns:calc((100% + var(--gutter) - 2 * var(--s-3)) / 2.5); } }
+    @media (min-width:1024px){ .tm-head h2{ max-width:none; font-size:clamp(2.25rem,3.2vw,3rem); } }
+
+    /* Partners: one print-ruled strip */
+    .hm-partners ul{ border-block:1px solid var(--rule-light); }
+    .hm-partners li a:hover{ transform:none; }
+
+    /* Tim: memorial rule, a ghost with presence */
+    #tim h2{ font-size:clamp(2.25rem,4.4vw,3.75rem); }
+    #tim .nc-rule{ width:100%; max-width:48ch; height:1px; background:rgba(212,168,67,0.7); }
+    .home-tim-ghost{ opacity:0.36; }
+    .home-tim-ghost img{ filter:grayscale(1) contrast(1.1); }
+    @media (max-width:1100px){ .home-tim-ghost{ opacity:0.4; } }
+
+    /* Close: photo black, contact-sheet strip, crisp Donate */
+    .closing.roll-band.dark[data-close]{ background-color:var(--photo-black); background-image:none; color:var(--cream); padding-block:var(--chapter-y); }
+    .closing.roll-band.dark[data-close] h2{ margin:0 auto; font-family:var(--font-cond); font-weight:900; font-size:clamp(2.6rem,6vw,5.4rem); line-height:0.94; letter-spacing:-0.025em; color:var(--cream); max-width:16ch; text-wrap:balance; }
+    .closing[data-close] .rb-glow{ display:none; }
+    .closing[data-close] .rb-stage{ border-block:1px solid var(--rule-dark); }
+    .closing[data-close] .btn{ box-shadow:0 0 0 1px var(--orange); }
+    .closing[data-close] .btn:hover{ box-shadow:0 0 0 1px var(--orange-hot); }
+  </style>
+
+  <section id="participation" aria-labelledby="participationTitle">
+    <div class="wrap nc-why">
+      <h2 id="participationTitle">A chance to play should not come down to luck.</h2>
+      <div class="nc-why-body">
+        <p>A brochure introduced our founder, Alec, to adaptive sports when he was six. Sport gave him somewhere to belong and something to work toward.</p>
+        <p>That first introduction should not depend on luck. Neither should having the support to keep playing. Adapt To Life funds athletes and builds free tools so more people find their place.</p>
         <a href="/about" class="textlink">How it started <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
       </div>
     </div>
   </section>
 
-  <!-- MEET JUAN: people are the proof. One athlete, his words, his page. -->
-  <section class="hm-juan dark" aria-labelledby="hmJuanTitle">
-    <style>
-      .hm-juan{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(3.5rem,8vw,6rem) 0 clamp(2rem,4vw,3rem); }
-      .hm-juan::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 45% 60% at 25% 50%, rgba(255,92,57,0.2) 0%, transparent 70%); }
-      .hm-juan-grid{ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
-      @media (max-width:820px){ .hm-juan-grid{ grid-template-columns:1fr; } }
-      .hm-juan figure{ margin:0; border-radius:20px; overflow:hidden; aspect-ratio:1/1; transform:rotate(-1.2deg); box-shadow:0 0 0 1px rgba(249,247,242,0.08), 0 28px 60px -24px rgba(0,0,0,0.85), 0 0 64px -18px rgb(var(--accent-rgb) / 0.42); }
-      @media (max-width:820px){ .hm-juan figure{ transform:none; aspect-ratio:4/3.4; } }
-      .hm-juan figure img{ width:100%; height:100%; object-fit:cover; object-position:45% 35%; }
-      .hm-juan blockquote{ margin:0.9rem 0 0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.7rem,3.8vw,3rem); line-height:1.08; letter-spacing:-0.025em; color:var(--cream); max-width:18ch; }
-      .hm-juan blockquote em{ color:#ff5c39; }
-      .hm-juan .who{ margin-top:1.4rem; font-weight:700; color:var(--cream); }
-      .hm-juan .who span{ display:block; margin-top:0.3rem; font-weight:400; color:var(--cream-mute); max-width:42ch; }
-      .hm-juan figure.hm-juan-clip{ aspect-ratio:4/5; width:100%; max-width:400px; justify-self:center; }
-      @media (max-width:820px){ .hm-juan figure.hm-juan-clip{ aspect-ratio:4/5; max-width:330px; transform:rotate(-1.2deg); } }
-      .hm-juan .textlink + .textlink{ margin-left:1.4rem; }
-      .hm-juan .textlink{ margin-top:1.5rem; color:var(--orange); font-size:clamp(0.98rem,1.2vw,1.08rem); }
-    </style>
-    <div class="wrap hm-juan-grid">
-      <figure class="clip hm-juan-clip reveal" data-clip><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><b>Juan&rsquo;s gold</b><span>Monster Smash, October 2026</span></figcaption></figure>
-      <div class="reveal">
-        <span class="eyebrow orange" id="hmJuanTitle"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="role" data-style="regular"><path fill="currentColor" d="M75.19 198.4a8 8 0 0 0 11.21-1.6a52 52 0 0 1 83.2 0a8 8 0 1 0 12.8-9.6a67.9 67.9 0 0 0-27.4-21.69a40 40 0 1 0-53.94 0A67.9 67.9 0 0 0 73.6 187.2a8 8 0 0 0 1.59 11.2M128 112a24 24 0 1 1-24 24a24 24 0 0 1 24-24m72-88H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V40a16 16 0 0 0-16-16m0 192H56V40h144ZM88 64a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H96a8 8 0 0 1-8-8"/></svg>Meet Juan, our first ambassador</span>
-        <blockquote>&ldquo;The first sport I&rsquo;ve ever found where <em>the wheelchair vanishes.</em>&rdquo;</blockquote>
-        <p class="who">Juan Ortiz<span>Paralyzed at 14. Hall of Famer in wheelchair softball. Now he is building wheelchair pickleball in Chicago for everyone who comes after him, and chasing his first US Open.</span></p>
-        <a href="/juan" class="textlink">Read Juan&rsquo;s story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- THE CREW: right after the ambassador, so the page reads who, then where. -->
-  <section class="hm-crew dark" aria-labelledby="hmCrewTitle">
-    <style>
-      .hm-crew{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(3.5rem,8vw,6rem) 0; }
-      .hm-juan + .hm-crew{ padding-top:0; }
-      /* The shared .dark glows sit at the edges and would cut a line between the two; each keeps its own glow instead. */
-      .hm-juan, .hm-juan + .hm-crew{ background-image:none; }
-      /* Right after Juan, the glow starts below the seam so the two sections read as one. */
-      .hm-juan + .hm-crew::before{ background:radial-gradient(ellipse 50% 60% at 85% 58%, rgba(255,92,57,0.18) 0%, transparent 70%); }
-      .hm-crew::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 50% 70% at 85% 40%, rgba(255,92,57,0.18) 0%, transparent 70%); }
-      /* The badge sits beside the name, the way a crest sits beside a team name, instead of alone on a row of its own. */
-      .hm-crew-head{ display:flex; align-items:center; gap:clamp(0.9rem,2vw,1.4rem); }
-      .hm-crew-badge{ display:block; flex:none; width:clamp(76px,8vw,112px); height:auto; filter:drop-shadow(0 12px 32px rgba(0,0,0,0.6)); }
-      .hm-crew h2{ margin-top:0.45rem; color:var(--cream); }
-      /* Each half of the title stays whole: one line when there is room, otherwise it breaks at the colon. */
-      .hm-crew-head h2 span{ display:block; }
-      /* The place reads as a label over the name: smaller, so Wheelie Big Dills leads and the top line is never the longer one. */
-      .hm-crew-head h2{ margin-top:0; }
-      .hm-crew-head h2 span:first-child{ font-size:0.6em; font-weight:600; letter-spacing:-0.01em; color:var(--cream-mute); margin-bottom:0.15em; }
-      .hm-crew-head h2 span:last-child{ font-size:1.15em; line-height:1; }
-      @media (max-width:359px){ .hm-crew-head h2 span:last-child{ font-size:1em; } }
-      .hm-crew .prose{ margin-top:1rem; color:var(--cream-mute); max-width:46ch; }
-      .hm-crew .textlink{ margin-top:1.4rem; color:var(--orange); font-size:clamp(0.98rem,1.2vw,1.08rem); }
-      .hm-crew .prose a{ color:var(--cream); text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:4px; }
-      .lu-crew{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.6rem,4vw,3.6rem); align-items:center; position:relative; padding-top:clamp(1.75rem,3.6vw,2.75rem); }
-      .lu-crew::before{ content:""; position:absolute; top:0; left:var(--gutter); right:var(--gutter); height:1px; background:rgba(249,247,242,0.12); }
-      @media (max-width:880px){ .lu-crew{ grid-template-columns:1fr; } .lu-crew .bb-trio{ order:0; } }
-    </style>
-    <div class="wrap lu-crew">
-      <div class="reveal">
-        <div class="hm-crew-head">
-          <img class="hm-crew-badge" src="/images/pickleball/wheelie-big-dills-badge.webp" alt="The Wheelie Big Dills badge: a pickle in a wheelchair swinging a Chicago flag paddle, Wheelchair Pickleball, Chicago, IL, est. 2024" width="320" height="319" loading="lazy" decoding="async">
-          <div>
-            <h2 id="hmCrewTitle" class="serif h2"><span>Chicago Pickleball:</span> <span>Wheelie Big Dills</span></h2>
-          </div>
+  <!-- THE WORK: full-bleed 7fr | 5fr subgrid diptych (Funding on night with the crest ghost, Free tools on off-white). -->
+  <section class="tw" aria-label="Our work">
+    <article class="tw-p tw-fund" aria-labelledby="hmCrewTitle">
+      <header class="tw-head">
+        <h2 id="hmCrewTitle">Chicago Pickleball: Wheelie Big Dills</h2>
+      </header>
+      <div class="tw-reel-wrap">
+        <div class="tw-reel">
+          <figure class="clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><span class="tw-medal">Gold</span><b>Juan Ortiz</b></figcaption></figure>
+          <figure class="clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/bob-gold.f1e9f6fb.webp" data-src="/videos/road/bob-gold.2f121ad7.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><span class="tw-medal">Gold</span><b>Bob Swanson</b></figcaption></figure>
+          <figure class="clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/robby-bronze.46073175.webp" data-src="/videos/road/robby-bronze.80f2b6b6.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><span class="tw-medal">Bronze</span><b>Robby</b></figcaption></figure>
         </div>
-        <p class="prose">This is the crew Juan plays with: 10 to 15 wheelchair pickleball players on court a night, growing the sport across the Chicago area. We fund and support them through the <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>.</p>
+        <p class="tw-reel-cap">Monster Smash, October 2026 &middot; Six medals home to Chicago</p>
+      </div>
+      <div class="tw-words">
+        <blockquote>&ldquo;The first sport I&rsquo;ve ever found where <em>the wheelchair vanishes.</em>&rdquo;</blockquote>
+        <p class="tw-who"><b>Juan Ortiz</b>, our first ambassador. Hall of Famer in wheelchair softball, now building wheelchair pickleball in Chicago and chasing his first US Open.</p>
+        <p class="tw-line">10 to 15 players on court a night. We fund and support the crew through the <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>.</p>
+      </div>
+      <p class="tw-go">
         <a href="/pickleball" class="textlink">Meet the crew <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
-      </div>
-      <div class="bb-trio reveal"><figure class="clip " data-clip><video muted loop playsinline preload="none" poster="/videos/road/bob-gold.f1e9f6fb.webp" data-src="/videos/road/bob-gold.2f121ad7.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><b>Bob&rsquo;s gold</b><span>Monster Smash</span></figcaption></figure><figure class="clip " data-clip><video muted loop playsinline preload="none" poster="/videos/road/robby-bronze.46073175.webp" data-src="/videos/road/robby-bronze.80f2b6b6.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><b>Robby&rsquo;s bronze</b><span>Monster Smash</span></figcaption></figure><figure class="clip " data-clip><video muted loop playsinline preload="none" poster="/videos/road/amanda-bronze.8ecd35d6.webp" data-src="/videos/road/amanda-bronze.c7643370.mp4" width="540" height="960" aria-hidden="true"></video><button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button><figcaption class="clip-cap"><b>Amanda&rsquo;s bronze</b><span>Monster Smash</span></figcaption></figure></div>
-    </div>
-  </section>
+        <a href="/juan" class="textlink">Read Juan&rsquo;s story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+      </p>
+    </article>
 
-  <!-- MEET KAREN & ADAPTIVE SPORTS NEAR ME: light band so the homepage shifts
-       into a calm people chapter (Karen, team, partners) before the ask. -->
-  <section class="band hm-tools" aria-labelledby="hmToolsTitle">
-    <style>
-      .hm-tools-grid{ display:grid; grid-template-columns:1fr; row-gap:1.4rem; grid-template-areas:"head" "photo" "body"; }
-      @media (min-width:841px){
-        .hm-tools-grid{ grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); grid-template-areas:"head photo" "body photo"; column-gap:clamp(2rem,5vw,4.5rem); row-gap:1.25rem; align-items:start; }
-        .hm-tools-head{ align-self:end; }
-        .hm-tools figure{ align-self:center; }
-      }
-      .hm-tools-head{ grid-area:head; display:flex; align-items:center; gap:clamp(0.9rem,2vw,1.4rem); }
-      .hm-tools-head h2{ margin:0; }
-      .hm-tools-head h2 span{ display:block; }
-      .hm-tools-head h2 span:first-child{ font-size:0.6em; font-weight:600; letter-spacing:-0.01em; color:var(--muted); margin-bottom:0.15em; }
-      .hm-tools-head h2 span:last-child{ line-height:1.04; }
-      .hm-tools figure{ grid-area:photo; margin:0; }
-      .hm-tools-body{ grid-area:body; }
-      .hm-tools-photo{ border-radius:var(--r-xl); overflow:hidden; aspect-ratio:4/3; box-shadow:0 0 0 1px var(--hairline), 0 24px 48px -30px rgba(15,14,13,0.45); }
-      .hm-tools-photo img{ display:block; width:100%; height:100%; object-fit:cover; object-position:62% 24%; }
-      .hm-tools figcaption{ margin-top:0.75rem; font-size:0.8rem; color:var(--muted); }
-      .hm-tools figcaption a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
-      .hm-tools blockquote{ margin:0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.35rem,2.7vw,2.05rem); line-height:1.12; letter-spacing:-0.025em; color:var(--ink); max-width:22ch; }
-      .hm-tools blockquote em{ color:var(--orange-ink); }
-      .hm-tools .who{ margin-top:1.25rem; font-weight:700; color:var(--ink); }
-      .hm-tools .who span{ display:block; margin-top:0.3rem; font-weight:400; color:var(--muted); max-width:44ch; line-height:1.55; }
-      .hm-tools .textlink{ margin-top:1.5rem; }
-    </style>
-    <div class="wrap hm-tools-grid">
-      <div class="hm-tools-head reveal">
-        <span class="ix-tile" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="search" data-style="duotone"><g fill="currentColor"><path d="M192 112a80 80 0 1 1-80-80a80 80 0 0 1 80 80" opacity=".2"/><path d="m229.66 218.34l-50.06-50.06a88.21 88.21 0 1 0-11.32 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></g></svg></span>
-        <h2 id="hmToolsTitle" class="serif h2"><span>Our free directory:</span> <span>Adaptive Sports Near Me</span></h2>
-      </div>
-      <figure class="reveal">
-        <div class="hm-tools-photo"><img src="/images/karen/ski-spectacular.webp" alt="Karen Atkinson laughing in a sit ski at The Hartford Ski Spectacular in Breckenridge, her name on her blue bib" width="1400" height="934" loading="lazy" decoding="async"></div>
+    <article class="tw-p tw-tools" aria-labelledby="hmToolsTitle">
+      <header class="tw-head">
+        <h2 id="hmToolsTitle">Adaptive Sports Near Me</h2>
+        <span class="tw-beta">In beta</span>
+      </header>
+      <figure class="tw-media">
+        <div class="tw-photo"><img src="/images/karen/ski-spectacular.webp" alt="Karen Atkinson laughing in a sit ski at The Hartford Ski Spectacular in Breckenridge, her name on her blue bib" width="1400" height="934" loading="lazy" decoding="async"></div>
         <figcaption>The Hartford Ski Spectacular, Breckenridge &middot; Photo: <a href="https://facebook.com/100064317086209/posts/pfbid02bPc5qY5td3yw19D9YS8TSG3DfJ8SD1DQycGxvk5VKd6h9QhFGEodbtLNvo2bvQQgl" target="_blank" rel="noopener">Move United</a></figcaption>
       </figure>
-      <div class="hm-tools-body reveal">
-        <blockquote>&ldquo;Programs like these change my life. Normally, <em class="italic">my life ends at the pavement.</em>&rdquo;</blockquote>
-        <p class="who">Karen Atkinson<span>Retired Army captain. Nobody handed Karen a brochure. She spent six years finding adaptive sports on her own, then cofounded our free directory with Alec so the next athlete finds a place sooner.</span></p>
+      <div class="tw-words">
+        <blockquote>&ldquo;Programs like these change my life. Normally, <em>my life ends at the pavement.</em>&rdquo;</blockquote>
+        <p class="tw-who"><b>Karen Atkinson</b>, ambassador. Retired Army captain. Nobody handed Karen a brochure. She spent six years finding adaptive sports on her own, then cofounded our free directory with Alec so the next athlete finds a place sooner.</p>
+        <p class="tw-line">Programs, grants, and events in one place. Free for athletes to search.</p>
+      </div>
+      <p class="tw-go">
         <a href="/adaptive-sports-near-me" class="textlink">See the directory <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
-      </div>
-    </div>
+      </p>
+    </article>
   </section>
 
-  <!-- WHO IS BEHIND THIS: one calm glance at the people who run Adapt To Life,
-       with one link to meet everyone on /about. -->
-  <section class="band tint hm-team" aria-labelledby="hmTeamTitle">
-    <style>
-      .hm-team{ text-align:center; }
-      .hm-team h2{ margin-top:0.8rem; text-wrap:balance; }
-      .hm-faces{ --tile:clamp(52px,14.4vw,64px); --gx:12px; --gy:1.25rem; list-style:none; padding:0; margin:clamp(2rem,4.5vw,2.75rem) auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--gy) var(--gx); max-width:calc(5 * var(--tile) + 4 * var(--gx)); }
-      .hm-faces li{ width:var(--tile); }
-      .hm-faces img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r-lg); background:var(--sand); box-shadow:0 0 0 1px var(--hairline), 0 14px 26px -20px rgba(15,14,13,0.45); }
-      .hm-face-n{ display:block; margin-top:0.55rem; font-size:0.78rem; font-weight:700; line-height:1.2; color:var(--ink); white-space:nowrap; }
-      .hm-face-n span{ display:block; font-weight:500; color:var(--muted); }
-      .hm-team .textlink{ margin-top:clamp(1.8rem,3.6vw,2.4rem); }
-      @media (min-width:700px){
-        .hm-faces{ --tile:84px; --gx:1.5rem; --gy:1.75rem; }
-        .hm-face-n{ font-size:0.86rem; }
-        .hm-faces:has(> li:nth-child(11)){ max-width:calc(6 * var(--tile) + 5 * var(--gx)); }
-      }
-      @media (min-width:1100px){ .hm-faces{ --tile:80px; --gx:1.4rem; max-width:none; } }
-    </style>
-    <div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="community" data-style="regular"><path fill="currentColor" d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1-7.37-4.89a8 8 0 0 1 0-6.22A8 8 0 0 1 192 112a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.84 8a57 57 0 0 0-98.16 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></svg>Our team</span>
-        <h2 id="hmTeamTitle" class="serif h2">The people who show up.</h2>
+  <script>
+    /* The crest ghost is decoration: paint it only when Funding nears the screen. */
+    (function(){
+      var el=document.querySelector('.tw-fund'); if(!el) return;
+      if(!('IntersectionObserver' in window)){ el.classList.add('is-near'); return; }
+      var io=new IntersectionObserver(function(es){
+        if(es.some(function(e){ return e.isIntersecting; })){ el.classList.add('is-near'); io.disconnect(); }
+      },{ rootMargin:'100% 0px' });
+      io.observe(el);
+    })();
+  </script>
+
+  <!-- THE ONE LIGHT CHAPTER: printed team sheet (3/9 grid, 5x2 large portraits) + ruled partner strip below. -->
+  <section class="tm" aria-labelledby="hmTeamTitle">
+    <div class="wrap tm-grid">
+      <div class="tm-head">
+        <div>
+          <h2 id="hmTeamTitle">The people who show up.</h2>
+          <p class="tm-sub">Our Board of Directors, Leadership Team, Ambassadors, and Admin. Today, everyone here serves as an unpaid volunteer.</p>
+        </div>
+        <p class="tm-go"><a href="/about#team" class="textlink">Meet the team <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></p>
       </div>
-      <ul class="hm-faces reveal">
-        <li><img src="/images/team/alec-tranel.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Alec <span>Tranel</span></span></li>
-        <li><img src="/images/team/karen-atkinson.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Karen <span>Atkinson</span></span></li>
-        <li><img src="/images/team/doug-salcedo.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Doug <span>Salcedo</span></span></li>
-        <li><img src="/images/team/pete-petersen.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Pete <span>Petersen</span></span></li>
-        <li><img src="/images/team/ryan-anthony.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Ryan <span>Anthony</span></span></li>
-        <li><img src="/images/team/mike-carrico.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Mike <span>Carrico</span></span></li>
-        <li><img src="/images/team/faisal-nageer.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Faisal <span>Nageer</span></span></li>
-        <li><img src="/images/team/juan-ortiz.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Juan <span>Ortiz</span></span></li>
-        <li><img src="/images/team/matt-adamski.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Matt <span>Adamski</span></span></li>
-        <li><img src="/images/team/cindy-siegel.webp" alt="" width="192" height="240" loading="lazy" decoding="async"><span class="hm-face-n">Cindy <span>Siegel</span></span></li>
+      <ul class="tm-roster" tabindex="0" aria-label="Adapt To Life team">
+        <li><img src="/images/team/alec-tranel.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Alec Tranel</span><span class="tm-r">Founder</span></li>
+        <li><img src="/images/team/karen-atkinson.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Karen Atkinson</span><span class="tm-r">Board, Ambassador</span></li>
+        <li><img src="/images/team/doug-salcedo.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Doug Salcedo</span><span class="tm-r">Board Member</span></li>
+        <li><img src="/images/team/juan-ortiz.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Juan Ortiz</span><span class="tm-r">Ambassador</span></li>
+        <li><img src="/images/team/pete-petersen.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Pete Petersen</span><span class="tm-r">Leadership Team</span></li>
+        <li><img src="/images/team/ryan-anthony.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Ryan Anthony</span><span class="tm-r">Leadership Team</span></li>
+        <li><img src="/images/team/mike-carrico.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Mike Carrico</span><span class="tm-r">Leadership Team</span></li>
+        <li><img src="/images/team/faisal-nageer.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Faisal Nageer</span><span class="tm-r">DevOps Lead</span></li>
+        <li><img src="/images/team/matt-adamski.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Matt Adamski</span><span class="tm-r">Treasurer</span></li>
+        <li><img src="/images/team/cindy-siegel.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Cindy Siegel</span><span class="tm-r">Secretary</span></li>
       </ul>
-      <a href="/about#team" class="textlink reveal">Meet the team <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
     </div>
   </section>
 
-  <!-- PARTNERS: shown, not claimed. Each logo opens that partner's page.
-       Equal cells with hairlines between them, in two rows: the nonprofits,
-       then the pickleball clubs. Each logo is sized for equal visual weight,
-       not equal height, and each whole cell is the tap target. -->
+  <!-- PARTNERS: closes the same light chapter in one ruled 3/9 row. -->
   <section class="hm-partners" aria-labelledby="hmPartnersTitle">
-    <style>
-      .hm-partners{ padding:clamp(2.2rem,5vw,3.4rem) 0; background:var(--canvas); border-bottom:1px solid var(--hairline); }
-      .hm-team + .hm-partners{ padding-top:var(--pad-sm); }
-      .hm-partners .wrap{ text-align:center; }
-      /* Two rows, Alec's order (Nov 6 2026): the two nonprofit partners on
-         top, the three pickleball clubs under them. One list on a six-column
-         grid, every logo two columns wide, so the cells are equal and the
-         top pair sits centred over the clubs. A new partner means a new row
-         rule here; test/partners.test.js keeps the order in step with
-         /sponsorship. */
-      .hm-partners ul{ list-style:none; margin:clamp(1.1rem,2.4vw,1.5rem) auto 0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); max-width:720px; }
-      .hm-partners li{ display:flex; grid-column:span 2; }
-      .hm-partners li:nth-child(1){ grid-column:2 / span 2; }
-      .hm-partners li:nth-child(2){ grid-column:4 / span 2; border-left:1px solid var(--hairline); }
-      .hm-partners li:nth-child(n+3){ border-top:1px solid var(--hairline); }
-      .hm-partners li:nth-child(n+4){ border-left:1px solid var(--hairline); }
-      .hm-partners a{ flex:1; display:flex; align-items:center; justify-content:center; gap:0.6rem; min-height:88px; padding:0.6rem 0.7rem; opacity:0.9; transition:opacity .2s ease, transform .2s ease; color:var(--ink); text-decoration:none; }
-      .hm-partners a:hover{ opacity:1; transform:translateY(-2px); }
-      .hm-partners img{ height:clamp(36px,3.4vw,44px); width:auto; }
-      .hm-partners img.is-picklr{ height:clamp(34px,3.2vw,40px); }
-      .hm-partners img.is-bh{ height:clamp(50px,4.6vw,60px); }
-      .hm-partners img.is-cas{ height:clamp(30px,2.8vw,36px); }
-      .hm-partners img.is-amp{ height:clamp(38px,3.6vw,46px); }
-      /* The name sits under the star, the way Brick House's sits under its
-         paddle, so every cell fits at a third of the strip. */
-      .hm-partners a[href="/chicago-adaptive-sports"]{ flex-direction:column; gap:0.3rem; }
-      .hm-partners-more{ margin:clamp(1rem,2.2vw,1.4rem) 0 0; font-size:0.95rem; }
-      /* Not a logo cell: undo the cell rule above for the one text link. */
-      .hm-partners .hm-partners-more a{ display:inline-flex; flex:none; min-height:0; padding:0 0 2px; gap:0.35rem; opacity:1; transform:none; color:var(--ink); }
-      .hm-partners .hm-partners-more .textlink{ font-size:inherit; }
-      @media (max-width:640px){ .hm-partners-more{ font-size:0.86rem; } }
-      .hm-partners .hm-p-name{ font-family:var(--font-display); font-weight:800; font-size:0.85rem; line-height:1.05; text-align:center; white-space:nowrap; }
-      @media (max-width:640px){
-        .hm-partners a{ min-height:80px; padding:0.5rem 0.35rem; gap:0.4rem; }
-        .hm-partners img{ height:32px; }
-        .hm-partners img.is-picklr{ height:30px; }
-        .hm-partners img.is-bh{ height:46px; }
-        .hm-partners img.is-cas{ height:28px; }
-        .hm-partners img.is-amp{ height:34px; }
-        .hm-partners .hm-p-name{ font-size:0.75rem; }
-      }
-      @media (max-width:340px){
-        .hm-partners img.is-picklr{ height:26px; }
-        .hm-partners .hm-p-name{ font-size:0.7rem; }
-      }
-    </style>
-    <div class="wrap reveal">
-      <span class="eyebrow orange" id="hmPartnersTitle"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="connections" data-style="regular"><path fill="currentColor" d="m254.3 107.91l-25.52-51.06a16 16 0 0 0-21.47-7.15l-24.87 12.43l-52.39-13.86a8.14 8.14 0 0 0-4.1 0L73.56 62.13L48.69 49.7a16 16 0 0 0-21.47 7.15L1.7 107.9a16 16 0 0 0 7.15 21.47l27 13.51l55.49 39.63a8.1 8.1 0 0 0 2.71 1.25l64 16a8 8 0 0 0 7.6-2.1l55.07-55.08l26.42-13.21a16 16 0 0 0 7.15-21.46Zm-54.89 33.37L165 113.72a8 8 0 0 0-10.68.61C136.51 132.27 116.66 130 104 122l43.24-42h31.81l27.21 54.41ZM41.53 64L62 74.22l-25.57 51.05L16 115.06Zm116 119.13l-58.11-14.52l-49.2-35.14l28-56L128 64.28l9.8 2.59l-45 43.68l-.08.09a16 16 0 0 0 2.72 24.81c20.56 13.13 45.37 11 64.91-5L188 152.66Zm62-57.87l-25.52-51L214.47 64L240 115.06Zm-87.75 92.67a8 8 0 0 1-7.75 6.06a8 8 0 0 1-1.95-.24l-41.67-10.42a7.9 7.9 0 0 1-2.71-1.25l-26.35-18.82a8 8 0 0 1 9.3-13l25.11 17.94L126 208.24a8 8 0 0 1 5.82 9.7Z"/></svg>Our partners</span>
+    <div class="wrap hp-grid">
+      <div class="hp-head">
+        <h2 id="hmPartnersTitle" class="hp-h">Our partners</h2>
+        <a class="textlink" href="/sponsorship">See all partners <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+      </div>
       <ul>
         <li><a href="/chicago-adaptive-sports"><img class="is-cas" src="/images/partners/cas-mark.png" alt="" width="240" height="193" loading="lazy"><span class="hm-p-name">Chicago<br>Adaptive Sports</span></a></li>
         <li><a href="/amp"><img class="is-amp" src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy"></a></li>
@@ -679,7 +787,6 @@ fill="currentColor" stroke="none">
         <li><a href="/brickhouse"><img class="is-bh" src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy"></a></li>
         <li><a href="/picklr"><img class="is-picklr" src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy"></a></li>
       </ul>
-      <p class="hm-partners-more"><a class="textlink" href="/sponsorship">See all partners <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></p>
     </div>
   </section>
 
@@ -732,40 +839,34 @@ fill="currentColor" stroke="none">
 
   <!-- 4 · ON THE CALENDAR — dated proof the org is moving. Whole section
          removes itself when nothing is coming up, rather than sitting empty. -->
-  <section class="band tint" id="homeCalendarSection" hidden aria-labelledby="homeEventsTitle">
+  <section id="homeCalendarSection" hidden aria-labelledby="homeEventsTitle">
     <div class="wrap">
-      <div class="home-events-head reveal">
+      <div class="home-events-head">
         <div>
-          <span class="eyebrow orange">On the calendar</span>
           <h2 id="homeEventsTitle" class="serif h2">Come find us.</h2>
         </div>
         <a class="textlink" href="/events">See all events <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
       </div>
       <div class="evc-list" id="homeCalendar"></div>
-      <p class="home-events-foot reveal">New dates go up as they are set. <a class="textlink" href="/subscribe" style="font:inherit;letter-spacing:inherit;">Get them by email</a></p>
+      <p class="home-events-foot">New dates go up as they are set. <a class="textlink" href="/subscribe" style="font:inherit;letter-spacing:inherit;">Get them by email</a></p>
     </div>
   </section>
 
-  <!-- 5 · TIM — dark cinematic band, gold reverence, Tim faded in behind (Nov 16 2026) -->
-  <section class="dark band-lg home-tim" id="tim">
+  <!-- 5 · TIM: night, ghost photograph, one gold hairline. -->
+  <section class="home-tim" id="tim">
     <div class="home-tim-ghost" aria-hidden="true"><img src="/images/tim.webp" alt="" width="1079" height="705" loading="lazy" decoding="async"></div>
     <div class="wrap reading">
-      <span class="eyebrow gold reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tribute" data-style="regular"><path fill="currentColor" d="M245.83 121.63a15.53 15.53 0 0 0-9.52-7.33a73.5 73.5 0 0 0-22.17-2.22c4-19.85 1-35.55-2.06-44.86a16.15 16.15 0 0 0-18.79-10.88a85.5 85.5 0 0 0-28.55 12.12a94.6 94.6 0 0 0-27.11-33.25a16.05 16.05 0 0 0-19.26 0a94.5 94.5 0 0 0-27.11 33.25a85.5 85.5 0 0 0-28.55-12.12a16.15 16.15 0 0 0-18.79 10.88c-3 9.31-6 25-2.06 44.86a73.5 73.5 0 0 0-22.17 2.22a15.53 15.53 0 0 0-9.52 7.33a16 16 0 0 0-1.6 12.27c3.39 12.57 13.8 36.48 45.33 55.32S113.13 208 128.05 208s42.67 0 74-18.78c31.53-18.84 41.94-42.75 45.33-55.32a16 16 0 0 0-1.55-12.27M59.14 72.14a.2.2 0 0 1 .23-.15a70.4 70.4 0 0 1 25.81 11.67A118.7 118.7 0 0 0 80 119.17c0 18.74 3.77 34 9.11 46.28A123.6 123.6 0 0 1 69.57 140C51.55 108.62 55.3 84 59.14 72.14m3 103.35C35.47 159.57 26.82 140.05 24 129.7a59.8 59.8 0 0 1 22.5-1.17a129 129 0 0 0 9.15 19.41a142.3 142.3 0 0 0 34 39.56a115 115 0 0 1-27.55-12.01ZM128 190.4c-9.33-6.94-32-28.23-32-71.23C96 76.7 118.38 55.24 128 48c9.62 7.26 32 28.72 32 71.19c0 42.98-22.67 64.27-32 71.21m42.82-106.74A70.4 70.4 0 0 1 196.63 72a.2.2 0 0 1 .23.15c3.84 11.85 7.59 36.47-10.43 67.85a123.3 123.3 0 0 1-19.54 25.48c5.34-12.26 9.11-27.54 9.11-46.28a118.7 118.7 0 0 0-5.18-35.54M232 129.72c-2.77 10.25-11.4 29.81-38.09 45.77a115 115 0 0 1-27.55 12a142.3 142.3 0 0 0 34-39.56a129 129 0 0 0 9.15-19.41a59.7 59.7 0 0 1 22.49 1.19Z"/></svg>Why &ldquo;Hustle &amp; Heart&rdquo;</span>
-      <h2 class="serif statement italic reveal" style="margin-top:1rem;">Hustle &amp; Heart is how Tim played.</h2>
-      <hr class="tick gold reveal">
-      <p class="prose reveal">Tim Gruensfelder brought everything he had to the basketball court. The Hustle &amp; Heart Fund is named for him and helps other athletes get their chance to play.</p>
-      <a href="/tim" class="textlink reveal" style="margin-top:1.6rem;">Read Tim&rsquo;s story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+      <h2>Hustle &amp; Heart is how Tim played.</h2>
+      <hr class="nc-rule">
+      <p class="prose">Tim Gruensfelder brought everything he had to the basketball court. The Hustle &amp; Heart Fund is named for him and helps other athletes get their chance to play.</p>
+      <a href="/tim" class="textlink">Read Tim&rsquo;s story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
     </div>
   </section>
 
-  <!-- The current campaign and Tim's story make the work tangible first.
-       The broader mission and its future now form one chapter, not two menus. -->
-  <!-- Close the brochure story on people. Preserve the accepted rolling
-       photographs, deferred loading, and accessible motion control. -->
-  <section class="closing roll-band dark">
+  <!-- Close on people: photo black, B&W rolling strip, one Donate button. -->
+  <section class="closing roll-band dark" data-close>
     <div class="wrap center rb-copy rb-top">
-      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="giving" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.34 24.34 0 0 0-18.61-4.77C230.5 117.33 240 98.48 240 80c0-26.47-21.29-48-47.46-48A47.58 47.58 0 0 0 156 48.75A47.58 47.58 0 0 0 119.46 32C93.29 32 72 53.53 72 80c0 11 3.24 21.69 10.06 33a31.87 31.87 0 0 0-14.75 8.4L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM119.46 48a31.15 31.15 0 0 1 29.14 19a8 8 0 0 0 14.8 0a31.15 31.15 0 0 1 29.14-19C209.59 48 224 62.65 224 80c0 19.51-15.79 41.58-45.66 63.9l-11.09 2.55A28 28 0 0 0 140 112h-39.32C92.05 100.36 88 90.12 88 80c0-17.35 14.41-32 31.46-32M16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9Z"/></svg>Your turn</span>
-      <h2 class="serif display reveal">Help the next athlete find their place.</h2>
+      <h2>Help the next athlete find their place.</h2>
     </div>
 
     <div class="rb-stage">
@@ -825,15 +926,15 @@ fill="currentColor" stroke="none">
     </script>
 
     <div class="wrap center rb-copy rb-bottom">
-      <blockquote class="home-closing-quote reveal">I got into this because someone handed me a brochure when I was six. Now it&rsquo;s our turn to be that for the next athlete.</blockquote>
-      <div class="home-closing-name reveal">
+      <blockquote class="home-closing-quote">I got into this because someone handed me a brochure when I was six. Now it&rsquo;s our turn to be that for the next athlete.</blockquote>
+      <div class="home-closing-name">
         <span class="qname">Alec Tranel</span>
         <span class="qrole">Founder &amp; Executive Director</span>
       </div>
-      <div class="actions reveal">
+      <div class="actions">
         <a href="/donate" class="btn">Donate</a>
       </div>
-      <p class="home-closing-invite reveal">Your time, skills, and introductions can help too. <a href="/volunteer" class="textlink" style="font:inherit;letter-spacing:inherit;">Find your role</a>.</p>
+      <p class="home-closing-invite">Your time, skills, and introductions can help too. <a href="/volunteer" class="textlink" style="font:inherit;letter-spacing:inherit;">Find your role</a>.</p>
     </div>
   </section>
 

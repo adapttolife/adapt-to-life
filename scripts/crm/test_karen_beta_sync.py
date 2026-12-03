@@ -640,7 +640,7 @@ class CountsOnlyOutputTests(unittest.TestCase):
             self.assertNotIn("boom", err + out)
             self.assert_no_contact_details(out + err)
 
-    def test_final_catch_after_apply_never_claims_nothing_written(self):
+    def test_final_catch_never_claims_nothing_written(self):
         leak = f"boom {self.INSERT_EMAIL} {self.INSERT_PHONE}"
 
         def print_boom(*args, **kwargs):

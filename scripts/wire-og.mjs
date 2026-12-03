@@ -124,7 +124,7 @@ const FILE = {
   amp: "amp-v1-partner.jpg",
   popcorn: "popcorn-v4-content.jpg",
   "hustle-and-heart": "hustle-and-heart-v5-check.jpg",
-  asnm: "asnm-v2-lineup.jpg",
+  asnm: "asnm-v3-lineup.jpg",
 };
 const fileFor = (card) =>
   FILE[card] ?? `${card === "_default" ? "home" : card}-v3-athlete.jpg`;

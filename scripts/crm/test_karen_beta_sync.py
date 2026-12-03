@@ -546,6 +546,100 @@ class CountsOnlyOutputTests(unittest.TestCase):
             self.assert_no_contact_details(combined)
             self.assertEqual(stderr.getvalue().strip(), "SHEET READ FAILED, nothing written")
 
+    def test_uncaught_exception_prints_label_and_type_only(self):
+        plan, existing = self.sample_plan()
+        karen_head = [list(ks.KAREN_HEADERS)]
+        karen_rows = [
+            krow(self.INSERT_EMAIL, self.INSERT_NAME, "Beta tester", self.INSERT_ORG, "", self.INSERT_PHONE),
+        ]
+
+        def fake_read_range(range_a1, **kwargs):
+            if "A2:N2" in range_a1:
+                return karen_head
+            return karen_rows
+
+        def boom(*args, **kwargs):
+            raise RuntimeError(
+                f"planner boom {self.INSERT_EMAIL} {self.INSERT_NAME} "
+                f"{self.INSERT_ORG} {self.INSERT_PHONE}"
+            )
+
+        with tempfile.TemporaryDirectory() as td:
+            lock_path = os.path.join(td, "beta.lock")
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with mock.patch.object(ks, "read_range", side_effect=fake_read_range), \
+                    mock.patch.object(kbs, "fetch_beta_testers", return_value=existing), \
+                    mock.patch.object(kbs, "plan_beta_sync", side_effect=boom), \
+                    mock.patch.dict(os.environ, {"KAREN_BETA_SYNC_LOCK": lock_path}), \
+                    contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                rc = kbs.main([])
+            self.assertEqual(rc, 5)
+            err = stderr.getvalue()
+            out = stdout.getvalue()
+            self.assert_no_contact_details(out + err)
+            self.assertNotIn("planner boom", err)
+            self.assertNotIn("Traceback", err)
+            self.assertNotIn("Traceback", out)
+            self.assertEqual(err.strip(), "UNEXPECTED ERROR, nothing written: RuntimeError")
+
+    def test_d1_http_error_keeps_status_and_reason_never_the_body(self):
+        body = (
+            f"email={self.INSERT_EMAIL} name={self.INSERT_NAME} "
+            f"org={self.INSERT_ORG} phone={self.INSERT_PHONE}"
+        ).encode()
+
+        def raise_http(req, timeout=30):
+            raise urllib.error.HTTPError(
+                req.full_url, 403, "Forbidden", {}, io.BytesIO(body)
+            )
+
+        with self.assertRaises(kbs.D1Error) as caught:
+            kbs.d1_query("SELECT 1", token="tok", urlopen=raise_http)
+        msg = str(caught.exception)
+        self.assertIn("D1 HTTP 403", msg)
+        self.assertIn("Forbidden", msg)
+        self.assertNotIn(body.decode(), msg)
+        self.assert_no_contact_details(msg)
+
+        cli = kbs.cli_error_text("D1 READ FAILED, nothing written", caught.exception)
+        self.assertIn("D1 HTTP 403", cli)
+        self.assertIn("Forbidden", cli)
+        self.assert_no_contact_details(cli)
+
+        def raise_url(req, timeout=30):
+            raise urllib.error.URLError("timed out")
+
+        with self.assertRaises(kbs.D1Error) as caught_url:
+            kbs.d1_query("SELECT 1", token="tok", urlopen=raise_url)
+        url_msg = str(caught_url.exception)
+        self.assertEqual(url_msg, "D1 request failed: timed out")
+        self.assert_no_contact_details(url_msg)
+
+        # Through main(): a D1 read HTTP error must show status/reason, not the body.
+        karen_head = [list(ks.KAREN_HEADERS)]
+
+        def fake_read_range(range_a1, **kwargs):
+            if "A2:N2" in range_a1:
+                return karen_head
+            return [krow("valid@example.org", "Valid", "Beta tester")]
+
+        def fetch_http(*args, **kwargs):
+            raise kbs.D1Error("D1 HTTP 401 Unauthorized")
+
+        with tempfile.TemporaryDirectory() as td:
+            lock_path = os.path.join(td, "beta.lock")
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with mock.patch.object(ks, "read_range", side_effect=fake_read_range), \
+                    mock.patch.object(kbs, "fetch_beta_testers", side_effect=fetch_http), \
+                    mock.patch.dict(os.environ, {"KAREN_BETA_SYNC_LOCK": lock_path}), \
+                    contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                rc = kbs.main([])
+            self.assertEqual(rc, 4)
+            err = stderr.getvalue()
+            self.assert_no_contact_details(stdout.getvalue() + err)
+            self.assertIn("D1 READ FAILED, nothing written: D1 HTTP 401 Unauthorized", err)
 
 
 if __name__ == "__main__":

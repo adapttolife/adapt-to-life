@@ -357,14 +357,22 @@ def d1_query(
             status = getattr(resp, "status", 200)
             body = resp.read().decode("utf-8")
     except urllib.error.HTTPError as e:
-        err_body = ""
+        # Drain the body so the socket can close, but never include it in the error.
         try:
-            err_body = e.read().decode("utf-8", errors="replace")[:400]
+            e.read()
         except Exception:
             pass
-        raise D1Error(f"D1 HTTP {e.code}: {err_body}") from e
+        reason = str(getattr(e, "reason", None) or "error").splitlines()[0].strip()[:80]
+        raise D1Error(f"D1 HTTP {e.code} {reason}") from e
+    except urllib.error.URLError as e:
+        reason = getattr(e, "reason", None)
+        if isinstance(reason, BaseException):
+            reason = type(reason).__name__
+        else:
+            reason = str(reason or type(e).__name__).splitlines()[0].strip()[:80]
+        raise D1Error(f"D1 request failed: {reason}") from e
     except Exception as e:
-        raise D1Error(f"D1 request failed: {e}") from e
+        raise D1Error(f"D1 request failed: {type(e).__name__}") from e
 
     if status != 200:
         raise D1Error(f"D1 unexpected HTTP status {status}")
@@ -544,6 +552,8 @@ _SAFE_CLI_ERROR_PREFIXES = (
     "Karen tab returned 0 valid beta tester rows",
     "planned inserts (",
     "CLOUDFLARE_API_TOKEN is not set",
+    "D1 HTTP ",
+    "D1 request failed:",
 )
 
 
@@ -635,6 +645,10 @@ def main(argv=None) -> int:
     except ks.LockError as e:
         print(cli_error_text("LOCKED, nothing written", e), file=sys.stderr)
         return 3
+    except Exception as e:
+        # Label and type only: never args or a traceback (those can carry row data).
+        print(f"UNEXPECTED ERROR, nothing written: {type(e).__name__}", file=sys.stderr)
+        return 5
 
 
 if __name__ == "__main__":

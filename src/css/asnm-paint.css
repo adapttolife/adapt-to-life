@@ -1,0 +1,4203 @@
+/* src/css/asnm-paint.css — Adaptive Sports Near Me sunlit impasto brand style.
+ *
+ * Distinct from adapttolife.org's dark documentary Night Court look, while
+ * sharing the Adapt To Life mark and shared site navigation/footer.
+ * Daylight-to-midnight painted arc:
+ *   Morning park hero -> Noon cream sandbox -> Golden afternoon numbers ->
+ *   Sunset coral lake & AMP -> Twilight indigo people -> Deep twilight FAQ ->
+ *   Midnight close with sculpted impasto emblem.
+ */
+
+:root {
+  --paint-tile: url("/images/asnm-paint/impasto-soft.webp");
+  --paint-strong: url("/images/asnm-paint/impasto.webp");
+  --edge-hero: url("/images/asnm-paint/edge-hero.svg");
+  --edge-a: url("/images/asnm-paint/edge-a.svg");
+  --edge-b: url("/images/asnm-paint/edge-b.svg");
+  --asnm-ink: #16130f;
+  --asnm-ink-2: #3c372f;
+  --asnm-ink-3: #4f4940;
+  --asnm-paper: #f9f7f2;
+  --asnm-cream: #f4eee2;
+  --asnm-linen: #f2ebe0;
+  --asnm-pine: #114b4f;
+  --asnm-teal: #00b7bd;
+  --asnm-gold: #f6be00;
+  --asnm-coral: #ff5c39;
+  --asnm-violet: #483698;
+  --asnm-night: #121318;
+  --asnm-edge-h: clamp(26px, 3.2vw, 46px);
+}
+
+/* Light warm-linen header over the sunlit morning park hero */
+.asnm-page .nav {
+  background-color: rgba(244, 238, 226, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(22, 19, 15, 0.08);
+}
+.asnm-page .nav .brand,
+.asnm-page .nav .nav-toggle,
+.asnm-page .nav .nav-links a.lk {
+  color: var(--asnm-ink);
+}
+.asnm-page .nav .nav-links a.lk.featured {
+  color: #a83214;
+}
+.asnm-page .nav .menu-btn span {
+  background: var(--asnm-ink);
+}
+
+.asnm-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.asnm-wrap {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.2vw, 2.5rem);
+}
+
+/* ---- Painted surface system -------------------------------------------- */
+.asnm-page main {
+  overflow-x: clip;
+}
+.paint-band {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(3.6rem, 6.5vw, 6.2rem);
+  background-color: var(--band-bg, var(--asnm-linen));
+  background-image: var(--paint-tile), var(--band-wash, none);
+  background-size: 640px 640px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: soft-light, normal;
+  color: var(--band-ink, var(--asnm-ink));
+}
+
+.paint-noon {
+  --band-bg: #f3ece0;
+  --band-wash: linear-gradient(180deg, #f5efe4 0%, #f1e8d9 100%);
+  --band-ink: var(--asnm-ink);
+}
+
+.paint-golden {
+  --band-bg: #f0cf84;
+  --band-wash: linear-gradient(180deg, #f3e2b7 0%, #f0cd7e 44%, #ebb96f 100%);
+  --band-ink: var(--asnm-ink);
+}
+
+.paint-dusk {
+  --band-bg: #e19784;
+  --band-wash: linear-gradient(180deg, #eba992 0%, #e19784 48%, #d78b7e 100%);
+  --band-ink: var(--asnm-ink);
+}
+
+.paint-twilight {
+  --band-bg: #313b66;
+  --band-wash: linear-gradient(180deg, #434475 0%, #313b66 52%, #25325a 100%);
+  --band-ink: var(--asnm-cream);
+}
+
+.paint-deep {
+  --band-bg: #1e2849;
+  --band-wash: linear-gradient(180deg, #25325a 0%, #1d2747 55%, #161f3b 100%);
+  --band-ink: var(--asnm-cream);
+}
+
+.paint-midnight {
+  --band-bg: #11182c;
+  --band-wash:
+    radial-gradient(2px 2px at 12% 24%, rgba(246, 190, 0, 0.52), transparent 60%),
+    radial-gradient(2.5px 2.5px at 28% 72%, rgba(249, 247, 242, 0.36), transparent 60%),
+    radial-gradient(2px 2px at 46% 18%, rgba(246, 190, 0, 0.44), transparent 60%),
+    radial-gradient(2px 2px at 67% 84%, rgba(249, 247, 242, 0.32), transparent 60%),
+    radial-gradient(2.5px 2.5px at 84% 22%, rgba(246, 190, 0, 0.46), transparent 60%),
+    radial-gradient(1.8px 1.8px at 91% 62%, rgba(249, 247, 242, 0.34), transparent 60%),
+    linear-gradient(180deg, #161f3b 0%, #10172a 48%, #0c1120 100%);
+  --band-ink: var(--asnm-cream);
+}
+
+/* Organic torn-paint top horizon transition overlapping the section above */
+.paint-edge-a::before,
+.paint-edge-b::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--asnm-edge-h) + 2px);
+  height: var(--asnm-edge-h);
+  pointer-events: none;
+  background-color: var(--edge-fill, var(--band-bg));
+  background-image: var(--paint-tile);
+  background-size: 640px 640px;
+  background-blend-mode: soft-light;
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+  -webkit-mask-size: 1200px 100%;
+  mask-size: 1200px 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+.paint-edge-a::before {
+  -webkit-mask-image: var(--edge-a);
+  mask-image: var(--edge-a);
+}
+.paint-edge-b::before {
+  -webkit-mask-image: var(--edge-b);
+  mask-image: var(--edge-b);
+}
+.paint-golden.paint-edge-a::before { --edge-fill: #f3e2b7; }
+.paint-dusk.paint-edge-b::before { --edge-fill: #eba992; }
+.paint-twilight.paint-edge-a::before { --edge-fill: #434475; }
+.paint-midnight.paint-edge-b::before { --edge-fill: #161f3b; }
+
+/* ---- Typography helpers ------------------------------------------------ */
+.asnm-h2 {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: inherit;
+}
+
+.asnm-sub {
+  margin: 0.9rem 0 0;
+  max-width: 54ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.24rem);
+  line-height: 1.5;
+  color: var(--asnm-ink-2);
+}
+.paint-twilight .asnm-sub,
+.paint-deep .asnm-sub,
+.paint-midnight .asnm-sub {
+  color: rgba(244, 238, 226, 0.84);
+}
+
+.asnm-sec-head {
+  margin-bottom: clamp(1.8rem, 3.6vw, 2.8rem);
+}
+
+/* ---- SECTION 1: Painted Park Pickleball Hero --------------------------- */
+.asnm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(540px, 76svh, 760px);
+  display: flex;
+  align-items: flex-start;
+  padding-top: clamp(2.4rem, 5.5vw, 4.4rem);
+  padding-bottom: clamp(6rem, 12vw, 9.5rem);
+  background-color: #dce5e6;
+}
+
+.asnm-hero__art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.asnm-hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 58%;
+  display: block;
+}
+
+/* Soft luminous daylight wash ONLY in top-left corner so dark ink stays 12:1+ */
+.asnm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 62% at 22% 24%, rgba(246, 241, 230, 0.78) 0%, rgba(246, 241, 230, 0.34) 55%, transparent 82%),
+    linear-gradient(180deg, rgba(245, 240, 229, 0.35) 0%, transparent 45%);
+}
+
+/* Torn-paint lower edge transitioning cleanly into the warm linen demo canvas */
+.asnm-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(30px, 3.8vw, 52px);
+  pointer-events: none;
+  background-color: #f5efe4;
+  background-image: var(--paint-tile);
+  background-size: 640px 640px;
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--edge-hero) 0 100% / 1200px 100% repeat-x;
+  mask: var(--edge-hero) 0 100% / 1200px 100% repeat-x;
+}
+
+.asnm-hero__inner {
+  max-width: 36rem;
+}
+
+.asnm-hero__title {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(3.3rem, 8.2vw, 6.6rem);
+  line-height: 0.91;
+  letter-spacing: -0.05em;
+  color: var(--asnm-ink);
+  text-shadow: 0 2px 24px rgba(249, 247, 242, 0.75);
+}
+
+.asnm-hero__pill {
+  margin: 1.25rem 0 0;
+  max-width: 44ch;
+  padding: 0.85rem 1.05rem;
+  border-radius: 10px 14px 12px 10px / 12px 10px 14px 10px;
+  background-color: rgba(249, 247, 242, 0.93);
+  background-image: var(--paint-tile);
+  background-size: 420px 420px;
+  background-blend-mode: soft-light;
+  border: 1px solid rgba(22, 19, 15, 0.14);
+  box-shadow: 0 10px 28px -18px rgba(22, 19, 15, 0.35);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.48;
+  color: var(--asnm-ink);
+}
+
+.asnm-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.asnm-btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.72rem 1.3rem;
+  border-radius: 10px;
+  background: var(--asnm-ink);
+  color: var(--asnm-paper);
+  border: 1.5px solid var(--asnm-ink);
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -14px rgba(22, 19, 15, 0.65);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.asnm-btn-ink:hover {
+  transform: translateY(-1px);
+  background: #27221c;
+}
+
+.asnm-btn-paper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.72rem 1.25rem;
+  border-radius: 10px;
+  background: rgba(249, 247, 242, 0.94);
+  color: var(--asnm-ink);
+  border: 1.5px solid var(--asnm-ink);
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.asnm-btn-paper:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.asnm-hero__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.95rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(249, 247, 242, 0.88);
+  color: var(--asnm-ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.asnm-hero__jump:hover {
+  background: var(--asnm-paper);
+}
+
+@media (max-width: 760px) {
+  .asnm-hero {
+    min-height: 540px;
+    padding-top: 2rem;
+    padding-bottom: 10.5rem;
+  }
+  .asnm-hero__art img {
+    object-position: 54% 72%;
+  }
+  .asnm-hero::before {
+    background: linear-gradient(180deg, rgba(246, 241, 230, 0.88) 0%, rgba(246, 241, 230, 0.72) 48%, rgba(246, 241, 230, 0.08) 72%, transparent 100%);
+  }
+}
+
+/* ---- SECTION 2: Painted Plate & Live Interactive Directory ------------- */
+.asnm-demo {
+  padding-top: clamp(2.2rem, 4.2vw, 3.6rem);
+  padding-bottom: calc(var(--asnm-edge-h) + clamp(3.2rem, 5.5vw, 5.2rem));
+}
+
+.asnm-plate-wrap {
+  /* The painted frame around the window: sky above, lake at the sides, reeds below. */
+  --plate-top: clamp(3.75rem, 5vw, 4.5rem);
+  --plate-side: clamp(1.125rem, 4.4vw, 3.75rem);
+  --plate-bottom: clamp(1.5rem, 3.2vw, 2.75rem);
+  position: relative;
+}
+
+/* One quiet tooltip in the sky band, its tail on the window's top bar. */
+.asnm-cue {
+  position: absolute;
+  z-index: 4;
+  top: clamp(0.75rem, 1.2vw, 1rem);
+  left: var(--plate-side);
+  display: inline-grid;
+  max-width: calc(100% - 2 * var(--plate-side));
+  margin: 0;
+  padding: 0.44rem 0.72rem 0.4rem;
+  border-radius: 6px;
+  background: var(--asnm-ink);
+  color: var(--asnm-paper);
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: clamp(0.66rem, 0.95vw, 0.76rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.5);
+}
+.asnm-cue::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--asnm-ink);
+  transform: rotate(45deg);
+}
+
+.asnm-plate {
+  position: relative;
+  isolation: isolate;
+  padding: var(--plate-top) var(--plate-side) var(--plate-bottom);
+  border-radius: 20px 28px 18px 26px / 26px 18px 28px 20px;
+  overflow: hidden;
+  /* Sky to lake, so the plate is never an empty box while the painting loads. */
+  background: linear-gradient(180deg, #e9ecdf 0%, #f3ecd6 38%, #6f9a63 52%, #8ccdc6 60%, #4fabb0 100%);
+  box-shadow:
+    0 1px 2px rgba(22, 19, 15, 0.1),
+    0 30px 64px -34px rgba(22, 19, 15, 0.42);
+}
+
+.asnm-plate__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The calm plate: open sky on top, the wooded far shore crossing behind the
+   window, lake water to the bottom. Anchored to the top so the sky band is
+   always sky; whatever is cropped is cropped off the water. */
+.asnm-plate__scenery {
+  position: absolute;
+  inset: -20px -12px;
+  background: url("/images/asnm-paint/lake-plate-1440.webp") var(--plate-x, 50%) 0 / cover no-repeat;
+  transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) scale(1.03);
+}
+/* A little depth at the waterline, so the reeds and the window's shadow sit in the lake. */
+.asnm-plate__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(13, 91, 102, 0.3) 100%);
+}
+@media (max-width: 640px) {
+  .asnm-plate-wrap {
+    --plate-x: 24%; /* slides the sun to the right of the cue on a phone */
+  }
+  .asnm-plate__scenery {
+    background-image: url("/images/asnm-paint/lake-plate-800.webp");
+  }
+}
+
+/* Lakeside reeds and ripples over the bottom edge of the window */
+.asnm-plate__fg {
+  position: absolute;
+  z-index: 3;
+  left: -3%;
+  right: -3%;
+  bottom: -2px;
+  height: calc(var(--plate-bottom) + clamp(14px, 1.9vw, 26px));
+  pointer-events: none;
+  background: url("/images/asnm-paint/lake-reeds.svg") 0 100% / auto 100% repeat-x;
+  transform: translate3d(var(--front-x, 0px), 0, 0);
+}
+
+/* ---- SECTION 2b: the directory window --------------------------------------
+   Drawn to match adaptivesportsnearme.com as it ships (its app.css "sharp"
+   look, views/home.css). Everything inside .asnm-win uses the directory's own
+   values, not the painted page's: #121212 top bar, #f3f3f3 paper, #1a1a1a ink,
+   Sofia Sans Extra Condensed for display type, 10px corners.
+
+   Three states, set by public/js/asnm-demo.js on .asnm-demo:
+     (none)             no script: the window grows to fit, every row is open
+     [data-tour="on"]   the tour is playing: fixed height, the page inside is
+                        moved by a transform (the "camera"), nothing scrolls
+     [data-tour="live"] the visitor is driving: same fixed height, the page
+                        inside scrolls like a small browser window            */
+
+.asnm-win {
+  --w-ink: #1a1a1a;
+  --w-paper: #f3f3f3;
+  --w-top: #121212;
+  --w-graphite: #3a3a37;
+  --w-muted: #5f5d59;
+  --w-line: #e4e2dd;
+  --w-display: "Sofia Sans Extra Condensed", "Sofia Sans", Arial, sans-serif;
+  position: relative;
+  z-index: 2;
+  container: asnmwin / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  background: var(--w-paper);
+  color: var(--w-ink);
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  /* A hairline and a soft natural shadow: the window floats over the lake. */
+  box-shadow:
+    0 0 0 1px rgba(22, 19, 15, 0.12),
+    0 1px 2px rgba(22, 19, 15, 0.1),
+    0 16px 30px -16px rgba(22, 19, 15, 0.36),
+    0 40px 72px -38px rgba(9, 52, 60, 0.55);
+  font-family: "Sofia Sans", Arial, Helvetica, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: left;
+}
+/* Short enough that the whole plate, sky to reeds, fits one screen. */
+.asnm-demo {
+  --win-h: clamp(440px, calc(100svh - 210px), 640px);
+}
+@media (max-width: 640px) {
+  .asnm-demo {
+    --win-h: clamp(448px, calc(100svh - 204px), 500px);
+  }
+}
+.asnm-demo[data-tour] .asnm-win {
+  height: var(--win-h);
+}
+
+/* Gutter: 16px on a phone, 40px on a desktop window, like the directory. */
+.asnm-win__strip,
+.asnm-hb,
+.asnm-hs,
+.asnm-res {
+  --g: clamp(16px, 3.6cqw, 40px);
+}
+
+/* Beta strip (the directory's "new and still growing" bar, in our words) */
+.asnm-win__strip {
+  display: none;
+  margin: 0;
+  padding: 9px var(--g) 0;
+  background: var(--w-top);
+  color: var(--w-paper);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.asnm-win__strip a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@container asnmwin (min-width: 560px) {
+  .asnm-win__strip {
+    display: block;
+  }
+}
+
+/* Top bar */
+.asnm-win__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 14px 0 6px;
+  background: var(--w-top);
+  color: var(--w-paper);
+  border-bottom: 1px solid #2a2a2a;
+}
+.asnm-win__menu {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.asnm-win__menu::before {
+  content: "";
+  width: 20px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+}
+.asnm-win__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.asnm-win__logo {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.asnm-win__word {
+  line-height: 1.1;
+}
+.asnm-win__word > span {
+  display: block;
+}
+@container asnmwin (min-width: 480px) {
+  .asnm-win__word > span {
+    display: inline;
+  }
+}
+.asnm-win__grow {
+  flex: 1;
+}
+.asnm-win__ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.asnm-win__iconbtn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease-out;
+}
+.asnm-win__iconbtn .asnm-win__ic {
+  width: 22px;
+  height: 22px;
+}
+.asnm-win__iconbtn:hover {
+  background: #2a2a2a;
+}
+.asnm-win__add {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  margin-left: 4px;
+  padding: 0 14px 0 10px;
+  border-radius: 10px;
+  background: #ff5c39;
+  color: var(--w-ink);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+.asnm-win__add:hover {
+  background: #c63f22;
+  color: var(--w-paper);
+}
+.asnm-win__plus {
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+/* Narrow windows, as the directory does on small phones: Add keeps its name
+   for screen readers and shows the plus; the wordmark goes last. */
+@container asnmwin (max-width: 389.98px) {
+  .asnm-win__brand {
+    gap: 8px;
+    padding: 0 2px;
+    font-size: 15.5px;
+  }
+  .asnm-win__add {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .asnm-win__add span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@container asnmwin (max-width: 289.98px) {
+  .asnm-win__word {
+    display: none;
+  }
+}
+.asnm-win__iconbtn:focus-visible,
+.asnm-win__add:focus-visible {
+  outline: 3px solid var(--w-paper);
+  outline-offset: 2px;
+}
+
+/* The page inside the window */
+.asnm-win__view {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.asnm-demo[data-tour="on"] .asnm-win__view {
+  overflow: hidden;
+}
+.asnm-demo[data-tour="live"] .asnm-win__view {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.asnm-win__page {
+  transition: opacity 200ms ease;
+}
+.asnm-demo[data-tour="on"] .asnm-win__page {
+  transform: translate3d(0, calc(var(--cam, 0px) * -1), 0);
+  transition:
+    transform var(--cam-ms, 600ms) cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 200ms ease;
+  will-change: transform;
+}
+.asnm-win__page.is-cut {
+  opacity: 0;
+}
+
+/* The directory's emblems: one black drawing per sport, coloured by its tile. */
+.asnm-fig {
+  display: block;
+  aspect-ratio: 1;
+  background: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .asnm-fig {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+.asnm-fig[data-fig="pickleball"] { --src: url("/images/asnm-emblems/pickleball.svg"); }
+.asnm-fig[data-fig="waterskiing"] { --src: url("/images/asnm-emblems/waterskiing.svg"); }
+.asnm-fig[data-fig="basketball"] { --src: url("/images/asnm-emblems/basketball.svg"); }
+.asnm-fig[data-fig="tennis"] { --src: url("/images/asnm-emblems/tennis.svg"); }
+.asnm-fig[data-fig="swimming"] { --src: url("/images/asnm-emblems/swimming.svg"); }
+.asnm-fig[data-fig="skiing"] { --src: url("/images/asnm-emblems/skiing.svg"); }
+.asnm-fig[data-fig="equestrian"] { --src: url("/images/asnm-emblems/equestrian.svg"); }
+.asnm-fig[data-fig="sledhockey"] { --src: url("/images/asnm-emblems/sledhockey.svg"); }
+.asnm-fig[data-fig="cycling"] { --src: url("/images/asnm-emblems/cycling.svg"); }
+.asnm-fig[data-fig="rowing"] { --src: url("/images/asnm-emblems/rowing.svg"); }
+.asnm-fig[data-fig="sailing"] { --src: url("/images/asnm-emblems/sailing.svg"); }
+.asnm-fig[data-fig="multi"] { --src: url("/images/asnm-emblems/multi.svg"); }
+
+/* 1. Signal Block hero */
+.asnm-hb {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 18px var(--g) 16px;
+  background: var(--hb, #ff5c39);
+  color: var(--hb-fg, #1a1a1a);
+  transition: background-color 700ms ease;
+}
+.asnm-hb__art {
+  position: relative;
+  height: min(30cqw, 112px);
+  margin-bottom: 12px;
+  pointer-events: none;
+}
+.asnm-hb__art .asnm-fig {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  -webkit-mask-position: right bottom;
+  mask-position: right bottom;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.asnm-hb__art .asnm-fig.is-on {
+  opacity: 1;
+}
+.asnm-hb__text {
+  position: relative;
+  z-index: 1;
+}
+.asnm-hb__title {
+  margin: 0;
+  min-height: calc(3 * 0.86em);
+  font-family: var(--w-display);
+  font-size: clamp(34px, 11.4cqw, 48px);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: inherit;
+}
+.asnm-hb__lede {
+  margin: 10px 0 0;
+  max-width: 560px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: inherit;
+}
+@container asnmwin (min-width: 700px) {
+  .asnm-hb {
+    min-height: 300px;
+    padding: 26px var(--g) 20px;
+  }
+  .asnm-hb__art {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    translate: 0 -50%;
+    width: min(34cqw, 340px);
+    height: min(27cqw, 250px);
+    margin: 0;
+  }
+  .asnm-hb__art .asnm-fig {
+    -webkit-mask-position: right center;
+    mask-position: right center;
+  }
+  .asnm-hb__text {
+    max-width: 60cqw;
+  }
+  .asnm-hb__title {
+    min-height: calc(2 * 0.86em);
+    font-size: clamp(42px, 5.6cqw, 62px);
+  }
+  .asnm-hb__lede {
+    font-size: 17px;
+  }
+}
+
+/* Place search, as the directory draws it on the hero */
+.asnm-wf {
+  position: relative;
+  max-width: 560px;
+  margin-top: 16px;
+}
+.asnm-wf__label {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  top: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--w-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    font-size 180ms ease-out,
+    height 180ms ease-out;
+}
+.asnm-wf:has(input:focus) .asnm-wf__label,
+.asnm-wf:has(input:not(:placeholder-shown)) .asnm-wf__label,
+.asnm-wf.is-typing .asnm-wf__label {
+  height: 24px;
+  align-items: flex-end;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--w-graphite);
+}
+.asnm-wf__row {
+  display: flex;
+  gap: 8px;
+}
+.asnm-wf__row input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 20px 18px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.asnm-wf__row input:focus,
+.asnm-wf.is-typing input {
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--hb-fg, #1a1a1a);
+}
+.asnm-wf__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    background-color 180ms ease-out;
+}
+.asnm-wf__btn:hover {
+  background: #333331;
+}
+.asnm-hb.is-ink .asnm-wf__btn {
+  background: var(--w-paper);
+  color: var(--w-ink);
+}
+.asnm-wf__btn.is-tour-press {
+  transform: scale(0.96);
+}
+.asnm-wf__btn:focus-visible,
+.asnm-wf__loc:focus-visible {
+  outline: 3px solid var(--hb-fg, #1a1a1a);
+  outline-offset: 2px;
+}
+.asnm-wf__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.asnm-wf__loc span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.asnm-wf__note {
+  margin: 2px 0 0;
+  max-width: 46ch;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: inherit;
+}
+
+/* 2. Pick a sport: one row of tiles, always */
+.asnm-hs {
+  padding-top: 16px;
+  min-width: 0;
+}
+.asnm-sh {
+  margin: 0 var(--g) 12px;
+  padding-top: 10px;
+  border-top: 4px solid var(--w-ink);
+  font-family: var(--w-display);
+  font-size: clamp(28px, 7cqw, 34px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--w-ink);
+}
+.asnm-st-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(84px, 25.5cqw, 112px);
+  gap: 10px;
+  padding: 8px var(--g) 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--g);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.asnm-st-rail::-webkit-scrollbar {
+  display: none;
+}
+@container asnmwin (min-width: 860px) {
+  .asnm-st-rail {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 14px;
+    overflow: visible;
+  }
+}
+.asnm-st {
+  position: relative;
+  display: block;
+  min-width: 0;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.asnm-st input {
+  position: absolute;
+  /* Centred on the tile: focusing it never scrolls the window while the tile's middle is on screen. */
+  inset: 50% auto auto 50%;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.asnm-st__plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--t);
+  color: var(--d);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease-out;
+}
+.asnm-st__plate .asnm-fig {
+  width: 68%;
+  transition: scale 180ms ease-out;
+}
+.asnm-st:hover .asnm-fig {
+  scale: 1.05;
+}
+.asnm-st__plate.is-tour-press {
+  transform: scale(0.955);
+}
+.asnm-st input:checked + .asnm-st__plate {
+  box-shadow:
+    0 0 0 3px var(--w-paper),
+    0 0 0 6px var(--w-ink);
+}
+.asnm-st input:focus-visible + .asnm-st__plate {
+  outline: 3px solid var(--w-ink);
+  outline-offset: 7px;
+}
+.asnm-st__allbox {
+  align-content: center;
+  gap: 6px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+}
+.asnm-st__allbox b {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.asnm-st__grid {
+  width: 30px;
+  height: 30px;
+}
+.asnm-st__name {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--w-display);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.asnm-st__n {
+  display: block;
+  margin-top: 1px;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--w-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Results */
+.asnm-res {
+  padding: 8px 0 28px;
+}
+/* Never shorter than the window, so a short list cannot shift the page under a click. */
+.asnm-demo[data-tour] .asnm-res {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--win-h) - 60px);
+}
+.asnm-demo[data-tour] .asnm-res__foot {
+  margin-top: auto;
+}
+.asnm-res__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin: 0 var(--g) 10px;
+  padding-top: 10px;
+  border-top: 4px solid var(--w-ink);
+}
+.asnm-res__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.asnm-res__title:focus {
+  outline: 0;
+}
+.asnm-res__chip {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.asnm-res__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.asnm-res__status,
+.asnm-res__note {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--w-graphite);
+}
+.asnm-res__note {
+  margin: 0 var(--g) 10px;
+  font-weight: 700;
+  color: var(--w-ink);
+}
+.asnm-demo [hidden] {
+  display: none !important;
+}
+
+.asnm-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--g) 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+@container asnmwin (min-width: 760px) {
+  .asnm-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+}
+.asnm-row {
+  background: #fff;
+  border: 1px solid var(--w-line);
+  border-radius: 10px;
+}
+.asnm-row__h {
+  margin: 0;
+  font: inherit;
+}
+.asnm-row__btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px 10px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.asnm-row__btn:focus-visible {
+  outline: 3px solid var(--w-ink);
+  outline-offset: 2px;
+}
+.asnm-row__btn.is-tour-press {
+  background: #ecebe8;
+}
+.asnm-row__plate {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--t);
+  color: var(--d);
+  transition: background-color 300ms ease;
+}
+.asnm-row__plate .asnm-fig {
+  width: 70%;
+}
+.asnm-row__name {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.asnm-row__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--w-graphite);
+}
+.asnm-row__trust {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--w-muted);
+  font-variant-numeric: tabular-nums;
+}
+.asnm-row__chev {
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 5px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  transition:
+    rotate 220ms ease-out,
+    margin 220ms ease-out;
+}
+.asnm-row.is-open .asnm-row__chev {
+  margin: 5px 4px 0;
+  rotate: 225deg;
+}
+/* The listing opens by growing its own grid row: no measuring, no jump. */
+.asnm-row__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.asnm-demo[data-tour] .asnm-row__panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 240ms ease-out,
+    visibility 0s linear 240ms;
+}
+.asnm-demo[data-tour] .asnm-row.is-open .asnm-row__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s;
+}
+.asnm-row__panel-in {
+  min-height: 0;
+  overflow: hidden;
+}
+.asnm-row__detail {
+  margin: 0 14px;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--w-line);
+}
+.asnm-row__detail p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--w-graphite);
+}
+.asnm-row__detail .asnm-row__kind {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--w-ink);
+}
+.asnm-row__detail .asnm-row__check {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #ddf7f3;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--w-ink);
+  font-variant-numeric: tabular-nums;
+}
+.asnm-row__check span {
+  font-weight: 500;
+}
+.asnm-row__detail a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--w-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Rows and the count chip arrive as a list, once per change */
+.asnm-rows.is-in > li {
+  animation: asnm-row-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(min(var(--i, 0), 5) * 45ms);
+}
+.asnm-res__chip.is-in {
+  animation: asnm-chip-in 320ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+@keyframes asnm-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes asnm-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.asnm-res__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px var(--g) 18px;
+}
+.asnm-res__actions:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.asnm-demo__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--w-ink, #1a1a1a);
+  border-radius: 10px;
+  background: var(--w-ink, #1a1a1a);
+  color: var(--w-paper, #f3f3f3);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.asnm-demo__btn:hover {
+  background: #333331;
+}
+.asnm-demo__btn--quiet {
+  background: var(--w-paper, #f3f3f3);
+  color: var(--w-ink, #1a1a1a);
+}
+.asnm-demo__btn--quiet:hover {
+  background: #e4e2dd;
+}
+.asnm-res__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 var(--g);
+  padding-top: 14px;
+  border-top: 1px solid #cfccc5;
+}
+.asnm-res__foot p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 16px;
+  color: var(--w-graphite);
+}
+.asnm-res__foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.asnm-res__signin {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--w-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The tour's pointer. It lives on the window, not on the moving page. */
+.asnm-cur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform var(--cur-ms, 500ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+.asnm-cur.is-on {
+  opacity: 1;
+}
+.asnm-cur__arrow {
+  position: absolute;
+  left: -3.7px;
+  top: -2.3px;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  transform-origin: 3.7px 2.3px;
+  transition: transform 120ms ease-out;
+}
+.asnm-cur.is-press .asnm-cur__arrow {
+  transform: scale(0.86);
+}
+.asnm-cur__dot {
+  display: none;
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.3);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 120ms ease-out;
+}
+.asnm-cur.is-press .asnm-cur__dot {
+  transform: scale(0.82);
+}
+.asnm-cur[data-skin="tap"] .asnm-cur__arrow {
+  display: none;
+}
+.asnm-cur[data-skin="tap"] .asnm-cur__dot {
+  display: block;
+}
+.asnm-cur__ring {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 0 0 1.5px rgba(26, 26, 26, 0.55);
+  opacity: 0;
+}
+.asnm-cur.is-ripple .asnm-cur__ring {
+  animation: asnm-ripple 440ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes asnm-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Cue chip: one line per state. Both lines share one cell, so swapping them
+   never changes the chip's size and nothing moves. */
+.asnm-cue__tour,
+.asnm-cue__live {
+  grid-area: 1 / 1;
+  color: var(--asnm-paper);
+}
+.asnm-cue > span > span {
+  color: var(--asnm-gold);
+}
+.asnm-cue__tour,
+.asnm-demo[data-tour="on"] .asnm-cue__live {
+  visibility: hidden;
+}
+.asnm-demo[data-tour="on"] .asnm-cue__tour {
+  visibility: visible;
+}
+/* A phone gets the short line, so the chip stays one line. */
+.asnm-cue__narrow {
+  display: none;
+}
+@media (max-width: 640px) {
+  .asnm-cue__wide {
+    display: none;
+  }
+  .asnm-cue__narrow {
+    display: inline;
+  }
+}
+
+/* Under the plate: one quiet paper chip, nothing else. */
+.asnm-demo__controls {
+  display: flex;
+  justify-content: center;
+  margin: clamp(0.85rem, 1.6vw, 1.15rem) 0 0;
+}
+.asnm-tour__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 17px 0 14px;
+  border: 0;
+  border-radius: 12px 14px 11px 13px / 13px 11px 14px 12px;
+  background: var(--asnm-paper);
+  color: var(--asnm-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(22, 19, 15, 0.1),
+    0 1px 2px rgba(22, 19, 15, 0.1),
+    0 12px 24px -16px rgba(22, 19, 15, 0.45);
+  transition: box-shadow 160ms ease-out;
+}
+.asnm-tour__btn:hover {
+  box-shadow:
+    0 0 0 1px rgba(22, 19, 15, 0.2),
+    0 1px 2px rgba(22, 19, 15, 0.1),
+    0 14px 26px -16px rgba(22, 19, 15, 0.5);
+}
+.asnm-tour__btn::before {
+  content: "";
+  width: 9px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.asnm-demo[data-tour="on"] .asnm-tour__btn::before {
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 64% 0, 100% 0, 100% 100%, 64% 100%, 64% 0);
+}
+.asnm-tour__btn:focus-visible {
+  outline: 3px solid var(--asnm-ink);
+  outline-offset: 3px;
+}
+
+/* Reduced motion: the tour never starts by itself. If the visitor presses
+   Play tour, it runs as cuts and fades: no gliding pointer, no moving camera. */
+@media (prefers-reduced-motion: reduce) {
+  .asnm-plate__scenery {
+    transform: none;
+  }
+  .asnm-hb,
+  .asnm-hb__art .asnm-fig {
+    transition-duration: 200ms;
+  }
+  .asnm-demo[data-tour="on"] .asnm-win__page {
+    transition: opacity 140ms ease;
+  }
+  .asnm-cur {
+    transition: opacity 160ms ease-out;
+  }
+  .asnm-cur.is-ripple .asnm-cur__ring {
+    animation: asnm-ripple-calm 360ms ease-out;
+  }
+  .asnm-rows.is-in > li,
+  .asnm-res__chip.is-in {
+    animation: none;
+  }
+  .asnm-demo[data-tour] .asnm-row__panel,
+  .asnm-demo[data-tour] .asnm-row.is-open .asnm-row__panel {
+    transition: none;
+  }
+  .asnm-st__plate,
+  .asnm-st__plate .asnm-fig,
+  .asnm-wf__btn,
+  .asnm-row__chev,
+  .asnm-wf__label {
+    transition: none;
+  }
+  .asnm-st:hover .asnm-fig {
+    scale: 1;
+  }
+}
+@keyframes asnm-ripple-calm {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Keep top-bar brand text cleanly legible without clipping on 390px phones */
+.asnm-win__brand .brand-logo {
+  width: 28px;
+  height: auto;
+  flex: none;
+  display: block;
+}
+.asnm-hb {
+  --hb: #ff5c39;
+  --hb-fg: #1a1a1a;
+}
+[data-tone="yellow"] { --t: #f6b700; --d: #1a1a1a; }
+[data-tone="teal"] { --t: #00c7b1; --d: #1a1a1a; }
+[data-tone="coral"] { --t: #ff5c39; --d: #1a1a1a; }
+[data-tone="ink"] { --t: #1a1a1a; --d: #f3f3f3; }
+@container asnmwin (max-width: 420px) {
+  .asnm-win__brand { font-size: 13.5px; gap: 6px; padding: 0 2px; white-space: nowrap; }
+  .asnm-win__bar { gap: 4px; padding-inline: 8px; }
+}
+
+/* Three ruled columns under the demo (Ardia "What you just clicked" rhythm) */
+.asnm-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.4rem, 3.2vw, 2.6rem);
+  margin-top: clamp(2.4rem, 4.5vw, 3.6rem);
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--asnm-ink);
+}
+.asnm-col h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--asnm-ink);
+}
+.asnm-col p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: var(--asnm-ink-2);
+}
+
+@media (max-width: 820px) {
+  .asnm-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- SECTION 3: Golden Afternoon Proof Grid (Ardia Benchmarks craft) --- */
+.asnm-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+.asnm-card {
+  padding: clamp(1.1rem, 2.2vw, 1.55rem);
+  border-radius: 10px;
+  border: 1.5px solid var(--asnm-ink);
+  background-color: #fbf5e8;
+  background-image: var(--paint-tile);
+  background-size: 520px 520px;
+  background-blend-mode: soft-light;
+  color: var(--asnm-ink);
+}
+.asnm-card__k {
+  margin: 0;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--asnm-ink-3);
+}
+.asnm-card__num {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--asnm-pine);
+}
+.asnm-card__l {
+  margin: 0.45rem 0 0;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--asnm-ink);
+}
+.asnm-card__q {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: var(--asnm-ink-2);
+}
+
+.asnm-chart-card {
+  margin-top: 1rem;
+}
+.asnm-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1rem;
+}
+.asnm-chart-head h3 {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--asnm-ink);
+}
+.asnm-chart-head span {
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--asnm-ink-3);
+}
+
+.asnm-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem clamp(1.4rem, 4vw, 3rem);
+}
+.asnm-bars li {
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr) 2.8rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+.asnm-bar__name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--asnm-ink);
+}
+.asnm-bar__track {
+  display: block;
+  height: 11px;
+  border-radius: 3px;
+  background: rgba(22, 19, 15, 0.11);
+  overflow: hidden;
+}
+.asnm-bar__fill {
+  display: block;
+  height: 100%;
+  width: var(--w, 50%);
+  background-color: var(--asnm-pine);
+  background-image: var(--paint-strong);
+  background-size: 240px 240px;
+  background-blend-mode: soft-light;
+}
+.asnm-bar__val {
+  text-align: right;
+  font-weight: 800;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--asnm-ink);
+}
+
+.asnm-smallprint {
+  margin-top: 1.5rem;
+  border-top: 1.5px solid rgba(22, 19, 15, 0.35);
+  border-bottom: 1.5px solid rgba(22, 19, 15, 0.35);
+  padding: 0.75rem 0;
+}
+.asnm-smallprint summary {
+  cursor: pointer;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--asnm-ink);
+}
+.asnm-smallprint p {
+  margin: 0.75rem 0 0.2rem;
+  max-width: 70ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--asnm-ink-2);
+}
+
+@media (max-width: 900px) {
+  .asnm-bench-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .asnm-bars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- SECTION 4: Sunset Coral — A Day on the Lake (AMP + Karen) --------- */
+.asnm-lake-canvas {
+  margin: 0;
+  border-radius: 16px 22px 14px 20px / 20px 14px 22px 16px;
+  overflow: hidden;
+  border: 2px solid var(--asnm-ink);
+  box-shadow: 0 26px 56px -30px rgba(22, 19, 15, 0.45);
+}
+.asnm-lake-canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.asnm-lake-canvas figcaption {
+  padding: 0.65rem 1rem;
+  background: var(--asnm-paper);
+  border-top: 1.5px solid var(--asnm-ink);
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--asnm-ink-2);
+}
+
+.asnm-lake-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.8rem, 4.5vw, 3.8rem);
+  align-items: center;
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+}
+.asnm-lake-place {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5c1908;
+}
+.asnm-lake-copy h3 {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--asnm-ink);
+}
+.asnm-lake-copy p {
+  margin: 0.9rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.58;
+  color: var(--asnm-ink);
+}
+.asnm-lake-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin-top: 1.25rem;
+}
+.asnm-lake-links a {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--asnm-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Real authentic scrapbook prints (Paint the places, photograph the people) */
+.asnm-prints {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+}
+.asnm-print {
+  display: block;
+  background: var(--asnm-paper);
+  padding: 10px 10px 12px;
+  border: 1.5px solid var(--asnm-ink);
+  border-radius: 4px;
+  box-shadow: 0 18px 36px -22px rgba(22, 19, 15, 0.55);
+  text-decoration: none;
+  color: var(--asnm-ink);
+  transition: transform 0.2s ease;
+}
+.asnm-print:nth-child(1) { transform: rotate(-1.6deg); }
+.asnm-print:nth-child(2) { transform: rotate(1.8deg); margin-top: 1.4rem; }
+.asnm-print:hover { transform: rotate(0) translateY(-4px); }
+.asnm-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 26%;
+}
+.asnm-print span {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: var(--asnm-ink-2);
+}
+
+/* Karen's verbatim quotes on deckled cream paper cards (Ardia "What people say") */
+.asnm-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: clamp(2.2rem, 4.2vw, 3.2rem);
+}
+.asnm-quote-card {
+  position: relative;
+  padding: clamp(1.3rem, 2.5vw, 1.85rem);
+  background-color: var(--asnm-paper);
+  background-image: var(--paint-tile);
+  background-size: 520px 520px;
+  background-blend-mode: soft-light;
+  border: 1.5px solid var(--asnm-ink);
+  border-radius: 8px 12px 10px 6px / 10px 6px 12px 8px;
+  box-shadow: 0 14px 32px -24px rgba(22, 19, 15, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+.asnm-quote-card blockquote {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-size: clamp(1.16rem, 1.7vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--asnm-ink);
+}
+.asnm-quote-who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.asnm-quote-who img {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 1.5px solid var(--asnm-ink);
+}
+.asnm-quote-who strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--asnm-ink);
+}
+.asnm-quote-who span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--asnm-ink-3);
+}
+
+@media (max-width: 860px) {
+  .asnm-lake-grid,
+  .asnm-quotes {
+    grid-template-columns: 1fr;
+  }
+  .asnm-print:nth-child(2) {
+    margin-top: 0;
+  }
+}
+
+/* ---- SECTION 5: Twilight Indigo — Built by Many Hands ------------------ */
+.asnm-faces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.asnm-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.32rem;
+  border-radius: 999px;
+  background: rgba(244, 238, 226, 0.08);
+  border: 1px solid rgba(244, 238, 226, 0.22);
+  color: var(--asnm-cream);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.asnm-face img {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 1.5px solid rgba(244, 238, 226, 0.5);
+}
+.asnm-face--tile {
+  padding: 0.65rem 1rem;
+  min-height: 52px;
+  border-style: dashed;
+  border-color: rgba(244, 238, 226, 0.42);
+}
+.asnm-face--cta {
+  padding: 0.65rem 1.05rem;
+  min-height: 52px;
+  background: var(--asnm-gold);
+  border-color: var(--asnm-gold);
+  color: var(--asnm-ink);
+  font-weight: 900;
+  text-decoration: none;
+}
+.asnm-face--cta:hover {
+  filter: brightness(1.06);
+}
+
+.asnm-handoff {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(244, 238, 226, 0.22);
+}
+.asnm-handoff li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.35rem 2rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid rgba(244, 238, 226, 0.16);
+  align-items: baseline;
+}
+.asnm-handoff a {
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--asnm-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.asnm-handoff p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(244, 238, 226, 0.86);
+}
+
+.asnm-planned {
+  margin-top: clamp(2rem, 3.8vw, 2.8rem);
+  padding: clamp(1.25rem, 2.5vw, 1.8rem);
+  border-radius: 12px;
+  background: rgba(16, 23, 42, 0.38);
+  border: 1px solid rgba(244, 238, 226, 0.2);
+}
+.asnm-planned__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+.asnm-planned__head h3 {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--asnm-cream);
+}
+.asnm-planned__tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(246, 190, 0, 0.16);
+  border: 1px solid rgba(246, 190, 0, 0.45);
+  color: var(--asnm-gold);
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.asnm-planned > p {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(244, 238, 226, 0.8);
+}
+.asnm-planned ul {
+  margin: 0.9rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 2rem;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: rgba(244, 238, 226, 0.9);
+}
+
+@media (max-width: 760px) {
+  .asnm-handoff li,
+  .asnm-planned ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- SECTION 6: Deep Twilight — Straight Answers FAQ ------------------- */
+.asnm-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.55fr);
+  gap: clamp(1.8rem, 4.5vw, 4rem);
+  align-items: start;
+}
+.asnm-faq-list {
+  display: grid;
+  gap: 1.55rem;
+}
+.asnm-faq-item {
+  padding-bottom: 1.45rem;
+  border-bottom: 1px solid rgba(244, 238, 226, 0.14);
+}
+.asnm-faq-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.asnm-faq-item h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--asnm-cream);
+}
+.asnm-faq-item p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: rgba(244, 238, 226, 0.84);
+}
+.asnm-faq-item a {
+  color: var(--asnm-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 820px) {
+  .asnm-faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- SECTION 7: Midnight Close with Sculpted Impasto Emblem ------------ */
+.asnm-close {
+  padding-block: clamp(4.2rem, 7.5vw, 7rem);
+}
+.asnm-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.asnm-close__title {
+  margin: 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(3rem, 7.2vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--asnm-cream);
+}
+.asnm-close__title span {
+  color: var(--asnm-gold);
+}
+.asnm-close__lead {
+  margin: 1.1rem 0 0;
+  max-width: 48ch;
+  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(244, 238, 226, 0.86);
+}
+.asnm-close__lead a {
+  color: var(--asnm-cream);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.asnm-close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.55rem;
+}
+.asnm-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.78rem 1.4rem;
+  border-radius: 10px;
+  background: var(--asnm-gold);
+  color: var(--asnm-ink);
+  border: 1.5px solid var(--asnm-gold);
+  font-weight: 900;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.asnm-btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.asnm-btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.78rem 1.35rem;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--asnm-cream);
+  border: 1.5px solid rgba(244, 238, 226, 0.45);
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.asnm-btn-ghost-light:hover {
+  border-color: var(--asnm-cream);
+  background: rgba(244, 238, 226, 0.08);
+}
+
+.asnm-close__quiet {
+  margin: 1.25rem 0 0;
+  font-size: 0.92rem;
+  color: rgba(244, 238, 226, 0.72);
+}
+.asnm-close__quiet a {
+  color: var(--asnm-cream);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.asnm-close__emblem {
+  display: flex;
+  justify-content: center;
+}
+.asnm-close__emblem img {
+  width: min(100%, 370px);
+  height: auto;
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 820px) {
+  .asnm-close-grid {
+    grid-template-columns: 1fr;
+  }
+  .asnm-close__emblem {
+    order: -1;
+  }
+  .asnm-close__emblem img {
+    width: min(68%, 250px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asnm-plate__scenery,
+  .asnm-plate__fg,
+  .asnm-print,
+  .asnm-btn-ink,
+  .asnm-btn-paper,
+  .asnm-btn-gold {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ==== v4: Ardia aesthetic + painted adaptive sports universe ================
+ * - Morning Hero: Lauderdale Lakes / AMP painting as full-bleed ground
+ * - Noon Demo: Fable 5.2's calm painted lake plate + borderless floating window
+ * - Afternoon: Cream feathers into gold; 1px data cards, forest-pine numerals
+ * - Sunset: Lake horizon fades up behind unboxed photos & deckled quote cards
+ * - Twilight/Night: Treeline transition into one continuous starry night band
+ * - Midnight Close: Evening floodlit community park pickleball painting as ground
+ */
+:root {
+  --dab: url("/images/asnm-paint/dab.svg");
+  --deckle-top: url("/images/asnm-paint/deckle-top.svg");
+  --deckle-bottom: url("/images/asnm-paint/deckle-bottom.svg");
+  --edge-tree: url("/images/asnm-paint/edge-treeline.svg");
+  --asnm-pine: #113d2e;
+  --asnm-hair: rgba(22, 19, 15, 0.82);
+  --asnm-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --asnm-deckle-mask:
+    var(--deckle-top) 0 0 / 240px 7px repeat-x,
+    linear-gradient(#000 0 0) 0 6px / 100% calc(100% - 12px) no-repeat,
+    var(--deckle-bottom) 0 100% / 240px 7px repeat-x;
+}
+
+/* ---- Rhythm, section dab labels & softer band transitions -------------- */
+.paint-band {
+  padding-block: clamp(4.2rem, 7.6vw, 6.8rem);
+}
+.asnm-sec-head {
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
+}
+.asnm-h2 {
+  font-weight: 800;
+  font-size: clamp(2.45rem, 5.4vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.asnm-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-label, "Sofia Sans", system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: inherit;
+}
+.asnm-eyebrow::before {
+  content: "";
+  flex: none;
+  inline-size: 22px;
+  block-size: 11px;
+  background: var(--dab-c, var(--asnm-pine));
+  -webkit-mask: var(--dab) center / contain no-repeat;
+  mask: var(--dab) center / contain no-repeat;
+}
+.paint-dusk,
+.paint-twilight,
+.paint-deep,
+.paint-midnight {
+  --dab-c: var(--asnm-gold);
+}
+
+.paint-noon {
+  --band-bg: #f1ece2;
+  --band-wash: linear-gradient(180deg, #f1ece2 0%, #f1ece2 78%, #f3e7cf 100%);
+}
+.paint-golden {
+  --band-wash: linear-gradient(180deg, #f3e7cf 0%, #f2dbb0 18%, #f0cb8a 56%, #ebb96f 100%);
+}
+.paint-dusk {
+  --band-wash: linear-gradient(180deg, #e9a596 0%, #e59b92 46%, #d98e86 100%);
+}
+.paint-dusk.paint-edge-b::before {
+  --edge-fill: #e9a596;
+}
+.asnm-demo {
+  padding-bottom: clamp(4.2rem, 7.6vw, 6.8rem);
+}
+
+/* Coral to night: far shore treeline silhouette */
+.paint-edge-tree::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  top: calc(-1 * clamp(36px, 4.6vw, 64px) + 2px);
+  block-size: clamp(36px, 4.6vw, 64px);
+  pointer-events: none;
+  background-color: #434475;
+  background-image: var(--paint-tile);
+  background-size: 640px 640px;
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--edge-tree) 0 100% / 1200px 100% repeat-x;
+  mask: var(--edge-tree) 0 100% / 1200px 100% repeat-x;
+}
+
+/* Night is one continuous band separated by quiet hairlines */
+.paint-deep .asnm-faq-grid {
+  padding-top: clamp(3rem, 5.5vw, 4.6rem);
+  border-top: 1px solid rgba(244, 238, 226, 0.14);
+}
+.paint-deep {
+  padding-top: 0;
+}
+
+/* ---- 1 Hero: Morning Lauderdale Lakes painting as ground --------------- */
+.asnm-hero {
+  min-height: clamp(620px, calc(100svh - 64px), 880px);
+  padding-top: clamp(2.8rem, 6.5vw, 5.2rem);
+  padding-bottom: clamp(7rem, 13vw, 10.5rem);
+  background-color: #e9ebe0;
+  background-image:
+    var(--paint-tile),
+    linear-gradient(90deg, #c4d2d6 0%, #e4e8df 28%, #f2efdf 58%, #eeede0 100%);
+  background-size: 640px 640px, 100% 100%;
+  background-blend-mode: soft-light, normal;
+}
+.asnm-hero::before {
+  content: none;
+}
+.asnm-hero::after {
+  background-color: #f1ece2;
+}
+.asnm-hero__art {
+  inset: auto 0 0 0;
+  block-size: min(100%, max(62%, 56.25vw));
+}
+.asnm-hero__art img {
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+}
+.asnm-hero__title {
+  font-weight: 800;
+  font-size: clamp(3.4rem, 8.4vw, 6.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-shadow: none;
+}
+.asnm-hero__pill {
+  margin-top: 1.35rem;
+  max-width: 42ch;
+  padding: 0.78rem 1.05rem 0.82rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: rgba(244, 240, 230, 0.92);
+  -webkit-mask: var(--asnm-deckle-mask);
+  mask: var(--asnm-deckle-mask);
+}
+.asnm-hero__actions {
+  margin-top: 1.4rem;
+}
+.asnm-btn-ink {
+  min-height: 48px;
+  padding: 0.8rem 1.45rem;
+  border: 0;
+  border-radius: 10px;
+  background: #1f1b17;
+  box-shadow: 0 14px 28px -18px rgba(22, 19, 15, 0.7);
+}
+.asnm-hero__note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.1rem;
+  margin: 0.9rem 0 0;
+  padding: 0.55rem 0.95rem 0.6rem;
+  background-color: rgba(244, 240, 230, 0.92);
+  -webkit-mask: var(--asnm-deckle-mask);
+  mask: var(--asnm-deckle-mask);
+  font-size: 0.86rem;
+  color: var(--asnm-ink-2);
+}
+.asnm-hero__note span {
+  font-family: var(--asnm-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.asnm-hero__note a {
+  font-weight: 700;
+  color: var(--asnm-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+/* Coral sunset: far shore treeline silhouette into afterglow */
+.paint-afterglow.paint-edge-tree::before {
+  background-color: #c27f74;
+}
+
+.paint-afterglow {
+  --band-bg: #ecbd98;
+  --band-wash: linear-gradient(180deg, #d98e86 0%, #e5a98f 14%, #ecbd98 40%, #f2d3ae 100%);
+  --band-ink: var(--asnm-ink);
+  --dab-c: var(--asnm-pine);
+}
+.paint-firstlight {
+  --band-bg: #f6e3c6;
+  --band-wash: linear-gradient(180deg, #f2d3ae 0%, #f6e3c6 50%, #f8ecd8 100%);
+  --band-ink: var(--asnm-ink);
+  --dab-c: var(--asnm-pine);
+  padding-top: 0;
+}
+.paint-firstlight .asnm-faq-grid {
+  padding-top: clamp(3rem, 5.5vw, 4.6rem);
+  border-top: 1px solid rgba(22, 19, 15, 0.14);
+}
+.paint-afterglow .asnm-sub,
+.paint-firstlight .asnm-sub {
+  color: var(--asnm-ink-2);
+}
+.paint-afterglow .asnm-face {
+  background: rgba(22, 19, 15, 0.06);
+  box-shadow: 0 0 0 1.5px rgba(22, 19, 15, 0.18);
+  color: var(--asnm-ink);
+}
+.paint-afterglow .asnm-face--plus {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--asnm-ink);
+}
+.paint-afterglow .asnm-face--plus::before,
+.paint-afterglow .asnm-face--plus::after {
+  background: var(--asnm-ink);
+}
+.paint-afterglow .asnm-face--plus:hover {
+  background: rgba(246, 190, 0, 0.34);
+}
+.paint-afterglow .asnm-face--plus:focus-visible {
+  outline-color: var(--asnm-ink);
+}
+.paint-afterglow .asnm-faces__names,
+.paint-afterglow .asnm-handoff p,
+.paint-afterglow .asnm-planned__head p,
+.paint-afterglow .asnm-planned li,
+.paint-firstlight .asnm-faq-item p {
+  color: var(--asnm-ink-2);
+}
+.paint-afterglow .asnm-handoff,
+.paint-afterglow .asnm-planned {
+  border-top-color: rgba(22, 19, 15, 0.16);
+}
+.paint-afterglow .asnm-handoff a,
+.paint-afterglow .asnm-planned__head h3 a,
+.paint-afterglow .asnm-planned__tag,
+.paint-firstlight .asnm-faq-item h3,
+.paint-firstlight .asnm-faq-item a {
+  color: var(--asnm-ink);
+}
+.paint-afterglow .asnm-handoff a,
+.paint-afterglow .asnm-planned__head h3 a,
+.paint-firstlight .asnm-faq-item a {
+  text-decoration-color: rgba(22, 19, 15, 0.45);
+}
+.paint-afterglow .asnm-handoff a:hover,
+.paint-afterglow .asnm-planned__head h3 a:hover,
+.paint-firstlight .asnm-faq-item a:hover {
+  text-decoration-color: currentColor;
+}
+.paint-afterglow .asnm-planned li::marker {
+  color: var(--asnm-pine);
+}
+
+/* ---- 3 Numbers: 1px hairline data cards, forest-pine numerals ---------- */
+.asnm-card {
+  border: 1px solid var(--asnm-hair);
+  border-radius: 8px;
+}
+.asnm-card__k {
+  font-size: 0.74rem;
+  color: var(--asnm-ink);
+}
+.asnm-card__num {
+  margin-top: 0.5rem;
+  font-weight: 800;
+  font-size: clamp(3rem, 5.4vw, 4.8rem);
+  letter-spacing: -0.055em;
+  color: var(--asnm-pine);
+}
+.asnm-chart-head span,
+.asnm-bar__val {
+  font-family: var(--asnm-mono);
+}
+.asnm-bar__track {
+  block-size: 8px;
+  border-radius: 0;
+  background: rgba(22, 19, 15, 0.09);
+}
+.asnm-bar__fill {
+  background-image: none;
+}
+.asnm-smallprint {
+  border-top: 1.5px solid var(--asnm-ink);
+  border-bottom: 1px solid rgba(22, 19, 15, 0.25);
+}
+.asnm-smallprint summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+.asnm-smallprint summary::-webkit-details-marker {
+  display: none;
+}
+.asnm-smallprint summary::after {
+  content: "";
+  inline-size: 7px;
+  block-size: 7px;
+  margin-inline-end: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.18s ease;
+}
+.asnm-smallprint[open] summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+/* ---- 4 Lake: sunset shore horizon behind borderless photos & quotes ---- */
+.asnm-lake__horizon {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  block-size: clamp(260px, 38vw, 520px);
+  pointer-events: none;
+  background-image:
+    var(--paint-tile),
+    url("/images/asnm-paint/lake-horizon-dusk.svg");
+  background-size: 640px 640px, cover;
+  background-position: 0 0, 50% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: soft-light, normal;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 46%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 46%);
+}
+.asnm-lake-grid {
+  margin-top: 0;
+}
+.asnm-print {
+  padding: 8px 8px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: #f6f2ea;
+  box-shadow:
+    0 1px 0 rgba(22, 19, 15, 0.06),
+    0 24px 40px -26px rgba(70, 26, 20, 0.55);
+}
+.asnm-print:nth-child(1) { transform: rotate(-1deg); }
+.asnm-print:nth-child(2) { transform: rotate(1.2deg); }
+.asnm-print span {
+  font-family: var(--asnm-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.asnm-quotes {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  filter: drop-shadow(0 16px 18px rgba(80, 30, 24, 0.14));
+}
+.asnm-quote-card {
+  padding: clamp(1.8rem, 3.2vw, 2.6rem) clamp(1.4rem, 2.8vw, 2.2rem);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #f1ece2;
+  -webkit-mask: var(--asnm-deckle-mask);
+  mask: var(--asnm-deckle-mask);
+  justify-content: flex-start;
+}
+.asnm-quote-card::before {
+  content: "";
+  display: block;
+  inline-size: 26px;
+  block-size: 9px;
+  background: var(--asnm-pine);
+  -webkit-mask: var(--dab) center / contain no-repeat;
+  mask: var(--dab) center / contain no-repeat;
+}
+.asnm-quote-card blockquote {
+  font-weight: 600;
+  font-size: clamp(1.28rem, 2vw, 1.72rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+.asnm-quote-who {
+  margin-top: auto;
+}
+.asnm-quote-who img {
+  inline-size: 40px;
+  block-size: 40px;
+  border: 0;
+}
+@media (max-width: 860px) {
+  .asnm-quotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 5 People: pure circular face wall + clean columns ----------------- */
+.asnm-faces {
+  gap: 14px;
+}
+.asnm-face {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(244, 238, 226, 0.1);
+  box-shadow: 0 0 0 2px rgba(244, 238, 226, 0.16);
+  object-fit: cover;
+  object-position: 50% 20%;
+  color: var(--asnm-cream);
+}
+.asnm-face--word {
+  font-family: var(--font-label, "Sofia Sans", system-ui, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.asnm-face--plus {
+  position: relative;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(246, 190, 0, 0.7);
+}
+.asnm-face--plus::before,
+.asnm-face--plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: 18px;
+  block-size: 2px;
+  margin: -1px 0 0 -9px;
+  border-radius: 1px;
+  background: var(--asnm-gold);
+}
+.asnm-face--plus::after {
+  transform: rotate(90deg);
+}
+.asnm-face--plus:hover {
+  background: rgba(246, 190, 0, 0.12);
+}
+.asnm-face--plus:focus-visible {
+  outline: 2px solid var(--asnm-gold);
+  outline-offset: 3px;
+}
+.asnm-faces__names {
+  max-width: 70ch;
+  margin: 1.2rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(244, 238, 226, 0.74);
+}
+.asnm-handoff {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem clamp(1.4rem, 3vw, 2.6rem);
+  margin-top: clamp(2.8rem, 5.5vw, 4.2rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(244, 238, 226, 0.24);
+}
+.asnm-handoff li {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.asnm-handoff a {
+  color: var(--asnm-cream);
+  font-size: 1.08rem;
+  text-decoration-color: rgba(244, 238, 226, 0.4);
+  text-decoration-thickness: 1px;
+}
+.asnm-handoff a:hover {
+  text-decoration-color: currentColor;
+}
+.asnm-handoff p {
+  margin-top: 0.45rem;
+  font-size: 0.94rem;
+  color: rgba(244, 238, 226, 0.78);
+}
+.asnm-planned {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 1rem clamp(1.8rem, 4.5vw, 4rem);
+  margin-top: clamp(2.8rem, 5.5vw, 4.2rem);
+  padding: 1.6rem 0 0;
+  border: 0;
+  border-top: 1px solid rgba(244, 238, 226, 0.14);
+  border-radius: 0;
+  background: none;
+}
+.asnm-planned__head {
+  display: block;
+}
+.asnm-planned__tag {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--asnm-mono);
+  font-weight: 700;
+}
+.asnm-planned__head h3 a {
+  color: var(--asnm-cream);
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 238, 226, 0.4);
+  text-underline-offset: 0.2em;
+}
+.asnm-planned__head p {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(244, 238, 226, 0.78);
+}
+.asnm-planned ul {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .asnm-handoff {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .asnm-face {
+    inline-size: 52px;
+    block-size: 52px;
+  }
+  .asnm-faces {
+    gap: 10px;
+  }
+  .asnm-handoff,
+  .asnm-planned {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 6 Answers: airy dividerless FAQ ----------------------------------- */
+.asnm-faq-list {
+  gap: 2rem;
+}
+.asnm-faq-item {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.asnm-faq-item h3 {
+  font-size: 1.06rem;
+}
+.asnm-faq-item a {
+  color: var(--asnm-cream);
+  font-weight: 600;
+  text-decoration-color: rgba(244, 238, 226, 0.5);
+  text-decoration-thickness: 1px;
+}
+.asnm-faq-item a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ==========================================================================
+   ASNM v6 RESET: True Ardia Reverse-Engineered Impasto, 3-Layer Motion &
+   Sport-Synced Painted Worlds (Opus 5.5 + Fable 5.2)
+   "The painting is the place. The emblem is the person. The data is the star."
+   ========================================================================== */
+:root {
+  --paint-tile: url("/images/asnm-paint/impasto-soft-v6.webp");
+  --paint-strong: url("/images/asnm-paint/impasto-strong-v6.webp");
+  --paint-grain: url("/images/asnm-paint/grain-v6.webp");
+  --asnm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --asnm-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --asnm-sun: #fbb927;
+  --asnm-sienna: #a83214;
+}
+
+/* ---- Bands: Ardia's exact stack. Sculptural relief over wash, soft-light. */
+.paint-band {
+  background-color: var(--band-bg, var(--asnm-linen));
+  background-image: var(--paint-tile), var(--band-wash, none);
+  background-size: 640px 640px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: soft-light, normal;
+}
+.paint-edge-a::before,
+.paint-edge-b::before {
+  background-image: var(--paint-tile);
+  background-size: 640px 640px;
+  background-position: 0 var(--asnm-edge-h);
+  background-blend-mode: soft-light;
+}
+
+/* ==========================================================================
+   LAYER 1: Hero — Zoomed-out Lauderdale Lakes Dawn-to-Morning Vista
+   ========================================================================== */
+.asnm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: clamp(620px, calc(100svh - 68px), 860px);
+  padding-top: clamp(2.8rem, 6vw, 5.2rem);
+  padding-bottom: clamp(5.5rem, 10vw, 8.5rem);
+  background: #f1ece2;
+}
+.asnm-hero::before,
+.asnm-hero::after {
+  content: none;
+}
+.asnm-hero__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #f1ece2;
+}
+.asnm-hero__canvas,
+.asnm-hero__scene picture,
+.asnm-hero__scene picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.asnm-hero__scene picture img {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+.asnm-hero__dawn {
+  opacity: 0;
+}
+.asnm-hero__glow {
+  position: absolute;
+  left: var(--hero-sun-x, 72%);
+  top: var(--hero-sun-y, 27%);
+  width: clamp(260px, 44vw, 720px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 244, 214, 0.52), rgba(255, 232, 180, 0.16) 55%, transparent 72%);
+  opacity: 0;
+}
+.asnm-hero__mist {
+  position: absolute;
+  left: -10%;
+  width: 220%;
+  top: calc(var(--hero-horizon, 56%) - 9%);
+  height: 20%;
+  background: url("/images/asnm-paint/hero-mist-1600.webp") 0 50% / 50% 100% repeat-x;
+  opacity: 0.5;
+}
+.asnm-hero__mist--b {
+  top: calc(var(--hero-horizon, 56%) - 4%);
+  height: 14%;
+  opacity: 0.32;
+  scale: -1 1;
+}
+.asnm-hero__shimmer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--hero-horizon, 56%) + 1%);
+  height: 16%;
+  background: var(--paint-strong) 0 0 / 300px 300px;
+  mix-blend-mode: soft-light;
+  opacity: 0.48;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 62%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 62%, transparent);
+}
+/* Torn brushstroke edges at top (matching light nav) and bottom (into band 2) */
+.asnm-hero__scene::before,
+.asnm-hero__scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background-image: var(--paint-grain);
+  background-size: 256px;
+  background-blend-mode: soft-light;
+}
+.asnm-hero__scene::before {
+  top: -1px;
+  height: 14px;
+  background-color: var(--canvas, #efe8dc);
+  -webkit-mask: var(--edge-a) 0 100% / 1200px 100% repeat-x;
+  mask: var(--edge-a) 0 100% / 1200px 100% repeat-x;
+  scale: 1 -1;
+}
+.asnm-hero__scene::after {
+  bottom: -1px;
+  height: var(--asnm-edge-h);
+  background-color: #f1ece2;
+  background-image: var(--paint-tile);
+  background-size: 640px;
+  -webkit-mask: var(--edge-hero) 0 100% / 1200px 100% repeat-x;
+  mask: var(--edge-hero) 0 100% / 1200px 100% repeat-x;
+}
+.asnm-hero__inner {
+  max-width: 36rem;
+}
+.asnm-hero__title {
+  font-weight: 800;
+  font-size: clamp(3.4rem, 8.6vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.052em;
+  color: var(--asnm-ink);
+  text-shadow: none;
+}
+/* Lede: torn paper slip on desktop, soft translucent pill on mobile */
+.asnm-hero__pill {
+  --slip-x: 14px;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: calc(25em + 2 * var(--slip-x));
+  margin-top: 1.35rem;
+  margin-inline-start: calc(-1 * var(--slip-x));
+  padding: 11px var(--slip-x) 12px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  -webkit-mask: none;
+  mask: none;
+  color: var(--asnm-ink);
+}
+.asnm-hero__pill::before,
+.asnm-hero__pill::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  background-color: rgba(244, 240, 230, 0.9);
+  background-image: var(--paint-tile);
+  background-size: 640px;
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--edge-a) 0 0 / 760px 9px repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+  mask: var(--edge-a) 0 0 / 760px 9px repeat-x, linear-gradient(#000 0 0) 0 8px / 100% 100% no-repeat;
+}
+.asnm-hero__pill::before {
+  top: 0;
+  bottom: calc(50% - 1px);
+}
+.asnm-hero__pill::after {
+  top: 50%;
+  bottom: 0;
+  scale: 1 -1;
+  -webkit-mask-position: 37% 0, 0 8px;
+  mask-position: 37% 0, 0 8px;
+}
+.asnm-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+/* Ardia split buttons with skewed pine wipe on hover */
+.asnm-btn-split {
+  --h: 52px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--h);
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--asnm-ink);
+  color: #f1ece2;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(239, 232, 220, 0.5), 0 12px 26px -16px rgba(22, 19, 15, 0.55);
+  transition: transform 0.15s var(--asnm-ease-out);
+}
+.asnm-btn-split::before {
+  content: "";
+  position: absolute;
+  inset: -2px -24px;
+  z-index: -1;
+  background: var(--asnm-pine);
+  transform: translateX(-104%) skewX(-12deg);
+  transition: transform 0.24s var(--asnm-ease-out);
+}
+.asnm-btn-split__meta {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 12px;
+  border-left: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  font-family: var(--asnm-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  opacity: 0.82;
+}
+@media (hover: hover) {
+  .asnm-btn-split:hover::before {
+    transform: translateX(0) skewX(-12deg);
+  }
+}
+.asnm-btn-split:active {
+  transform: scale(0.97);
+}
+.asnm-btn-split--paper {
+  background-color: rgba(244, 240, 230, 0.94);
+  background-image: var(--paint-tile);
+  background-size: 640px;
+  background-blend-mode: soft-light;
+  color: var(--asnm-ink);
+  box-shadow: inset 0 0 0 1.5px rgba(22, 19, 15, 0.75);
+}
+.asnm-btn-split--paper::before {
+  background: #e6dfd1;
+}
+
+.asnm-hero__note {
+  margin-top: 0.95rem;
+}
+
+/* Crisp flat geometric sport symbols pairing with the painterly background */
+.asnm-hero__emblems {
+  list-style: none;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  margin: 1.35rem 0 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(244, 240, 230, 0.82);
+  color: var(--asnm-ink);
+}
+.asnm-hero__emblems li {
+  display: grid;
+  place-items: center;
+}
+.asnm-hero__emblems .asnm-fig {
+  width: 24px;
+  height: 24px;
+  opacity: 0.86;
+}
+
+@media (max-width: 820px) {
+  .asnm-hero__pill {
+    width: 100%;
+    max-width: 100%;
+    margin-inline-start: 0;
+    padding: 11px 14px;
+    background: rgba(247, 244, 238, 0.82);
+    border: 1px solid rgba(22, 19, 15, 0.07);
+    border-radius: 12px;
+  }
+  .asnm-hero__pill::before,
+  .asnm-hero__pill::after {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .asnm-hero {
+    --hero-sun-x: 64%;
+    --hero-sun-y: 35%;
+    --hero-horizon: 52%;
+    min-height: 820px;
+    padding-top: 1.4rem;
+    padding-bottom: 2.8rem;
+  }
+  .asnm-hero__scene picture img {
+    object-position: 50% 45%;
+  }
+  .asnm-hero__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(820px - 4.2rem);
+  }
+  .asnm-hero__title {
+    font-size: clamp(2.9rem, 12vw, 3.6rem);
+  }
+  .asnm-hero__pill {
+    margin-top: 0.75rem;
+    padding: 9px 12px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  .asnm-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: auto;
+    padding-top: 16.5rem;
+  }
+  .asnm-btn-split {
+    justify-content: space-between;
+  }
+  .asnm-hero__note {
+    margin-top: 0.65rem;
+  }
+  .asnm-hero__emblems {
+    gap: 0.55rem 0.7rem;
+    margin-top: 0.7rem;
+    padding: 0.45rem 0.7rem;
+  }
+  .asnm-hero__emblems .asnm-fig {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .asnm-hero__dawn {
+    opacity: 1;
+    animation: asnm-dawn-lift 2.8s var(--asnm-ease-io) 0.7s both;
+  }
+  .asnm-hero__glow {
+    animation: asnm-glow-in 2.8s var(--asnm-ease-io) 0.7s both, asnm-glow-breathe 9s ease-in-out 3.5s infinite alternate;
+  }
+  .asnm-hero__mist {
+    animation: asnm-mist 90s linear infinite;
+  }
+  .asnm-hero__mist--b {
+    animation-duration: 140s;
+  }
+  .asnm-hero__shimmer {
+    animation: asnm-shimmer 14s ease-in-out infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .asnm-hero__canvas {
+      animation: asnm-hero-sink linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+  .asnm-hero[data-sunrise="hold"] :is(.asnm-hero__dawn, .asnm-hero__glow) {
+    animation-play-state: paused;
+  }
+}
+@keyframes asnm-dawn-lift { to { opacity: 0; } }
+@keyframes asnm-glow-in { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
+@keyframes asnm-glow-breathe { from { opacity: 1; scale: 1; } to { opacity: 0.78; scale: 1.06; } }
+@keyframes asnm-mist { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes asnm-shimmer { from { transform: translate3d(-12px, 0, 0); } to { transform: translate3d(12px, 2px, 0); } }
+@keyframes asnm-hero-sink { to { transform: translate3d(0, 6%, 0); } }
+
+/* ==========================================================================
+   LAYER 2: Sport-Synced 4-World Painted Plate behind the Database Window
+   ========================================================================== */
+.asnm-plate {
+  --plate-swap: 0.9s;
+  border-radius: 16px 26px 14px 30px / 24px 14px 28px 16px;
+  background: #e9ecdf;
+  padding-top: clamp(50px, 6.5%, 78px);
+}
+.asnm-plate__bg {
+  container-type: size;
+  border-radius: inherit;
+}
+.asnm-plate__scenery {
+  position: absolute;
+  inset: -20px -12px;
+  background: none;
+  transform: none;
+}
+.asnm-sky,
+.asnm-land,
+.asnm-land i,
+.asnm-oil,
+.asnm-plate__wash {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.asnm-sky,
+.asnm-land {
+  opacity: 0;
+  transition: opacity var(--plate-swap) var(--asnm-ease-io);
+}
+.asnm-sky {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 38%, var(--sky-low) 64%);
+}
+.asnm-land i {
+  background-color: var(--c);
+  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat;
+  mask: var(--m) 0 0 / 100% 100% no-repeat;
+  will-change: transform;
+}
+.asnm-land__far {
+  --c: var(--far);
+  transform: translate3d(calc(var(--pan-x, 0px) * 0.55), calc(var(--pan-y, 0px) * 0.55), 0) scale(1.03);
+}
+.asnm-land__near {
+  --c: var(--near);
+  transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) scale(1.03);
+}
+
+.asnm-sky[data-w="lake"] { --sky-top: #b9d3dc; --sky-mid: #dfe8e0; --sky-low: #f6e9c8; }
+.asnm-land[data-w="lake"] { --far: #5f8f6a; --near: #5fb3b4; }
+.asnm-land[data-w="lake"] .asnm-land__far { --m: url("/images/asnm-paint/world-lake-far.svg"); }
+.asnm-land[data-w="lake"] .asnm-land__near { --m: url("/images/asnm-paint/world-lake-near.svg"); }
+
+.asnm-sky[data-w="meadow"] { --sky-top: #bccfd9; --sky-mid: #e1e4dc; --sky-low: #f7e5c2; }
+.asnm-land[data-w="meadow"] { --far: #a6b96c; --near: #1e5141; }
+.asnm-land[data-w="meadow"] .asnm-land__far { --m: url("/images/asnm-paint/world-meadow-far.svg"); }
+.asnm-land[data-w="meadow"] .asnm-land__near { --m: url("/images/asnm-paint/world-meadow-near.svg"); }
+
+.asnm-sky[data-w="alpine"] { --sky-top: #a9c6de; --sky-mid: #d5e3ea; --sky-low: #f3efe6; }
+.asnm-land[data-w="alpine"] { --far: #8fa3b8; --near: #f4f1ea; }
+.asnm-land[data-w="alpine"] .asnm-land__far { --m: url("/images/asnm-paint/world-alpine-far.svg"); }
+.asnm-land[data-w="alpine"] .asnm-land__near { --m: url("/images/asnm-paint/world-alpine-near.svg"); }
+
+.asnm-sky[data-w="town"] { --sky-top: #b9b0b6; --sky-mid: #e2bfa4; --sky-low: #f8c47c; }
+.asnm-land[data-w="town"] { --far: #b98a6a; --near: #3b6243; }
+.asnm-land[data-w="town"] .asnm-land__far { --m: url("/images/asnm-paint/world-town-far.svg"); }
+.asnm-land[data-w="town"] .asnm-land__near { --m: url("/images/asnm-paint/world-town-near.svg"); }
+
+.asnm-plate[data-world="lake"] :is(.asnm-sky, .asnm-land)[data-w="lake"],
+.asnm-plate[data-world="meadow"] :is(.asnm-sky, .asnm-land)[data-w="meadow"],
+.asnm-plate[data-world="alpine"] :is(.asnm-sky, .asnm-land)[data-w="alpine"],
+.asnm-plate[data-world="town"] :is(.asnm-sky, .asnm-land)[data-w="town"] {
+  opacity: 1;
+}
+
+.asnm-orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(48px, 9cqw, 120px);
+  aspect-ratio: 1;
+  margin: calc(clamp(48px, 9cqw, 120px) / -2) 0 0 calc(clamp(48px, 9cqw, 120px) / -2);
+  border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+  background-color: var(--asnm-sun);
+  background-image: var(--paint-strong);
+  background-size: 160px;
+  background-blend-mode: soft-light;
+  translate: calc(var(--sx, 50) * 1cqw) calc(var(--sy, 7) * 1cqh);
+  transition: translate 1.3s var(--asnm-ease-out);
+}
+.asnm-orb::before {
+  content: "";
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 207, 124, 0.55), rgba(255, 207, 124, 0) 70%);
+  z-index: -1;
+}
+.asnm-oil {
+  background: var(--paint-strong) 0 0 / 380px 380px;
+  mix-blend-mode: soft-light;
+  opacity: 0.95;
+}
+.asnm-plate__wash {
+  background-color: var(--wash, transparent);
+  opacity: 0.1;
+  transition: background-color var(--plate-swap) var(--asnm-ease-io);
+}
+/* Cap foreground strip height so it frames the bottom without touching mobile tile labels */
+.asnm-plate__fg {
+  background: none;
+  height: clamp(22px, 5.5%, 58px);
+}
+.asnm-plate__fg i {
+  position: absolute;
+  inset: 0;
+  background: var(--fg) 0 100% / auto 100% repeat-x;
+  opacity: 0;
+  transition: opacity var(--plate-swap) var(--asnm-ease-io);
+}
+.asnm-plate__fg i[data-w="lake"] { --fg: url("/images/asnm-paint/lake-reeds.svg"); }
+.asnm-plate__fg i[data-w="meadow"] { --fg: url("/images/asnm-paint/park-grass.svg"); }
+.asnm-plate__fg i[data-w="alpine"] { --fg: url("/images/asnm-paint/fg-snow.svg"); }
+.asnm-plate__fg i[data-w="town"] { --fg: url("/images/asnm-paint/fg-court.svg"); }
+.asnm-plate[data-world="lake"] .asnm-plate__fg i[data-w="lake"],
+.asnm-plate[data-world="meadow"] .asnm-plate__fg i[data-w="meadow"],
+.asnm-plate[data-world="alpine"] .asnm-plate__fg i[data-w="alpine"],
+.asnm-plate[data-world="town"] .asnm-plate__fg i[data-w="town"] {
+  opacity: 1;
+}
+
+.asnm-plate[data-sport=""],
+.asnm-plate:not([data-sport]) { --sx: 50; --sy: 7; --wash: #ff5c39; }
+.asnm-plate[data-sport="pickleball"] { --sx: 80; --sy: 8; --wash: #f6be00; }
+.asnm-plate[data-sport="tennis"] { --sx: 64; --sy: 6; --wash: #f6be00; }
+.asnm-plate[data-sport="equestrian"] { --sx: 88; --sy: 12; --wash: #a83214; }
+.asnm-plate[data-sport="waterskiing"] { --sx: 78; --sy: 8; --wash: #00b7bd; }
+.asnm-plate[data-sport="swimming"] { --sx: 24; --sy: 7; --wash: #00b7bd; }
+.asnm-plate[data-sport="skiing"] { --sx: 70; --sy: 6; --wash: #8fd0e6; }
+.asnm-plate[data-sport="sledhockey"] { --sx: 20; --sy: 10; --wash: #483698; }
+.asnm-plate[data-sport="basketball"] { --sx: 86; --sy: 11; --wash: #ff5c39; }
+
+.asnm-win {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  background-color: #f3f3f3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .asnm-plate[data-world="lake"] .asnm-land[data-w="lake"],
+  .asnm-plate[data-world="meadow"] .asnm-land[data-w="meadow"],
+  .asnm-plate[data-world="alpine"] .asnm-land[data-w="alpine"],
+  .asnm-plate[data-world="town"] .asnm-land[data-w="town"] {
+    animation: asnm-world-in 1.1s var(--asnm-ease-out) both;
+  }
+  .asnm-plate.is-inview .asnm-orb::before {
+    animation: asnm-glow-breathe 9s ease-in-out infinite alternate;
+  }
+  .asnm-plate.is-inview .asnm-oil {
+    animation: asnm-oil-drift 40s ease-in-out infinite alternate;
+  }
+}
+@keyframes asnm-world-in { from { transform: translate3d(0, 3.5%, 0); } to { transform: none; } }
+@keyframes asnm-oil-drift { to { transform: translate3d(-10px, 6px, 0); } }
+
+/* Sport-specific symbol micro-animations synchronized with world transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .asnm-st input:checked + .asnm-st__plate .asnm-fig,
+  .asnm-hb__art .asnm-fig.is-on {
+    animation: var(--fig-move, asnm-fig-pop) var(--fig-ms, 0.8s) var(--asnm-ease-out) both;
+    transform-origin: 50% 85%;
+  }
+  .asnm-fig[data-fig="pickleball"] { --fig-move: asnm-fig-dink; --fig-ms: 0.75s; }
+  .asnm-fig[data-fig="basketball"] { --fig-move: asnm-fig-bounce; --fig-ms: 0.9s; }
+  .asnm-fig[data-fig="tennis"] { --fig-move: asnm-fig-serve; --fig-ms: 0.8s; }
+  .asnm-fig[data-fig="waterskiing"] { --fig-move: asnm-fig-carve; --fig-ms: 1.1s; }
+  .asnm-fig[data-fig="swimming"] { --fig-move: asnm-fig-swell; --fig-ms: 1.2s; }
+  .asnm-fig[data-fig="skiing"] { --fig-move: asnm-fig-schuss; --fig-ms: 0.95s; }
+  .asnm-fig[data-fig="sledhockey"] { --fig-move: asnm-fig-glide; --fig-ms: 1s; }
+  .asnm-fig[data-fig="equestrian"] { --fig-move: asnm-fig-canter; --fig-ms: 1s; }
+  .asnm-fig[data-fig="cycling"] { --fig-move: asnm-fig-glide; --fig-ms: 0.9s; }
+  .asnm-fig[data-fig="rowing"] { --fig-move: asnm-fig-glide; --fig-ms: 1.1s; }
+  .asnm-fig[data-fig="sailing"] { --fig-move: asnm-fig-carve; --fig-ms: 1.3s; }
+  .asnm-st--all input:checked + .asnm-st__plate .asnm-st__grid {
+    animation: asnm-fig-gather 0.7s var(--asnm-ease-out) both;
+  }
+  .asnm-st input:checked + .asnm-st__plate:has([data-fig="swimming"], [data-fig="waterskiing"])::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 14%;
+    width: 46%;
+    aspect-ratio: 3 / 1;
+    translate: -50% 0;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    animation: asnm-fig-ring 1.2s var(--asnm-ease-out) 0.15s both;
+    pointer-events: none;
+  }
+}
+@keyframes asnm-fig-pop { 0% { transform: scale(0.94); } 55% { transform: scale(1.05); } 100% { transform: none; } }
+@keyframes asnm-fig-dink { 0% { transform: translateY(0) rotate(0); } 28% { transform: translateY(-13%) rotate(-7deg); } 56% { transform: translateY(0) rotate(2deg); } 76% { transform: translateY(-4%) rotate(0); } 100% { transform: none; } }
+@keyframes asnm-fig-bounce { 0% { transform: translateY(-16%); } 30% { transform: translateY(0) scale(1.05, 0.93); } 52% { transform: translateY(-8%) scale(1); } 74% { transform: translateY(0) scale(1.03, 0.97); } 88% { transform: translateY(-2.5%); } 100% { transform: none; } }
+@keyframes asnm-fig-serve { 0% { transform: rotate(0); } 32% { transform: translateY(-8%) rotate(-11deg); } 62% { transform: translateY(-2%) rotate(8deg); } 100% { transform: none; } }
+@keyframes asnm-fig-carve { 0% { transform: translateX(-12%) rotate(-6deg); } 45% { transform: translateX(6%) rotate(5deg); } 78% { transform: translateX(-2%) rotate(-1.5deg); } 100% { transform: none; } }
+@keyframes asnm-fig-swell { 0% { transform: translateY(3%); } 35% { transform: translateY(-7%) scale(1.03, 1); } 70% { transform: translateY(2%); } 100% { transform: none; } }
+@keyframes asnm-fig-schuss { 0% { transform: translate(-10%, -10%) rotate(7deg); } 50% { transform: translate(3%, 2%) rotate(-4deg); } 100% { transform: none; } }
+@keyframes asnm-fig-glide { 0% { transform: translateX(-14%) skewX(-5deg); } 60% { transform: translateX(3%) skewX(1deg); } 100% { transform: none; } }
+@keyframes asnm-fig-canter { 0% { transform: translateY(0) rotate(0); } 22% { transform: translateY(-8%) rotate(-4deg); } 44% { transform: translateY(0) rotate(2deg); } 66% { transform: translateY(-4%) rotate(-2deg); } 100% { transform: none; } }
+@keyframes asnm-fig-gather { 0% { transform: scale(0.88); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+@keyframes asnm-fig-ring { 0% { opacity: 0.55; scale: 0.5; } 100% { opacity: 0; scale: 1.5; } }
+
+/* ==========================================================================
+   LAYER 3: Sunrise Close — Rising Sculpted Impasto Sun + Park Court Plaque
+   ========================================================================== */
+.paint-sunrise {
+  --band-bg: #f6dec0;
+  --band-wash: linear-gradient(180deg, #f8ecd8 0%, #f5dbb7 48%, #f0c693 100%);
+  --band-ink: var(--asnm-ink);
+  --dab-c: var(--asnm-pine);
+}
+.asnm-close {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  color: var(--asnm-ink);
+}
+.asnm-close::after {
+  content: none;
+}
+.asnm-close-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.asnm-close__inner {
+  max-width: 38rem;
+}
+.asnm-close__title {
+  font-weight: 800;
+  font-size: clamp(3.4rem, 1.2rem + 7vw, 6.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--asnm-ink);
+}
+.asnm-close__title span {
+  color: var(--asnm-sienna);
+}
+.asnm-close__lead {
+  max-width: 44ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--asnm-ink-2);
+}
+.asnm-close__lead a {
+  color: var(--asnm-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 19, 15, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.asnm-close__lead a:hover {
+  text-decoration-color: currentColor;
+}
+.asnm-close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
+  margin-top: 1.8rem;
+}
+.asnm-close__signin {
+  font-weight: 700;
+  color: var(--asnm-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 19, 15, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.asnm-close__signin:hover {
+  text-decoration-color: currentColor;
+}
+.asnm-close__quiet {
+  margin: 1.4rem 0 0;
+  font-size: 0.92rem;
+  color: var(--asnm-ink-2);
+}
+.asnm-close__quiet a {
+  color: var(--asnm-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 19, 15, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.asnm-close__stage {
+  position: relative;
+  aspect-ratio: 540 / 510;
+  pointer-events: none;
+}
+.asnm-close__halo {
+  position: absolute;
+  inset: -16% -18% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 184, 0.88), rgba(255, 236, 184, 0) 72%);
+  opacity: 0.92;
+}
+.asnm-close__sun {
+  position: absolute;
+  top: 2%;
+  left: 31%;
+  width: 38%;
+}
+.asnm-close__sun img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 36px rgba(255, 188, 82, 0.55));
+}
+.asnm-close__hills {
+  --shade: url("/images/asnm-paint/asnm-court-plaque.webp");
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.asnm-close__hills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(60, 40, 20, 0.26);
+  -webkit-mask: var(--shade) 0 0 / 100% 100% no-repeat;
+  mask: var(--shade) 0 0 / 100% 100% no-repeat;
+  filter: blur(15px);
+  translate: 0 20px;
+}
+.asnm-close__hills img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.asnm-close__hills::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgba(255, 214, 130, 0.46), rgba(255, 214, 130, 0) 60%);
+  -webkit-mask: var(--shade) 0 0 / 100% 100% no-repeat;
+  mask: var(--shade) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .asnm-close-grid {
+    grid-template-columns: 1fr;
+  }
+  .asnm-close__stage {
+    max-width: 360px;
+    width: 82%;
+    margin: 2.2rem auto 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .asnm-close__sun {
+      animation: asnm-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+    .asnm-close__halo,
+    .asnm-close__hills::after {
+      animation: asnm-daybreak linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .js-asnm .asnm-close__sun {
+      transform: translateY(130%);
+      transition: transform 2.4s var(--asnm-ease-out);
+    }
+    .js-asnm .asnm-close__halo,
+    .js-asnm .asnm-close__hills::after {
+      opacity: 0;
+      transition: opacity 2.4s var(--asnm-ease-io);
+    }
+    .js-asnm .asnm-close__stage.is-risen .asnm-close__sun {
+      transform: translateY(-4%);
+    }
+    .js-asnm .asnm-close__stage.is-risen .asnm-close__halo,
+    .js-asnm .asnm-close__stage.is-risen .asnm-close__hills::after {
+      opacity: 1;
+    }
+  }
+  .asnm-close__stage.is-tilting [data-depth] {
+    will-change: transform;
+  }
+}
+@keyframes asnm-rise { from { transform: translateY(130%); } to { transform: translateY(-4%); } }
+@keyframes asnm-daybreak { from { opacity: 0; } to { opacity: 1; } }
+
+/* ==========================================================================
+   ASNM v6.2: Living Artwork Motion + Bigger, Tighter Typography
+   ========================================================================== */
+
+/* ---- Generous, effortless typography scale (show more, tell less) ------ */
+.asnm-eyebrow {
+  font-size: clamp(0.78rem, 1vw, 0.86rem);
+  letter-spacing: 0.11em;
+}
+.asnm-h2 {
+  font-size: clamp(2.55rem, 5.6vw, 4.5rem);
+  line-height: 0.94;
+}
+.asnm-sub {
+  margin-top: 1rem;
+  max-width: 44ch;
+  font-size: clamp(1.18rem, 1.65vw, 1.44rem);
+  line-height: 1.44;
+}
+
+/* Hero typography: bigger & tighter so the moving lake gets even more air */
+.asnm-hero__title {
+  font-size: clamp(3.6rem, 8.8vw, 7.2rem);
+}
+.asnm-hero__pill {
+  max-width: calc(23em + 2 * var(--slip-x));
+  font-size: clamp(1.18rem, 1.6vw, 1.4rem);
+  line-height: 1.38;
+  font-weight: 500;
+}
+.asnm-btn-split {
+  font-size: 1.05rem;
+}
+.asnm-btn-split__meta {
+  font-size: 0.8rem;
+}
+.asnm-hero__note {
+  font-size: 0.96rem;
+}
+
+/* Section 2 (#try) bottom 3 columns */
+.asnm-col h3 {
+  font-size: clamp(1.22rem, 1.65vw, 1.38rem);
+}
+.asnm-col p {
+  font-size: clamp(1.04rem, 1.3vw, 1.14rem);
+  line-height: 1.5;
+}
+
+/* Section 3 (#numbers) cards & bar chart */
+.asnm-card__k {
+  font-size: 0.82rem;
+}
+.asnm-card__l {
+  font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+}
+.asnm-card__q {
+  font-size: clamp(0.96rem, 1.15vw, 1.04rem);
+}
+.asnm-bar__name,
+.asnm-bar__val {
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+}
+
+/* Section 4 (#lake) AMP copy & Karen quotes */
+.asnm-lake-copy h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+}
+.asnm-lake-copy p {
+  font-size: clamp(1.12rem, 1.5vw, 1.28rem);
+  line-height: 1.5;
+}
+.asnm-lake-links a {
+  font-size: 1.06rem;
+}
+.asnm-quote-card blockquote {
+  font-size: clamp(1.34rem, 2.1vw, 1.8rem);
+  line-height: 1.24;
+}
+
+/* Section 5 (#people) faces, handoffs & planned */
+.asnm-faces__names {
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+.asnm-handoff a {
+  font-size: 1.24rem;
+}
+.asnm-handoff p {
+  font-size: 1.06rem;
+  line-height: 1.48;
+}
+.asnm-planned__head h3 {
+  font-size: 1.32rem;
+}
+.asnm-planned__head p,
+.asnm-planned ul li {
+  font-size: 1.08rem;
+  line-height: 1.48;
+}
+
+/* Section 6 (#answers) FAQ */
+.asnm-faq-list {
+  gap: 2.25rem;
+}
+.asnm-faq-item h3 {
+  font-size: clamp(1.22rem, 1.65vw, 1.36rem);
+  line-height: 1.25;
+}
+.asnm-faq-item p {
+  margin-top: 0.45rem;
+  font-size: clamp(1.04rem, 1.3vw, 1.14rem);
+  line-height: 1.52;
+}
+
+/* Section 7 (#join) Sunrise close */
+.asnm-close__lead {
+  max-width: 38ch;
+  font-size: clamp(1.16rem, 1.65vw, 1.38rem);
+  line-height: 1.48;
+}
+.asnm-close__signin {
+  font-size: 1.05rem;
+}
+.asnm-close__quiet {
+  font-size: 1.02rem;
+}
+
+@media (max-width: 640px) {
+  .asnm-hero__title {
+    font-size: clamp(3.15rem, 13vw, 3.85rem);
+  }
+  .asnm-hero__pill {
+    margin-top: 0.7rem;
+    padding: 10px 14px;
+    font-size: 1.08rem;
+    line-height: 1.38;
+  }
+  .asnm-hero__actions {
+    padding-top: 17rem;
+  }
+  .asnm-btn-split {
+    font-size: 1rem;
+  }
+  .asnm-h2 {
+    font-size: clamp(2.25rem, 9.5vw, 2.85rem);
+  }
+  .asnm-sub {
+    font-size: 1.12rem;
+  }
+}
+
+/* ---- Hero Living Canvas (Lauderdale Lakes boat, sit-skier, spray & breeze) */
+.asnm-hero__live {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--asnm-ease-out);
+}
+.asnm-hero.is-live .asnm-hero__live {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asnm-hero__live {
+    display: none !important;
+  }
+}
+
+/* ---- Plate Living Atmosphere Canvas & Breeze Reeds (#try) -------------- */
+.asnm-plate__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .asnm-plate.is-inview .asnm-plate__fg i {
+    animation: asnm-reed-sway 7.5s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asnm-plate__fx {
+    display: none !important;
+  }
+}
+@keyframes asnm-reed-sway {
+  from { transform: skewX(-1.4deg) translateX(-2px); }
+  to { transform: skewX(1.6deg) translateX(3px); }
+}
+
+/* ---- Close Stage Living Sunrise & Rallying Sculpted Pickleball (#join) - */
+.asnm-close__plaque-live {
+  position: absolute !important;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.asnm-close__ball,
+.asnm-close__ball-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+}
+.asnm-close__ball {
+  z-index: 3;
+  width: clamp(10px, 2.3%, 14px);
+  aspect-ratio: 1;
+  margin-left: -1.15%;
+  margin-top: -1.15%;
+  background: radial-gradient(circle at 34% 30%, #fff49e 0%, #f8d22b 45%, #d69c0a 100%);
+  box-shadow:
+    inset -1px -2px 3px rgba(135, 84, 0, 0.45),
+    0 2px 5px rgba(24, 34, 28, 0.35);
+}
+.asnm-close__ball-shadow {
+  z-index: 2;
+  width: clamp(10px, 2.2%, 13px);
+  height: clamp(6px, 1.3%, 8px);
+  margin-left: -1.1%;
+  margin-top: -0.65%;
+  background: rgba(14, 48, 54, 0.38);
+  filter: blur(2.5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .asnm-close__plaque-live {
+    opacity: 1;
+  }
+  .asnm-close__ball,
+  .asnm-close__ball-shadow {
+    display: block;
+    animation-duration: 6.4s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+  .asnm-close__ball {
+    animation-name: asnm-ball-rally;
+  }
+  .asnm-close__ball-shadow {
+    animation-name: asnm-ball-shadow;
+  }
+  .asnm-close__stage.is-inview .asnm-close__ball,
+  .asnm-close__stage.is-inview .asnm-close__ball-shadow {
+    animation-play-state: running;
+  }
+  .asnm-close__stage.is-inview .asnm-close__sun img {
+    animation: asnm-sun-warmth 8s ease-in-out infinite alternate;
+  }
+}
+
+/* 4-stroke rally between all 4 sculpted players (2 wheelchair + 2 standing):
+   0%   Top-left wheelchair player paddle (36%, 34%)
+   12.5% High loft over center net (50%, 36%)
+   25%  Bottom-right wheelchair player paddle (63%, 57%)
+   37.5% High loft back over net (50%, 51%)
+   50%  Bottom-left standing player paddle (35%, 59%)
+   62.5% Cross-court loft over net (51%, 40%)
+   75%  Top-right standing player paddle (67%, 38%)
+   87.5% Return loft over net (51%, 28%)
+   100% Back to top-left wheelchair player (36%, 34%) */
+@keyframes asnm-ball-rally {
+  0%    { left: 36.5%; top: 34.5%; transform: translateY(0) scale(0.95); }
+  12.5% { left: 49.8%; top: 45.5%; transform: translateY(-20px) scale(1.22); }
+  25%   { left: 62.5%; top: 56.5%; transform: translateY(0) scale(0.95); }
+  37.5% { left: 49.0%; top: 58.0%; transform: translateY(-18px) scale(1.2); }
+  50%   { left: 35.0%; top: 59.5%; transform: translateY(0) scale(0.95); }
+  62.5% { left: 51.0%; top: 48.5%; transform: translateY(-22px) scale(1.24); }
+  75%   { left: 67.2%; top: 38.0%; transform: translateY(0) scale(0.95); }
+  87.5% { left: 51.8%; top: 36.2%; transform: translateY(-18px) scale(1.2); }
+  100%  { left: 36.5%; top: 34.5%; transform: translateY(0) scale(0.95); }
+}
+@keyframes asnm-ball-shadow {
+  0%    { left: 36.5%; top: 35.5%; transform: scale(1); opacity: 0.55; }
+  12.5% { left: 50.6%; top: 47.0%; transform: scale(0.75); opacity: 0.24; }
+  25%   { left: 62.5%; top: 57.5%; transform: scale(1); opacity: 0.55; }
+  37.5% { left: 49.8%; top: 59.5%; transform: scale(0.78); opacity: 0.26; }
+  50%   { left: 35.0%; top: 60.5%; transform: scale(1); opacity: 0.55; }
+  62.5% { left: 51.8%; top: 50.0%; transform: scale(0.72); opacity: 0.22; }
+  75%   { left: 67.2%; top: 39.0%; transform: scale(1); opacity: 0.55; }
+  87.5% { left: 52.6%; top: 37.8%; transform: scale(0.78); opacity: 0.26; }
+  100%  { left: 36.5%; top: 35.5%; transform: scale(1); opacity: 0.55; }
+}
+@keyframes asnm-sun-warmth {
+  from { transform: rotate(-2deg) scale(1); filter: drop-shadow(0 0 32px rgba(255, 188, 82, 0.52)); }
+  to   { transform: rotate(2.5deg) scale(1.035); filter: drop-shadow(0 0 46px rgba(255, 200, 96, 0.72)); }
+}
+
+/* ---- Overlapping taped Polaroid print stack in #lake (Karen in front, Alec clearly peeking behind) ---- */
+.asnm-prints {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+  padding: 0.75rem 0.25rem 0.5rem;
+}
+.asnm-print {
+  position: relative;
+  padding: 11px 11px 16px;
+  border: 0;
+  border-radius: 2px;
+  background: #f7f4ec;
+  box-shadow:
+    0 1px 0 rgba(22, 19, 15, 0.08),
+    0 22px 42px -18px rgba(45, 18, 12, 0.52);
+  transition: transform 0.26s var(--asnm-ease-out), box-shadow 0.26s var(--asnm-ease-out);
+}
+/* Translucent matte tape strip holding each Polaroid on the painted canvas */
+.asnm-print::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: clamp(64px, 26%, 94px);
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(246, 241, 228, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 2px 6px rgba(40, 20, 14, 0.14);
+  pointer-events: none;
+}
+.asnm-print:nth-child(1) {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  z-index: 1;
+  transform: rotate(-3.2deg);
+}
+.asnm-print:nth-child(1) img {
+  aspect-ratio: 4 / 3.45;
+  object-position: 78% 34%;
+}
+.asnm-print:nth-child(1) span {
+  text-align: left;
+  padding-left: 2px;
+}
+.asnm-print:nth-child(2) {
+  grid-column: 5 / 13;
+  grid-row: 1;
+  z-index: 2;
+  margin-top: clamp(6.4rem, 11.5vw, 9.6rem);
+  transform: rotate(1.5deg);
+  box-shadow:
+    0 2px 4px rgba(22, 19, 15, 0.12),
+    -10px 18px 34px -10px rgba(32, 14, 10, 0.48),
+    0 28px 50px -20px rgba(45, 18, 12, 0.55);
+}
+.asnm-print:nth-child(2)::before {
+  transform: translateX(-46%) rotate(1.8deg);
+}
+.asnm-print:nth-child(2) img {
+  aspect-ratio: 1 / 0.96;
+  object-position: 52% 38%;
+}
+.asnm-print span {
+  margin-top: 0.72rem;
+  font-family: var(--asnm-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--asnm-ink-2);
+}
+@media (hover: hover) {
+  .asnm-print:nth-child(1):hover {
+    transform: rotate(-4.2deg) translate(-8px, -8px);
+  }
+  .asnm-print:nth-child(2):hover {
+    transform: rotate(0.8deg) translateY(-5px);
+  }
+}
+@media (max-width: 860px) {
+  .asnm-prints {
+    max-width: 440px;
+    margin-inline: auto;
+    padding: 0.75rem 0.25rem 0.5rem;
+  }
+  .asnm-print {
+    padding: 9px 9px 14px;
+  }
+  .asnm-print:nth-child(1) {
+    grid-column: 1 / 9;
+    transform: rotate(-3deg);
+  }
+  .asnm-print:nth-child(2) {
+    grid-column: 5 / 13;
+    margin-top: clamp(8.6rem, 38vw, 10.6rem);
+    transform: rotate(1.4deg);
+  }
+  .asnm-print span {
+    font-size: 0.68rem;
+  }
+}
+
+/* ---- Section 5 (#people): Open Source & RCOS at Rensselaer ------------- */
+.asnm-oss-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 3.5vw, 2.8rem);
+  align-items: center;
+}
+.asnm-oss-card {
+  position: relative;
+  padding: clamp(1.8rem, 3.2vw, 2.5rem) clamp(1.4rem, 2.8vw, 2.2rem);
+  background-color: #f4efe5;
+  background-image: var(--paint-tile);
+  background-size: 640px 640px;
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--asnm-deckle-mask);
+  mask: var(--asnm-deckle-mask);
+  filter: drop-shadow(0 16px 20px rgba(72, 32, 20, 0.12));
+  color: var(--asnm-ink);
+}
+.asnm-oss-card__tag {
+  margin: 0;
+  font-family: var(--asnm-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--asnm-pine);
+}
+.asnm-oss-card h3 {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--asnm-ink);
+}
+.asnm-oss-card > p:not(.asnm-oss-card__tag) {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+  line-height: 1.5;
+  color: var(--asnm-ink-2);
+}
+.asnm-oss-quote {
+  margin: 1.35rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--asnm-pine);
+  font-family: var(--font-display, "Sofia Sans", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.18rem, 1.7vw, 1.42rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--asnm-ink);
+}
+.asnm-oss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.4rem;
+  margin-top: 1.5rem;
+}
+.asnm-oss-links a {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--asnm-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 19, 15, 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+.asnm-oss-links a:hover {
+  text-decoration-color: currentColor;
+}
+.asnm-repos__label {
+  margin: 0 0 0.85rem;
+  font-family: var(--asnm-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--asnm-ink);
+}
+.asnm-repos .asnm-repo-card {
+  display: block;
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  border-radius: 12px;
+  background: rgba(247, 243, 234, 0.82);
+  border: 1px solid rgba(22, 19, 15, 0.14);
+  text-decoration: none;
+  color: var(--asnm-ink);
+  transition: transform 0.18s var(--asnm-ease-out), background-color 0.18s ease, border-color 0.18s ease;
+}
+.asnm-repos .asnm-repo-card:hover,
+.asnm-repos .asnm-repo-card:focus-visible {
+  background: rgba(250, 247, 240, 0.98);
+  border-color: var(--asnm-pine);
+  transform: translateY(-2px);
+}
+.asnm-repo__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.asnm-repo__head strong {
+  font-family: var(--asnm-mono);
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+  font-weight: 700;
+  color: var(--asnm-pine);
+  overflow-wrap: anywhere;
+}
+.asnm-repo__head em {
+  flex: none;
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(17, 75, 79, 0.12);
+  font-family: var(--asnm-mono);
+  font-style: normal;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--asnm-pine);
+}
+.asnm-repo__desc {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 1.06rem;
+  line-height: 1.48;
+  color: var(--asnm-ink-2);
+}
+.asnm-repo__cta {
+  display: inline-block;
+  margin-top: 1.15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--asnm-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 19, 15, 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+.asnm-repos .asnm-repo-card:hover .asnm-repo__cta {
+  text-decoration-color: currentColor;
+}
+@media (max-width: 860px) {
+  .asnm-oss-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -190,6 +190,7 @@
   padding: 0;
 }
 html {
+  background: var(--night);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
@@ -1439,7 +1440,7 @@ em.italic[style*="--orange"] {
 .footer {
   color: var(--cream);
   padding-top: clamp(3.5rem, 7vw, 5rem);
-  padding-bottom: 2.5rem;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
   border-top: 3px solid var(--orange);
   background-color: var(--ink-warm);
   background-image: radial-gradient(

@@ -567,6 +567,21 @@
   place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+.asnm-win__menu:hover,
+.asnm-win__menu[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+.asnm-win__menu:focus-visible {
+  outline: 2px solid #ff5c39;
+  outline-offset: 2px;
 }
 .asnm-win__menu::before {
   content: "";
@@ -576,6 +591,194 @@
     linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
     linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
     linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+}
+.asnm-drawer[hidden] {
+  display: none;
+}
+.asnm-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+}
+.asnm-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.56);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.asnm-drawer.is-open .asnm-drawer__scrim {
+  opacity: 1;
+}
+.asnm-drawer__panel {
+  position: relative;
+  z-index: 1;
+  width: min(292px, 84%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fbf8f1;
+  color: #16130f;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.32);
+  transform: translateX(-100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.asnm-drawer.is-open .asnm-drawer__panel {
+  transform: translateX(0);
+}
+.asnm-drawer__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+  padding: 0 10px 0 16px;
+  background: var(--w-top);
+  color: var(--w-paper);
+  border-bottom: 1px solid #2a2a2a;
+}
+.asnm-drawer__title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.asnm-drawer__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.asnm-drawer__close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.asnm-drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 12px 14px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.asnm-drawer__sec {
+  display: grid;
+  gap: 4px;
+}
+.asnm-drawer__h {
+  margin: 0 0 4px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6257;
+}
+.asnm-drawer__item {
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  display: grid;
+  gap: 1px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #16130f;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+.asnm-drawer__item:hover {
+  background: rgba(22, 19, 15, 0.07);
+}
+.asnm-drawer__item:focus-visible,
+.asnm-drawer__close:focus-visible,
+.asnm-drawer__cta:focus-visible,
+.asnm-drawer__link:focus-visible {
+  outline: 2px solid #ff5c39;
+  outline-offset: 2px;
+}
+.asnm-drawer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.asnm-drawer__label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.asnm-drawer__sub {
+  font-size: 12.5px;
+  color: #5c544a;
+  line-height: 1.3;
+}
+.asnm-drawer__tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 92, 57, 0.14);
+  color: #b93617;
+}
+.asnm-drawer__foot {
+  flex: none;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(22, 19, 15, 0.12);
+  display: grid;
+  gap: 8px;
+  background: #f4efe4;
+}
+.asnm-drawer__cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #16130f;
+  color: #fbf8f1;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.asnm-drawer__link {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b93617;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asnm-drawer__scrim,
+  .asnm-drawer__panel {
+    transition: none;
+  }
 }
 .asnm-win__brand {
   display: flex;

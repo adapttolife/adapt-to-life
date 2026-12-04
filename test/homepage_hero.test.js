@@ -108,3 +108,20 @@ test("no wall panel is cut from a frame showing GLASA's shirts", () => {
   for (const f of GLASA_SHIRTS) assert.ok(py.includes(`"${f}"`), `BANNED_FRAMES lists ${f}`);
   assert.ok(html.includes(`/images/hero/panels/${hashes["roll-strip-home.webp"]}`));
 });
+
+test("hero wall videos stay hidden until playback starts and fall back to animated WebP in iOS Low Power Mode", () => {
+  const wallVideos = html.match(/<video\b[^>]*class="mw-v"[^>]*>/g) || [];
+  assert.ok(wallVideos.length >= 4, `expected hero wall videos, found ${wallVideos.length}`);
+  for (const tag of wallVideos) {
+    assert.ok(!/\bautoplay\b/i.test(tag), `hero wall video must not carry bare autoplay: ${tag}`);
+    const anim = tag.match(/data-anim="([^"]+)"/);
+    assert.ok(anim, `hero wall video must declare data-anim fallback: ${tag}`);
+    assert.ok(
+      existsSync(new URL(`../public${anim[1]}`, import.meta.url)),
+      `missing animated WebP fallback on disk: ${anim[1]}`,
+    );
+  }
+  assert.match(html, /\.mw-v\{[^}]*opacity:0;[^}]*pointer-events:none;/);
+  assert.match(html, /\.mw-v\.is-playing[^{]*\{[^}]*opacity:1;/);
+  assert.match(html, /hideBlocked/);
+});

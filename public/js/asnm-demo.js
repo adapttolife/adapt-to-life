@@ -602,6 +602,7 @@ if (demo) {
 
   toggle.addEventListener("click", () => {
     engaged = true;
+    closeDrawer(false);
     if (demo.dataset.tour === "on") {
       toLive("user");
       return;
@@ -612,6 +613,86 @@ if (demo) {
       behavior: reduce.matches ? "auto" : "smooth",
     });
   });
+
+  /* Interactive slide-over directory menu inside the demo window */
+  const menuBtn = $("[data-win-menu]");
+  const drawer = $("[data-win-drawer]");
+  const drawerCloseBtn = drawer ? $(".asnm-drawer__close", drawer) : null;
+  let drawerTimer = 0;
+  function openDrawer() {
+    if (!drawer || !menuBtn) return;
+    clearTimeout(drawerTimer);
+    take();
+    drawer.hidden = false;
+    menuBtn.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => drawer.classList.add("is-open"));
+    drawerCloseBtn?.focus();
+  }
+  function closeDrawer(restoreFocus = true) {
+    if (!drawer || !menuBtn || drawer.hidden) return;
+    clearTimeout(drawerTimer);
+    drawer.classList.remove("is-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    const finish = () => {
+      drawer.hidden = true;
+    };
+    if (reduce.matches) finish();
+    else drawerTimer = setTimeout(finish, 220);
+    if (restoreFocus) menuBtn.focus();
+  }
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", () => {
+      if (drawer.hidden) openDrawer();
+      else closeDrawer(true);
+    });
+    for (const el of $$("[data-win-drawer-close]", drawer)) {
+      el.addEventListener("click", () => closeDrawer(true));
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !drawer.hidden) closeDrawer(true);
+    });
+    for (const btn of $$("[data-drawer-query]", drawer)) {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.drawerQuery || "";
+        for (const input of form.elements.sport) input.checked = false;
+        query.value = q;
+        limit = BATCH;
+        closeDrawer(false);
+        apply();
+        resHead?.scrollIntoView({
+          block: "nearest",
+          behavior: reduce.matches ? "auto" : "smooth",
+        });
+      });
+    }
+    for (const btn of $$("[data-drawer-act]", drawer)) {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.drawerAct;
+        closeDrawer(false);
+        if (act === "search") {
+          view.scrollTo({
+            top: 0,
+            behavior: reduce.matches ? "auto" : "smooth",
+          });
+          query.focus();
+        } else if (act === "sports") {
+          sportsBox?.scrollIntoView({
+            block: "nearest",
+            behavior: reduce.matches ? "auto" : "smooth",
+          });
+        } else if (act === "reset") {
+          query.value = "";
+          for (const input of form.elements.sport) input.checked = false;
+          limit = BATCH;
+          apply();
+          view.scrollTo({
+            top: 0,
+            behavior: reduce.matches ? "auto" : "smooth",
+          });
+        }
+      });
+    }
+  }
 
   // Play only while the window is on screen and the tab is in front.
   new IntersectionObserver(

@@ -116,9 +116,7 @@
         },
         function () {
           setState(c.btn, false);
-          if (v.readyState < 2 || v.videoWidth === 0) {
-            c.el.setAttribute("data-clip-ready", "0");
-          }
+          c.el.setAttribute("data-clip-ready", "0");
         },
       );
     } else {
@@ -148,6 +146,7 @@
       };
       if (!c.video) return null;
       primePoster(c);
+      c.el.setAttribute("data-clip-ready", "0");
       setState(c.btn, false);
       c.video.addEventListener("loadeddata", function () {
         if (!c.video.paused) revealVideo(c);

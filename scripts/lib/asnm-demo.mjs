@@ -220,7 +220,7 @@ export function renderAsnmDemo(stats) {
           <div class="asnm-win" data-win>
             <p class="asnm-win__strip">This preview runs on real examples. The full directory is in beta. <a href="/contact?rsn=beta">Help us test it</a></p>
             <div class="asnm-win__bar">
-              <span class="asnm-win__menu" aria-hidden="true"></span>
+              <button type="button" class="asnm-win__menu" data-win-menu aria-label="Open directory menu" aria-expanded="false" aria-controls="asnm-demo-drawer"></button>
               <span class="asnm-win__brand">${atlMark()}<span class="asnm-win__word"><span>Adaptive Sports</span> <span>Near Me</span></span></span>
               <span class="asnm-win__grow"></span>
               <button type="button" class="asnm-win__iconbtn" data-win-search aria-label="Search by city, state or ZIP" hidden data-demo-enhanced>${icon("search", "bold", "asnm-win__ic")}</button>
@@ -286,6 +286,60 @@ export function renderAsnmDemo(stats) {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div class="asnm-drawer" id="asnm-demo-drawer" data-win-drawer hidden>
+              <div class="asnm-drawer__scrim" data-win-drawer-close></div>
+              <nav class="asnm-drawer__panel" aria-label="Directory preview menu">
+                <div class="asnm-drawer__head">
+                  <span class="asnm-drawer__title">Adaptive Sports Near Me</span>
+                  <button type="button" class="asnm-drawer__close" data-win-drawer-close aria-label="Close directory menu">&times;</button>
+                </div>
+                <div class="asnm-drawer__body">
+                  <div class="asnm-drawer__sec">
+                    <p class="asnm-drawer__h">Try in this preview</p>
+                    <button type="button" class="asnm-drawer__item" data-drawer-act="search">
+                      <span class="asnm-drawer__label">Programs near you</span>
+                      <span class="asnm-drawer__sub">Search a city, state, or ZIP</span>
+                    </button>
+                    <button type="button" class="asnm-drawer__item" data-drawer-act="sports">
+                      <span class="asnm-drawer__label">Sports</span>
+                      <span class="asnm-drawer__sub">Pick a sport in the preview</span>
+                    </button>
+                    <button type="button" class="asnm-drawer__item" data-drawer-query="Wisconsin">
+                      <span class="asnm-drawer__label">Wisconsin examples</span>
+                      <span class="asnm-drawer__sub">Water skiing, basketball, and more</span>
+                    </button>
+                    <button type="button" class="asnm-drawer__item" data-drawer-query="Chicago">
+                      <span class="asnm-drawer__label">Chicago examples</span>
+                      <span class="asnm-drawer__sub">Pickleball, swimming, and more</span>
+                    </button>
+                    <button type="button" class="asnm-drawer__item" data-drawer-act="reset">
+                      <span class="asnm-drawer__label">Show all examples</span>
+                      <span class="asnm-drawer__sub">Reset search and sport filters</span>
+                    </button>
+                  </div>
+                  <div class="asnm-drawer__sec">
+                    <p class="asnm-drawer__h">Inside the full beta</p>
+                    <a class="asnm-drawer__item" href="/contact?rsn=beta">
+                      <span class="asnm-drawer__row"><span class="asnm-drawer__label">Grants</span><span class="asnm-drawer__tag">Beta</span></span>
+                      <span class="asnm-drawer__sub">Money for gear, travel, and fees</span>
+                    </a>
+                    <a class="asnm-drawer__item" href="/contact?rsn=beta">
+                      <span class="asnm-drawer__row"><span class="asnm-drawer__label">Events</span><span class="asnm-drawer__tag">Beta</span></span>
+                      <span class="asnm-drawer__sub">Clinics, tryouts, games, and meetups</span>
+                    </a>
+                    <a class="asnm-drawer__item" href="/contact?rsn=beta">
+                      <span class="asnm-drawer__row"><span class="asnm-drawer__label">Guides</span><span class="asnm-drawer__tag">Beta</span></span>
+                      <span class="asnm-drawer__sub">Getting started, and life beyond sports</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="asnm-drawer__foot">
+                  <a class="asnm-drawer__cta" href="/contact?rsn=beta">Become a beta tester</a>
+                  <a class="asnm-drawer__link" href="${SITE}" target="_blank" rel="noopener">Beta tester sign in</a>
+                </div>
+              </nav>
             </div>
 
             <span class="asnm-cur" data-cursor aria-hidden="true">

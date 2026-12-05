@@ -581,6 +581,10 @@
     // way to articulate this?"). /donate and /numbers use these same lines.
     monthly: [
       {
+        a: 15,
+        t: "One night on court every month for one athlete.",
+      },
+      {
         a: 60,
         t: "Four nights on court every month for one athlete.",
       },
@@ -834,8 +838,76 @@
     }, "wbd");
   }
 
+  /* Above-the-fold live momentum bar on /donate and /thank-you. Shares the
+     single /api/raised?c=wbd fetch with module() and numbersBars(). */
+  function donateMeter() {
+    var hosts = document.querySelectorAll("[data-dm]");
+    if (!hosts.length) return;
+    raised(function (d) {
+      if (!d || !d.raised) return;
+      var goal = Number(d.goal) || 0;
+      var gifts = Number(d.raised) || 0;
+      var kind = Number(d.inkind) || 0;
+      var total = gifts + kind;
+      var parts = d.parts || {};
+      var year = parts.year || {};
+      var road = parts["send-6"] || {};
+      Array.prototype.forEach.call(hosts, function (h) {
+        h.classList.add("is-live");
+        h.classList.toggle("has-gifts", gifts > 0 && kind > 0);
+        each(h, "[data-dm-total]", function (n) {
+          n.textContent = "$0";
+          whenSeen(n, function () {
+            countUp(n, total);
+          });
+        });
+        if (goal) {
+          each(h, "[data-dm-goal]", function (n) {
+            n.textContent = money(goal);
+          });
+          each(h, "[data-dm-sub]", function (n) {
+            n.textContent =
+              (kind ? "toward our " : "raised toward our ") + money(goal) + " goal";
+          });
+          each(h, "[data-dm-pct]", function (n) {
+            n.textContent = Math.round((total / goal) * 100) + "%";
+            n.hidden = false;
+          });
+          each(h, "[data-dm-kind]", function (n) {
+            whenSeen(n, function () {
+              n.style.width = pctW(kind, goal);
+            });
+          });
+          each(h, "[data-dm-gifts]", function (n) {
+            whenSeen(n, function () {
+              n.style.width = pctW(gifts, goal);
+            });
+          });
+        }
+        if (year.raised && year.goal) {
+          each(h, "[data-dm-year]", function (n) {
+            n.textContent = money(year.raised) + " of " + money(year.goal);
+          });
+        }
+        if (road.raised && road.goal) {
+          each(h, "[data-dm-road]", function (n) {
+            n.textContent = money(road.raised) + " of " + money(road.goal);
+          });
+        }
+        if (d.donors) {
+          each(h, "[data-dm-donors]", function (n) {
+            n.textContent =
+              d.donors + (d.donors === 1 ? " online donor" : " online donors");
+            n.hidden = false;
+          });
+        }
+      });
+    }, "wbd");
+  }
+
   function module(root) {
     numbersBars();
+    donateMeter();
     var scope = root || document;
     var mods = scope.querySelectorAll("[data-cm]");
     if (!mods.length) return;

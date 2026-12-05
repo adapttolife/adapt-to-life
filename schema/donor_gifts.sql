@@ -35,3 +35,27 @@ CREATE INDEX IF NOT EXISTS donor_gifts_email ON donor_gifts (email, transacted_a
 CREATE INDEX IF NOT EXISTS donor_gifts_opt_in ON donor_gifts (communication_opt_in, transacted_at);
 CREATE INDEX IF NOT EXISTS donor_gifts_email_queue
   ON donor_gifts (email_status, next_attempt_at, email_attempted_at);
+
+-- Opted-in donor retention steps (Resend contact/Topic sync, Day-14 no-ask
+-- impact proof, Day-45 gentle monthly invite for one-time donors). Strictly
+-- populated only when communication_opt_in = 1.
+-- Live migration: schema/migrations/2026-12-05-donor-followups.sql.
+CREATE TABLE IF NOT EXISTS donor_followups (
+  transaction_id     TEXT NOT NULL,
+  step               TEXT NOT NULL CHECK (step IN ('resend_sync','day14_impact','day45_monthly')),
+  email              TEXT NOT NULL,
+  due_at             TEXT NOT NULL,
+  status             TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','sending','retry','sent','skipped','failed')),
+  attempt_count      INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+  first_attempted_at TEXT,
+  attempted_at       TEXT,
+  sent_at            TEXT,
+  next_attempt_at    TEXT,
+  last_error         TEXT,
+  lease_token        TEXT,
+  created_at         TEXT NOT NULL,
+  updated_at         TEXT NOT NULL,
+  PRIMARY KEY (transaction_id, step)
+);
+CREATE INDEX IF NOT EXISTS donor_followups_due
+  ON donor_followups (status, due_at, next_attempt_at);

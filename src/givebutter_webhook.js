@@ -5,12 +5,24 @@ import {
   HOUSE_BRAND,
   houseShell,
   houseSignoff,
-  HOUSE_FROM,
   HOUSE_INBOX,
   recordTransactionalFailure,
 } from "./email.js";
 import { recordIntake, notifyIntake } from "./intake.js";
 import { RETRY_WINDOW_MS, windowRefusal, nextAttemptAt } from "./mail-window.js";
+import {
+  ALEC_DONOR_FROM,
+  COURT_REEL_URL,
+  buildStewardshipPayload,
+  donorCalloutHtml,
+  donorEmailShell,
+  donorHistory,
+  giftImpactLine,
+  isHustleHeartCampaign,
+  liveCampaignSummary,
+  scheduleDonorFollowups,
+} from "./donor_journey.js";
+import { usd } from "./fund.js";
 
 const MAX_EMAIL_ATTEMPTS = 4;
 const MAX_WEBHOOK_BYTES = 64 * 1024;
@@ -78,19 +90,19 @@ export async function handleGivebutterWebhook(request, env, ctx) {
         const amount = gift.amount != null ? `$${gift.amount}` : "";
         const donor = [gift.firstName, gift.lastName].filter(Boolean).join(" ").trim();
         const who = donor || gift.email || "someone";
+        const [history, live] = await Promise.all([
+          donorHistory(env, gift.email, gift.transactionId),
+          liveCampaignSummary(env),
+        ]);
+        const repeatTag = history.priorCount > 0 ? " (repeat donor)" : "";
         const rec = await recordIntake(env, {
           site: "adapttolife.org",
           kind: "donation",
           name: donor || null,
           email: gift.email || null,
-          summary: `New donation${amount ? ` ${amount}` : ""} from ${who}`,
+          summary: `New donation${amount ? ` ${amount}` : ""} from ${who}${repeatTag}`,
           source: "givebutter",
-          payload: {
-            Amount: amount,
-            Campaign: gift.campaignTitle || "",
-            Recurring: gift.recurring ? "yes" : "",
-            "Givebutter transaction": gift.transactionId || "",
-          },
+          payload: buildStewardshipPayload(gift, history, live),
         });
         if (rec.ok) await notifyIntake(env, rec.id);
       } catch (err) {
@@ -142,6 +154,9 @@ export async function recordGift(env, transaction) {
     )
     .run();
   const inserted = Boolean(result?.meta?.changes);
+  if (inserted && gift.communicationOptIn && gift.email) {
+    await scheduleDonorFollowups(env, gift);
+  }
   // The donor's first thank you is closed for review and may have gone out, so
   // this charge sends none (a second one would read like a machine) and a
   // person decides.
@@ -411,19 +426,30 @@ export async function recoverDonorEmails(env) {
   };
 }
 
-// The Hustle & Heart Fund on Givebutter. A gift to it gets the /donate page's
-// own sentence for where the money goes right now; any other campaign keeps
-// the general line.
-const HUSTLE_HEART_CAMPAIGN_ID = "683765";
-
 export function giftLine(gift) {
-  return gift.campaignId === HUSTLE_HEART_CAMPAIGN_ID
+  return isHustleHeartCampaign(gift)
     ? "Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open."
     : "Your gift helps adaptive athletes take part through equipment, training, and travel.";
 }
 
 export async function sendDonorThankYou(env, gift) {
   const name = gift.firstName || "there";
+  const [history, live] = await Promise.all([
+    donorHistory(env, gift.email, gift.transactionId),
+    isHustleHeartCampaign(gift) ? liveCampaignSummary(env) : Promise.resolve(null),
+  ]);
+  const isRepeat = history.priorCount > 0;
+  const subject = isRepeat
+    ? "Thank you again for backing the crew"
+    : "Thank you for putting an athlete in the game";
+  const opener = isRepeat
+    ? "Thank you for coming back to back the crew."
+    : "Thank you for putting an athlete in the game.";
+  const impact = giftImpactLine(gift);
+  const progress =
+    live && live.total > 0
+      ? `With your gift, we are at ${usd(live.total)} toward our ${usd(live.goal)} goal for the year ahead.`
+      : "";
   const updates = gift.communicationOptIn
     ? "Because you chose to hear from us, we'll share meaningful campaign updates and show you what gifts like yours helped make possible."
     : "You can follow the crew whenever you want at adapttolife.org/pickleball.";
@@ -432,35 +458,49 @@ export async function sendDonorThankYou(env, gift) {
     ? "Givebutter sent your official receipt separately and will send one each month."
     : "Givebutter sent your official receipt separately.";
   const line = giftLine(gift);
-  const textBody = [
-    `Hi ${name},`,
-    "",
-    "Thank you for putting an athlete in the game.",
-    "",
-    line,
-    "",
+  const matchPs =
+    "P.S. If your employer matches gifts to 501(c)(3) nonprofits, you can double this in a couple of minutes. Our legal name, EIN and IRS letter are at https://adapttolife.org/corporate-matching";
+
+  const textParts = [`Hi ${name},`, "", opener, ""];
+  if (impact) textParts.push(impact, "");
+  textParts.push(line, "");
+  if (progress) textParts.push(progress, "");
+  textParts.push(
     `${receipt} ${updates}`,
     "",
+    `Watch the crew on court (15 seconds): ${COURT_REEL_URL}`,
     "See where the money goes: https://adapttolife.org/numbers",
     "Meet the crew: https://adapttolife.org/pickleball",
     "",
     "With hustle and heart,",
+    "Alec",
     houseSignoff(),
-  ].join("\n");
-  const html = houseShell(
-    `<p>Hi ${esc(name)},</p>` +
-      `<p><strong>Thank you for putting an athlete in the game.</strong></p>` +
-      `<p>${esc(line)}</p>` +
-      `<p>${esc(receipt)} ${esc(updates)}</p>` +
-      `<p><a href="https://adapttolife.org/numbers">See where the money goes</a><br>` +
-      `<a href="https://adapttolife.org/pickleball">Meet the crew</a></p>` +
-      `<p>With hustle and heart,</p>`,
+    "",
+    matchPs,
+  );
+  const textBody = textParts.join("\n");
+
+  const highlightHtml = donorCalloutHtml(impact, progress);
+
+  const html = donorEmailShell(
+    `<p style="margin:0 0 14px">Hi ${esc(name)},</p>` +
+      `<p style="margin:0 0 14px"><strong>${esc(opener)}</strong></p>` +
+      highlightHtml +
+      `<p style="margin:0 0 14px">${esc(line)}</p>` +
+      `<p style="margin:0 0 14px">${esc(receipt)} ${esc(updates)}</p>` +
+      `<p style="margin:0 0 14px"><a href="${esc(COURT_REEL_URL)}" style="color:#b9391e;font-weight:700;text-decoration:underline">Watch a 15 second clip from the court</a><br>` +
+      `<a href="https://adapttolife.org/numbers" style="color:#b9391e;text-decoration:underline">See where the money goes</a> &middot; ` +
+      `<a href="https://adapttolife.org/pickleball" style="color:#b9391e;text-decoration:underline">Meet the crew</a></p>` +
+      `<p style="margin:16px 0 0">With hustle and heart,<br><strong>Alec</strong></p>` +
+      `<p style="margin:20px 0 0;padding-top:14px;border-top:1px solid #ede8df;color:#6b6b70;font-size:14px;line-height:1.5">` +
+      `P.S. If your employer matches gifts to 501(c)(3) nonprofits, you can double this in a couple of minutes. ` +
+      `<a href="https://adapttolife.org/corporate-matching" style="color:#b9391e;text-decoration:underline">How corporate matching works</a>.</p>`,
   );
   return cfSend(env, {
-    from: HOUSE_FROM,
+    from: env.NEWSLETTER_FROM || ALEC_DONOR_FROM,
     to: gift.email,
     replyTo: HOUSE_INBOX,
-    subject: "Thank you for putting an athlete in the game",
+    subject,
     text: textBody,
     html,
     idempotencyKey: `donor-thanks-${gift.transactionId}`,

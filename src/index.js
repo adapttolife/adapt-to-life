@@ -49,6 +49,7 @@ import {
 } from "./shop_contact.js";
 import { handleQr } from "./qr.js";
 import { handleAdmin } from "./qr_admin.js";
+import { handleAsnmAnalytics } from "./asnm_analytics.js";
 import {
   adminEmail,
   clearAdminSessionCookie,
@@ -1609,6 +1610,8 @@ export default {
       if (url.pathname.startsWith("/admin/api/")) {
         if (!session) return json({ ok: false, error: "Sign in required." }, 401);
         if (url.pathname.startsWith("/admin/api/asnm")) {
+          const analytics = await handleAsnmAnalytics(request, env, url);
+          if (analytics) return analytics;
           const localOperations = await localAsnmAdminOperations(request, env, url);
           if (localOperations) return localOperations;
           const localActivity = await localAsnmAdminActivity(

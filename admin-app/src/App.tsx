@@ -12,6 +12,18 @@ const Directory = lazy(() =>
   import("./routes/Directory").then((m) => ({ default: m.Directory })),
 );
 
+const Feedback = lazy(() =>
+  import("./routes/Feedback").then((m) => ({ default: m.Feedback })),
+);
+const Traffic = lazy(() =>
+  import("./routes/Traffic").then((m) => ({ default: m.Traffic })),
+);
+
+// Kept here rather than imported from routes/Traffic so the header link does
+// not pull the Traffic chunk into the entry bundle.
+const UMAMI_URL = "https://analytics.adaptivesportsnearme.com";
+const BUILT = ["activity", "qr", "directory", "feedback", "traffic"];
+
 const routeFromPath = () => {
   const match = location.pathname.match(/^\/admin(?:\/app)?\/?(\w+)?/);
   const id = match?.[1] ?? "activity";
@@ -102,6 +114,14 @@ export default function App() {
       sub: "Printed matter. The destination is data; the code never changes.",
     },
     directory: { title: "Adaptive Sports Near Me", sub: "Directory administration." },
+    feedback: {
+      title: "Feedback",
+      sub: "ASNM bug reports, feature requests and the community board.",
+    },
+    traffic: {
+      title: "Traffic",
+      sub: "ASNM visitors, beta activity and the feedback loop.",
+    },
   };
   const current = meta[route] ?? { title: route };
   return (
@@ -113,16 +133,25 @@ export default function App() {
       title={current.title}
       subtitle={current.sub}
       actions={
-        route === "activity" ? <TimeRange days={days} onChange={setDays} /> : null
+        route === "activity" || route === "traffic" ? (
+          <>
+            {route === "traffic" && (
+              <a className="seg-link" href={UMAMI_URL} target="_blank" rel="noopener">
+                Open Umami ↗
+              </a>
+            )}
+            <TimeRange days={days} onChange={setDays} />
+          </>
+        ) : null
       }
     >
       <Suspense fallback={<Empty>Loading…</Empty>}>
         {route === "activity" && <Activity days={days} onFail={onFail} />}
         {route === "qr" && <Qr onFail={onFail} />}
         {route === "directory" && <Directory onFail={onFail} />}
-        {!["activity", "qr", "directory"].includes(route) && (
-          <Empty>Not built yet.</Empty>
-        )}
+        {route === "feedback" && <Feedback onFail={onFail} />}
+        {route === "traffic" && <Traffic days={days} onFail={onFail} />}
+        {!BUILT.includes(route) && <Empty>Not built yet.</Empty>}
       </Suspense>
     </Shell>
   );

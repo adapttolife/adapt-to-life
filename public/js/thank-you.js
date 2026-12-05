@@ -39,6 +39,13 @@
     var amt = Math.round(Number(params.get("amount")) || 0);
     var freq = (params.get("frequency") || "").toLowerCase();
 
+    // Strip donor details from the URL bar and browser history right after reading.
+    if (global.location.search && global.history && global.history.replaceState) {
+      try {
+        global.history.replaceState(null, "", global.location.pathname + (global.location.hash || ""));
+      } catch (e) {}
+    }
+
     var title = document.getElementById("tyTitle");
     if (title && first) {
       title.innerHTML =

@@ -2,6 +2,7 @@ import { syncGifts as defaultSyncGifts } from "./qr_gifts.js";
 import { reconcileDonorJourney as defaultReconcile } from "./givebutter_reconcile.js";
 import {
   runDonorFollowups as defaultDonorFollowups,
+  runDonorPlanTouches as defaultDonorPlanTouches,
   checkFundMilestones as defaultCheckMilestones,
 } from "./donor_journey.js";
 
@@ -14,6 +15,7 @@ export async function runGivebutterJobs(env, opts = {}) {
   const syncGifts = opts.syncGifts || defaultSyncGifts;
   const reconcileDonorJourney = opts.reconcileDonorJourney || defaultReconcile;
   const runDonorFollowups = opts.runDonorFollowups || defaultDonorFollowups;
+  const runDonorPlanTouches = opts.runDonorPlanTouches || defaultDonorPlanTouches;
   const checkFundMilestones = opts.checkFundMilestones || defaultCheckMilestones;
 
   try {
@@ -47,6 +49,13 @@ export async function runGivebutterJobs(env, opts = {}) {
     if (r?.sent) console.log("donor followups sent:", JSON.stringify(r));
   } catch (err) {
     console.error("donor followups crashed:", err);
+  }
+
+  try {
+    const r = await runDonorPlanTouches(env);
+    if (r?.sent) console.log("donor plan touches sent:", JSON.stringify(r));
+  } catch (err) {
+    console.error("donor plan touches crashed:", err);
   }
 
   try {

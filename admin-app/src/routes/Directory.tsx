@@ -339,6 +339,8 @@ const MONTHS = [
 const CURRENT_YEAR = new Date().getFullYear();
 
 function fieldLabel(field: string) {
+  if (field === "contact_name") return "Submitter Name";
+  if (field === "contact_phone") return "Submitter Phone";
   if (field === "is_public") return "Public Listing";
   if (field === "publicity_consent") return "Show Contact Details";
   if (field === "address_publicity_consent") return "Show Full Address";
@@ -1560,6 +1562,8 @@ export function Directory({ onFail }: { onFail: () => void }) {
           ) : null}
           <section className="queue-editor">
             <dl>
+              <dt>Submitter Email</dt>
+              <dd>{String(selectedQueueItem.contact_email || "Not provided")}</dd>
               {Object.entries(
                 (selectedQueueItem.payload || {}) as Record<string, unknown>,
               ).map(([key, value]) => (
@@ -1623,7 +1627,16 @@ export function Directory({ onFail }: { onFail: () => void }) {
                   <b>{String(entry.title || "Submission")}</b>
                   <small>
                     {titleCase(entry.kind)} ·{" "}
-                    {String(entry.contact_email || "No contact email")}
+                    {String(
+                      ((entry.payload || {}) as Record<string, unknown>).contact_name ||
+                        "No submitter name",
+                    )}{" "}
+                    ·{" "}
+                    {String(
+                      ((entry.payload || {}) as Record<string, unknown>)
+                        .contact_phone || "No phone number",
+                    )}{" "}
+                    · {String(entry.contact_email || "No contact email")}
                   </small>
                 </span>
                 <span aria-hidden="true">→</span>

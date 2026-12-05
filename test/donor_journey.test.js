@@ -5,15 +5,21 @@ import { readFileSync } from "node:fs";
 import {
   buildStewardshipPayload,
   checkFundMilestones,
+  detectSponsorTier,
   donorFollowupStep,
   donorHistory,
   giftImpactLine,
   isWorkEmail,
+  recordPlanEvent,
+  recordRefund,
   renderDonorFollowupEmail,
+  renderPlanTouchEmail,
   runDonorFollowups,
+  runDonorPlanTouches,
   scheduleDonorFollowups,
+  stewardshipSubject,
 } from "../src/donor_journey.js";
-import { sendDonorThankYou } from "../src/givebutter_webhook.js";
+import { recordGift, sendDonorThankYou } from "../src/givebutter_webhook.js";
 
 function sqliteD1(sql) {
   const s = new DatabaseSync(":memory:");
@@ -324,4 +330,170 @@ test("checkFundMilestones alerts hello@ once per milestone crossed", async () =>
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("recordRefund cancels follow-ups, excludes refunded gifts from donorHistory, and handles out-of-order delivery", async () => {
+  const { s, db } = makeDonorDb();
+  const env = { WAIVERS_DB: db, DONOR_FOLLOWUP_CUTOFF: "2026-11-29T00:00:00Z" };
+
+  // 1) Normal order: gift recorded, then refunded.
+  await recordGift(env, {
+    id: "tx-normal",
+    first_name: "Alex",
+    email: "alex@example.com",
+    amount: 60,
+    donated: 60,
+    campaign_id: "683765",
+    communication_opt_in: true,
+    transacted_at: "2026-12-05T10:00:00Z",
+  });
+  await recordRefund(env, { id: "ref-1", transaction_id: "tx-normal", amount: 60 });
+
+  const g1 = s.prepare("SELECT status, email_status FROM donor_gifts WHERE transaction_id='tx-normal'").get();
+  assert.equal(g1.status, "refunded");
+  assert.equal(g1.email_status, "no_email");
+  const pendingFollowups = s
+    .prepare("SELECT COUNT(*) AS n FROM donor_followups WHERE transaction_id='tx-normal' AND status='pending'")
+    .get();
+  assert.equal(pendingFollowups.n, 0);
+
+  // Refunded gift does not count toward repeat history.
+  const hist = await donorHistory(env, "alex@example.com", "tx-next");
+  assert.equal(hist.priorCount, 0);
+  assert.equal(hist.priorTotal, 0);
+
+  // 2) Out-of-order: refund arrives BEFORE transaction.succeeded.
+  await recordRefund(env, { id: "ref-ooo", transaction_id: "tx-ooo", amount: 100 });
+  await recordGift(env, {
+    id: "tx-ooo",
+    first_name: "Alex",
+    email: "alex@example.com",
+    amount: 100,
+    donated: 100,
+    campaign_id: "683765",
+    communication_opt_in: true,
+    transacted_at: "2026-12-05T11:00:00Z",
+  });
+  const g2 = s.prepare("SELECT status, email_status FROM donor_gifts WHERE transaction_id='tx-ooo'").get();
+  assert.equal(g2.status, "refunded");
+  assert.equal(g2.email_status, "no_email");
+});
+
+test("recordPlanEvent and runDonorPlanTouches manage monthly milestones, cancel goodbye, and 30-day failure hold", async () => {
+  const { s, db } = makeDonorDb();
+  const env = {
+    ENV_NAME: "production",
+    MAIL_TRANSPORT: "resend",
+    RESEND_API_KEY: "re_test",
+    MAIL_FROM_DOMAINS: "mail.adapttolife.org",
+    INTAKE_INBOX: "hello@adapttolife.org",
+    WAIVERS_DB: db,
+  };
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes("api.resend.com/emails")) {
+      sent.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ id: "em-p" }), { status: 200 });
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  };
+  try {
+    // Seed an opted-in donor gift first.
+    await recordGift(env, {
+      id: "tx-m1",
+      first_name: "Taylor",
+      email: "taylor@example.com",
+      amount: 15,
+      donated: 15,
+      campaign_id: "683765",
+      communication_opt_in: true,
+      plan_id: "pln-1",
+      transacted_at: "2026-12-05T12:00:00Z",
+    });
+    await recordPlanEvent(env, "plan.created", {
+      id: "pln-1",
+      contact_id: "999",
+      first_name: "Taylor",
+      email: "taylor@example.com",
+      amount: 15,
+      frequency: "monthly",
+      start_at: "2026-12-05T12:00:00Z",
+    });
+    const scheduled = s
+      .prepare("SELECT step FROM donor_plan_touches WHERE plan_id='pln-1' ORDER BY step")
+      .all()
+      .map((r) => r.step);
+    assert.deepEqual(scheduled, ["month12_anniversary", "month1_impact", "month6_stepup"]);
+
+    // Failure alerts hello@ only (never emails donor) and blocks month6_stepup within 30 days.
+    await recordPlanEvent(env, "plan.failed", {
+      id: "pln-1",
+      contact_id: "999",
+      first_name: "Taylor",
+      email: "taylor@example.com",
+      amount: 15,
+    });
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to[0], "hello@adapttolife.org");
+    assert.match(sent[0].subject, /Monthly charge failed/);
+
+    // Reactivate plan, make month6_stepup due within 10 days of last_failed_at -> skipped!
+    s.prepare("UPDATE donor_plans SET status='active', last_failed_at='2027-05-28T00:00:00Z' WHERE plan_id='pln-1'").run();
+    s.prepare("UPDATE donor_plan_touches SET status='sent' WHERE plan_id='pln-1' AND step='month1_impact'").run();
+    const res = await runDonorPlanTouches(env, { now: new Date("2027-06-06T00:00:00Z") });
+    assert.equal(res.skipped, 1);
+
+    // Cancel plan skips remaining milestones and queues plan_canceled_thanks.
+    await recordPlanEvent(env, "plan.canceled", {
+      id: "pln-1",
+      first_name: "Taylor",
+      email: "taylor@example.com",
+      amount: 15,
+    });
+    const cancelRow = s
+      .prepare("SELECT status FROM donor_plan_touches WHERE plan_id='pln-1' AND step='plan_canceled_thanks'")
+      .get();
+    assert.equal(cancelRow.status, "pending");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("renderPlanTouchEmail follows brand voice rules (no dashes, single amount, footer unsubscribe)", () => {
+  for (const step of ["month1_impact", "month6_stepup", "month12_anniversary", "plan_canceled_thanks"]) {
+    const r = renderPlanTouchEmail(
+      step,
+      { firstName: "Taylor", amount: 15 },
+      { unsubUrl: "https://adapttolife.org/unsubscribe?test=1", postal: "Adapt To Life NFP" },
+    );
+    assert.ok(r, `renders ${step}`);
+    assert.ok(!/—|–/.test(r.text + r.html), `no dashes in ${step}`);
+    assert.match(r.html, /ADAPT TO LIFE/);
+    assert.ok(r.html.indexOf("Hi Taylor,") < r.html.indexOf("Unsubscribe"));
+  }
+});
+
+test("detectSponsorTier and stewardshipSubject escalate major gifts and sponsors cleanly", () => {
+  assert.equal(detectSponsorTier({ utmCampaign: "sponsor-teammate", amount: 1000 }), "Teammate");
+  // Amount below tier floor never awards sponsor tier (prevents downgraded links spoofing Coach/Captain).
+  assert.equal(detectSponsorTier({ utmCampaign: "sponsor-coach", amount: 15 }), "");
+  assert.equal(detectSponsorTier({ campaignId: "685049", amount: 11700 }), "Captain");
+  assert.match(
+    stewardshipSubject({ firstName: "Jordan", lastName: "Smith", amount: 5000 }),
+    /Major gift \(\$5,000\+\).*call today/,
+  );
+  assert.match(
+    stewardshipSubject({ firstName: "Acme", utmCampaign: "sponsor-coach", amount: 3500 }),
+    /Sponsor gift \(Coach\)/,
+  );
+  const brief = buildStewardshipPayload({
+    firstName: "Jordan",
+    email: "jordan@acme.com",
+    contactId: "12345",
+    amount: 3500,
+    utmCampaign: "sponsor-coach",
+  });
+  assert.equal(brief["Sponsor tier"], "Coach");
+  assert.equal(brief["Givebutter contact"], "https://dashboard.givebutter.com/accounts/397103/contacts/12345");
 });

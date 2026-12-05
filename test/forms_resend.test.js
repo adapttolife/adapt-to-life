@@ -445,6 +445,7 @@ const MIGRATIONS = {
     "schema/migrations/2026-11-24-form-outbox-resend.sql",
     "schema/migrations/2026-11-24-donor-gifts-first-attempt.sql",
     "schema/migrations/2026-12-05-donor-followups.sql",
+    "schema/migrations/2026-12-05-donor-lifecycle.sql",
   ],
   "agent-mail": ["schema/migrations/2026-11-24-resend-events.sql"],
 };

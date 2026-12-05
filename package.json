@@ -36,6 +36,7 @@
     "blog": "node scripts/build-blog.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "traffic": "node scripts/traffic.mjs",
+    "social": "node scripts/social.mjs",
     "karen": "node scripts/build-karen.mjs"
   },
   "repository": {
@@ -65,6 +66,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
+    "@zernio/node": "^0.2.2012",
     "d3-geo": "^3.1.1",
     "playwright": "1.55.1",
     "prettier": "^3.9.10",

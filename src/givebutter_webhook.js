@@ -14,13 +14,21 @@ import {
   ALEC_DONOR_FROM,
   COURT_REEL_URL,
   buildStewardshipPayload,
+  detectSponsorTier,
   donorCalloutHtml,
   donorEmailShell,
   donorHistory,
   giftImpactLine,
+  hasRefundForTransaction,
   isHustleHeartCampaign,
   liveCampaignSummary,
+  reactivatePlanOnCharge,
+  recordPlanEvent,
+  recordRefund,
   scheduleDonorFollowups,
+  schedulePlanTouches,
+  sponsorWelcomeCopy,
+  stewardshipSubject,
 } from "./donor_journey.js";
 import { usd } from "./fund.js";
 
@@ -56,6 +64,32 @@ export async function handleGivebutterWebhook(request, env, ctx) {
     return json({ ok: false, error: "Invalid JSON" }, 400);
   }
   const event = text(body.event || body.type);
+  const PLAN_EVENTS = new Set([
+    "plan.created",
+    "plan.updated",
+    "plan.paused",
+    "plan.resumed",
+    "plan.canceled",
+    "plan.failed",
+  ]);
+  if (event === "refund.created") {
+    try {
+      const out = await recordRefund(env, body.data || {});
+      return json({ ok: true, event, ...out });
+    } catch (err) {
+      console.error("givebutter refund persistence failed", err);
+      return json({ ok: false, error: "Temporary persistence failure" }, 503);
+    }
+  }
+  if (PLAN_EVENTS.has(event)) {
+    try {
+      const out = await recordPlanEvent(env, event, body.data || {});
+      return json({ ok: true, event, ...out });
+    } catch (err) {
+      console.error("givebutter plan persistence failed", err);
+      return json({ ok: false, error: "Temporary persistence failure" }, 503);
+    }
+  }
   if (event !== "transaction.succeeded") return json({ ok: true, ignored: true });
 
   const transaction = body.data || {};
@@ -100,7 +134,7 @@ export async function handleGivebutterWebhook(request, env, ctx) {
           kind: "donation",
           name: donor || null,
           email: gift.email || null,
-          summary: `New donation${amount ? ` ${amount}` : ""} from ${who}${repeatTag}`,
+          summary: `${stewardshipSubject(gift)}${repeatTag}`,
           source: "givebutter",
           payload: buildStewardshipPayload(gift, history, live),
         });
@@ -126,13 +160,16 @@ export async function recordGift(env, transaction) {
   // record), as "no_email": no ATL email is owed for it.
   const earlier =
     gift.email && gift.recurring ? await monthlyAlreadyThanked(env, gift) : null;
-  const initialStatus = !gift.email || earlier ? "no_email" : "pending";
+  const alreadyRefunded = await hasRefundForTransaction(env, gift.transactionId);
+  const giftStatus = alreadyRefunded ? "refunded" : "succeeded";
+  const initialStatus = !gift.email || earlier || alreadyRefunded ? "no_email" : "pending";
+  const sponsorTier = detectSponsorTier(gift) || null;
   const result = await env.WAIVERS_DB.prepare(
     `INSERT INTO donor_gifts
       (transaction_id, contact_id, first_name, last_name, email, amount, donated,
        campaign_id, campaign_title, communication_opt_in, recurring, transacted_at,
-       email_status, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       email_status, created_at, updated_at, status, plan_id, sponsor_tier)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(transaction_id) DO NOTHING`,
   )
     .bind(
@@ -151,11 +188,20 @@ export async function recordGift(env, transaction) {
       initialStatus,
       now,
       now,
+      giftStatus,
+      gift.planId || null,
+      sponsorTier,
     )
     .run();
   const inserted = Boolean(result?.meta?.changes);
-  if (inserted && gift.communicationOptIn && gift.email) {
-    await scheduleDonorFollowups(env, gift);
+  if (inserted && !alreadyRefunded) {
+    if (gift.planId) await reactivatePlanOnCharge(env, gift);
+    if (gift.communicationOptIn && gift.email) {
+      await scheduleDonorFollowups(env, gift);
+      if (gift.planId) {
+        await schedulePlanTouches(env, gift.planId, gift.email, gift.transactedAt);
+      }
+    }
   }
   // The donor's first thank you is closed for review and may have gone out, so
   // this charge sends none (a second one would read like a machine) and a
@@ -216,6 +262,7 @@ export async function claimAndThank(env, gift) {
             lease_token = ?, attempt_count = attempt_count + 1,
             first_attempted_at = COALESCE(first_attempted_at, ?)
       WHERE transaction_id = ? AND attempt_count < ?
+        AND COALESCE(status, 'succeeded') = 'succeeded'
         ${env.MAIL_TRANSPORT === "gmail" ? "AND email_status = 'pending' AND attempt_count = 0" : ""}
         AND (attempt_count = 0 OR first_attempted_at IS NOT NULL)
         AND (first_attempted_at IS NULL OR first_attempted_at > ?)
@@ -396,9 +443,11 @@ export async function recoverDonorEmails(env) {
   const result = await env.WAIVERS_DB.prepare(
     `SELECT transaction_id, contact_id, first_name, last_name, email, amount, donated,
             campaign_id, campaign_title, communication_opt_in, recurring, transacted_at,
-            attempt_count
+            attempt_count, plan_id, sponsor_tier
        FROM donor_gifts
-      WHERE attempt_count < ? AND (
+      WHERE attempt_count < ?
+        AND COALESCE(status, 'succeeded') = 'succeeded'
+        AND (
             email_status = 'pending'
          OR (email_status = 'sending' AND email_attempted_at < ?)
          OR (email_status = 'retry' AND next_attempt_at <= ?))
@@ -439,20 +488,31 @@ export async function sendDonorThankYou(env, gift) {
     isHustleHeartCampaign(gift) ? liveCampaignSummary(env) : Promise.resolve(null),
   ]);
   const isRepeat = history.priorCount > 0;
-  const subject = isRepeat
-    ? "Thank you again for backing the crew"
-    : "Thank you for putting an athlete in the game";
-  const opener = isRepeat
-    ? "Thank you for coming back to back the crew."
-    : "Thank you for putting an athlete in the game.";
+  const sponsorTier = detectSponsorTier(gift);
+  const sponsorCopy = sponsorTier ? sponsorWelcomeCopy(sponsorTier) : null;
+  const isMajor = (Number(gift.amount) || 0) >= 1000;
+  const subject = sponsorCopy
+    ? sponsorCopy.subject
+    : isRepeat
+      ? "Thank you again for backing the crew"
+      : "Thank you for putting an athlete in the game";
+  const opener = sponsorCopy
+    ? sponsorCopy.opener
+    : isRepeat
+      ? "Thank you for coming back to back the crew."
+      : "Thank you for putting an athlete in the game.";
   const impact = giftImpactLine(gift);
   const progress =
     live && live.total > 0
       ? `With your gift, we are at ${usd(live.total)} toward our ${usd(live.goal)} goal for the year ahead.`
       : "";
-  const updates = gift.communicationOptIn
-    ? "Because you chose to hear from us, we'll share meaningful campaign updates and show you what gifts like yours helped make possible."
-    : "You can follow the crew whenever you want at adapttolife.org/pickleball.";
+  const updates = sponsorTier
+    ? "I will reach out personally within 48 hours to confirm your recognition, logo details, and where your sponsorship goes."
+    : isMajor
+      ? "I will reach out personally to thank you and share where your gift goes."
+      : gift.communicationOptIn
+        ? "Because you chose to hear from us, we'll share meaningful campaign updates and show you what gifts like yours helped make possible."
+        : "You can follow the crew whenever you want at adapttolife.org/pickleball.";
   // A monthly donor hears from us once; Givebutter's receipt comes every month.
   const receipt = gift.recurring
     ? "Givebutter sent your official receipt separately and will send one each month."
@@ -509,18 +569,23 @@ export async function sendDonorThankYou(env, gift) {
 }
 
 function normalizeGift(t) {
+  const utm = t.utm_parameters || {};
   return {
     transactionId: text(t.id),
     contactId: text(t.contact_id),
     firstName: text(t.first_name),
     lastName: text(t.last_name),
     email: text(t.email).toLowerCase(),
+    phone: text(t.phone),
     amount: number(t.amount),
     donated: number(t.donated),
     campaignId: text(t.campaign_id),
     campaignTitle: text(t.campaign_title),
     communicationOptIn: truthy(t.communication_opt_in),
     recurring: truthy(t.is_recurring) || !!text(t.plan_id),
+    planId: text(t.plan_id),
+    utmCampaign: text(utm.utm_campaign || t.utm_campaign),
+    sponsorTier: text(t.sponsor_tier),
     transactedAt: text(t.transacted_at) || new Date().toISOString(),
   };
 }
@@ -538,6 +603,8 @@ function giftFromRow(row) {
     campaignTitle: text(row.campaign_title),
     communicationOptIn: truthy(row.communication_opt_in),
     recurring: truthy(row.recurring),
+    planId: text(row.plan_id),
+    sponsorTier: text(row.sponsor_tier),
     transactedAt: text(row.transacted_at),
     attemptCount: number(row.attempt_count),
   };

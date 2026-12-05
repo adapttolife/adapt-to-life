@@ -1425,6 +1425,21 @@ export default {
       );
     }
 
+    // Community footage upload door: adapttolife.org/share is easy to say out
+    // loud on court and forwards cleanly to the Watch Hub upload drop, keeping
+    // any pre-fill query string (?event=, ?from=, etc.). 302 so the drop host
+    // can move without stale browser pins.
+    if (
+      url.pathname === "/share" ||
+      url.pathname === "/share/" ||
+      url.pathname === "/share.html"
+    ) {
+      return Response.redirect(
+        `https://videos.adapttolife.org/share${url.search}`,
+        302,
+      );
+    }
+
     // Staging-only review tour: /review walks the latest iteration. Production redirects home.
     // /photo-picks rides the same gate: it is a working surface for choosing
     // which athlete photographs land where, not a page of the site, and it must

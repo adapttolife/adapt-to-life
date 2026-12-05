@@ -444,6 +444,7 @@ const MIGRATIONS = {
   "atl-waivers": [
     "schema/migrations/2026-11-24-form-outbox-resend.sql",
     "schema/migrations/2026-11-24-donor-gifts-first-attempt.sql",
+    "schema/migrations/2026-12-05-donor-followups.sql",
   ],
   "agent-mail": ["schema/migrations/2026-11-24-resend-events.sql"],
 };
@@ -565,7 +566,7 @@ test("donor thank you: keyed by transaction, retryable failures retry, refusals 
     calls[0].body.tags.map((t) => t.value),
     ["adapttolife", "donor-thanks", "production"],
   );
-  assert.equal(calls[0].body.from, "Adapt To Life <hello@mail.adapttolife.org>");
+  assert.equal(calls[0].body.from, "Alec at Adapt To Life <hello@mail.adapttolife.org>");
   assert.equal(status(s).email_status, "sent");
 
   ({ s, db } = donorDb());

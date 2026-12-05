@@ -120,6 +120,9 @@
     // Exact creation time of ATL's donor-journey activation webhook. Scheduled
     // reconciliation must never send retroactive thank-yous for the baseline.
     "GIVEBUTTER_DONOR_CUTOFF": "2026-08-08T22:40:55Z",
+    // Opted-in donor retention steps (Resend sync, Day-14 impact proof, Day-45
+    // monthly invite) apply from the Giving Tuesday 2026 wave forward.
+    "DONOR_FOLLOWUP_CUTOFF": "2026-11-29T00:00:00Z",
     "SEND6_SET_ASIDE": "4979",
     // The part of Givebutter's online total already inside SEND6_SET_ASIDE.
     "SEND6_ONLINE_COUNTED": "1975",
@@ -212,6 +215,7 @@
         "GRANTS_INBOX": "hello@adapttolife.org",
         "GIVEBUTTER_CAMPAIGN_ID": "683765",
         "GIVEBUTTER_DONOR_CUTOFF": "2026-08-08T22:40:55Z",
+        "DONOR_FOLLOWUP_CUTOFF": "2026-11-29T00:00:00Z",
         "SEND6_SET_ASIDE": "4979",
         // The part of Givebutter's online total already inside SEND6_SET_ASIDE.
         "SEND6_ONLINE_COUNTED": "1975",

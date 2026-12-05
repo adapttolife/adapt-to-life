@@ -33,57 +33,81 @@
 <link rel="dns-prefetch" href="https://js.stripe.com">
 <link rel="preload" as="script" href="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn">
 <script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn"></script>
-<link rel="preload" href="/css/site.css?v=306b2ec8" as="style">
+<link rel="preload" href="/css/site.css?v=3e61289e" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=306b2ec8">
+<link rel="stylesheet" href="/css/site.css?v=3e61289e">
 <link rel="stylesheet" href="/css/page-header.css?v=58d2788e">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-4-wide.4c52877e.webp');--pg-band-tall:url('/images/hero/panels/pg-band-4-tall.f6e94afc.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
 <link rel="stylesheet" href="/css/roll-band.css?v=1f3b1bd1">
 <script src="/js/attribution.js?v=bd94ad92" defer></script>
 <style>
-  /* Donate page — give panel */
-  .give-hero{ padding-top:clamp(7rem,12vw,9.5rem); padding-bottom:clamp(2.6rem,7vw,5rem); }
+  /* Donate page — fluid Night & Orange giving flow */
+  .give-hero{ position:relative; padding-top:clamp(6.8rem,11vw,9rem); padding-bottom:clamp(2.8rem,7vw,5rem); }
+  .give-hero::after{ content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse 68% 54% at 16% 24%, rgba(255,92,57,0.16) 0%, transparent 66%),
+               radial-gradient(ellipse 46% 42% at 86% 78%, rgba(246,190,0,0.08) 0%, transparent 64%); }
+  .give-hero > .wrap{ position:relative; z-index:1; }
   /* align-items:start, not center. Givebutter's form measures 508px, then
      709px, then 508px again while its iframe boots — its own behaviour, not
-     something this page can prevent. With the columns centred, that 200px
-     swing dragged the whole copy column up 99px and back down, and a large
-     element moving 99px is most of a 0.269 CLS on the page where somebody is
-     entering a card. Anchored to the top, the form can breathe however it
-     likes and nothing beside it moves. */
-  .give-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+     something this page can prevent. Anchored to the top, the form can breathe
+     however it likes and nothing beside it moves. */
+  .give-grid{ display:grid; grid-template-columns:1.06fr 0.94fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
   @media (max-width:880px){ .give-grid{ grid-template-columns:1fr; gap:1.8rem; } }
-  .give-assure{ list-style:none; padding:0; margin:1.5rem 0 0; display:flex; flex-wrap:wrap; gap:0.5rem 1.4rem; }
-  .give-assure li{ font-family:var(--font-body); font-size:0.88rem; color:rgba(249,247,242,0.72); }
+  .give-intro h1{ margin-top:0; }
+
+  /* Above-the-fold live campaign momentum card: brings the live bar right
+     beside checkout so donors feel momentum before entering a card. */
+  .dm-card{ margin-top:1.75rem; padding:1.15rem 1.3rem 1.2rem; border-radius:16px; max-width:34rem;
+    background:rgba(23,21,19,0.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12), 0 20px 44px -26px rgba(0,0,0,0.65); }
+  .dm-top{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; }
+  .dm-live{ display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-label); font-size:0.74rem;
+    font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#4cc38a; }
+  .dm-live-dot{ width:7px; height:7px; border-radius:50%; background:#4cc38a; animation:cmPulseLive 1.8s var(--ease) infinite; }
+  .dm-donors{ font-size:0.8rem; font-weight:700; color:rgba(249,247,242,0.72); font-variant-numeric:tabular-nums; }
+  .dm-nums{ margin:0.65rem 0 0; display:flex; align-items:baseline; flex-wrap:wrap; gap:0.2rem 0.65rem; }
+  .dm-nums b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.1rem,6vw,2.85rem);
+    line-height:0.94; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; color:var(--yellow); }
+  .dm-nums span{ font-size:0.94rem; font-weight:600; color:rgba(249,247,242,0.78); }
+  .dm-pct{ margin-left:auto; font-size:0.9rem; font-weight:800; font-variant-numeric:tabular-nums; color:#4cc38a; }
+  .dm-track{ position:relative; display:flex; margin-top:0.75rem; height:10px; border-radius:999px;
+    background:rgba(249,247,242,0.14); overflow:hidden; }
+  .dm-fill{ position:relative; display:block; height:100%; width:0; border-radius:999px;
+    transition:width 1.4s var(--ease); overflow:hidden; }
+  .dm-fill--kind{ background:repeating-linear-gradient(135deg, #3987e5 0 3px, rgba(57,135,229,0.55) 3px 6px); }
+  .dm-fill--gifts{ background:#008300; }
+  .dm-fill--gifts::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent 0%, rgba(249,247,242,0.32) 50%, transparent 100%);
+    transform:translateX(-100%); animation:cmBarSheen 3.6s var(--ease) 1.2s infinite; }
+  .dm-card.has-gifts .dm-fill--kind{ margin-right:2px; }
+  .dm-parts{ display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem 1.25rem; margin-top:0.8rem;
+    padding-top:0.75rem; border-top:1px solid rgba(249,247,242,0.09); font-size:0.84rem; color:rgba(249,247,242,0.72); }
+  .dm-part{ display:inline-flex; align-items:baseline; gap:0.4rem; }
+  .dm-part strong{ color:var(--cream); font-weight:800; font-variant-numeric:tabular-nums; }
+  .dm-more{ margin-left:auto; color:var(--cream); font-weight:700; font-size:0.84rem; text-decoration:underline;
+    text-decoration-color:rgba(255,92,57,0.75); text-underline-offset:3px; }
+  .dm-more:hover{ color:var(--orange); }
+  @media (prefers-reduced-motion: reduce){ .dm-live-dot, .dm-fill--gifts::after{ animation:none; } .dm-fill{ transition:none; } }
+
+  .give-assure{ list-style:none; padding:0; margin:1.35rem 0 0; display:flex; flex-wrap:wrap; gap:0.5rem 1.4rem; }
+  .give-assure li{ font-family:var(--font-body); font-size:0.88rem; color:rgba(249,247,242,0.74); }
   .give-assure .ga-k{ color:var(--cream); font-weight:600; }
   /* Who is behind the checkout, for the donor who checks before a larger gift. */
-  .give-trust{ margin-top:1.3rem; padding-top:1.1rem; border-top:1px solid rgba(249,247,242,0.14); max-width:46ch; font-size:0.92rem; line-height:1.55; color:rgba(249,247,242,0.72); }
+  .give-trust{ margin-top:1.15rem; padding-top:1rem; border-top:1px solid rgba(249,247,242,0.14); max-width:46ch; font-size:0.9rem; line-height:1.55; color:rgba(249,247,242,0.74); }
   .give-trust a{ color:var(--cream); font-weight:600; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px; }
-  .give-panel{ background:var(--paper); border-radius:18px; padding:clamp(1.3rem,3vw,1.9rem); box-shadow:0 24px 60px rgba(0,0,0,0.34);
-    position:relative; width:100%; min-width:min(100%,320px); max-width:600px;
-    /* RESERVE THE HEIGHT. Givebutter renders its form into this box after its
-       iframe boots, and until then the box was only as tall as its padding —
-       so everything below it jumped when the form arrived. Measured CLS 0.249
-       on desktop, which fails Core Web Vitals outright (0.1) and is the kind
-       of thing a donor feels as the page moving under their thumb.
-       The form settles at 593px on desktop and 618px on mobile; 600 covers
-       both closely enough that any residual shift is a few pixels, and
-       min-height means a taller form still grows rather than clipping. */
+  .give-panel{ background:var(--paper); border-radius:20px; padding:clamp(1.3rem,3vw,1.9rem);
+    box-shadow:0 0 0 1px rgba(249,247,242,0.14), 0 32px 72px -24px rgba(0,0,0,0.58);
+    border-top:3px solid var(--orange); overflow:hidden;
+    position:relative; width:100%; min-width:0; max-width:600px;
+    /* RESERVE THE HEIGHT so Givebutter's late mount never causes CLS. */
     min-height:600px; }
   @media (min-width:881px){
-    /* 700 on desktop, not 600. Givebutter's form briefly renders ~100px taller
-       than it settles at while its iframe boots — measured as the hero
-       oscillating 720 -> 820 -> 753px at about 1.5s, which is CLS 0.247 and a
-       clear Core Web Vitals failure on the page where somebody is entering a
-       card. Reserving the tall state absorbs the whole sequence. The form
-       centres in the box, so the spare space reads as padding rather than as a
-       gap under the button. */
-    .give-panel{ min-height:600px; }
+    .give-panel{ min-height:600px; justify-self:end; }
   }
-  @media (min-width:881px){ .give-panel{ justify-self:end; } }
   /* In-flow placeholder only. Givebutter hides the real form until its iframe
-     boots; this keeps the white box from reading as empty. Not a fake checkout. */
+     boots; this keeps the off-white box from reading as empty. */
   .gb-boot{ position:absolute; inset:clamp(1.3rem,3vw,1.9rem); pointer-events:none; z-index:0;
     display:flex; flex-direction:column; align-items:center; padding-top:2.4rem; }
   .gb-boot-pulse{ width:36px; height:36px; border-radius:50%; background:var(--canvas);
@@ -92,15 +116,10 @@
   .gb-boot-line-s{ width:38%; }
   @keyframes gb-pulse{ 50%{ opacity:0.4; } }
   @media (prefers-reduced-motion: reduce){ .gb-boot-pulse{ animation:none; } }
-  /* #9a9a9a on the panel's white is 2.8:1 — under the 4.5 floor for body
-     text. Pre-existing, nothing to do with the band behind it; the contrast
-     probe found it while measuring the header and it is a one-word fix, so
-     it is fixed. #6b6b6b clears at 5.0:1. */
-  .gp-note{ text-align:center; font-family:var(--font-label); font-size:0.76rem; color:var(--muted); margin:0.3rem 0 0; }
+  .gp-note{ text-align:center; font-family:var(--font-label); font-size:0.76rem; color:var(--muted); margin:0.45rem 0 0; line-height:1.45; }
   /* More ways to give: a ledger of the four ways, and the advisor's card
-     beside it (below it on a phone). Hairline rows like the facts, no icons:
-     the names say what each way is. */
-  .gm-head .h2{ margin-top:0.8rem; }
+     beside it (below it on a phone). Hairline rows like the facts, no icons. */
+  .gm-head .h2{ margin-top:0; }
   .gm-grid{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,4.5vw,4.5rem); align-items:start; margin-top:clamp(1.8rem,3.4vw,2.6rem); }
   .gm-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--hairline); }
   .gm-way{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:2rem; padding:1.4rem 0 1.5rem; border-bottom:1px solid var(--hairline); }
@@ -131,13 +150,21 @@
   .give-fact:first-child{ border-top:1px solid var(--hairline); }
   .give-fact-k{ flex:0 0 11rem; font-family:var(--font-label); font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); padding-top:0.28rem; }
   .give-fact-v{ flex:1 1 14rem; color:var(--ink); }
-  .impact-any{ margin-top:1.4rem; color:var(--ink-soft); text-align:center; }
-  /* Two short lists side by side, Monthly then One time, each one column. */
-  .gift-groups{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2.4vw,1.6rem); max-width:920px; margin:clamp(1.6rem,3vw,2.2rem) auto 0; align-items:start; }
+  .impact-any{ margin-top:1.6rem; color:var(--ink-soft); text-align:center; }
+  /* Two tactile columns, Monthly then One time. Each row is clickable to
+     pre-select that gift in the checkout panel above. */
+  .gift-groups{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.2rem,2.8vw,2rem); max-width:960px; margin:clamp(1.8rem,3.4vw,2.4rem) auto 0; align-items:start; }
   @media (max-width:760px){ .gift-groups{ grid-template-columns:1fr; } }
-  .gift-group-k{ margin:0 0 0.6rem; font-family:var(--font-label); font-size:0.78rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
-  .gift-groups .gift-list{ margin:0; max-width:none; grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-flow:row; }
-  .gift-groups .gift-list li:nth-child(4){ border-top:1px solid rgba(59,59,70,0.1); }
+  .gift-group{ padding:clamp(1.35rem,2.8vw,1.75rem); border-radius:20px; background:var(--paper);
+    box-shadow:inset 0 0 0 1px rgba(59,59,70,0.09), 0 18px 40px -30px rgba(23,21,19,0.42); }
+  .gift-group-k{ margin:0 0 0.55rem; font-family:var(--font-label); font-size:0.78rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange-ink); }
+  .gift-groups .gift-list{ margin:0; padding:0; max-width:none; border:0; border-radius:0; background:transparent; box-shadow:none;
+    grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-flow:row; }
+  .gift-groups .gift-list li{ border-radius:12px; padding:0.95rem 0.75rem; margin:0 -0.5rem; cursor:pointer;
+    transition:background-color 0.18s var(--ease), transform 0.16s var(--ease); }
+  .gift-groups .gift-list li:hover{ background:var(--canvas); transform:translateX(3px); }
+  .gift-groups .gift-list li:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .gift-groups .gift-list li + li{ border-top:1px solid rgba(59,59,70,0.09); }
   /* How often, under every amount, as on /numbers. */
   .gift-groups .gift-list b small{ display:block; margin-top:0.35rem; font-family:var(--font-label); font-style:normal; font-size:0.64rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
 </style>
@@ -276,10 +303,29 @@ fill="currentColor" stroke="none">
     <div class="wrap">
       <div class="give-grid">
         <div class="give-intro">
-          <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="regular"><path fill="currentColor" d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></svg>Your turn</span>
           <h1 class="serif display reveal">Put an athlete <em class="italic" style="color:var(--orange)">in the game.</em></h1>
           <p class="lead sub reveal">The Hustle &amp; Heart Fund works through ambassadors and the crews who keep showing up.</p>
           <p class="lead sub reveal">Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open.</p>
+          <div class="dm-card reveal" data-dm aria-label="Live campaign progress">
+            <div class="dm-top">
+              <span class="dm-live"><span class="dm-live-dot" aria-hidden="true"></span>Raising now</span>
+              <span class="dm-donors" data-dm-donors hidden></span>
+            </div>
+            <p class="dm-nums">
+              <b data-dm-total>$50,000</b>
+              <span data-dm-sub>our goal for the year ahead</span>
+              <span class="dm-pct" data-dm-pct hidden></span>
+            </p>
+            <div class="dm-track" aria-hidden="true">
+              <span class="dm-fill dm-fill--kind" data-dm-kind></span>
+              <span class="dm-fill dm-fill--gifts" data-dm-gifts></span>
+            </div>
+            <div class="dm-parts">
+              <span class="dm-part">Every week <strong data-dm-year>$27,180</strong></span>
+              <span class="dm-part">The Road <strong data-dm-road>$21,000</strong></span>
+              <a class="dm-more" href="#where-it-goes">See breakdown</a>
+            </div>
+          </div>
           <ul class="give-assure reveal">
             <li><a href="/promise" style="color:inherit; text-decoration:none; border-bottom:1px dotted rgba(249,247,242,0.45);"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="funding" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40"/></svg><span class="ga-k">Direct</span> support</a></li>
             <li><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="secure" data-style="regular"><path fill="currentColor" d="M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></svg><span class="ga-k">Secure</span> checkout</li>
@@ -297,7 +343,7 @@ fill="currentColor" stroke="none">
             <span class="gb-boot-line gb-boot-line-s"></span>
           </div>
           <givebutter-giving-form campaign="IXM5DR"></givebutter-giving-form>
-          <p class="gp-note">Gifts support the Hustle &amp; Heart Fund. You&rsquo;ll get a tax receipt by email, and a thank you that shows where your gift goes. <a href="/promise#campaign-gifts">How Giving Works</a>. Secure checkout by Givebutter.</p>
+          <p class="gp-note">Gifts support the Hustle &amp; Heart Fund. You&rsquo;ll get a tax receipt and a personal thank you from Alec showing where your gift goes. <a href="/promise#campaign-gifts">How Giving Works</a>. Secure checkout by Givebutter.</p>
         </div>
       </div>
     </div>
@@ -310,14 +356,14 @@ fill="currentColor" stroke="none">
   <section class="band" id="impact">
     <div class="wrap">
       <div class="reveal sec-head">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="funding" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40"/></svg>Your impact</span>
-        <h2 class="serif h2" style="margin-top:0.8rem;">What your gift does</h2>
-        <p class="prose" style="margin-top:1rem;">Ambassadors show us where the fund will do the most. In Chicago right now, it looks like this.</p>
+        <h2 class="serif h2" style="margin-top:0;">What your gift does</h2>
+        <p class="prose" style="margin-top:0.85rem;">Ambassadors show us where the fund will do the most. Tap any amount to select it above.</p>
       </div>
       <div class="gift-groups reveal">
         <div class="gift-group">
           <h3 class="gift-group-k">Monthly</h3>
-          <ul class="gift-list" aria-label="Monthly gifts">
+          <ul class="gift-list" data-pick-freq="monthly" aria-label="Monthly gifts">
+            <li><b>$15<small>a month</small></b><span>One night on court every month for one athlete.</span></li>
             <li><b>$60<small>a month</small></b><span>Four nights on court every month for one athlete.</span></li>
             <li><b>$129<small>a month</small></b><span>Unlimited sessions every month for one athlete to compete.</span></li>
             <li><b>$900<small>a month</small></b><span>Four nights on court every month for up to 15 athletes.</span></li>
@@ -325,7 +371,7 @@ fill="currentColor" stroke="none">
         </div>
         <div class="gift-group">
           <h3 class="gift-group-k">One time</h3>
-          <ul class="gift-list" aria-label="One-time gifts">
+          <ul class="gift-list" data-pick-freq="once" aria-label="One-time gifts">
             <li><b>$15<small>one time</small></b><span>One night on court for one athlete.</span></li>
             <li><b>$60<small>one time</small></b><span>Four nights on court for one athlete.</span></li>
             <li><b>$225<small>one time</small></b><span>One night on court for up to 15 athletes.</span></li>
@@ -381,7 +427,6 @@ fill="currentColor" stroke="none">
   <section class="band give-more" aria-labelledby="giveMoreTitle">
     <div class="wrap">
       <div class="gm-head reveal">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="giving" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.34 24.34 0 0 0-18.61-4.77C230.5 117.33 240 98.48 240 80c0-26.47-21.29-48-47.46-48A47.58 47.58 0 0 0 156 48.75A47.58 47.58 0 0 0 119.46 32C93.29 32 72 53.53 72 80c0 11 3.24 21.69 10.06 33a31.87 31.87 0 0 0-14.75 8.4L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM119.46 48a31.15 31.15 0 0 1 29.14 19a8 8 0 0 0 14.8 0a31.15 31.15 0 0 1 29.14-19C209.59 48 224 62.65 224 80c0 19.51-15.79 41.58-45.66 63.9l-11.09 2.55A28 28 0 0 0 140 112h-39.32C92.05 100.36 88 90.12 88 80c0-17.35 14.41-32 31.46-32M16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9Z"/></svg>More ways to give</span>
         <h2 class="serif h2" id="giveMoreTitle">Give the way that fits you.</h2>
       </div>
       <div class="gm-grid">
@@ -470,7 +515,6 @@ fill="currentColor" stroke="none">
        not cost this page's load budget. -->
   <section class="closing roll-band dark">
     <div class="wrap center rb-copy rb-top">
-      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="secure" data-style="regular"><path fill="currentColor" d="M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></svg>Almost there</span>
       <h2 class="serif display reveal">Finish your gift.</h2>
     </div>
 
@@ -691,9 +735,33 @@ fill="currentColor" stroke="none">
   })();
 </script>
 
-<!-- Donation form is the embedded Givebutter giving form above; no custom JS needed. -->
+<!-- Donation form is the embedded Givebutter giving form above; clicking an
+     impact row selects that amount and returns to the checkout panel. -->
+<script>
+  (function(){
+    document.querySelectorAll('[data-pick-freq]').forEach(function(list){
+      var freq = list.getAttribute('data-pick-freq');
+      list.querySelectorAll('li').forEach(function(li){
+        var b = li.querySelector('b');
+        var raw = b && b.firstChild ? b.firstChild.textContent : '';
+        var amt = raw.replace(/[^0-9]/g, '');
+        if (!amt) return;
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('role', 'button');
+        function pick(){
+          var url = '/donate?amount=' + encodeURIComponent(amt) + (freq === 'monthly' ? '&frequency=monthly' : '') + '#givePanel';
+          window.location.href = url;
+        }
+        li.addEventListener('click', pick);
+        li.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+        });
+      });
+    });
+  })();
+</script>
 
-<script src="/js/campaigns.js?v=3d8727db"></script>
+<script src="/js/campaigns.js?v=3b7059c1"></script>
 <script>window.ATLCampaigns.module();</script>
 <script src="/js/subscribe.js?v=7efaf550" defer></script>
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>

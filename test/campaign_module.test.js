@@ -101,6 +101,7 @@ test("every gift line is a verified unit cost", () => {
   assert.equal(900, 4 * 225, "$900 a month is four nights at $225");
   assert.equal(60, 4 * 15, "$60 a month is four nights at $15");
   for (const line of [
+    "One night on court every month for one athlete.",
     "Four nights on court every month for one athlete.",
     "Unlimited sessions every month for one athlete to compete.",
     "Four nights on court every month for up to 15 athletes.",
@@ -487,7 +488,7 @@ test("/donate says what a gift does; /numbers shows how we got it", () => {
   const once = picker("once");
   assert.deepEqual(
     monthly.map((g) => g.a),
-    [60, 129, 900],
+    [15, 60, 129, 900],
   );
   assert.deepEqual(
     once.map((g) => g.a),

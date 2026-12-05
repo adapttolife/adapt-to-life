@@ -4051,12 +4051,42 @@ a.win-band:focus-visible {
   background: var(--track);
 }
 .cm-fill {
+  position: relative;
+  overflow: hidden;
   display: block;
   height: 100%;
   width: 0;
   border-radius: 999px;
   background: var(--gift);
   transition: width 1.6s var(--ease);
+}
+.cm-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(249, 247, 242, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: cmBarSheen 3.6s var(--ease) 1.2s infinite;
+}
+@keyframes cmBarSheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  42%,
+  100% {
+    transform: translateX(200%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-fill::after {
+    animation: none;
+    display: none;
+  }
 }
 /* Gifts are one colour wherever they appear, so the road wears it too:
    colour says where the money came from, not which part it is in. Orange

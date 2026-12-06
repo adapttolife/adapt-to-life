@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {
   resolveZernioApiKey,
   buildSafeDraftPostPayload,
+  buildHoldForApprovalUpdate,
+  buildReviewDecisionPayload,
+  buildIdempotencyKey,
   summarizeAnalytics,
 } from "../scripts/lib/zernio.mjs";
 
@@ -50,56 +53,119 @@ test("resolveZernioApiKey throws cleanly when key missing and op disabled", () =
   );
 });
 
-test("buildSafeDraftPostPayload blocks publishNow and forces requiresApproval", () => {
+test("buildSafeDraftPostPayload enforces Stage A OpenAPI contract (isDraft only, twitter normalization, Watch Hub media)", () => {
   assert.throws(
     () =>
       buildSafeDraftPostPayload({
         content: "Hello",
-        platforms: [{ platform: "instagram", accountId: "acc_1" }],
+        platforms: [{ platform: "linkedin", accountId: "acc_1" }],
         publishNow: true,
       }),
-    /publishNow is disabled/,
+    /PUBLISH_NOW_REFUSED/,
+  );
+
+  // Per Zernio OpenAPI v1.20261205, requiresApproval cannot be combined with isDraft.
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "Invalid combo",
+        platforms: [{ platform: "linkedin", accountId: "acc_1" }],
+        requiresApproval: true,
+      }),
+    /INVALID_COMBINATION/,
+  );
+
+  // Stage A never accepts scheduledFor directly.
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "No direct schedule",
+        platforms: [{ platform: "linkedin", accountId: "acc_1" }],
+        scheduledFor: "2026-12-09T11:00:00-06:00",
+      }),
+    /SCHEDULE_NEEDS_ALEC_YES/,
+  );
+
+  // Instagram requires Watch Hub media, and Drive URLs are refused.
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "IG without video",
+        platforms: [{ platform: "instagram", accountId: "acc_ig" }],
+      }),
+    /INSTAGRAM_NEEDS_MEDIA/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "IG with Drive link",
+        platforms: [{ platform: "instagram", accountId: "acc_ig" }],
+        mediaItems: [{ type: "video", url: "https://drive.google.com/file/d/abc/view" }],
+      }),
+    /MEDIA_NOT_WATCH_HUB/,
   );
 
   const draft = buildSafeDraftPostPayload({
     content: "Meet the Crew",
-    platforms: [{ platform: "instagram", accountId: "acc_1" }],
-    externalId: "cm_atl_261204_k7q2",
+    platforms: [
+      { platform: "instagram", accountId: "6b133fc24a3de1de7a6b9e67" },
+      { platform: "x", accountId: "6b13416f6be189b7a1a106bd" },
+    ],
+    mediaItems: [
+      {
+        type: "video",
+        url: "https://videos.adapttolife.org/v/giving-tuesday-2026.mp4",
+        thumbnail: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg",
+      },
+    ],
+    externalId: "ATL-2026-12-001",
+    tags: ["atl"],
   });
-  assert.equal(draft.requiresApproval, true);
   assert.equal(draft.isDraft, true);
-  assert.equal(draft.externalId, "cm_atl_261204_k7q2");
+  assert.equal(draft.requiresApproval, undefined);
   assert.equal(draft.publishNow, undefined);
+  assert.equal(draft.scheduledFor, undefined);
+  assert.equal(draft.externalId, "ATL-2026-12-001");
+  assert.equal(draft.platforms[1].platform, "twitter");
+  assert.equal(draft.mediaItems[0].url, "https://videos.adapttolife.org/v/giving-tuesday-2026.mp4");
+
+  // Deterministic RFC 4122 UUIDv5 Idempotency-Key
+  const keyA = buildIdempotencyKey("ATL-2026-12-001", draft);
+  const keyB = buildIdempotencyKey("ATL-2026-12-001", { ...draft });
+  assert.equal(keyA, keyB);
+  assert.match(keyA, /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 });
 
-test("buildSafeDraftPostPayload refuses past or near-immediate scheduledFor", () => {
-  const now = new Date("2026-12-04T23:00:00.000Z");
+test("buildHoldForApprovalUpdate (Stage B) and buildReviewDecisionPayload (Stage C) require Alec's yes and lead time", () => {
+  const now = new Date("2026-12-05T19:00:00.000Z");
+
+  assert.throws(
+    () => buildHoldForApprovalUpdate({ scheduledFor: "2026-12-09T11:00:00-06:00" }, { now }),
+    /SCHEDULE_NEEDS_ALEC_YES/,
+  );
   assert.throws(
     () =>
-      buildSafeDraftPostPayload(
-        {
-          content: "Too soon",
-          platforms: [{ platform: "instagram", accountId: "acc_1" }],
-          scheduledFor: "2026-12-04T23:05:00.000Z",
-        },
+      buildHoldForApprovalUpdate(
+        { alecYes: "thread-2026-12-05", scheduledFor: "2026-12-05T19:05:00Z" },
         { now },
       ),
-    /at least 10 minutes/,
+    /SCHEDULE_TOO_SOON/,
   );
 
-  const scheduled = buildSafeDraftPostPayload(
-    {
-      content: "Scheduled safely",
-      platforms: [{ platform: "instagram", accountId: "acc_1" }],
-      scheduledFor: "2026-12-05T18:00:00.000Z",
-      timezone: "America/Chicago",
-    },
+  const stageB = buildHoldForApprovalUpdate(
+    { alecYes: "thread-2026-12-05", scheduledFor: "2026-12-09T11:00:00-06:00" },
     { now },
   );
-  assert.equal(scheduled.requiresApproval, true);
-  assert.equal(scheduled.isDraft, undefined);
-  assert.equal(scheduled.scheduledFor, "2026-12-05T18:00:00.000Z");
-  assert.equal(scheduled.timezone, "America/Chicago");
+  assert.deepEqual(stageB, {
+    scheduledFor: "2026-12-09T11:00:00-06:00",
+    timezone: "America/Chicago",
+    requiresApproval: true,
+  });
+
+  assert.throws(() => buildReviewDecisionPayload({ decision: "approve" }), /SCHEDULE_NEEDS_ALEC_YES/);
+  assert.deepEqual(buildReviewDecisionPayload({ decision: "approve", alecYes: "thread-2026-12-05" }), {
+    decision: "approve",
+  });
 });
 
 test("summarizeAnalytics aggregates per platform and respects --days cutoff", () => {

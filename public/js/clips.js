@@ -36,6 +36,7 @@
     "/videos/links/rally-brickhouse.mp4": ["DeQFw1fNPb_", "The Brick House rally"],
   };
   document.querySelectorAll("[data-clip], .bh-film, .lx-hero").forEach(function (el) {
+    if (el.hasAttribute("data-clip-nolink")) return;
     var video = el.querySelector("video");
     if (!video || el.querySelector(".clip-link")) return;
     var src = video.getAttribute("data-src") || video.getAttribute("src") || "";
@@ -64,10 +65,11 @@
   var saver = navigator.connection && navigator.connection.saveData;
   var still = reduced || saver;
 
-  function setState(btn, playing) {
+  function setState(btn, playing, title) {
     if (!btn) return;
     btn.setAttribute("data-state", playing ? "playing" : "paused");
-    btn.setAttribute("aria-label", playing ? "Pause the video" : "Play the video");
+    var subject = title || "the video";
+    btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + subject);
   }
 
   function revealVideo(c) {
@@ -78,9 +80,15 @@
   }
 
   function primePoster(c) {
-    var poster = c.video.getAttribute("poster");
-    if (poster && !c.el.style.backgroundImage) {
-      c.el.style.backgroundImage = 'url("' + poster.replace(/"/g, '\\"') + '")';
+    var poster = c.video.getAttribute("poster") || c.video.getAttribute("data-poster");
+    if (poster) {
+      if (!c.video.getAttribute("poster")) {
+        c.video.setAttribute("poster", poster);
+        c.video.removeAttribute("data-poster");
+      }
+      if (!c.el.style.backgroundImage) {
+        c.el.style.backgroundImage = 'url("' + poster.replace(/"/g, '\\"') + '")';
+      }
     }
   }
 
@@ -111,16 +119,16 @@
     if (p && p.then) {
       p.then(
         function () {
-          setState(c.btn, !v.paused);
+          setState(c.btn, !v.paused, c.title);
           revealVideo(c);
         },
         function () {
-          setState(c.btn, false);
+          setState(c.btn, false, c.title);
           c.el.setAttribute("data-clip-ready", "0");
         },
       );
     } else {
-      setState(c.btn, !v.paused);
+      setState(c.btn, !v.paused, c.title);
       revealVideo(c);
     }
   }
@@ -131,7 +139,7 @@
       c.timer = 0;
     }
     c.video.pause();
-    setState(c.btn, false);
+    setState(c.btn, false, c.title);
   }
 
   var list = Array.prototype.map
@@ -140,6 +148,7 @@
         el: el,
         video: el.querySelector("video"),
         btn: el.querySelector(".clip-btn"),
+        title: el.getAttribute("data-clip-title") || "",
         held: false,
         inView: false,
         timer: 0,
@@ -147,26 +156,26 @@
       if (!c.video) return null;
       primePoster(c);
       c.el.setAttribute("data-clip-ready", "0");
-      setState(c.btn, false);
+      setState(c.btn, false, c.title);
       c.video.addEventListener("loadeddata", function () {
         if (!c.video.paused) revealVideo(c);
       });
       c.video.addEventListener("playing", function () {
-        setState(c.btn, true);
+        setState(c.btn, true, c.title);
         revealVideo(c);
       });
       c.video.addEventListener("timeupdate", function () {
         if (!c.video.paused && c.video.currentTime > 0) revealVideo(c);
       });
       c.video.addEventListener("pause", function () {
-        setState(c.btn, false);
+        setState(c.btn, false, c.title);
       });
       c.video.addEventListener("ended", function () {
-        setState(c.btn, false);
+        setState(c.btn, false, c.title);
       });
       c.video.addEventListener("error", function () {
         c.el.setAttribute("data-clip-ready", "0");
-        setState(c.btn, false);
+        setState(c.btn, false, c.title);
       });
       if (c.btn)
         c.btn.addEventListener("click", function () {
@@ -196,7 +205,7 @@
           return x.el === e.target;
         })[0];
         if (!c) return;
-        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.2) {
           c.inView = true;
           if (!c.held) {
             var delay = batch * 120;
@@ -219,19 +228,32 @@
           }
           if (!c.video.paused) {
             c.video.pause();
-            setState(c.btn, false);
+            setState(c.btn, false, c.title);
           }
         }
       });
     },
-    { threshold: [0, 0.5] },
+    { threshold: [0, 0.2] },
   );
   list.forEach(function (c) {
     io.observe(c.el);
   });
-  // iOS Safari pauses inline videos when backgrounded; resume visible ones on return.
+  // Pause clips while the tab is hidden to save battery/CPU; resume visible
+  // ones when returning (iOS Safari also pauses inline videos when backgrounded).
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) return;
+    if (document.hidden) {
+      list.forEach(function (c) {
+        if (c.timer) {
+          clearTimeout(c.timer);
+          c.timer = 0;
+        }
+        if (!c.video.paused) {
+          c.video.pause();
+          setState(c.btn, false, c.title);
+        }
+      });
+      return;
+    }
     list.forEach(function (c, idx) {
       if (c.inView && !c.held && c.video.paused) {
         if (c.timer) clearTimeout(c.timer);

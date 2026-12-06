@@ -24,28 +24,22 @@
 <meta name="twitter:description" content="Give to the Hustle &amp; Heart Fund. It works through ambassadors and crews, and right now keeps Chicago Pickleball: Wheelie Big Dills on court every week.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/donate-v3-athlete.jpg">
 <meta name="twitter:image:alt" content="Put an athlete in the game. Adapt To Life. A wheelchair pickleball player swings, the ball in the air beside her.">
-<link rel="preconnect" href="https://widgets.givebutter.com" crossorigin>
-<link rel="preconnect" href="https://givebuttercdn.com" crossorigin>
-<link rel="preconnect" href="https://givebutter.com">
-<link rel="preconnect" href="https://js.stripe.com" crossorigin>
-<link rel="dns-prefetch" href="https://widgets.givebutter.com">
-<link rel="dns-prefetch" href="https://givebuttercdn.com">
-<link rel="dns-prefetch" href="https://js.stripe.com">
-<link rel="preload" as="script" href="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn">
+<link rel="preconnect" href="https://widgets.givebutter.com">
+<link rel="preconnect" href="https://givebutter.com" crossorigin>
 <link rel="preload" as="image" href="/videos/wall/practice.webp" fetchpriority="high">
-<script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn"></script>
-<link rel="preload" href="/css/site.css?v=32d1d0a3" as="style">
+<script async fetchpriority="high" src="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn"></script>
+<link rel="preload" href="/css/site.css?v=441b72c0" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=32d1d0a3">
+<link rel="stylesheet" href="/css/site.css?v=441b72c0">
 <link rel="stylesheet" href="/css/page-header.css?v=58d2788e">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-4-wide.4c52877e.webp');--pg-band-tall:url('/images/hero/panels/pg-band-4-tall.f6e94afc.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
 <link rel="stylesheet" href="/css/roll-band.css?v=1ef355f0">
-<script src="/js/attribution.js?v=bd94ad92" defer></script>
+<script src="/js/attribution.js?v=27f3106f" defer></script>
 <style>
   /* Donate page — fluid Night & Orange giving flow with living court backdrop */
-  .give-hero{ position:relative; background:var(--night); padding-top:clamp(6.4rem,10vw,8.6rem); padding-bottom:clamp(2.8rem,6.5vw,4.8rem); }
+  .give-hero{ position:relative; background:var(--night); padding-top:clamp(4.9rem,9vw,8.6rem); padding-bottom:clamp(2.8rem,6.5vw,4.8rem); }
   .give-hero::after{ content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
     background:radial-gradient(ellipse 68% 54% at 16% 24%, rgba(255,92,57,0.16) 0%, transparent 66%),
                radial-gradient(ellipse 46% 42% at 86% 78%, rgba(246,190,0,0.08) 0%, transparent 64%); }
@@ -129,16 +123,6 @@
     overflow:hidden; position:relative; width:100%; min-width:0; max-width:600px;
     /* RESERVE THE HEIGHT so Givebutter's late mount never causes CLS. */
     min-height:600px; }
-  /* In-flow placeholder only. Givebutter hides the real form until its iframe
-     boots; this keeps the off-white box from reading as empty. */
-  .gb-boot{ position:absolute; inset:clamp(1.3rem,3vw,1.9rem); pointer-events:none; z-index:0;
-    display:flex; flex-direction:column; align-items:center; padding-top:2.4rem; }
-  .gb-boot-pulse{ width:36px; height:36px; border-radius:50%; background:var(--canvas);
-    animation:gb-pulse 1.1s ease-in-out infinite; }
-  .gb-boot-line{ display:block; height:10px; border-radius:6px; background:var(--canvas); margin-top:1rem; width:62%; }
-  .gb-boot-line-s{ width:38%; }
-  @keyframes gb-pulse{ 50%{ opacity:0.4; } }
-  @media (prefers-reduced-motion: reduce){ .gb-boot-pulse{ animation:none; } }
   .gp-note{ text-align:center; font-family:var(--font-body); font-size:0.82rem; color:var(--muted); margin:0.65rem 0 0; line-height:1.45; }
   .gp-note a{ color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--orange-ink); text-underline-offset:3px; }
 
@@ -201,11 +185,6 @@
   .gm-card .give-fact-v{ color:var(--cream); }
   @media (max-width:899px){ .gm-grid{ grid-template-columns:1fr; } }
   @media (max-width:560px){ .gm-way{ grid-template-columns:1fr; } .gm-go{ grid-column:1; grid-row:auto; justify-self:start; margin-top:0.85rem; } }
-  /* Space held for the Givebutter embed so its late mount cannot shove the
-     page. Measured on prod: the settled form is 552px on a phone and 508px on
-     a desktop, so these sit just under each. */
-  givebutter-giving-form{ display:block; position:relative; z-index:1; min-height:552px; }
-  @media (min-width:881px){ givebutter-giving-form{ min-height:508px; } }
 
   /* Advisor / broker / attorney facts (the card in More ways to give). */
   .give-facts{ list-style:none; padding:0; margin:clamp(1.6rem,3vw,2.2rem) 0 0; max-width:var(--reading); margin-inline:auto; }
@@ -442,11 +421,6 @@ fill="currentColor" stroke="none">
              account 7FsgcjXFnW6fabQn). Placed second in DOM so phones land
              straight on checkout while desktop anchors it to the right. -->
         <div class="give-panel gb-card reveal" id="givePanel">
-          <div class="gb-boot" aria-hidden="true">
-            <span class="gb-boot-pulse"></span>
-            <span class="gb-boot-line"></span>
-            <span class="gb-boot-line gb-boot-line-s"></span>
-          </div>
           <givebutter-giving-form campaign="IXM5DR"></givebutter-giving-form>
           <p class="gp-note">Tax receipt &amp; personal thank you from Alec. <a href="/promise#campaign-gifts">How Giving Works</a>.</p>
         </div>
@@ -943,8 +917,8 @@ fill="currentColor" stroke="none">
     }, { threshold:[0, 0.15] }).observe(court);
     document.addEventListener('visibilitychange', function(){ if (document.hidden) v.pause(); else auto(); });
     function start(){ if (started) return; started = true; auto(); }
-    window.addEventListener('load', start, { once:true });
-    setTimeout(start, 800);
+    document.addEventListener('gb:ready', start, { once:true });
+    setTimeout(start, 6000);
   })();
   (function(){
     var wrap = document.querySelector('[data-gift-groups]'), tabsBox = document.querySelector('[data-gift-tabs]');
@@ -1061,7 +1035,7 @@ fill="currentColor" stroke="none">
 </script>
 
 <script src="/js/clips.js?v=3a4e158a" defer></script>
-<script src="/js/campaigns.js?v=3b7059c1"></script>
+<script src="/js/campaigns.js?v=ab568367"></script>
 <script>window.ATLCampaigns.module();</script>
 <script src="/js/subscribe.js?v=7efaf550" defer></script>
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>

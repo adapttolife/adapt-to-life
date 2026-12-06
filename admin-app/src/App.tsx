@@ -29,7 +29,6 @@ function Login() {
   return (
     <div className="lapsed">
       <h1>Admin dashboard</h1>
-      <p>Sign in with an approved Google Workspace account.</p>
       <a className="btn google-sign-in" href="/admin/auth/google">
         Continue with Google
       </a>

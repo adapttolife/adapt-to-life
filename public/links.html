@@ -76,157 +76,240 @@
   @media (max-width:760px){ .ev-works-list{ grid-template-columns:1fr; } }
 </style>
 <script src="/js/attribution.js?v=bd94ad92" defer></script>
-<link rel="preload" as="image" href="/videos/links/court-loop.8ef83797.webp">
+<link rel="preload" as="image" href="/videos/links/court-loop.243217ee.webp" fetchpriority="high">
 <style>
-  /* /links (scripts/lib/links-page.mjs, data/links.mjs): the bio link page.
-     One phone-width column; on a wide screen the court sits blurred behind it. */
-  body{ background:var(--photo-black); }
-  .lx-back{ display:none; }
-  @media (min-width:720px){
-    .lx-back{ display:block; position:fixed; inset:0; z-index:0; background:var(--photo-black) url(/videos/links/court-loop.8ef83797.webp) center/cover no-repeat; filter:blur(38px) brightness(0.32) saturate(0.8); transform:scale(1.15); }
-  }
-  .lx{ position:relative; z-index:1; max-width:30rem; margin:0 auto; background:var(--night); color:var(--cream); overflow:hidden; }
-  @media (min-width:720px){ .lx{ margin-top:1.5rem; margin-bottom:3rem; border-radius:24px; box-shadow:0 30px 80px -30px rgba(0,0,0,0.8); } }
+  /* /links (scripts/lib/links-page.mjs, data/links.mjs): phone-native bio page
+     with sticky 9:16 editorial cover on desktop (1024px+). */
+  body{ background:var(--night); overflow-x:clip; }
+  .lx{ position:relative; z-index:1; width:100%; margin:0 auto; background:var(--night); color:var(--cream); overflow:clip; }
+  .lx-shell{ display:block; }
 
-  /* the court they just watched */
-  /* the nav is sticky (in flow), so the court fills what is left of the screen */
-  .lx-hero{ position:relative; height:calc(100svh - 4.45rem - 3.6rem); min-height:30rem; max-height:50rem; background:var(--photo-black) url(/videos/links/court-loop.8ef83797.webp) center/cover no-repeat; overflow:hidden; }
-  @media (min-width:720px){ .lx-hero{ height:46rem; } }
-  .lx-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .lx-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0.5) 0%, rgba(15,14,13,0) 22%, rgba(15,14,13,0) 40%, rgba(15,14,13,0.82) 66%, var(--night) 100%); }
-  .lx-hero-copy{ z-index:3; pointer-events:none; position:absolute; left:0; right:0; bottom:0; padding:0 1.25rem 1.25rem; }
-  .lx-kicker{ font-weight:800; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange); }
-  .lx-h1{ margin-top:0.55rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2.2rem,10vw,3rem); line-height:0.98; letter-spacing:-0.035em; color:var(--cream); text-wrap:balance; }
-  .lx-sub-line{ margin-top:0.6rem; font-size:1.06rem; font-weight:600; line-height:1.35; color:var(--cream); text-wrap:balance; }
-  .lx-ctas{ display:flex; gap:0.6rem; margin-top:1.05rem; }
-  .lx-ctas > a{ flex:1 1 0; min-width:0; min-height:52px; justify-content:center; white-space:nowrap; }
-  .lx-down{ display:inline-flex; align-items:center; gap:0.5rem; font-weight:700; color:var(--cream); text-decoration:none; padding:0 1rem; border-radius:999px; border:1px solid rgba(249,247,242,0.34); background:rgba(15,14,13,0.4); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  .lx-down .ix-svg{ width:1.05em; height:1.05em; transform:rotate(90deg); }
-  .lx-down:hover{ border-color:var(--orange); }
-
-  /* quick jumps, one row; scrolls sideways before it would wrap */
-  .lx-jump{ display:flex; gap:0.45rem; padding:0.7rem 1.25rem 0.2rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .lx-jump::-webkit-scrollbar{ display:none; }
-  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; padding:0 0.95rem; border-radius:999px; background:rgba(249,247,242,0.07); border:1px solid rgba(249,247,242,0.1); color:var(--cream); font-weight:700; font-size:0.9rem; text-decoration:none; white-space:nowrap; }
-  .lx-jump a:hover{ border-color:var(--orange); }
+  /* 1. HERO: full-bleed court cover; jump chips tucked into bottom padding */
+  .lx-hero{ position:relative; height:calc(100svh - 4.45rem); min-height:33rem; max-height:52rem; background:var(--photo-black) url(/videos/links/court-loop.243217ee.webp) center/cover no-repeat; overflow:hidden; }
+  .lx-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 250ms ease; }
+  .lx-vid.is-live{ opacity:1; }
+  .lx-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0.34) 0%, rgba(15,14,13,0) 20%, rgba(15,14,13,0) 45%, rgba(15,14,13,0.82) 74%, var(--night) 100%); }
+  .lx-hero-copy{ z-index:3; pointer-events:none; position:absolute; left:0; right:0; bottom:0; padding:0 1.25rem 1.2rem; }
   .lx-hero-copy a{ pointer-events:auto; }
+  .lx-h1{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.65rem,12.5vw,3.85rem); line-height:0.93; letter-spacing:-0.04em; color:var(--cream); text-wrap:balance; }
+  .lx-sub-line{ margin-top:0.65rem; max-width:34ch; font-size:1.02rem; font-weight:600; line-height:1.38; color:var(--cream); text-wrap:pretty; }
+  .lx-ctas{ display:flex; margin-top:1rem; }
+  .lx-ctas > a{ width:100%; min-height:54px; justify-content:center; font-size:1.06rem; }
 
-  /* sections */
-  .lx-sec{ padding:2.4rem 1.25rem 0.4rem; }
-  .lx-sec h2{ color:var(--cream); font-family:var(--font-display); font-weight:900; font-size:clamp(1.6rem,7vw,2rem); line-height:1.02; letter-spacing:-0.03em; text-wrap:balance; }
-  .lx-sec > p{ margin-top:0.5rem; color:var(--cream-mute); line-height:1.45; }
-  .lx-from-note{ display:none; margin:0 0 0.6rem; font-size:0.78rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--orange); }
+  /* quick jumps inside hero bottom */
+  .lx-jump{ display:flex; gap:0.45rem; margin-top:0.85rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .lx-jump::-webkit-scrollbar{ display:none; }
+  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:38px; padding:0 0.9rem; border-radius:999px; background:rgba(15,14,13,0.52); border:1px solid rgba(249,247,242,0.22); color:var(--cream); font-weight:700; font-size:0.86rem; text-decoration:none; white-space:nowrap; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  .lx-jump a:hover{ border-color:var(--orange); }
+
+  /* sections: each owns its own background & symmetric padding for ?from= reorder */
+  .lx-flow{ display:flex; flex-direction:column; }
+  .lx-sec{ padding:2.5rem 1.25rem; background:var(--night); color:var(--cream); }
+  .lx-sec h2{ color:inherit; font-family:var(--font-display); font-weight:900; font-size:clamp(1.7rem,7vw,2.15rem); line-height:1.02; letter-spacing:-0.032em; text-wrap:balance; }
+  .lx-sec > p{ margin-top:0.5rem; color:var(--cream-mute); line-height:1.48; max-width:52ch; }
+  .lx-from-note{ display:none; margin:0 0 0.55rem; font-size:0.76rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange); }
   .lx-sec.is-from .lx-from-note{ display:block; }
   .lx-more{ display:inline-flex; align-items:center; gap:0.45rem; margin-top:1rem; font-weight:700; color:var(--cream); text-decoration:none; border-bottom:1.5px solid var(--orange); padding-bottom:2px; }
-  .lx-more-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:1rem; }
+  .lx-more-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:1.15rem; }
   .lx-more-row .lx-more{ margin-top:0; }
   .lx-more .ix-svg{ width:1em; height:1em; }
+  .lx .btn .ix-svg{ width:1.05em; height:1.05em; flex:0 0 auto; }
+
+  /* warm light tonal bands (#crew, #stories, #play) */
+  .lx.dark .lx-sec--light{ background:var(--canvas); color:var(--ink); }
+  .lx.dark .lx-sec--light h2, .lx.dark .lx-sec--light h3, .lx.dark .lx-sec--light .lx-card-name{ color:var(--ink); }
+  .lx.dark .lx-sec--light > p{ color:var(--ink-soft); }
+  .lx.dark .lx-sec--light .lx-from-note{ color:var(--orange-ink); }
+  .lx.dark .lx-sec--light .lx-more{ color:var(--ink); border-bottom-color:var(--orange-ink); }
+
+  /* 2. #give: Mini Impact Studio */
+  .lx-give{ padding-top:1.85rem; }
+  .lx-giftcard{ margin-top:1.15rem; border-radius:20px; background:var(--photo-black); border:1px solid rgba(249,247,242,0.1); overflow:hidden; box-shadow:0 24px 50px -28px rgba(0,0,0,0.72); }
+  .lx-stage{ position:relative; aspect-ratio:16/10; background:var(--photo-black); overflow:hidden; }
+  .lx-scene{ position:absolute; inset:0; opacity:0; transform:scale(1.04); transition:opacity 300ms var(--ease), transform 420ms var(--ease); pointer-events:none; }
+  .lx-scene.is-on{ opacity:1; transform:scale(1); pointer-events:auto; z-index:2; }
+  .lx-scene img, .lx-scene video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lx-scene video{ opacity:0; transition:opacity 240ms ease; }
+  .lx-scene video.is-live{ opacity:1; }
+  .lx-scene::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0) 56%, rgba(15,14,13,0.72) 100%); pointer-events:none; }
+  .lx-scene-tag{ position:absolute; left:0.85rem; bottom:0.75rem; z-index:2; padding:0.24rem 0.65rem; border-radius:999px; background:rgba(15,14,13,0.72); border:1px solid rgba(249,247,242,0.16); color:var(--cream); font-size:0.76rem; font-weight:700; letter-spacing:0.02em; }
+  .lx-giftbody{ padding:1.15rem 1.15rem 1.25rem; }
+
+  /* sliding Monthly / One-time switch (matches /donate .gift-tabs) */
+  .lx-seg{ position:relative; display:grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:999px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.08); }
+  .lx-seg-pill{ position:absolute; top:4px; left:4px; bottom:4px; width:calc(50% - 4px); border-radius:999px; background:var(--cream); transition:transform 220ms var(--ease); pointer-events:none; }
+  .lx-seg[data-active="once"] .lx-seg-pill{ transform:translateX(100%); }
+  .lx-seg button{ position:relative; z-index:1; min-height:42px; padding:0 1rem; border:0; border-radius:999px; background:transparent; color:var(--cream-mute); font:inherit; font-weight:800; font-size:0.94rem; cursor:pointer; transition:color 180ms ease; }
+  .lx-seg button[aria-checked="true"]{ color:var(--night); }
+
+  /* 2x2 Monthly, 3-up One time: zero orphan buttons */
+  .lx-amts{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.55rem; margin-top:0.85rem; }
+  .lx-amts.is-3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .lx-amts[hidden]{ display:none; }
+  .lx-amts button{ min-height:56px; border-radius:14px; border:1px solid rgba(249,247,242,0.16); background:rgba(249,247,242,0.02); color:var(--cream); font:inherit; font-weight:800; font-size:1.14rem; cursor:pointer; font-variant-numeric:tabular-nums; transition:border-color 180ms ease, background 180ms ease; }
+  .lx-amts button:hover{ border-color:rgba(255,92,57,0.55); }
+  .lx-amts button[aria-checked="true"]{ border-color:var(--orange); background:rgba(255,92,57,0.16); box-shadow:inset 0 0 0 1px var(--orange); }
+
+  .lx-impact{ margin-top:0.9rem; min-height:2.7em; font-family:var(--font-display); font-size:1.18rem; font-weight:800; line-height:1.25; letter-spacing:-0.015em; color:var(--cream); }
+  .lx-giftbody .btn{ width:100%; min-height:54px; justify-content:center; margin-top:0.75rem; font-size:1.06rem; }
+  .lx-trust{ margin-top:0.8rem; text-align:center; font-size:0.8rem; color:var(--cream-faint); line-height:1.4; }
+  .lx-trust a{ color:var(--cream-mute); text-decoration:underline; text-decoration-color:rgba(255,92,57,0.65); text-underline-offset:3px; }
 
   /* swipe rails */
-  .lx-rail{ list-style:none; margin:1.1rem -1.25rem 0; padding:0 1.25rem 0.6rem; display:grid; grid-auto-flow:column; gap:0.75rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 1.25rem; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .lx-rail{ list-style:none; margin:1.15rem -1.25rem 0; padding:0 1.25rem 0.6rem; display:grid; grid-auto-flow:column; gap:0.8rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 1.25rem; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lx-rail::-webkit-scrollbar{ display:none; }
-  .lx-rail > li{ scroll-snap-align:start; }
+  .lx-rail > li{ scroll-snap-align:start; min-width:0; }
 
-  /* reels: vertical cuts on videos.adapttolife.org */
-  .lx-reels .lx-rail{ grid-auto-columns:46%; }
-  .lx-reel{ position:relative; display:block; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:var(--photo-black); color:var(--cream); text-decoration:none; border:1px solid rgba(249,247,242,0.08); }
-  .lx-reel img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .lx-reel::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,14,13,0) 45%, rgba(15,14,13,0.92) 100%); }
-  .lx-reel-dur{ z-index:2; position:absolute; top:0.55rem; right:0.55rem; padding:0.18rem 0.5rem; border-radius:999px; background:rgba(15,14,13,0.72); font-size:0.75rem; font-weight:800; font-variant-numeric:tabular-nums; }
-  .lx .lx-reel-play{ z-index:2; position:absolute; top:50%; left:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); color:rgba(249,247,242,0.92); filter:drop-shadow(0 2px 10px rgba(0,0,0,0.5)); transition:transform .2s var(--ease); }
-  .lx-reel:hover .lx-reel-play{ transform:translate(-50%,-50%) scale(1.08); }
-  .lx-reel-cap{ z-index:2; position:absolute; left:0; right:0; bottom:0; padding:0.75rem 0.8rem 0.8rem; }
-  .lx-reel-cap b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.05rem; line-height:1.05; letter-spacing:-0.01em; }
-  .lx-reel-cap span{ display:block; margin-top:0.25rem; font-size:0.8rem; line-height:1.3; color:var(--cream-mute); }
+  /* 3. #reels: vertical video cards, zero play-button overlay, titles below */
+  .lx-reels{ padding-top:1.75rem; }
+  .lx-reels .lx-rail{ grid-auto-columns:62%; }
+  .lx-reel{ display:flex; flex-direction:column; color:var(--cream); text-decoration:none; }
+  .lx-reel-frame{ position:relative; display:block; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:var(--photo-black); border:1px solid rgba(249,247,242,0.1); }
+  .lx-reel-frame img{ width:100%; height:100%; object-fit:cover; transform:scale(1); transition:transform 600ms var(--ease); }
+  .lx-reel:hover .lx-reel-frame img{ transform:scale(1.04); }
+  .lx-reel-item.is-active .lx-reel-frame img{ animation:lxReelPush 6s ease-out forwards; }
+  @keyframes lxReelPush{ from{ transform:scale(1); } to{ transform:scale(1.06); } }
+  .lx-reel-dur{ position:absolute; left:0.65rem; bottom:0.65rem; z-index:2; padding:0.2rem 0.55rem; border-radius:999px; background:rgba(15,14,13,0.78); border:1px solid rgba(249,247,242,0.16); color:var(--cream); font-size:0.75rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .lx-reel-cap{ display:block; margin-top:0.65rem; padding:0 0.15rem; }
+  .lx-reel-cap b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.06rem; line-height:1.1; letter-spacing:-0.015em; color:var(--cream); }
+  .lx-reel-cap span{ display:block; margin-top:0.22rem; font-size:0.84rem; line-height:1.35; color:var(--cream-mute); }
+  .lx-reel-all{ display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:9/16; padding:1.15rem; border-radius:18px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.12); color:var(--cream); text-decoration:none; }
+  .lx-reel-all:hover{ border-color:var(--orange); }
+  .lx-reel-all b{ font-family:var(--font-display); font-weight:900; font-size:1.35rem; line-height:1.05; letter-spacing:-0.02em; }
+  .lx-reel-all span{ display:inline-flex; align-items:center; gap:0.4rem; font-weight:800; font-size:0.9rem; color:var(--orange); }
+  .lx-reel-all .ix-svg{ width:1em; height:1em; }
 
-  /* crew cards */
-  .lx-crew .lx-rail{ grid-auto-columns:78%; }
-  .lx-card{ display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:var(--night-raised); border:1px solid rgba(249,247,242,0.08); }
-  .lx-card-media{ display:block; aspect-ratio:4/4.2; background:radial-gradient(120% 90% at 50% 100%, rgba(255,92,57,0.28) 0%, rgba(255,92,57,0) 60%), var(--photo-black); }
+  /* 4. #crew: warm cream surface, crisp paper portrait cards */
+  .lx-crew .lx-rail{ grid-auto-columns:76%; }
+  .lx-card{ display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:var(--paper); border:1px solid var(--hairline); color:var(--ink); box-shadow:0 18px 40px -30px rgba(15,14,13,0.35); }
+  .lx-card-media{ display:block; aspect-ratio:3/3.6; background:var(--canvas); overflow:hidden; }
   .lx-card-media img{ width:100%; height:100%; object-fit:contain; object-position:50% 100%; }
-  .lx-card-body{ padding:0.95rem 1rem 1rem; display:flex; flex-direction:column; gap:0.45rem; flex:1; }
-  .lx-card-name{ font-family:var(--font-display); font-weight:900; font-size:1.5rem; line-height:1; letter-spacing:-0.02em; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
-  .lx-tag{ font-family:var(--font-body); font-size:0.7rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); border:1px solid rgba(255,92,57,0.45); border-radius:999px; padding:0.15rem 0.5rem; }
-  .lx-card-fact{ color:var(--cream-mute); font-size:0.95rem; line-height:1.4; flex:1; }
-  .lx-card-row{ display:flex; align-items:center; justify-content:space-between; gap:0.6rem; margin-top:0.35rem; }
-  .lx-card-go{ display:inline-flex; align-items:center; gap:0.4rem; font-weight:700; font-size:0.92rem; color:var(--cream); text-decoration:none; }
+  .lx-card-media.is-zoom img{ transform:scale(1.14); transform-origin:50% 100%; }
+  .lx-card-body{ padding:1rem 1.05rem 1.05rem; display:flex; flex-direction:column; gap:0.45rem; flex:1; }
+  .lx-card-name{ font-family:var(--font-display); font-weight:900; font-size:1.5rem; line-height:1; letter-spacing:-0.02em; color:var(--ink); display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+  .lx-tag{ font-family:var(--font-body); font-size:0.7rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange-ink); border:1px solid rgba(185,57,30,0.4); border-radius:999px; padding:0.15rem 0.5rem; }
+  .lx-card-fact{ color:var(--ink-soft); font-size:0.94rem; line-height:1.42; flex:1; }
+  .lx-card-row{ display:flex; align-items:center; justify-content:space-between; gap:0.6rem; margin-top:0.4rem; }
+  .lx-card-go{ display:inline-flex; align-items:center; gap:0.4rem; font-weight:800; font-size:0.92rem; color:var(--orange-ink); text-decoration:none; }
   .lx-card-go .ix-svg{ width:1em; height:1em; }
-  .lx-share{ display:inline-flex; align-items:center; gap:0.4rem; min-height:44px; padding:0 0.85rem; border-radius:999px; border:1px solid rgba(249,247,242,0.22); background:transparent; color:var(--cream); font:inherit; font-weight:700; font-size:0.88rem; cursor:pointer; }
+  .lx-share{ display:inline-flex; align-items:center; gap:0.4rem; min-height:42px; padding:0 0.85rem; border-radius:999px; border:1px solid var(--hairline); background:var(--canvas); color:var(--ink); font:inherit; font-weight:700; font-size:0.86rem; cursor:pointer; }
   .lx-share .ix-svg{ width:1.05em; height:1.05em; }
-  .lx-share:hover, .lx-share.is-done{ border-color:var(--orange); }
+  .lx-share:hover, .lx-share.is-done{ border-color:var(--orange-ink); }
 
-  /* medal cards: the posts they already saw */
-  .lx-medals .lx-rail{ grid-auto-columns:62%; }
-  .lx-medals .lx-rail img{ display:block; width:100%; height:auto; border-radius:16px; }
+  /* 5. #medals: dark results cards */
+  .lx-medals .lx-rail{ grid-auto-columns:64%; }
+  .lx-medals .lx-rail img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid rgba(249,247,242,0.08); }
 
-  /* give */
-  .lx-give{ padding-bottom:0.4rem; }
-  .lx-giftcard{ margin-top:1.1rem; padding:1.1rem; border-radius:20px; background:var(--photo-black); border:1px solid rgba(249,247,242,0.1); }
-  /* the crew at The Pickle Lodge (a frame from the Monster Smash arrival reel),
-     cropped to a short strip so the picker stays close */
-  .lx-crewpic{ display:block; width:100%; height:auto; aspect-ratio:2/1; max-height:10rem; object-fit:cover; object-position:50% 48%; border-radius:14px; }
-  .lx-road{ margin-top:0.55rem; font-size:0.9rem; color:var(--cream-mute); }
-  .lx-seg{ display:inline-flex; margin-top:1rem; padding:3px; border-radius:999px; background:rgba(249,247,242,0.06); }
-  .lx-seg button{ min-height:40px; padding:0 1rem; border:0; border-radius:999px; background:transparent; color:var(--cream-mute); font:inherit; font-weight:700; cursor:pointer; }
-  .lx-seg button[aria-checked="true"]{ background:var(--night-raised); color:var(--cream); }
-  .lx-amts{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0.5rem; margin-top:0.75rem; }
-  .lx-amts[hidden]{ display:none; }
-  .lx-amts button{ min-height:52px; border-radius:14px; border:1px solid rgba(249,247,242,0.16); background:transparent; color:var(--cream); font:inherit; font-weight:800; font-size:1.1rem; cursor:pointer; font-variant-numeric:tabular-nums; }
-  .lx-amts button[aria-checked="true"]{ border-color:var(--orange); background:rgba(255,92,57,0.12); }
-  .lx-impact{ margin-top:0.75rem; min-height:2.8em; color:var(--cream); font-weight:600; line-height:1.4; }
-  .lx-giftcard .btn{ width:100%; justify-content:center; margin-top:0.5rem; }
-  .lx .btn .ix-svg{ width:1.05em; height:1.05em; flex:0 0 auto; }
-  .lx .btn.ghost{ color:var(--cream); border-color:rgba(249,247,242,0.3); }
-  .lx-road a{ color:var(--cream); text-decoration:underline; text-decoration-color:var(--orange); text-underline-offset:3px; }
-  .lx-trust{ margin-top:0.7rem; text-align:center; font-size:0.8rem; color:var(--cream-faint); }
-  .lx-trust a{ color:var(--cream-mute); }
-
-  /* follow along */
-  .lx-follow form{ margin-top:1rem; }
+  /* 6. #follow: full-bleed orange moment, night text */
+  .lx.dark .lx-follow{ background:var(--orange); color:var(--night); }
+  .lx.dark .lx-follow h2{ color:var(--night); }
+  .lx.dark .lx-follow > p{ color:var(--night); opacity:0.9; font-weight:600; }
+  .lx.dark .lx-follow .lx-from-note{ color:var(--night); }
+  .lx-follow form{ margin-top:1.1rem; }
   .lx-follow .lx-sub-row{ display:flex; gap:0.5rem; }
-  .lx-follow input[type="email"]{ flex:1; min-width:0; min-height:52px; padding:0 1rem; border-radius:14px; border:1px solid rgba(249,247,242,0.2); background:var(--photo-black); color:var(--cream); font:inherit; font-size:1rem; }
-  .lx-follow input[type="email"]::placeholder{ color:var(--cream-faint); }
-  .lx-follow .lx-sub-btn{ min-height:52px; padding:0 1.1rem; border-radius:14px; border:0; background:var(--cream); color:var(--night); font:inherit; font-weight:800; cursor:pointer; }
-  .lx-follow .foot-sub-msg{ margin-top:0.6rem; color:var(--cream-mute); font-size:0.9rem; }
-  .lx-ig{ display:inline-flex; align-items:center; gap:0.5rem; margin-top:1rem; color:var(--cream-mute); font-weight:700; font-size:0.92rem; text-decoration:none; }
-  .lx-ig svg{ width:18px; height:18px; }
+  .lx-follow input[type="email"]{ flex:1; min-width:0; min-height:52px; padding:0 1rem; border-radius:14px; border:1px solid rgba(15,14,13,0.18); background:var(--paper); color:var(--night); font:inherit; font-size:1rem; }
+  .lx-follow input[type="email"]::placeholder{ color:var(--muted); }
+  .lx-follow .lx-sub-btn{ min-height:52px; padding:0 1.2rem; border-radius:14px; border:0; background:var(--night); color:var(--cream); font:inherit; font-weight:800; cursor:pointer; }
+  .lx-follow .foot-sub-msg{ margin-top:0.6rem; color:var(--night); font-weight:700; font-size:0.9rem; }
+  .lx-follow-links{ display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem 1.25rem; margin-top:1.05rem; }
+  .lx-follow-link{ display:inline-flex; align-items:center; gap:0.4rem; color:var(--night); font-weight:800; font-size:0.94rem; text-decoration:underline; text-decoration-color:rgba(15,14,13,0.45); text-underline-offset:3px; }
+  .lx-follow-link .ix-svg{ width:1em; height:1em; }
 
-  /* more stories */
-  .lx-list{ list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:0.6rem; }
-  .lx-story{ display:grid; grid-template-columns:4.4rem minmax(0,1fr) auto; align-items:center; gap:0.85rem; padding:0.6rem 0.85rem 0.6rem 0.6rem; border-radius:16px; background:var(--night-raised); color:var(--cream); text-decoration:none; border:1px solid rgba(249,247,242,0.06); }
-  .lx-story img{ width:4.4rem; height:4.4rem; border-radius:12px; object-fit:cover; }
-  .lx-story b{ display:block; font-weight:800; line-height:1.2; }
-  .lx-story-text > span{ display:block; margin-top:0.2rem; font-size:0.86rem; color:var(--cream-mute); line-height:1.35; }
-  .lx-story .ix-svg{ width:1.1em; height:1.1em; color:var(--cream-mute); }
-  .lx-story:hover{ border-color:rgba(255,92,57,0.5); }
+  /* 7. #stories: featured APP video lead card + crisp hairline rows */
+  .lx-stories{ padding-bottom:1.5rem; }
+  .lx-lead{ display:block; margin-top:1.1rem; border-radius:20px; overflow:hidden; background:var(--paper); border:1px solid var(--hairline); color:var(--ink); text-decoration:none; box-shadow:0 18px 40px -30px rgba(15,14,13,0.32); }
+  .lx-lead-media{ position:relative; display:block; aspect-ratio:16/10; background:var(--photo-black); overflow:hidden; }
+  .lx-lead-media img, .lx-lead-media video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 56%; }
+  .lx-lead-media video{ opacity:0; transition:opacity 240ms ease; }
+  .lx-lead-media video.is-live{ opacity:1; }
+  .lx-lead-body{ display:flex; align-items:center; justify-content:space-between; gap:0.85rem; padding:1rem 1.05rem 1.05rem; }
+  .lx-lead-body b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.22rem; line-height:1.1; letter-spacing:-0.02em; color:var(--ink); }
+  .lx-lead-body span{ display:block; margin-top:0.25rem; font-size:0.9rem; line-height:1.38; color:var(--ink-soft); }
+  .lx-lead-body .ix-svg{ width:1.15em; height:1.15em; flex:0 0 auto; color:var(--orange-ink); }
+  .lx-lead:hover{ border-color:var(--orange-ink); }
 
-  /* play */
-  .lx-play-btn{ display:inline-flex; align-items:center; gap:0.5rem; margin-top:1rem; }
-  .lx-rules{ margin-top:1rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.06); }
+  .lx-list{ list-style:none; margin:1.1rem 0 0; padding:0; border-top:1px solid var(--hairline); }
+  .lx-list li{ border-bottom:1px solid var(--hairline); }
+  .lx-story{ display:grid; grid-template-columns:4.25rem minmax(0,1fr) auto; align-items:center; gap:0.85rem; padding:0.78rem 0.25rem; color:var(--ink); text-decoration:none; }
+  .lx-story-thumb{ display:grid; place-items:center; width:4.25rem; height:4.25rem; border-radius:14px; overflow:hidden; background:var(--paper); }
+  .lx-story-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .lx-story-thumb.is-dark{ background:var(--night); padding:0.55rem; }
+  .lx-story-thumb.is-dark img{ object-fit:contain; }
+  .lx-story b{ display:block; font-weight:800; line-height:1.22; color:var(--ink); }
+  .lx-story-text > span{ display:block; margin-top:0.2rem; font-size:0.86rem; color:var(--ink-soft); line-height:1.35; }
+  .lx-story .ix-svg{ width:1.1em; height:1.1em; color:var(--orange-ink); }
+  .lx-story:hover b{ color:var(--orange-ink); }
+
+  /* 8. #play */
+  .lx-playsec{ padding-top:1.5rem; }
+  .lx-play-btn{ display:inline-flex; align-items:center; gap:0.5rem; margin-top:1rem; padding:0.85rem 1.25rem; border-radius:999px; background:var(--night); color:var(--cream); font-weight:800; font-size:0.96rem; text-decoration:none; }
+  .lx-play-btn:hover{ background:var(--orange-ink); }
+  .lx-play-btn .ix-svg{ width:1em; height:1em; }
+  .lx-rules{ margin-top:1.05rem; border-radius:16px; background:var(--paper); border:1px solid var(--hairline); color:var(--ink); }
   .lx-rules summary{ cursor:pointer; padding:1rem; font-weight:800; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:0.6rem; }
+  .lx-rules summary::-webkit-scrollbar{ display:none; }
   .lx-rules summary::-webkit-details-marker{ display:none; }
-  .lx-rules summary .ix-svg{ width:1em; height:1em; transform:rotate(90deg); transition:transform .25s var(--ease); }
+  .lx-rules summary .ix-svg{ width:1em; height:1em; transform:rotate(90deg); transition:transform .25s var(--ease); color:var(--orange-ink); }
   .lx-rules[open] summary .ix-svg{ transform:rotate(-90deg); }
-  .lx-rules ul{ margin:0; padding:0 1rem 0.4rem 2.1rem; display:grid; gap:0.45rem; color:var(--cream-mute); line-height:1.4; }
+  .lx-rules ul{ margin:0; padding:0 1rem 0.4rem 2.1rem; display:grid; gap:0.45rem; color:var(--ink-soft); line-height:1.42; }
   .lx-rules p{ padding:0.4rem 1rem 1rem; font-size:0.88rem; }
-  .lx-rules a{ color:var(--cream); }
+  .lx-rules a{ color:var(--orange-ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 
-  /* partners: 2 nonprofits on row 1 (span 3 each), 3 Open Court clubs on row 2 (span 2 each) */
-  .lx-partners{ padding-bottom:2.6rem; }
-  .lx-logos{ list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.55rem; }
+  /* 9. #partners: dark band flowing into footer */
+  .lx-partners{ padding-bottom:3rem; }
+  .lx-logos{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.55rem; }
   .lx-logos .is-wide{ grid-column:span 3; }
   .lx-logos .is-club{ grid-column:span 2; }
-  .lx-logos a{ display:grid; place-items:center; height:4.8rem; padding:0.7rem 0.75rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.06); }
-  .lx-logos a:hover{ border-color:rgba(255,92,57,0.5); }
+  .lx-logos a{ display:grid; place-items:center; height:4.8rem; padding:0.7rem 0.75rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.08); }
+  .lx-logos a:hover{ border-color:rgba(255,92,57,0.55); }
   .lx-logos img{ max-width:100%; max-height:2.2rem; width:auto; height:auto; object-fit:contain; }
   .lx-logos .is-cas img{ max-height:2.9rem; }
   .lx-logos .is-amp img{ max-height:2.6rem; }
   .lx-logos .is-bh img{ max-height:3.2rem; filter:drop-shadow(0 0 0.6px rgba(249,247,242,0.95)) drop-shadow(0 0 2px rgba(249,247,242,0.9)) drop-shadow(0 0 9px rgba(249,247,242,0.55)); }
-  .lx-sponsor{ margin-top:1.1rem; color:var(--cream-mute); }
-  .lx-sponsor a{ color:var(--cream); font-weight:700; }
+  .lx-sponsor{ margin-top:1.15rem; color:var(--cream-mute); }
+  .lx-sponsor a{ color:var(--cream); font-weight:700; text-decoration:underline; text-decoration-color:var(--orange); text-underline-offset:3px; }
 
-  :where(.lx) a:focus-visible, :where(.lx) button:focus-visible, :where(.lx) summary:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; border-radius:10px; }
-  @media (prefers-reduced-motion: reduce){ .lx-rules summary .ix-svg, .lx .lx-reel-play{ transition:none; } }
+  :where(.lx) a:focus-visible, :where(.lx) button:focus-visible, :where(.lx) summary:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; border-radius:10px; }
+  :where(.lx-follow) a:focus-visible, :where(.lx-follow) button:focus-visible, :where(.lx-follow) input:focus-visible{ outline-color:var(--night); }
+
+  /* Tablet: single comfortable 42rem column, clean 4:5 cover */
+  @media (min-width:720px) and (max-width:1023px){
+    .lx{ max-width:42rem; margin:1.5rem auto 3rem; border-radius:26px; border:1px solid rgba(249,247,242,0.08); box-shadow:0 30px 80px -30px rgba(0,0,0,0.8); }
+    .lx-hero{ height:auto; aspect-ratio:4/5; max-height:46rem; }
+    .lx-sec{ padding:2.75rem 2rem; }
+    .lx-rail{ margin-inline:-2rem; padding-inline:2rem; scroll-padding:0 2rem; }
+    .lx-reels .lx-rail{ grid-auto-columns:36%; }
+    .lx-crew .lx-rail{ grid-auto-columns:46%; }
+    .lx-medals .lx-rail{ grid-auto-columns:38%; }
+  }
+
+  /* Desktop (1024px+): sticky 9:16 editorial cover left, scrolling story right */
+  @media (min-width:1024px){
+    .lx{ max-width:74rem; padding:1.75rem clamp(1.5rem, 3vw, 2.5rem) 4rem; background:var(--night); }
+    .lx-shell{ display:grid; grid-template-columns:minmax(0,25rem) minmax(0,1fr); gap:clamp(1.75rem, 3.5vw, 3.25rem); align-items:start; }
+    .lx-hero-col{ position:sticky; top:5.75rem; }
+    .lx-hero{ height:min(calc(100svh - 7.25rem), 46rem); min-height:36rem; border-radius:28px; border:1px solid rgba(249,247,242,0.1); box-shadow:0 34px 80px -36px rgba(0,0,0,0.85); }
+    .lx-h1{ font-size:clamp(2.5rem, 3.3vw, 3.25rem); }
+    .lx-flow{ gap:1.5rem; min-width:0; }
+    .lx-sec{ border-radius:26px; padding:2.25rem 2.25rem; }
+    .lx-give{ padding-top:2.25rem; }
+    .lx-sec:not(.lx-sec--light):not(.lx-follow){ background:var(--night-raised); border:1px solid rgba(249,247,242,0.07); }
+    .lx-giftcard{ background:var(--night); }
+    .lx-rail{ margin-inline:-2.25rem; padding-inline:2.25rem; scroll-padding:0 2.25rem; }
+    .lx-reels .lx-rail{ display:grid; grid-auto-flow:row; grid-template-columns:repeat(3, minmax(0,1fr)); margin-inline:0; padding-inline:0; overflow:visible; gap:1rem; }
+    .lx-reels .lx-reel-all-item{ grid-column:1 / -1; }
+    .lx-reel-all{ aspect-ratio:auto; flex-direction:row; align-items:center; padding:1rem 1.25rem; }
+    .lx-crew .lx-rail{ display:grid; grid-auto-flow:row; grid-template-columns:repeat(2, minmax(0,1fr)); margin-inline:0; padding-inline:0; overflow:visible; gap:1rem; }
+    .lx-medals .lx-rail{ grid-auto-columns:36%; }
+  }
+  @media (min-width:1320px){
+    .lx-shell{ grid-template-columns:minmax(0,26.5rem) minmax(0,1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .lx-vid, .lx-scene, .lx-scene video, .lx-seg-pill, .lx-amts button, .lx-reel-frame img, .lx-lead-media video, .lx-rules summary .ix-svg{ transition:none; }
+    .lx-reel-item.is-active .lx-reel-frame img{ animation:none; }
+  }
 </style>
 </head>
 <body>
@@ -312,54 +395,75 @@ fill="currentColor" stroke="none">
   </div>
 </header>
 
-<div class="lx-back" aria-hidden="true"></div>
 <main class="lx dark" id="main">
 <!-- Generated by scripts/build-guides.mjs through scripts/lib/links-page.mjs from data/links.mjs. -->
-  <section class="lx-hero" aria-label="Wheelchair pickleball at Brick House Pickleball in Lake Forest">
-    <video class="lx-vid" muted loop playsinline preload="metadata" poster="/videos/links/court-loop.8ef83797.webp" data-src="/videos/links/court-loop.c5f2384e.mp4" aria-hidden="true"></video>
-    <div class="lx-shade"></div>
-    <div class="lx-hero-copy">
-      <p class="lx-kicker">Chicago Pickleball: Wheelie Big Dills</p>
-      <h1 class="lx-h1">These are the athletes we fund.</h1>
-      <p class="lx-sub-line">A $15 donation covers an athlete’s night on court.</p>
-      <div class="lx-ctas">
-        <a class="btn" href="/donate?amount=15&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=hero-donate" data-hero-give>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
-        <a class="lx-down" href="#crew">Meet the crew <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+<div class="lx-shell">
+  <div class="lx-hero-col">
+    <section class="lx-hero" aria-label="Wheelchair pickleball at Brick House Pickleball in Lake Forest">
+      <video class="lx-vid" muted loop playsinline preload="metadata" poster="/videos/links/court-loop.243217ee.webp" data-src="/videos/links/court-loop.79e0c195.mp4" aria-hidden="true"></video>
+      <div class="lx-shade"></div>
+      <div class="lx-hero-copy">
+        <h1 class="lx-h1">These are the athletes we fund.</h1>
+        <p class="lx-sub-line">Chicago Pickleball: Wheelie Big Dills. A $15 donation covers an athlete’s night on court.</p>
+        <div class="lx-ctas">
+          <a class="btn" href="/donate?amount=15&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=hero-donate" data-hero-give>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+        </div>
+        <nav class="lx-jump" aria-label="On this page">
+          <a href="#give">Give</a>
+          <a href="#reels">Watch reels</a>
+          <a href="#crew">Crew</a>
+          <a href="#partners">Clubs</a>
+        </nav>
       </div>
-    </div>
-  </section>
-  <nav class="lx-jump" aria-label="On this page">
-    <a href="#give">Give</a>
-    <a href="#reels">Watch reels</a>
-    <a href="#crew">Crew</a>
-    <a href="#partners">Clubs</a>
-  </nav>
+    </section>
+  </div>
 
   <div class="lx-flow">
   <section class="lx-sec lx-give" id="give" data-key="give" aria-labelledby="lxGiveH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxGiveH">Cover a night on court</h2>
     <div class="lx-giftcard" data-lx-give>
-      <img class="lx-crewpic" src="/images/events/monster-smash-2026/crew-lodge.webp" alt="Athletes in sport wheelchairs and grey Adapt To Life shirts fist-bump inside The Pickle Lodge in Cincinnati" width="720" height="1280" loading="lazy" decoding="async">
-      <p class="lx-road">A season of tournament travel for the crew, through the 2027 US Open. <a class="lx-inline" href="/road?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=road">See the road</a></p>
-      <div class="lx-seg" role="radiogroup" aria-label="How often">
-        <button type="button" role="radio" aria-checked="true" data-freq-tab="monthly">Monthly</button>
-        <button type="button" role="radio" aria-checked="false" data-freq-tab="once">One time</button>
+      <div class="lx-stage" data-lx-stage>
+        <div class="lx-scene" data-scene="night">
+          <img src="/images/ace/court-swing.webp" alt="A wheelchair pickleball athlete reaching wide for a forehand on an indoor court" width="1800" height="1200" style="object-position:58% 50%" loading="lazy" decoding="async">
+          <span class="lx-scene-tag">One night on court</span>
+        </div>
+        <div class="lx-scene is-on" data-scene="rally">
+          <img src="/videos/brickhouse/rally.b2aaa4e5.webp" alt="Wheelchair pickleball athletes rallying on court at Brick House Pickleball" width="720" height="1280" style="object-position:50% 62%" fetchpriority="low" decoding="async">
+          <video muted loop playsinline preload="none" data-src="/videos/brickhouse/rally.40af1f04.mp4" style="object-position:50% 62%" aria-hidden="true"></video>
+          <span class="lx-scene-tag">Brick House Open Court</span>
+        </div>
+        <div class="lx-scene" data-scene="compete">
+          <img src="/images/ace/hero-fistbump.webp" alt="A wheelchair athlete and a standing player bumping fists across the pickleball net" width="2000" height="1333" style="object-position:56% 42%" loading="lazy" decoding="async">
+          <span class="lx-scene-tag">Open Court nights</span>
+        </div>
+        <div class="lx-scene" data-scene="gym">
+          <img src="/videos/crew/full-house.298ca1a8.webp" alt="A full house of wheelchair pickleball athletes playing at Brick House Pickleball" width="720" height="1280" style="object-position:50% 60%" loading="lazy" decoding="async">
+          <video muted loop playsinline preload="none" data-src="/videos/crew/full-house.3c1fb1b0.mp4" style="object-position:50% 60%" aria-hidden="true"></video>
+          <span class="lx-scene-tag">10 to 15 athletes a night</span>
+        </div>
       </div>
-      <div class="lx-amts" role="radiogroup" aria-label="Monthly amount" data-amts="monthly">
-        <button type="button" role="radio" aria-checked="false" data-a="15" data-freq="monthly" data-t="One night on court every month for one athlete." aria-label="$15 a month">$15</button>
-        <button type="button" role="radio" aria-checked="true" data-a="60" data-freq="monthly" data-t="Four nights on court every month for one athlete." aria-label="$60 a month">$60</button>
-        <button type="button" role="radio" aria-checked="false" data-a="129" data-freq="monthly" data-t="Unlimited sessions every month for one athlete to compete." aria-label="$129 a month">$129</button>
-        <button type="button" role="radio" aria-checked="false" data-a="900" data-freq="monthly" data-t="Four nights on court every month for up to 15 athletes." aria-label="$900 a month">$900</button>
+      <div class="lx-giftbody">
+        <div class="lx-seg" role="radiogroup" aria-label="How often" data-active="monthly">
+          <span class="lx-seg-pill" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" data-freq-tab="monthly">Monthly</button>
+          <button type="button" role="radio" aria-checked="false" data-freq-tab="once">One time</button>
+        </div>
+        <div class="lx-amts" role="radiogroup" aria-label="Monthly amount" data-amts="monthly">
+          <button type="button" role="radio" aria-checked="false" data-a="15" data-freq="monthly" data-t="One night on court every month for one athlete." data-scene-key="night" aria-label="$15 a month">$15</button>
+          <button type="button" role="radio" aria-checked="true" data-a="60" data-freq="monthly" data-t="Four nights on court every month for one athlete." data-scene-key="rally" aria-label="$60 a month">$60</button>
+          <button type="button" role="radio" aria-checked="false" data-a="129" data-freq="monthly" data-t="Unlimited sessions every month for one athlete to compete." data-scene-key="compete" aria-label="$129 a month">$129</button>
+          <button type="button" role="radio" aria-checked="false" data-a="900" data-freq="monthly" data-t="Four nights on court every month for up to 15 athletes." data-scene-key="gym" aria-label="$900 a month">$900</button>
+        </div>
+        <div class="lx-amts is-3" role="radiogroup" aria-label="One time amount" data-amts="once" hidden>
+          <button type="button" role="radio" aria-checked="false" data-a="15" data-freq="once" data-t="One night on court for one athlete." data-scene-key="night" aria-label="$15 one time">$15</button>
+          <button type="button" role="radio" aria-checked="false" data-a="60" data-freq="once" data-t="Four nights on court for one athlete." data-scene-key="rally" aria-label="$60 one time">$60</button>
+          <button type="button" role="radio" aria-checked="true" data-a="225" data-freq="once" data-t="One night on court for up to 15 athletes." data-scene-key="gym" aria-label="$225 one time">$225</button>
+        </div>
+        <p class="lx-impact" aria-live="polite" data-impact>Four nights on court every month for one athlete.</p>
+        <a class="btn" href="/donate?amount=60&amp;frequency=monthly&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=give" data-give-link>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+        <p class="lx-trust">501(c)(3) nonprofit · Secure checkout by Givebutter · <a href="/numbers?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=numbers">Where it goes</a></p>
       </div>
-      <div class="lx-amts" role="radiogroup" aria-label="One time amount" data-amts="once" hidden>
-        <button type="button" role="radio" aria-checked="false" data-a="15" data-freq="once" data-t="One night on court for one athlete." aria-label="$15 one time">$15</button>
-        <button type="button" role="radio" aria-checked="false" data-a="60" data-freq="once" data-t="Four nights on court for one athlete." aria-label="$60 one time">$60</button>
-        <button type="button" role="radio" aria-checked="true" data-a="225" data-freq="once" data-t="One night on court for up to 15 athletes." aria-label="$225 one time">$225</button>
-      </div>
-      <p class="lx-impact" aria-live="polite" data-impact>Four nights on court every month for one athlete.</p>
-      <a class="btn" href="/donate?amount=60&amp;frequency=monthly&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=give" data-give-link>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
-      <p class="lx-trust">Tax-deductible · Secure checkout by Givebutter · <a href="/numbers?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=numbers">Where it goes</a></p>
     </div>
   </section>
 
@@ -368,35 +472,38 @@ fill="currentColor" stroke="none">
     <h2 id="lxReelsH">Watch the reels</h2>
     <p>Swipe through the crew on court, then pass one along.</p>
     <ul class="lx-rail" role="list">
-        <li><a class="lx-reel" href="https://videos.adapttolife.org/watch/giving-tuesday-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-giving-tuesday-2026" target="_blank" rel="noopener" aria-label="Watch Giving Tuesday 2026, 0:48: The crew across Chicago’s Open Court clubs (opens in a new tab)">
-          <img src="/images/links/reel-gt-2026.bae662bc.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
-          <span class="lx-reel-dur">0:48</span>
-          <svg class="ix-svg lx-reel-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="fill"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m40.55 110.58l-52 36A8 8 0 0 1 104 164V92a8 8 0 0 1 12.55-6.58l52 36a8 8 0 0 1 0 13.16"/></svg>
+        <li class="lx-reel-item"><a class="lx-reel" href="https://videos.adapttolife.org/watch/giving-tuesday-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-giving-tuesday-2026" target="_blank" rel="noopener" aria-label="Watch Giving Tuesday 2026, 0:48: The crew across Chicago’s Open Court clubs (opens in a new tab)">
+          <span class="lx-reel-frame">
+            <img src="/images/links/reel-gt-2026.bae662bc.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
+            <span class="lx-reel-dur">0:48</span>
+          </span>
           <span class="lx-reel-cap"><b>Giving Tuesday 2026</b><span>The crew across Chicago’s Open Court clubs</span></span>
         </a></li>
-        <li><a class="lx-reel" href="https://videos.adapttolife.org/watch/bob-giving-tuesday-24s?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-bob-giving-tuesday-24s" target="_blank" rel="noopener" aria-label="Watch Bob Swanson, 0:29: Doubles gold at Monster Smash (opens in a new tab)">
-          <img src="/images/links/reel-bob-gt.9e1d2481.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
-          <span class="lx-reel-dur">0:29</span>
-          <svg class="ix-svg lx-reel-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="fill"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m40.55 110.58l-52 36A8 8 0 0 1 104 164V92a8 8 0 0 1 12.55-6.58l52 36a8 8 0 0 1 0 13.16"/></svg>
+        <li class="lx-reel-item"><a class="lx-reel" href="https://videos.adapttolife.org/watch/bob-giving-tuesday-24s?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-bob-giving-tuesday-24s" target="_blank" rel="noopener" aria-label="Watch Bob Swanson, 0:29: Doubles gold at Monster Smash (opens in a new tab)">
+          <span class="lx-reel-frame">
+            <img src="/images/links/reel-bob-gt.9e1d2481.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
+            <span class="lx-reel-dur">0:29</span>
+          </span>
           <span class="lx-reel-cap"><b>Bob Swanson</b><span>Doubles gold at Monster Smash</span></span>
         </a></li>
-        <li><a class="lx-reel" href="https://videos.adapttolife.org/watch/crew-hype-15s?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-crew-hype-15s" target="_blank" rel="noopener" aria-label="Watch Wheelie Big Dills, 0:15: A quick one to share (opens in a new tab)">
-          <img src="/images/links/reel-crew-15s.5e3f5eb1.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
-          <span class="lx-reel-dur">0:15</span>
-          <svg class="ix-svg lx-reel-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="fill"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m40.55 110.58l-52 36A8 8 0 0 1 104 164V92a8 8 0 0 1 12.55-6.58l52 36a8 8 0 0 1 0 13.16"/></svg>
+        <li class="lx-reel-item"><a class="lx-reel" href="https://videos.adapttolife.org/watch/crew-hype-15s?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reel-crew-hype-15s" target="_blank" rel="noopener" aria-label="Watch Wheelie Big Dills, 0:15: A quick one to share (opens in a new tab)">
+          <span class="lx-reel-frame">
+            <img src="/images/links/reel-crew-15s.5e3f5eb1.webp" alt="" width="360" height="640" loading="lazy" decoding="async">
+            <span class="lx-reel-dur">0:15</span>
+          </span>
           <span class="lx-reel-cap"><b>Wheelie Big Dills</b><span>A quick one to share</span></span>
         </a></li>
+        <li class="lx-reel-all-item"><a class="lx-reel-all" href="https://videos.adapttolife.org/?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reels-all" target="_blank" rel="noopener"><b>Every reel from the court</b><span>All videos <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></li>
     </ul>
     <div class="lx-more-row">
-      <a class="lx-more" href="https://videos.adapttolife.org/?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=reels-all" target="_blank" rel="noopener">All videos <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
       <a class="lx-more" href="https://videos.adapttolife.org/share?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=share-footage" target="_blank" rel="noopener">Send us your clips <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
     </div>
   </section>
 
-  <section class="lx-sec lx-crew" id="crew" data-key="crew" aria-labelledby="lxCrewH">
+  <section class="lx-sec lx-sec--light lx-crew" id="crew" data-key="crew" aria-labelledby="lxCrewH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxCrewH">Meet the crew</h2>
-    <p>A few of the athletes in Chicago Pickleball: Wheelie Big Dills. Swipe, and share someone you’d cheer for.</p>
+    <p>A few of the athletes in the Wheelie Big Dills. Swipe, and share someone you’d cheer for.</p>
     <ul class="lx-rail" role="list">
         <li class="lx-card">
           <a class="lx-card-media" href="/juan?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=crew-juan" tabindex="-1" aria-hidden="true"><img src="/images/pickleball/juan.webp" alt="" width="616" height="900" fetchpriority="low" decoding="async"></a>
@@ -410,7 +517,7 @@ fill="currentColor" stroke="none">
           </div>
         </li>
         <li class="lx-card">
-          <a class="lx-card-media" href="/pickleball?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=crew-brian#brian" tabindex="-1" aria-hidden="true"><img src="/images/pickleball/brian.webp" alt="" width="952" height="900" fetchpriority="low" decoding="async"></a>
+          <a class="lx-card-media is-zoom" href="/pickleball?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=crew-brian#brian" tabindex="-1" aria-hidden="true"><img src="/images/pickleball/brian.webp" alt="" width="952" height="900" fetchpriority="low" decoding="async"></a>
           <div class="lx-card-body">
             <h3 class="lx-card-name">Brian</h3>
             <p class="lx-card-fact">US Open silver and bronze. Six medals in all, two of them gold.</p>
@@ -454,7 +561,7 @@ fill="currentColor" stroke="none">
           </div>
         </li>
         <li class="lx-card">
-          <a class="lx-card-media" href="/pickleball?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=crew-amanda#amanda" tabindex="-1" aria-hidden="true"><img src="/images/pickleball/amanda.webp" alt="" width="919" height="900" loading="lazy" decoding="async"></a>
+          <a class="lx-card-media is-zoom" href="/pickleball?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=crew-amanda#amanda" tabindex="-1" aria-hidden="true"><img src="/images/pickleball/amanda.webp" alt="" width="919" height="900" loading="lazy" decoding="async"></a>
           <div class="lx-card-body">
             <h3 class="lx-card-name">Amanda</h3>
             <p class="lx-card-fact">Doubles bronze at Monster Smash, with Kasey Stelter.</p>
@@ -484,6 +591,7 @@ fill="currentColor" stroke="none">
   </section>
 
   <section class="lx-sec lx-follow" id="follow" data-key="follow" aria-labelledby="lxFollowH">
+    <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxFollowH">Follow the road to the US Open</h2>
     <p>Results, photos and what comes next, in your inbox.</p>
     <form class="js-subscribe lx-sub" data-source="links" novalidate>
@@ -495,24 +603,36 @@ fill="currentColor" stroke="none">
       <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
       <p class="foot-sub-msg" role="status" aria-live="polite"></p>
     </form>
-    <a class="lx-ig" href="https://www.instagram.com/adapt_to_life_org/" target="_blank" rel="me noopener noreferrer">Or follow @adapt_to_life_org on Instagram</a>
+    <div class="lx-follow-links">
+      <a class="lx-follow-link" href="/road?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=road">See the road <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+      <a class="lx-follow-link" href="https://www.instagram.com/adapt_to_life_org/" target="_blank" rel="me noopener noreferrer">@adapt_to_life_org on Instagram</a>
+    </div>
   </section>
 
-  <section class="lx-sec lx-stories" id="stories" data-key="stories" aria-labelledby="lxStoriesH">
+  <section class="lx-sec lx-sec--light lx-stories" id="stories" data-key="stories" aria-labelledby="lxStoriesH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxStoriesH">More stories</h2>
+    <a class="lx-lead" href="/events/app-vlasic-classic-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-1">
+      <span class="lx-lead-media" data-lx-lead>
+        <img src="/videos/road/app-court.0625e898.webp" alt="Wheelchair pickleball players competing on APP Tour Court 29 in Highland Park" width="540" height="960" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" data-src="/videos/road/app-court.ccb1dddd.mp4" aria-hidden="true"></video>
+      </span>
+      <span class="lx-lead-body">
+        <span><b>The APP Tour’s first wheelchair division</b><span>How Juan got the APP to say yes, live from Court 29 in Highland Park.</span></span>
+        <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg>
+      </span>
+    </a>
     <ul class="lx-list" role="list">
-        <li><a class="lx-story" href="/events/app-vlasic-classic-2026?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-1"><img src="/images/links/app-court.e96d1f7e.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>The APP Tour’s first wheelchair division</b><span>How Juan got the APP to say yes</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/juan?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-2"><img src="/images/links/juan-face.3b2b05b6.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Juan Ortiz, on CBS News Chicago</b><span>His story, his press, his road to the US Open</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/bread-and-butter?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-3"><img src="/images/links/bnb-loco.a731e45d.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Juan’s Bread &amp; Butter code</b><span>JuanitoLoco takes 10% off. The commission comes to the fund.</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/brickhouse?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-4"><img src="/images/links/brickhouse-net.c69abf82.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Brick House Pickleball, Lake Forest</b><span>An Open Court club, where the crew trains</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/ace?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-5"><img src="/images/links/ace-court.ed4a355f.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>ACE Pickleball Club, Des Plaines</b><span>An Open Court club, and Try Adaptive Night</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/picklr?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-6"><img src="/images/links/picklr-logo.e8b9601a.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>The Picklr, Mount Prospect</b><span>An Open Court club for open play</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
-        <li><a class="lx-story" href="/sponsor-adaptive-athletes?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-7"><img src="/images/links/sponsor-swing.680e5b35.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="lx-story-text"><b>Sponsor an athlete</b><span>Court time, training and tournament travel</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/juan?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-2"><span class="lx-story-thumb"><img src="/images/links/juan-celebrate.f467454d.webp" alt="" width="352" height="352" loading="lazy" decoding="async"></span><span class="lx-story-text"><b>Juan Ortiz, on CBS News Chicago</b><span>His story, his press, his road to the US Open</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/bread-and-butter?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-3"><span class="lx-story-thumb"><img src="/images/links/bnb-loco.dbb155df.webp" alt="" width="352" height="352" loading="lazy" decoding="async"></span><span class="lx-story-text"><b>Juan’s Bread &amp; Butter code</b><span>JuanitoLoco takes 10% off. The commission comes to the fund.</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/brickhouse?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-4"><span class="lx-story-thumb"><img src="/images/links/brickhouse-net.6da91f42.webp" alt="" width="352" height="352" loading="lazy" decoding="async"></span><span class="lx-story-text"><b>Brick House Pickleball, Lake Forest</b><span>An Open Court club, where the crew trains</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/ace?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-5"><span class="lx-story-thumb"><img src="/images/links/ace-adaptive.48cbd772.webp" alt="" width="352" height="352" loading="lazy" decoding="async"></span><span class="lx-story-text"><b>ACE Pickleball Club, Des Plaines</b><span>An Open Court club, and Try Adaptive Night</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/picklr?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-6"><span class="lx-story-thumb is-dark"><img src="/images/partners/picklr-mount-prospect-white.png" alt="" width="723" height="236" loading="lazy" decoding="async"></span><span class="lx-story-text"><b>The Picklr, Mount Prospect</b><span>An Open Court club for open play</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+        <li><a class="lx-story" href="/sponsor-adaptive-athletes?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=story-7"><span class="lx-story-thumb"><img src="/images/links/sponsor-reach.7bfeed45.webp" alt="" width="352" height="352" loading="lazy" decoding="async"></span><span class="lx-story-text"><b>Sponsor an athlete</b><span>Court time, training and tournament travel</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
     </ul>
   </section>
 
-  <section class="lx-sec lx-playsec" id="play" data-key="play" aria-labelledby="lxPlayH">
+  <section class="lx-sec lx-sec--light lx-playsec" id="play" data-key="play" aria-labelledby="lxPlayH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxPlayH">Want to play?</h2>
     <!-- Adaptive Sports Near Me is in beta (approved testers sign in), so the
@@ -520,7 +640,7 @@ fill="currentColor" stroke="none">
          Alec, Nov 12 2026: "fix /links and the three guides so they say
          Adaptive Sports Near Me is in beta". -->
     <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in beta now: beta testers are using it before it opens to everyone.</p>
-    <a class="btn ghost lx-play-btn" href="/adaptive-sports-near-me?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=play">See the directory <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+    <a class="lx-play-btn" href="/adaptive-sports-near-me?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=play">See the directory <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
     <details class="lx-rules">
       <summary>How wheelchair pickleball works <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></summary>
       <ul>
@@ -545,6 +665,7 @@ fill="currentColor" stroke="none">
     <p class="lx-sponsor">Run a business? <a href="/sponsor-adaptive-athletes?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=sponsor">Sponsor a night of court time</a>.</p>
   </section>
   </div>
+</div>
 </main>
 
 <footer class="footer">
@@ -687,7 +808,7 @@ fill="currentColor" stroke="none">
   })();
 </script>
 <script>
-/* /links behaviour: the hero video, the gift picker, share, and ?from=<post>. */
+/* /links behaviour: hero loop, Mini Impact Studio, lead clip, reels motion, share, and ?from=<post>. */
 (function () {
   var FROM = {"monster-smash":"medals","medals":"medals","crew":"crew","juan":"crew","app":"stories","bnb":"stories","bread-and-butter":"stories","road":"give","giving-tuesday":"give","gt":"give","us-open":"give","give":"give","donate":"give","play":"play","rules":"play","sponsor":"partners","brickhouse":"partners","picklr":"partners","ace":"partners","bob":"reels","reels":"reels","video":"reels"};
   var FROM_GIFT = {"giving-tuesday":15,"gt":15};
@@ -704,32 +825,127 @@ fill="currentColor" stroke="none">
     document.querySelectorAll('a[href*="utm_campaign=bio"]').forEach(function (a) {
       a.href = a.href.replace("utm_campaign=bio", "utm_campaign=bio-" + from);
     });
-    var form = document.querySelector('form.lx-sub');
+    var form = document.querySelector("form.lx-sub");
     if (form) form.setAttribute("data-source", "links-" + from);
   }
 
-  // The court: plays muted automatically when there is room for it, never on
-  // Save-Data or reduced motion (the poster stays), and pauses in hidden tabs.
-  var vid = document.querySelector(".lx-vid");
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saver = navigator.connection && navigator.connection.saveData;
-  if (vid && !reduced && !saver) {
-    vid.src = vid.getAttribute("data-src");
-    var p = vid.play();
-    if (p && p.catch) p.catch(function () {});
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        if (!vid.paused) vid.pause();
-      } else if (vid.paused) {
-        var r = vid.play();
-        if (r && r.catch) r.catch(function () {});
-      }
+  var still = reduced || saver;
+
+  function playVid(v) {
+    if (!v || still) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    if (!v.getAttribute("src") && v.getAttribute("data-src")) {
+      v.preload = "auto";
+      v.src = v.getAttribute("data-src");
+      v.load();
+    }
+    var p = v.play();
+    if (p && p.then) {
+      p.then(function () { v.classList.add("is-live"); }, function () { v.classList.remove("is-live"); });
+    } else {
+      v.classList.add("is-live");
+    }
+  }
+
+  function wireFade(v) {
+    if (!v) return;
+    v.addEventListener("playing", function () { v.classList.add("is-live"); });
+    v.addEventListener("error", function () { v.classList.remove("is-live"); });
+  }
+
+  // Hero court loop: plays right away above the fold, pauses off-tab, resumes on bfcache restore.
+  var heroVid = document.querySelector(".lx-vid");
+  var heroInView = true;
+  if (heroVid) {
+    wireFade(heroVid);
+    if (!still) playVid(heroVid);
+  }
+
+  // Mini Impact Studio & APP lead clip: play only while visible, at most one active Studio video.
+  var stage = document.querySelector("[data-lx-stage]");
+  var scenes = stage ? [].slice.call(stage.querySelectorAll("[data-scene]")) : [];
+  var stageInView = false;
+  var activeSceneKey = "rally";
+  scenes.forEach(function (s) { wireFade(s.querySelector("video")); });
+
+  function syncStageMedia() {
+    scenes.forEach(function (s) {
+      var on = s.getAttribute("data-scene") === activeSceneKey;
+      s.classList.toggle("is-on", on);
+      var v = s.querySelector("video");
+      if (!v) return;
+      if (on && stageInView && !document.hidden && !still) playVid(v);
+      else if (!v.paused) v.pause();
     });
   }
 
-  // Gift picker: the same amounts and lines as the site's picker.
+  var leadWrap = document.querySelector("[data-lx-lead]");
+  var leadVid = leadWrap && leadWrap.querySelector("video");
+  var leadInView = false;
+  if (leadVid) wireFade(leadVid);
+
+  function syncAllVideos() {
+    if (document.hidden || still) {
+      if (heroVid && !heroVid.paused) heroVid.pause();
+      scenes.forEach(function (s) { var v = s.querySelector("video"); if (v && !v.paused) v.pause(); });
+      if (leadVid && !leadVid.paused) leadVid.pause();
+      return;
+    }
+    if (heroVid && heroInView && heroVid.paused) playVid(heroVid);
+    syncStageMedia();
+    if (leadVid && leadInView && leadVid.paused) playVid(leadVid);
+  }
+
+  if (!still && "IntersectionObserver" in window) {
+    var vidIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var on = e.isIntersecting && e.intersectionRatio >= 0.2;
+        if (heroVid && e.target === heroVid.parentNode) {
+          heroInView = on;
+          if (on && !document.hidden) playVid(heroVid);
+          else if (!heroVid.paused) heroVid.pause();
+        } else if (stage && e.target === stage) {
+          stageInView = on;
+          syncStageMedia();
+        } else if (leadWrap && e.target === leadWrap) {
+          leadInView = on;
+          if (leadVid) {
+            if (on && !document.hidden) playVid(leadVid);
+            else if (!leadVid.paused) leadVid.pause();
+          }
+        }
+      });
+    }, { threshold: [0, 0.2] });
+    if (heroVid) vidIO.observe(heroVid.parentNode);
+    if (stage) vidIO.observe(stage);
+    if (leadWrap) vidIO.observe(leadWrap);
+  }
+
+  // Gentle push on the first visible reel card (disabled on reduced motion).
+  if (!reduced && "IntersectionObserver" in window) {
+    var reelItems = [].slice.call(document.querySelectorAll(".lx-reel-item"));
+    var reelIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("is-active", e.isIntersecting && e.intersectionRatio >= 0.65);
+      });
+    }, { threshold: [0, 0.65] });
+    reelItems.forEach(function (el) { reelIO.observe(el); });
+  }
+
+  document.addEventListener("visibilitychange", syncAllVideos);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) syncAllVideos(); });
+
+  // Gift picker + Mini Impact Studio: same amounts and lines as campaigns.js.
   var card = document.querySelector("[data-lx-give]");
   if (card) {
+    var seg = card.querySelector(".lx-seg");
     var link = card.querySelector("[data-give-link]");
     var impact = card.querySelector("[data-impact]");
     var base = link.getAttribute("href").split("?")[1].replace(/^amount=\d+(&amp;|&)?(frequency=monthly(&amp;|&)?)?/, "");
@@ -737,45 +953,54 @@ fill="currentColor" stroke="none">
       var freq = b.getAttribute("data-freq");
       b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
       impact.textContent = b.getAttribute("data-t");
-      var href = "/donate?amount=" + b.getAttribute("data-a") + (freq === "monthly" ? "&frequency=monthly" : "") + "&" + base;
-      if (from) href = href.replace("utm_campaign=bio&", "utm_campaign=bio-" + from + "&");
-      link.setAttribute("href", href);
+      link.setAttribute("href", "/donate?amount=" + b.getAttribute("data-a") + (freq === "monthly" ? "&frequency=monthly" : "") + "&" + base);
+      var sk = b.getAttribute("data-scene-key");
+      if (sk && sk !== activeSceneKey) {
+        activeSceneKey = sk;
+        syncStageMedia();
+      }
     }
-    card.querySelectorAll(".lx-amts button").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
-    card.querySelectorAll("[data-freq-tab]").forEach(function (t) {
-      t.addEventListener("click", function () {
-        var f = t.getAttribute("data-freq-tab");
-        card.querySelectorAll("[data-freq-tab]").forEach(function (x) { x.setAttribute("aria-checked", x === t ? "true" : "false"); });
-        card.querySelectorAll("[data-amts]").forEach(function (g) { g.hidden = g.getAttribute("data-amts") !== f; });
-        var on = card.querySelector('[data-amts="' + f + '"] button[aria-checked="true"]');
-        if (on) choose(on);
+    card.querySelectorAll("[data-freq-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var freq = tab.getAttribute("data-freq-tab");
+        if (seg) seg.setAttribute("data-active", freq);
+        card.querySelectorAll("[data-freq-tab]").forEach(function (t) { t.setAttribute("aria-checked", t === tab ? "true" : "false"); });
+        card.querySelectorAll("[data-amts]").forEach(function (g) { g.hidden = g.getAttribute("data-amts") !== freq; });
+        var cur = card.querySelector('[data-amts="' + freq + '"] button[aria-checked="true"]') || card.querySelector('[data-amts="' + freq + '"] button');
+        if (cur) choose(cur);
       });
     });
-    // A Giving Tuesday post (?from=giving-tuesday or gt) asks for $15 one time.
-    var gift = from && FROM_GIFT[from];
-    var pick = gift && card.querySelector('[data-amts="once"] button[data-a="' + gift + '"]');
-    if (pick) {
-      card.querySelector('[data-freq-tab="once"]').click();
-      choose(pick);
+    card.querySelectorAll("[data-amts] button").forEach(function (b) { b.addEventListener("click", function () { choose(b); }); });
+    var preset = FROM_GIFT[from];
+    if (preset) {
+      var onceTab = card.querySelector('[data-freq-tab="once"]');
+      var pick = card.querySelector('[data-amts="once"] button[data-a="' + preset + '"]');
+      if (onceTab) onceTab.click();
+      if (pick) choose(pick);
     }
   }
 
-  // Share an athlete: the phone's share sheet, or copy the link.
-  document.querySelectorAll(".lx-share").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var url = b.getAttribute("data-share-url"), label = b.querySelector(".lx-share-label");
-      var done = function (t) { b.classList.add("is-done"); label.textContent = t; setTimeout(function () { b.classList.remove("is-done"); label.textContent = "Share"; }, 2200); };
+  // Share: phone share sheet where it exists, link copy otherwise.
+  document.querySelectorAll(".lx-share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var u = btn.getAttribute("data-share-url");
+      var title = btn.getAttribute("data-share-title");
+      var text = btn.getAttribute("data-share-text");
+      var label = btn.querySelector(".lx-share-label");
+      function done(word) {
+        label.textContent = word;
+        btn.classList.add("is-done");
+        setTimeout(function () { label.textContent = "Share"; btn.classList.remove("is-done"); }, 2200);
+      }
       if (navigator.share) {
-        navigator.share({ title: b.getAttribute("data-share-title"), text: b.getAttribute("data-share-text"), url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () { done("Link copied"); }, function () { done("Copy failed"); });
+        navigator.share({ title: title, text: text, url: u }).then(function () { done("Shared"); }, function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u).then(function () { done("Copied"); }, function () { done("Copy link"); });
       }
     });
   });
 })();
 </script>
-
-<script src="/js/clips.js?v=5142a417" defer></script>
 <script src="/js/subscribe.js?v=7efaf550" defer></script>
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
 </body>

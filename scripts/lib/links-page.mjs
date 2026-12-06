@@ -150,10 +150,6 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; padding:0 0.95rem; border-radius:999px; background:rgba(249,247,242,0.07); border:1px solid rgba(249,247,242,0.1); color:var(--cream); font-weight:700; font-size:0.9rem; text-decoration:none; white-space:nowrap; }
   .lx-jump a:hover{ border-color:var(--orange); }
   .lx-hero-copy a{ pointer-events:auto; }
-  .lx-vidbtn{ z-index:3; position:absolute; top:0.9rem; right:0.9rem; width:44px; height:44px; display:grid; place-items:center; border-radius:999px; border:1px solid rgba(249,247,242,0.28); background:rgba(15,14,13,0.45); color:var(--cream); cursor:pointer; }
-  .lx-vidbtn .ix-svg{ width:18px; height:18px; }
-  .lx-vidbtn [data-when]{ display:none; }
-  .lx-vidbtn[data-state="playing"] [data-when="playing"], .lx-vidbtn[data-state="paused"] [data-when="paused"]{ display:block; }
 
   /* sections */
   .lx-sec{ padding:2.4rem 1.25rem 0.4rem; }
@@ -283,7 +279,6 @@ ${shell.header}
   <section class="lx-hero" aria-label="${esc(HERO.label)}">
     <video class="lx-vid" muted loop playsinline preload="metadata" poster="${HERO.poster}" data-src="${HERO.video}" aria-hidden="true"></video>
     <div class="lx-shade"></div>
-    <button type="button" class="lx-vidbtn" data-state="playing" aria-label="Pause the video">${icon("pause", "bold").replace("<svg", '<svg data-when="playing"')}${icon("resume", "bold").replace("<svg", '<svg data-when="paused"')}</button>
     <div class="lx-hero-copy">
       <p class="lx-kicker">Chicago Pickleball: Wheelie Big Dills</p>
       <h1 class="lx-h1">These are the athletes we fund.</h1>
@@ -435,27 +430,22 @@ ${shell.navJs}
     if (form) form.setAttribute("data-source", "links-" + from);
   }
 
-  // The court: plays muted when there is room for it, never on Save-Data or
-  // reduced motion (the poster stays), and always pausable.
+  // The court: plays muted automatically when there is room for it, never on
+  // Save-Data or reduced motion (the poster stays), and pauses in hidden tabs.
   var vid = document.querySelector(".lx-vid");
-  var btn = document.querySelector(".lx-vidbtn");
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saver = navigator.connection && navigator.connection.saveData;
-  function setPaused(p) {
-    btn.setAttribute("data-state", p ? "paused" : "playing");
-    btn.setAttribute("aria-label", p ? "Play the video" : "Pause the video");
-  }
-  if (vid && btn) {
-    if (reduced || saver) { setPaused(true); }
-    else {
-      vid.src = vid.getAttribute("data-src");
-      var p = vid.play();
-      if (p && p.catch) p.catch(function () { setPaused(true); });
-    }
-    btn.addEventListener("click", function () {
-      if (!vid.getAttribute("src")) vid.src = vid.getAttribute("data-src");
-      if (vid.paused) { var r = vid.play(); if (r && r.catch) r.catch(function () {}); setPaused(false); }
-      else { vid.pause(); setPaused(true); }
+  if (vid && !reduced && !saver) {
+    vid.src = vid.getAttribute("data-src");
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {});
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (!vid.paused) vid.pause();
+      } else if (vid.paused) {
+        var r = vid.play();
+        if (r && r.catch) r.catch(function () {});
+      }
     });
   }
 

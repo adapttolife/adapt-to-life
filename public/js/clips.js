@@ -8,18 +8,16 @@
      <figure class="clip" data-clip>
        <video muted loop playsinline preload="none" poster="...webp"
               data-src="...mp4" aria-hidden="true"></video>
-       <button type="button" class="clip-btn" data-state="paused"
-               aria-label="Play the video">(pause and play icons)</button>
      </figure>
 
    - The script starts a clip (there is no autoplay attribute), so Save-Data
      and reduced motion keep the poster, and a visit that never scrolls to a
      clip never downloads it.
-   - A clip plays only while at least half of it is on screen.
-   - Every clip can be paused, and a clip the viewer paused stays paused.
+   - A clip plays only while in view and pauses off screen and in hidden tabs.
+   - Clips have no play or pause buttons (Alec, Dec 5 2026).
    - Clips are muted: several carry licensed music, and the site plays none.
-   - Recognized video cards link to their original Instagram posts. Links are
-     siblings of playback controls, so play/pause never opens Instagram.
+   - Recognized video cards link to their original Instagram posts across the
+     whole tile unless marked with data-clip-nolink.
    ========================================================================== */
 (function () {
   // Original reel permalinks from the media-library handoff. Match without
@@ -64,13 +62,6 @@
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saver = navigator.connection && navigator.connection.saveData;
   var still = reduced || saver;
-
-  function setState(btn, playing, title) {
-    if (!btn) return;
-    btn.setAttribute("data-state", playing ? "playing" : "paused");
-    var subject = title || "the video";
-    btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + subject);
-  }
 
   function revealVideo(c) {
     var v = c.video;
@@ -119,27 +110,15 @@
     if (p && p.then) {
       p.then(
         function () {
-          setState(c.btn, !v.paused, c.title);
           revealVideo(c);
         },
         function () {
-          setState(c.btn, false, c.title);
           c.el.setAttribute("data-clip-ready", "0");
         },
       );
     } else {
-      setState(c.btn, !v.paused, c.title);
       revealVideo(c);
     }
-  }
-
-  function pause(c) {
-    if (c.timer) {
-      clearTimeout(c.timer);
-      c.timer = 0;
-    }
-    c.video.pause();
-    setState(c.btn, false, c.title);
   }
 
   var list = Array.prototype.map
@@ -147,46 +126,24 @@
       var c = {
         el: el,
         video: el.querySelector("video"),
-        btn: el.querySelector(".clip-btn"),
-        title: el.getAttribute("data-clip-title") || "",
-        held: false,
         inView: false,
         timer: 0,
       };
       if (!c.video) return null;
       primePoster(c);
       c.el.setAttribute("data-clip-ready", "0");
-      setState(c.btn, false, c.title);
       c.video.addEventListener("loadeddata", function () {
         if (!c.video.paused) revealVideo(c);
       });
       c.video.addEventListener("playing", function () {
-        setState(c.btn, true, c.title);
         revealVideo(c);
       });
       c.video.addEventListener("timeupdate", function () {
         if (!c.video.paused && c.video.currentTime > 0) revealVideo(c);
       });
-      c.video.addEventListener("pause", function () {
-        setState(c.btn, false, c.title);
-      });
-      c.video.addEventListener("ended", function () {
-        setState(c.btn, false, c.title);
-      });
       c.video.addEventListener("error", function () {
         c.el.setAttribute("data-clip-ready", "0");
-        setState(c.btn, false, c.title);
       });
-      if (c.btn)
-        c.btn.addEventListener("click", function () {
-          if (c.video.paused) {
-            c.held = false;
-            play(c);
-          } else {
-            c.held = true;
-            pause(c);
-          }
-        });
       return c;
     })
     .filter(Boolean);
@@ -207,18 +164,16 @@
         if (!c) return;
         if (e.isIntersecting && e.intersectionRatio >= 0.2) {
           c.inView = true;
-          if (!c.held) {
-            var delay = batch * 120;
-            batch += 1;
-            if (delay === 0) {
-              play(c);
-            } else {
-              if (c.timer) clearTimeout(c.timer);
-              c.timer = setTimeout(function () {
-                c.timer = 0;
-                if (c.inView && !c.held) play(c);
-              }, delay);
-            }
+          var delay = batch * 120;
+          batch += 1;
+          if (delay === 0) {
+            play(c);
+          } else {
+            if (c.timer) clearTimeout(c.timer);
+            c.timer = setTimeout(function () {
+              c.timer = 0;
+              if (c.inView) play(c);
+            }, delay);
           }
         } else {
           c.inView = false;
@@ -228,7 +183,6 @@
           }
           if (!c.video.paused) {
             c.video.pause();
-            setState(c.btn, false, c.title);
           }
         }
       });
@@ -249,17 +203,16 @@
         }
         if (!c.video.paused) {
           c.video.pause();
-          setState(c.btn, false, c.title);
         }
       });
       return;
     }
     list.forEach(function (c, idx) {
-      if (c.inView && !c.held && c.video.paused) {
+      if (c.inView && c.video.paused) {
         if (c.timer) clearTimeout(c.timer);
         c.timer = setTimeout(function () {
           c.timer = 0;
-          if (c.inView && !c.held && c.video.paused) play(c);
+          if (c.inView && c.video.paused) play(c);
         }, idx * 120);
       }
     });

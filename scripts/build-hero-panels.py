@@ -563,10 +563,8 @@ def compose_roll():
     Alec wants variant 5's marquee as the last section before the footer on
     /donate. Two constraints shape this into one image rather than eight:
 
-      · /donate's own-bytes budget is 125 KB and the page already sits at 123.
-        Eight columns would break it instantly. One <img loading="lazy"> at the
-        bottom of a long page is not fetched on load at all, so it costs the
-        page nothing — which is the honest fix, not a budget raise.
+      · One <img loading="lazy"> at the bottom of a long page is not fetched on
+        load, so the strip adds nothing to first paint.
       · A marquee has to LOOP. That means the image must tile: every column is
         the same width on the same pitch, and the gap at each end is HALF a gap,
         so column 8 meeting column 1 across the seam leaves exactly the same

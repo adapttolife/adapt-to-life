@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=3e61289e">
+<link rel="stylesheet" href="/css/site.css?v=32d1d0a3">
 <style>
   /* Events: the index. Every dated thing we take part in comes from
      /data/campaigns.json (the same file as the home calendar), so a date is
@@ -110,10 +110,6 @@
   .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; padding:0 0.95rem; border-radius:999px; background:rgba(249,247,242,0.07); border:1px solid rgba(249,247,242,0.1); color:var(--cream); font-weight:700; font-size:0.9rem; text-decoration:none; white-space:nowrap; }
   .lx-jump a:hover{ border-color:var(--orange); }
   .lx-hero-copy a{ pointer-events:auto; }
-  .lx-vidbtn{ z-index:3; position:absolute; top:0.9rem; right:0.9rem; width:44px; height:44px; display:grid; place-items:center; border-radius:999px; border:1px solid rgba(249,247,242,0.28); background:rgba(15,14,13,0.45); color:var(--cream); cursor:pointer; }
-  .lx-vidbtn .ix-svg{ width:18px; height:18px; }
-  .lx-vidbtn [data-when]{ display:none; }
-  .lx-vidbtn[data-state="playing"] [data-when="playing"], .lx-vidbtn[data-state="paused"] [data-when="paused"]{ display:block; }
 
   /* sections */
   .lx-sec{ padding:2.4rem 1.25rem 0.4rem; }
@@ -322,7 +318,6 @@ fill="currentColor" stroke="none">
   <section class="lx-hero" aria-label="Wheelchair pickleball at Brick House Pickleball in Lake Forest">
     <video class="lx-vid" muted loop playsinline preload="metadata" poster="/videos/links/court-loop.8ef83797.webp" data-src="/videos/links/court-loop.c5f2384e.mp4" aria-hidden="true"></video>
     <div class="lx-shade"></div>
-    <button type="button" class="lx-vidbtn" data-state="playing" aria-label="Pause the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button>
     <div class="lx-hero-copy">
       <p class="lx-kicker">Chicago Pickleball: Wheelie Big Dills</p>
       <h1 class="lx-h1">These are the athletes we fund.</h1>
@@ -713,27 +708,22 @@ fill="currentColor" stroke="none">
     if (form) form.setAttribute("data-source", "links-" + from);
   }
 
-  // The court: plays muted when there is room for it, never on Save-Data or
-  // reduced motion (the poster stays), and always pausable.
+  // The court: plays muted automatically when there is room for it, never on
+  // Save-Data or reduced motion (the poster stays), and pauses in hidden tabs.
   var vid = document.querySelector(".lx-vid");
-  var btn = document.querySelector(".lx-vidbtn");
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saver = navigator.connection && navigator.connection.saveData;
-  function setPaused(p) {
-    btn.setAttribute("data-state", p ? "paused" : "playing");
-    btn.setAttribute("aria-label", p ? "Play the video" : "Pause the video");
-  }
-  if (vid && btn) {
-    if (reduced || saver) { setPaused(true); }
-    else {
-      vid.src = vid.getAttribute("data-src");
-      var p = vid.play();
-      if (p && p.catch) p.catch(function () { setPaused(true); });
-    }
-    btn.addEventListener("click", function () {
-      if (!vid.getAttribute("src")) vid.src = vid.getAttribute("data-src");
-      if (vid.paused) { var r = vid.play(); if (r && r.catch) r.catch(function () {}); setPaused(false); }
-      else { vid.pause(); setPaused(true); }
+  if (vid && !reduced && !saver) {
+    vid.src = vid.getAttribute("data-src");
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {});
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (!vid.paused) vid.pause();
+      } else if (vid.paused) {
+        var r = vid.play();
+        if (r && r.catch) r.catch(function () {});
+      }
     });
   }
 
@@ -785,7 +775,7 @@ fill="currentColor" stroke="none">
 })();
 </script>
 
-<script src="/js/clips.js?v=3183e127" defer></script>
+<script src="/js/clips.js?v=5142a417" defer></script>
 <script src="/js/subscribe.js?v=7efaf550" defer></script>
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
 </body>

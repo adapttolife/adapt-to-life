@@ -22,7 +22,7 @@ test("/links stays out of search and opens on the court", () => {
     assert.match(f, /\.[0-9a-f]{8}\.(mp4|webp)$/, `${f} is fingerprinted (media is cached for 30 days)`);
     assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), `${f} is on disk`);
   }
-  assert.ok(main.includes('class="lx-vidbtn"'), "the video can be paused");
+  assert.ok(!main.includes('class="lx-vidbtn"'), "hero video loops cleanly without a play or pause button");
 });
 
 test("every link on /links is tagged, so a tap that becomes a gift is counted", () => {

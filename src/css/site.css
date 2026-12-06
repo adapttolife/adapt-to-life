@@ -4441,8 +4441,8 @@ a.win-band:focus-visible {
 /* ==========================================================================
    Clips: muted, looping video (Nov 11 2026). Alec: "leverage our images and
    our video to show how big we're getting." public/js/clips.js starts a clip
-   only while half of it is on screen, never on reduced motion or Save-Data,
-   and every clip can be paused. The poster holds the box before it plays.
+   when it enters view, pauses off screen and in hidden tabs, and keeps the
+   poster on reduced motion or Save-Data. No play or pause buttons.
    ========================================================================== */
 .clip {
   position: relative;
@@ -4471,7 +4471,7 @@ a.win-band:focus-visible {
   opacity: 1;
   transition: opacity 0.25s ease;
 }
-/* A card links to its original post; the playback button stays independent. */
+/* A card links to its original post across the full tile. */
 .clip-link {
   position: absolute;
   inset: 0;
@@ -4481,36 +4481,6 @@ a.win-band:focus-visible {
 .clip-link:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: -4px;
-}
-.clip-btn {
-  position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid rgba(249, 247, 242, 0.28);
-  background: rgba(15, 14, 13, 0.5);
-  color: var(--cream);
-  cursor: pointer;
-}
-.clip-btn .ix-svg {
-  width: 16px;
-  height: 16px;
-}
-.clip-btn [data-when] {
-  display: none;
-}
-.clip-btn[data-state="playing"] [data-when="playing"],
-.clip-btn[data-state="paused"] [data-when="paused"] {
-  display: block;
-}
-.clip-btn:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 2px;
 }
 /* A caption over the bottom of the clip, on a scrim so it reads on any frame. */
 .clip-cap {

@@ -258,14 +258,14 @@
   .pb-crew::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 45% at 80% 15%, rgba(255,92,57,0.18) 0%, transparent 70%); }
   .pb-crew .statement{ color:var(--cream); }
   .pb-crew .ace-head .prose{ color:var(--cream-mute); }
-  .pb-cards{ list-style:none; margin:clamp(2.2rem,4.5vw,3.5rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2vw,1.4rem); }
-  .pb-card{ position:relative; padding:clamp(1.2rem,2.2vw,1.6rem); border-radius:20px; background:linear-gradient(180deg, rgb(var(--accent-rgb) / 0.1), rgba(249,247,242,0.03) 55%); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.09); }
-  .pb-card img{ display:block; width:100%; height:clamp(220px,24vw,300px); object-fit:contain; object-position:50% 100%; filter:drop-shadow(0 18px 30px rgba(0,0,0,0.5)); }
-  .pb-card h3{ margin-top:1rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.6rem,2.6vw,2.1rem); letter-spacing:-0.03em; color:var(--cream); }
-  .pb-card p{ margin-top:0.5rem; color:var(--cream-mute); line-height:1.5; }
-  .pb-card .pb-link{ color:#ff5c39; }
+  .pb-cards{ list-style:none; margin:clamp(2.2rem,4.5vw,3.5rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(0.95rem,1.8vw,1.25rem); }
+  .pb-card{ position:relative; display:flex; flex-direction:column; padding:clamp(0.85rem,1.4vw,1.1rem); border-radius:20px; background:linear-gradient(180deg, rgba(249,247,242,0.06), rgba(249,247,242,0.025) 60%); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
+  .pb-card img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:12px; background:var(--night-raised); }
+  .pb-card h3{ margin-top:0.95rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.45rem,2.1vw,1.85rem); letter-spacing:-0.03em; color:var(--cream); }
+  .pb-card p{ margin-top:0.45rem; color:var(--cream-mute); line-height:1.48; font-size:0.94rem; }
+  .pb-card .pb-link{ margin-top:auto; align-self:flex-start; padding-top:0.75rem; color:#ff5c39; }
   /* More of the crew (Nov 11 2026: "meeting the crew should do a better job at
-     telling the story of all of our different athletes"): the six cards are
+     telling the story of all of our different athletes"): the crew cards show
      some of the crew; the strip under them shows the rest, on court and on
      the road, in clips and a group photo. Captions name places, not people. */
   .pb-more{ margin-top:clamp(2.2rem,4.5vw,3.2rem); }
@@ -290,22 +290,22 @@
   .pb-tag.is-next{ background:color-mix(in srgb, var(--info) var(--tag-tint), transparent); color:var(--info-ink); }
   .pb-then{ margin-top:1.3rem; max-width:62ch; line-height:1.5; }
   .pb-card{ scroll-margin-top:96px; }
-  .pb-card .pb-tag{ position:absolute; top:1rem; left:1rem; z-index:1; margin:0; padding:0.32rem 0.75rem; border-radius:999px; background:var(--orange); color:var(--night); font-family:var(--font-label); font-weight:800; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; line-height:1; }
+  .pb-card .pb-tag{ position:absolute; top:1.5rem; left:1.5rem; z-index:1; margin:0; padding:0.32rem 0.75rem; border-radius:999px; background:var(--orange); color:var(--night); font-family:var(--font-label); font-weight:800; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; line-height:1; box-shadow:0 6px 18px rgba(0,0,0,0.35); }
   @media (prefers-reduced-motion: no-preference){
     .pb-card{ transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
     .pb-card:hover{ transform:translateY(-6px); box-shadow:inset 0 0 0 1px rgb(var(--accent-rgb) / 0.55), 0 30px 60px -30px rgb(var(--accent-rgb) / 0.45); }
   }
-  @media (max-width:900px){ .pb-cards{ grid-template-columns:1fr 1fr; } }
-  /* On a phone the six stay two across (Nov 6 review: one card per row was
-     ~2,500px of scrolling for six people). */
+  @media (max-width:1040px){ .pb-cards{ grid-template-columns:1fr 1fr; } }
+  /* On a phone the crew stays two across (Nov 6 review: one card per row was
+     ~2,500px of scrolling). */
   @media (max-width:520px){
-    .pb-cards{ grid-template-columns:1fr 1fr; gap:0.6rem; }
-    .pb-card{ padding:0.75rem 0.75rem 0.95rem; border-radius:16px; }
-    .pb-card img{ height:170px; }
-    .pb-card h3{ margin-top:0.6rem; font-size:1.3rem; }
-    .pb-card p{ font-size:0.875rem; line-height:1.4; }
-    .pb-card .pb-tag{ top:0.6rem; left:0.6rem; padding:0.25rem 0.55rem; font-size:0.6rem; }
-    .pb-card .pb-link{ margin-top:0.6rem; font-size:0.875rem; }
+    .pb-cards{ grid-template-columns:1fr 1fr; gap:0.65rem; }
+    .pb-card{ padding:0.6rem 0.6rem 0.9rem; border-radius:16px; }
+    .pb-card img{ border-radius:10px; }
+    .pb-card h3{ margin-top:0.65rem; font-size:1.3rem; }
+    .pb-card p{ font-size:0.86rem; line-height:1.4; }
+    .pb-card .pb-tag{ top:0.95rem; left:0.95rem; padding:0.25rem 0.55rem; font-size:0.6rem; }
+    .pb-card .pb-link{ padding-top:0.6rem; font-size:0.86rem; }
   }
   /* The crew's badge, above the kicker. */
   .pb-badge{ display:block; width:clamp(112px,10.5vw,150px); height:auto; margin-bottom:clamp(1rem,2vw,1.5rem); filter:drop-shadow(0 12px 32px rgba(0,0,0,0.6)); }
@@ -555,7 +555,7 @@ fill="currentColor" stroke="none">
   <!-- 3. MEET THE CREW: the whole crew, not a count (Nov 11 2026). The cards
        are athletes who said yes to their names and records; the strip below
        shows more of the crew, on court and on the road. Anchors #juan to
-       #amanda stay: share buttons, posts and QR codes point at them. -->
+       #kurt stay: share buttons, posts and QR codes point at them. -->
   <section class="band dark pb-crew" id="crew">
     <div class="wrap">
       <div class="pb-crew-head">
@@ -569,36 +569,57 @@ fill="currentColor" stroke="none">
       </div>
       <ul class="pb-cards" data-m="stagger">
         <li class="pb-card" id="juan">
-          <img src="/images/pickleball/juan.webp" alt="Juan in his sport wheelchair, paddle back for a forehand" width="616" height="900" loading="lazy">
+          <img src="/images/crew/juan.webp" alt="Juan Ortiz grins and gives a thumbs-up with his singles gold medal and paddle" width="720" height="900" loading="lazy" decoding="async">
           <p class="pb-tag">Ambassador</p>
           <h3>Juan</h3>
           <p>Our first ambassador. Singles gold at Monster Smash. He asked the APP Tour for its first wheelchair division, and got it.</p>
           <a class="pb-link" href="/juan">Read Juan&rsquo;s story</a>
         </li>
         <li class="pb-card" id="brian">
-          <img src="/images/pickleball/brian.webp" alt="Brian reaching out to hit a forehand, the ball in front of him" width="952" height="900" loading="lazy">
+          <img src="/images/crew/brian.webp" alt="Brian Liss reaches wide for a forehand with the ball in front of him at ACE Pickleball Club" width="720" height="900" loading="lazy" decoding="async">
           <h3>Brian</h3>
           <p>US Open silver and bronze. Six medals in all, two of them gold. &ldquo;The chair didn&rsquo;t fix me. It gave me options I didn&rsquo;t have before.&rdquo;</p>
+          <a class="pb-link" href="/blog/brian-liss">Read Brian&rsquo;s story</a>
         </li>
         <li class="pb-card" id="bob">
-          <img src="/images/pickleball/bob.webp" alt="Bob holding his paddle high with the ball on it" width="552" height="900" loading="lazy">
+          <img src="/images/crew/bob.webp" alt="Bob Swanson smiles with his doubles gold medal and paddle at the Pickle Lodge" width="720" height="900" loading="lazy" decoding="async">
           <h3>Bob</h3>
           <p>Doubles gold at Monster Smash, with Kenneth Holman.</p>
         </li>
         <li class="pb-card" id="robby">
-          <img src="/images/pickleball/robby.webp" alt="Robby smiling with his paddle out in front" width="649" height="900" loading="lazy">
+          <img src="/images/crew/robby.webp" alt="Robby Wolf turns toward the camera with a grin beside the pickleball net" width="720" height="900" loading="lazy" decoding="async">
           <h3>Robby</h3>
           <p>Two US Opens, plus singles bronze and doubles silver at Monster Smash.</p>
         </li>
         <li class="pb-card" id="ken">
-          <img src="/images/pickleball/ken.webp" alt="Ken in a Cubs shirt, turned toward the net in his sport wheelchair" width="659" height="900" loading="lazy">
+          <img src="/images/crew/ken.webp" alt="Ken Carwell smiles with his doubles silver medal in Cincinnati" width="720" height="900" loading="lazy" decoding="async">
           <h3>Ken</h3>
           <p>Doubles silver at Monster Smash, with Robby.</p>
         </li>
         <li class="pb-card" id="amanda">
-          <img src="/images/pickleball/amanda.webp" alt="Amanda mid swing, reaching for the ball" width="919" height="900" loading="lazy">
+          <img src="/images/crew/amanda.webp" alt="Amanda Tworek smiles with her bronze medal and paddle at the Pickle Lodge" width="720" height="900" loading="lazy" decoding="async">
           <h3>Amanda</h3>
           <p>Doubles bronze at Monster Smash, with Kasey Stelter.</p>
+        </li>
+        <li class="pb-card" id="ben">
+          <img src="/images/crew/ben.webp" alt="Ben Lang smiles from his sport wheelchair, holding his blue paddle at ACE Pickleball Club" width="720" height="900" loading="lazy" decoding="async">
+          <h3>Ben</h3>
+          <p>Wheelie Big Dills regular at Brick House and ACE Pickleball Club.</p>
+        </li>
+        <li class="pb-card" id="dave">
+          <img src="/images/crew/dave.webp" alt="Dave Lewis reaches low with his paddle as the ball approaches his front wheel at ACE Pickleball Club" width="720" height="900" loading="lazy" decoding="async">
+          <h3>Dave</h3>
+          <p>On court with the Wheelie Big Dills at ACE Pickleball Club.</p>
+        </li>
+        <li class="pb-card" id="samir">
+          <img src="/images/crew/samir.webp" alt="Samir lifts his green-edged paddle as he rolls along the sideline at ACE Pickleball Club" width="720" height="900" loading="lazy" decoding="async">
+          <h3>Samir</h3>
+          <p>Plays wheelchair doubles with the crew at ACE Pickleball Club.</p>
+        </li>
+        <li class="pb-card" id="kurt">
+          <img src="/images/crew/kurt.webp" alt="Kurt smiles warmly from his sport wheelchair on court at ACE Pickleball Club" width="720" height="900" loading="lazy" decoding="async">
+          <h3>Kurt</h3>
+          <p>Plays wheelchair doubles with the crew at ACE Pickleball Club.</p>
         </li>
       </ul>
       <div class="pb-more">
@@ -966,6 +987,6 @@ fill="currentColor" stroke="none">
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
 <script src="/js/campaigns.js?v=3b7059c1"></script>
 <script>window.ATLCampaigns.module();</script>
-<script src="/js/clips.js?v=5142a417" defer></script>
+<script src="/js/clips.js?v=3a4e158a" defer></script>
 </body>
 </html>

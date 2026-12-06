@@ -216,9 +216,9 @@
   .bb-crew{ list-style:none; padding:0; margin:clamp(2.2rem,4vw,3.2rem) 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.4vw,1.6rem); }
   @media (max-width:980px){ .bb-crew{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:640px){ .bb-crew{ grid-template-columns:1fr; } }
-  .bb-crew-card{ position:relative; display:flex; flex-direction:column; background:var(--night); color:var(--cream); border-radius:22px; padding:clamp(1.3rem,2.6vw,1.9rem); box-shadow:0 30px 70px -38px rgba(0,0,0,0.6); }
-  .bb-crew-card img{ display:block; width:100%; height:clamp(230px,26vw,310px); object-fit:contain; object-position:50% 100%; filter:drop-shadow(0 18px 30px rgba(0,0,0,0.5)); }
-  .bb-crew-tag{ position:absolute; top:1rem; left:1rem; z-index:1; padding:0.32rem 0.75rem; border-radius:999px; background:var(--orange); color:var(--night); font-family:var(--font-label); font-weight:800; font-size:0.66rem; letter-spacing:0.16em; text-transform:uppercase; line-height:1; }
+  .bb-crew-card{ position:relative; display:flex; flex-direction:column; background:var(--night); color:var(--cream); border-radius:22px; padding:clamp(1.1rem,2vw,1.5rem); box-shadow:0 30px 70px -38px rgba(0,0,0,0.6); }
+  .bb-crew-card img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:14px; background:var(--night-raised); }
+  .bb-crew-tag{ position:absolute; top:1.65rem; left:1.65rem; z-index:1; padding:0.32rem 0.75rem; border-radius:999px; background:var(--orange); color:var(--night); font-family:var(--font-label); font-weight:800; font-size:0.66rem; letter-spacing:0.16em; text-transform:uppercase; line-height:1; box-shadow:0 6px 18px rgba(0,0,0,0.35); }
   .bb-crew-card h3{ margin-top:1rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.6rem,2.6vw,2.1rem); letter-spacing:-0.03em; color:var(--cream); }
   .bb-crew-card > p{ margin-top:0.6rem; color:var(--cream-mute); line-height:1.5; }
   .bb-crew-card > p.bb-crew-win{ margin-top:0.35rem; color:var(--orange); font-weight:700; }
@@ -439,7 +439,7 @@ fill="currentColor" stroke="none">
     <ul class="bb-crew">
       <li class="bb-crew-card reveal">
         <span class="bb-crew-tag">Bread &amp; Butter ambassador</span>
-        <img src="/images/pickleball/juan.webp" alt="Juan in his PER4MAX sport wheelchair, paddle up" width="616" height="900" loading="lazy" decoding="async">
+        <img src="/images/crew/juan.webp" alt="Juan Ortiz grins and gives a thumbs-up with his singles gold medal and Bread &amp; Butter Loco paddle" width="720" height="900" loading="lazy" decoding="async">
         <h3>Juan Ortiz</h3>
         <p class="bb-crew-win">Singles gold at Monster Smash, without losing a match.</p>
         <p>Juan plays the Loco from his PER4MAX sport chair, with the Adapt To Life QR code on the frame. He asked the APP Tour for its first wheelchair division, and got it.</p>
@@ -448,14 +448,14 @@ fill="currentColor" stroke="none">
       </li>
       <li class="bb-crew-card reveal">
         <span class="bb-crew-tag">Plays the Loco</span>
-        <img src="/images/pickleball/bob.webp" alt="Bob holding his paddle high with the ball on it" width="552" height="900" loading="lazy" decoding="async">
+        <img src="/images/crew/bob.webp" alt="Bob Swanson smiles with his doubles gold medal and Bread &amp; Butter Loco paddle at the Pickle Lodge" width="720" height="900" loading="lazy" decoding="async">
         <h3>Bob Swanson</h3>
         <p class="bb-crew-win">Doubles gold at Monster Smash, with Kenneth Holman.</p>
         <p class="bb-crew-links"><a class="textlink" href="/pickleball#bob">Meet the crew</a><a class="textlink" href="https://www.instagram.com/reel/De7Qd_UPlUr/" rel="noopener" target="_blank">Watch his gold on Instagram</a></p>
       </li>
       <li class="bb-crew-card reveal">
         <span class="bb-crew-tag">Plays the Loco</span>
-        <img src="/images/pickleball/robby.webp" alt="Robby smiling with his paddle out in front" width="649" height="900" loading="lazy" decoding="async">
+        <img src="/images/crew/robby-loco.webp" alt="Robby Wolf holds his Bread &amp; Butter Loco paddle ready on the blue court at the Pickle Lodge" width="720" height="900" loading="lazy" decoding="async">
         <h3>Robby Wolf</h3>
         <p class="bb-crew-win">Singles bronze and doubles silver at Monster Smash.</p>
         <p>Robby has played two US Opens. He won his Monster Smash silver in doubles with Ken Carwell.</p>
@@ -808,7 +808,7 @@ fill="currentColor" stroke="none">
   })();
 </script>
 
-<script src="/js/clips.js?v=5142a417" defer></script>
+<script src="/js/clips.js?v=3a4e158a" defer></script>
 <script src="/js/subscribe.js?v=7efaf550" defer></script>
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
 </body>

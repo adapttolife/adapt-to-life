@@ -26,17 +26,25 @@
                radial-gradient(ellipse 46% 42% at 86% 78%, rgba(246,190,0,0.12) 0%, transparent 64%); }
   .ty-canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
   .ty-hero > .wrap{ position:relative; z-index:1; }
-  .ty-grid{ display:grid; grid-template-columns:1.08fr 0.92fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
-  @media (max-width:880px){ .ty-grid{ grid-template-columns:1fr; gap:2rem; } }
-  .ty-kicker{ display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--font-label); font-size:0.78rem;
-    font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#4cc38a; margin-bottom:0.85rem; }
-  .ty-kicker-dot{ width:8px; height:8px; border-radius:50%; background:#4cc38a; box-shadow:0 0 0 4px rgba(76,195,138,0.2); }
+  .ty-grid{ display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:881px){
+    .ty-grid{
+      grid-template-columns:1.06fr 0.94fr;
+      grid-template-rows:auto 1fr;
+      grid-template-areas:"intro media" "bar media";
+      column-gap:clamp(2rem,5vw,4rem);
+      row-gap:1.5rem;
+    }
+    .ty-intro{ grid-area:intro; }
+    .ty-media{ grid-area:media; align-self:center; }
+    .ty-bar{ grid-area:bar; align-self:start; }
+  }
   .ty-hero h1{ margin:0; }
   .ty-lead{ margin-top:1.1rem; font-size:clamp(1.06rem,1.8vw,1.22rem); line-height:1.55; color:rgba(249,247,242,0.86); max-width:46ch; }
   .ty-inbox{ margin-top:0.85rem; font-size:0.94rem; line-height:1.55; color:rgba(249,247,242,0.68); max-width:48ch; }
 
   /* Live momentum meter */
-  .dm-card{ margin-top:1.65rem; padding:1.15rem 1.3rem 1.2rem; border-radius:16px; max-width:34rem;
+  .dm-card{ margin:0; padding:1.15rem 1.3rem 1.2rem; border-radius:16px; max-width:34rem;
     background:rgba(23,21,19,0.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12), 0 20px 44px -26px rgba(0,0,0,0.65); }
   .dm-top{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; }
@@ -239,13 +247,27 @@ fill="currentColor" stroke="none">
     <canvas id="tyGlow" class="ty-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="ty-grid">
-        <div>
-          <span class="ty-kicker reveal"><span class="ty-kicker-dot" aria-hidden="true"></span>Gift received</span>
+        <div class="ty-intro">
           <h1 class="serif display reveal" id="tyTitle">Thank you. <em class="italic" style="color:var(--orange)">You kept the crew on court.</em></h1>
           <p class="ty-lead reveal" id="tyLead">Your gift goes straight to the Hustle &amp; Heart Fund, backing Chicago Pickleball: Wheelie Big Dills on court every week and on the road to the US Open.</p>
           <p class="ty-inbox reveal">Your official tax receipt from Givebutter and a personal thank you from Alec are on the way to your inbox.</p>
+        </div>
 
-          <div class="dm-card reveal" data-dm aria-label="Live campaign progress">
+        <figure class="ty-media reveal">
+          <div class="ty-video-stage">
+            <img src="/videos/crew/full-house.298ca1a8.webp" alt="Chicago Pickleball: Wheelie Big Dills athletes playing wheelchair pickleball on indoor courts." width="1280" height="720">
+            <video id="tyVideo" muted loop playsinline preload="metadata" poster="/videos/crew/full-house.298ca1a8.webp" aria-hidden="true">
+              <source src="/videos/crew/full-house.3c1fb1b0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="ty-media-foot">
+            <p class="ty-media-cap">Chicago Pickleball: Wheelie Big Dills at Open Court.</p>
+            <a class="ty-reel-link" href="https://videos.adapttolife.org/watch/crew-hype-15s" target="_blank" rel="noopener noreferrer">Watch the 15-second reel with sound <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+          </figcaption>
+        </figure>
+
+        <div class="ty-bar reveal">
+          <div class="dm-card" data-dm aria-label="Live campaign progress">
             <div class="dm-top">
               <span class="dm-live"><span class="dm-live-dot" aria-hidden="true"></span>Look what you just moved</span>
               <span class="dm-donors" data-dm-donors hidden></span>
@@ -266,19 +288,6 @@ fill="currentColor" stroke="none">
             </div>
           </div>
         </div>
-
-        <figure class="ty-media reveal">
-          <div class="ty-video-stage">
-            <img src="/videos/crew/full-house.298ca1a8.webp" alt="Chicago Pickleball: Wheelie Big Dills athletes playing wheelchair pickleball on indoor courts." width="1280" height="720">
-            <video id="tyVideo" muted loop playsinline preload="metadata" poster="/videos/crew/full-house.298ca1a8.webp" aria-hidden="true">
-              <source src="/videos/crew/full-house.3c1fb1b0.mp4" type="video/mp4">
-            </video>
-          </div>
-          <figcaption class="ty-media-foot">
-            <p class="ty-media-cap">Chicago Pickleball: Wheelie Big Dills at Open Court.</p>
-            <a class="ty-reel-link" href="https://videos.adapttolife.org/watch/crew-hype-15s" target="_blank" rel="noopener noreferrer">Watch the 15-second reel with sound <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
-          </figcaption>
-        </figure>
       </div>
     </div>
   </section>

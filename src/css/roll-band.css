@@ -19,11 +19,9 @@
         in build-hero-panels.py), so the seam where copy 2 begins is spaced
         exactly like every other join. A marquee that stutters once per cycle
         is the one thing everybody notices.
-     2. IT COSTS THE PAGE NOTHING. One <img loading="lazy"> at the bottom of a
-        long page is not fetched on load. /donate's own-bytes budget is 125KB
-        and the page already sits at 123 — eight columns would have broken it,
-        and raising the cap for decoration on a payment page would have been
-        the wrong answer twice over.
+     2. IT COSTS FIRST PAINT NOTHING. One <img loading="lazy"> at the bottom of
+        a long page is not fetched on load, so the strip adds nothing to initial
+        render while keeping the closing band sharp.
      3. IT STOPS. prefers-reduced-motion gets a still frame, not a slower one.
         Motion sickness is not a speed setting.
    ========================================================================== */

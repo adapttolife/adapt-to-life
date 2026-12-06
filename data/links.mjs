@@ -6,28 +6,75 @@
 //
 // Why it is a page and not a list: a reel viewer taps through to find out who
 // these athletes are. So the page opens on the same court they just watched,
-// then the people, then the medals, then one tap to give or to follow along.
-// 32 posts in 90 days earned 7 Facebook link clicks (Rose, Nov 8), so every
-// button carries utm tags (public/js/attribution.js carries them into a
-// Givebutter gift). A post can link /links?from=<key> to open on its own
-// section and tag what follows with that post.
+// then a visual gift studio, the reels, the people, the medals, and one field
+// to follow along. Every internal button carries utm tags (public/js/attribution.js
+// carries them into a Givebutter gift). A post can link /links?from=<key> to
+// open on its own section and tag what follows with that post.
 //
 // Built by scripts/build-guides.mjs (npm run guides) through
 // scripts/lib/links-page.mjs. Facts here repeat what /pickleball and the event
 // stories already say; change them there first.
 
-// Dec 1 2026 (Giving Tuesday): a faster multi-cut loop of play at Brick House
-// replaced the single rally (rally-brickhouse.44e69db0.mp4 stays on disk for
-// old links and test/video_range.test.js). The hero opens on one amount and
-// one tap to give: the $15 line is the picker's own "One night on court for
-// one athlete."
+// Dec 6 2026: recut court-loop cleanly at 3.0s (5.4s loop of serve toss, swing,
+// lunge, arms-wide celebration; Frame 0 is the exact poster so there is zero
+// jump and zero Instagram watermark). Older clips stay on disk for old links
+// and test/video_range.test.js.
 export const HERO = {
-  video: "/videos/links/court-loop.c5f2384e.mp4",
-  poster: "/videos/links/court-loop.8ef83797.webp",
+  video: "/videos/links/court-loop.79e0c195.mp4",
+  poster: "/videos/links/court-loop.243217ee.webp",
   label: "Wheelchair pickleball at Brick House Pickleball in Lake Forest",
-  sub: "A $15 donation covers an athlete’s night on court.",
+  sub: "Chicago Pickleball: Wheelie Big Dills. A $15 donation covers an athlete’s night on court.",
   gift: 15,
 };
+
+// Mini Impact Studio scenes inside #give: every gift offered on /links covers
+// court nights, so every scene stays strictly on court-night play (zero
+// sidelines or tournament mismatch). Videos load lazily when visible and fall
+// back cleanly to the crisp still image on reduced motion or Save-Data.
+export const GIVE_SCENES = [
+  {
+    key: "night",
+    amounts: [15],
+    img: "/images/ace/court-swing.webp",
+    w: 1800,
+    h: 1200,
+    pos: "58% 50%",
+    alt: "A wheelchair pickleball athlete reaching wide for a forehand on an indoor court",
+    tag: "One night on court",
+  },
+  {
+    key: "rally",
+    amounts: [60],
+    img: "/videos/brickhouse/rally.b2aaa4e5.webp",
+    w: 720,
+    h: 1280,
+    video: "/videos/brickhouse/rally.40af1f04.mp4",
+    pos: "50% 62%",
+    alt: "Wheelchair pickleball athletes rallying on court at Brick House Pickleball",
+    tag: "Brick House Open Court",
+  },
+  {
+    key: "compete",
+    amounts: [129],
+    img: "/images/ace/hero-fistbump.webp",
+    w: 2000,
+    h: 1333,
+    pos: "56% 42%",
+    alt: "A wheelchair athlete and a standing player bumping fists across the pickleball net",
+    tag: "Open Court nights",
+  },
+  {
+    key: "gym",
+    amounts: [225, 900],
+    img: "/videos/crew/full-house.298ca1a8.webp",
+    w: 720,
+    h: 1280,
+    video: "/videos/crew/full-house.3c1fb1b0.mp4",
+    pos: "50% 60%",
+    alt: "A full house of wheelchair pickleball athletes playing at Brick House Pickleball",
+    tag: "10 to 15 athletes a night",
+  },
+];
 
 // "Watch the reels": vertical cuts on our own video hub (videos.adapttolife.org,
 // served from Cloudflare). [watch slug, title, line, duration, poster]
@@ -58,6 +105,7 @@ export const CREW = [
     img: "/images/pickleball/brian.webp",
     w: 952,
     h: 900,
+    zoom: true,
     fact: "US Open silver and bronze. Six medals in all, two of them gold.",
     href: "/pickleball#brian",
     cta: "See more",
@@ -102,6 +150,7 @@ export const CREW = [
     img: "/images/pickleball/amanda.webp",
     w: 919,
     h: 900,
+    zoom: true,
     fact: "Doubles bronze at Monster Smash, with Kasey Stelter.",
     href: "/pickleball#amanda",
     cta: "See more",
@@ -120,16 +169,26 @@ export const MEDALS = [
   ["1-amanda", "Amanda Tworek, bronze, doubles with Kasey Stelter."],
 ];
 
-// More stories, newest push first, then the three Open Court clubs.
-// [href, title, line, thumbnail]
+// Featured lead story in #stories (looping Court 29 video) + sharp 352x352 rows.
+export const LEAD_STORY = {
+  href: "/events/app-vlasic-classic-2026",
+  title: "The APP Tour’s first wheelchair division",
+  line: "How Juan got the APP to say yes, live from Court 29 in Highland Park.",
+  img: "/videos/road/app-court.0625e898.webp",
+  video: "/videos/road/app-court.ccb1dddd.mp4",
+  w: 540,
+  h: 960,
+  alt: "Wheelchair pickleball players competing on APP Tour Court 29 in Highland Park",
+};
+
+// [href, title, line, thumbnail, w, h, darkTile?]
 export const STORIES = [
-  ["/events/app-vlasic-classic-2026", "The APP Tour’s first wheelchair division", "How Juan got the APP to say yes", "/images/links/app-court.e96d1f7e.webp"],
-  ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-face.3b2b05b6.webp"],
-  ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.a731e45d.webp"],
-  ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.c69abf82.webp"],
-  ["/ace", "ACE Pickleball Club, Des Plaines", "An Open Court club, and Try Adaptive Night", "/images/links/ace-court.ed4a355f.webp"],
-  ["/picklr", "The Picklr, Mount Prospect", "An Open Court club for open play", "/images/links/picklr-logo.e8b9601a.webp"],
-  ["/sponsor-adaptive-athletes", "Sponsor an athlete", "Court time, training and tournament travel", "/images/links/sponsor-swing.680e5b35.webp"],
+  ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-celebrate.f467454d.webp", 352, 352, false],
+  ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.dbb155df.webp", 352, 352, false],
+  ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.6da91f42.webp", 352, 352, false],
+  ["/ace", "ACE Pickleball Club, Des Plaines", "An Open Court club, and Try Adaptive Night", "/images/links/ace-adaptive.48cbd772.webp", 352, 352, false],
+  ["/picklr", "The Picklr, Mount Prospect", "An Open Court club for open play", "/images/partners/picklr-mount-prospect-white.png", 723, 236, true],
+  ["/sponsor-adaptive-athletes", "Sponsor an athlete", "Court time, training and tournament travel", "/images/links/sponsor-reach.7bfeed45.webp", 352, 352, false],
 ];
 
 // /links?from=<key>: the section a post's link opens on. Rose's captions and

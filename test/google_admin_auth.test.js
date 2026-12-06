@@ -220,15 +220,15 @@ test("admin passwordless endpoints are disabled while their implementation remai
 });
 
 test("the admin login displays Google SSO and keeps the legacy form hidden and disabled", () => {
-  const app = readFileSync(
-    new URL("../admin-app/src/App.tsx", import.meta.url),
+  const login = readFileSync(
+    new URL("../admin-app/src/components/Login.tsx", import.meta.url),
     "utf8",
   );
 
-  assert.match(app, /href="\/admin\/auth\/google"/);
-  assert.match(app, /Continue with Google/);
-  assert.match(app, /className="legacy-login" hidden aria-hidden="true"/);
-  assert.match(app, /<fieldset disabled>/);
+  assert.match(login, /href="\/admin\/auth\/google"/);
+  assert.match(login, /Continue with Google/);
+  assert.match(login, /className="legacy-login" hidden aria-hidden="true"/);
+  assert.match(login, /<fieldset disabled>/);
 });
 
 test("Google sign-in reports missing OAuth configuration on the login page", async () => {

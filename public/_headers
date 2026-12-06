@@ -68,6 +68,11 @@
 /images/*
   Cache-Control: public, max-age=2592000
 
+# Video poster frames under /videos/. MP4s are handled by src/video_range.js
+# with immutable range caching; posters need explicit caching too.
+/videos/*.webp
+  Cache-Control: public, max-age=2592000
+
 /qr/*
   Cache-Control: public, max-age=2592000
 

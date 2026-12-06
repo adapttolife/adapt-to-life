@@ -27,9 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=32d1d0a3">
+<link rel="stylesheet" href="/css/site.css?v=441b72c0">
 <link rel="stylesheet" href="/css/athlete.css?v=e92b04d2">
-<script src="/js/attribution.js?v=bd94ad92" defer></script>
+<link rel="preload" as="image" href="/images/crew/juan.webp" fetchpriority="high">
+<script src="/js/attribution.js?v=27f3106f" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -127,128 +128,160 @@
 }
 </script>
 <style>
-  /* Juan's page: his story in his words. Facts come from Alec's approved CAF
-     letter; quotes are Juan's own answers (Sept 22), punctuation only. */
-  .jn-chips{ list-style:none; padding:0; margin:1.4rem 0 0; display:flex; flex-wrap:wrap; gap:0.5rem; }
-  .jn-chips li{ font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--cream); padding:0.5rem 0.8rem; border-radius:999px; box-shadow:inset 0 0 0 1px rgba(249,247,242,0.22); }
-  /* The Hall of Fame is a win, so it wears the site's win colour. */
+  /* Juan's page: facts from Alec's approved CAF letter; quotes are Juan's own words. */
+  .jn-hero{ padding-top:clamp(5.2rem,9vw,7.4rem); padding-bottom:clamp(3.2rem,6vw,5rem); }
+  .jn-hero::before{ display:none; }
+  .jn-hero .ath-grid{ grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); grid-template-areas:"heading portrait" "intro portrait"; row-gap:0; column-gap:clamp(2rem,5vw,4.25rem); align-items:center; }
+  .jn-heading{ grid-area:heading; align-self:end; }
+  .jn-intro{ grid-area:intro; align-self:start; }
+  .jn-hero .ath-figure{ grid-area:portrait; margin:0; max-width:440px; width:100%; justify-self:end; }
+  .jn-hero .ath-figure::after{ display:none; }
+  .jn-hero-frame{ position:relative; border-radius:22px; overflow:hidden; aspect-ratio:4/5; background:var(--night-raised); box-shadow:0 0 0 1px rgba(249,247,242,0.12), 0 32px 72px -34px rgba(0,0,0,0.85); }
+  .jn-hero-frame img{ display:block; width:100%; height:100%; object-fit:cover; filter:none; }
+  .jn-hero-cap{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-top:0.75rem; padding:0 0.25rem; font-family:var(--font-label); font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--cream-faint); }
+  .jn-hero-cap b{ color:var(--yellow); font-weight:800; }
+
+  .jn-chips{ list-style:none; padding:0; margin:1.45rem 0 0; display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .jn-chips li{ font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--cream); padding:0.48rem 0.82rem; border-radius:999px; box-shadow:inset 0 0 0 1px rgba(249,247,242,0.2); }
   .jn-chips li:first-child{ display:inline-flex; align-items:center; gap:0.4rem; color:var(--yellow); box-shadow:inset 0 0 0 1.5px var(--yellow); }
   .jn-chips .sym{ width:1.25em; height:1.25em; margin-left:-0.15em; }
-  .jn-acts{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:1.8rem; }
-  .jn-start{ position:relative; isolation:isolate; overflow:hidden; background:var(--night); }
+  .jn-acts{ display:flex; flex-wrap:wrap; gap:0.85rem 1rem; margin-top:1.75rem; }
+
+  /* Chapter 1: 14. stark monochrome opener for emotional contrast */
+  .jn-start{ position:relative; isolation:isolate; overflow:hidden; background:var(--night); border-top:1px solid rgba(249,247,242,0.08); }
   .jn-start-img{ position:absolute; inset:0; z-index:-2; }
-  .jn-start-img img{ width:100%; height:100%; object-fit:cover; object-position:60% 40%; opacity:0.55; }
-  .jn-start::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(23,21,19,0.96) 0%, rgba(23,21,19,0.82) 45%, rgba(59,59,70,0.35) 100%), radial-gradient(ellipse 40% 60% at 15% 70%, rgba(255,92,57,0.16) 0%, transparent 70%); }
-  .jn-big{ font-family:var(--font-display); font-weight:900; font-size:clamp(5rem,16vw,11rem); line-height:0.85; letter-spacing:-0.05em; color:#ff5c39; text-shadow:0 0 60px rgba(255,92,57,0.35); }
-  .jn-words{ margin-top:1.6rem; max-width:44ch; font-size:clamp(1.15rem,1.9vw,1.45rem); line-height:1.5; color:var(--cream); }
+  .jn-start-img img{ width:100%; height:100%; object-fit:cover; object-position:62% 38%; opacity:0.5; }
+  .jn-start::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(23,21,19,0.96) 0%, rgba(23,21,19,0.82) 48%, rgba(23,21,19,0.34) 100%); }
+  .jn-big{ font-family:var(--font-display); font-weight:900; font-size:clamp(5rem,15vw,10.5rem); line-height:0.84; letter-spacing:-0.05em; color:var(--orange); margin-top:0.5rem; }
+  .jn-words{ margin-top:1.5rem; max-width:46ch; font-size:clamp(1.12rem,1.8vw,1.38rem); line-height:1.52; color:var(--cream); }
   .jn-words p + p{ margin-top:1rem; }
-  .jn-by{ margin-top:1.4rem; font-family:var(--font-label); font-weight:800; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); }
-  .jn-ch{ display:grid; grid-template-columns:1.25fr 0.85fr 1.1fr; gap:clamp(0.8rem,1.6vw,1.2rem); margin-top:clamp(1.8rem,3.5vw,2.6rem); align-items:stretch; }
+  .jn-by{ margin-top:1.35rem; font-family:var(--font-label); font-weight:800; font-size:0.76rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); }
+
+  /* Chapter 2: asymmetric 2-column career layout (zero stretched empty voids) */
+  .jn-ch{ display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr); gap:clamp(1rem,2vw,1.4rem); margin-top:clamp(1.8rem,3.4vw,2.5rem); align-items:stretch; }
+  .jn-ch-stack{ display:grid; gap:clamp(1rem,2vw,1.4rem); align-content:stretch; }
   @media (max-width:900px){ .jn-ch{ grid-template-columns:1fr; } }
-  .jn-ch-card{ position:relative; isolation:isolate; overflow:hidden; border-radius:20px; padding:clamp(1.4rem,2.6vw,2rem); background:var(--paper); box-shadow:0 0 0 1px var(--hairline), 0 24px 50px -32px rgba(0,0,0,0.35); }
+  .jn-ch-card{ position:relative; isolation:isolate; overflow:hidden; border-radius:20px; padding:clamp(1.4rem,2.6vw,2rem); background:var(--paper); border:1px solid var(--hairline); }
   .jn-ch-era{ font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange-ink); }
-  .jn-ch-card h3{ margin-top:0.35rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.6rem,2.4vw,2rem); letter-spacing:-0.02em; line-height:1; color:var(--ink); }
-  .jn-trophy{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1rem; margin:1.3rem 0 0; }
-  /* Each honour gets a yellow medal (the site's win colour); the words stay
-     in ink so they read on the paper card. */
-  .jn-trophy dt{ display:flex; align-items:flex-start; gap:0.45rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.3rem,2vw,1.6rem); line-height:1; letter-spacing:-0.02em; color:var(--ink); }
+  .jn-ch-card h3{ margin-top:0.35rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.55rem,2.3vw,1.95rem); letter-spacing:-0.025em; line-height:1.02; color:var(--ink); }
+  .jn-trophy{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.2rem; margin:1.25rem 0 0; }
+  .jn-trophy dt{ display:flex; align-items:flex-start; gap:0.45rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.25rem,1.9vw,1.5rem); line-height:1.02; letter-spacing:-0.02em; color:var(--ink); }
   .jn-trophy dt::before{ content:""; flex:0 0 auto; width:0.8em; height:0.8em; margin-top:0.08em; background:var(--gold-ink); -webkit-mask:var(--icon-win) center/contain no-repeat; mask:var(--icon-win) center/contain no-repeat; }
-  .jn-trophy dd{ margin:0.35rem 0 0; font-size:0.9rem; line-height:1.35; color:var(--ink-soft); }
-  .jn-ch-text{ margin-top:1rem; color:var(--ink-soft); line-height:1.5; }
-  .jn-ch-q{ margin-top:1rem; padding-left:0.9rem; border-left:3px solid var(--orange); font-weight:700; color:var(--ink); }
-  .jn-ch-card.is-now{ background:var(--night); box-shadow:0 0 0 1px rgb(var(--accent-rgb) / 0.45), 0 30px 70px -30px rgb(var(--accent-rgb) / 0.45); }
-  .jn-ch-card.is-now::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 70% 60% at 85% 15%, rgba(255,92,57,0.22) 0%, transparent 70%); }
+  .jn-trophy dd{ margin:0.3rem 0 0; font-size:0.9rem; line-height:1.4; color:var(--ink-soft); }
+  .jn-ch-text{ margin-top:0.85rem; color:var(--ink-soft); line-height:1.52; max-width:46ch; }
+  .jn-ch-q{ margin-top:1rem; padding-top:0.9rem; border-top:1px solid var(--hairline); font-family:var(--font-display); font-weight:800; font-size:1.16rem; line-height:1.28; color:var(--ink); }
+  .jn-ch-card.is-now{ display:flex; flex-direction:column; background:var(--night); border-color:rgba(255,92,57,0.38); box-shadow:0 28px 64px -36px rgba(15,14,13,0.72); }
   .jn-ch-card.is-now .jn-ch-era{ color:var(--orange); }
   .jn-ch-card.is-now h3{ color:var(--cream); }
-  .jn-ch-years{ list-style:none; padding:0; margin:1.2rem 0 0; display:grid; gap:0.85rem; }
-  /* Each year leads with what it was: pickleball found, the wins, the road. */
-  .jn-ch-years li{ display:grid; grid-template-columns:1.2rem 3.2rem 1fr; gap:0.55rem; align-items:baseline; }
+  .jn-ch-years{ list-style:none; padding:0; margin:1.35rem 0 0; display:grid; gap:1rem; flex:1; }
+  .jn-ch-years li{ display:grid; grid-template-columns:1.2rem 3.2rem 1fr; gap:0.6rem; align-items:baseline; padding-top:0.9rem; border-top:1px solid rgba(249,247,242,0.08); }
+  .jn-ch-years li:first-child{ padding-top:0; border-top:0; }
   .jn-ch-years .sym{ position:relative; top:0.2em; width:1.15rem; height:1.15rem; color:var(--cream-mute); }
   .jn-ch-years li.win .sym{ color:var(--yellow); }
   .jn-ch-years li.lit .sym{ color:var(--orange); }
-  .jn-ch-years b{ font-family:var(--font-display); font-weight:900; font-size:1.15rem; color:var(--cream-mute); }
-  .jn-ch-years span{ color:var(--cream-mute); line-height:1.4; }
-  .jn-ch-years li.lit b{ color:var(--orange); text-shadow:0 0 22px rgb(var(--accent-rgb) / 0.45); }
+  .jn-ch-years b{ font-family:var(--font-display); font-weight:900; font-size:1.15rem; font-variant-numeric:tabular-nums; color:var(--cream-mute); }
+  .jn-ch-years span{ color:var(--cream-mute); line-height:1.44; }
+  .jn-ch-years li.lit b{ color:var(--orange); }
   .jn-ch-years li.lit span{ color:var(--cream); font-weight:700; }
   .jn-ch-years li.win b{ color:var(--yellow); }
-  .jn-ch-go{ display:inline-block; margin-top:1.3rem; font-weight:700; color:#ff5c39; border-bottom:2px solid currentColor; padding-bottom:2px; }
-  .jn-split{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
-  @media (max-width:820px){ .jn-split{ grid-template-columns:1fr; } }
-  .jn-photo{ margin:0; border-radius:20px; overflow:hidden; box-shadow:0 30px 70px -34px rgba(0,0,0,0.6); }
-  .jn-photo img{ width:100%; height:auto; display:block; }
-  .jn-q{ margin-top:1.2rem; padding-left:1.2rem; border-left:3px solid var(--orange); font-size:1.08rem; line-height:1.55; color:var(--ink); }
-  .jn-q + .jn-q{ margin-top:1rem; }
-  .jn-pair{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(0.8rem,2vw,1.4rem); align-items:center; }
-  .jn-pair .jn-photo:first-child{ transform:rotate(-1deg); }
-  .jn-pair .jn-photo:last-child{ transform:rotate(1.2deg); }
-  @media (max-width:640px){ .jn-pair{ grid-template-columns:1fr; } .jn-pair .jn-photo{ transform:none !important; } }
-  .jn-quote{ text-align:center; }
-  .jn-quote blockquote{ margin:0 auto; max-width:26ch; font-family:var(--font-display); font-weight:800; font-size:clamp(1.7rem,3.8vw,3rem); line-height:1.12; letter-spacing:-0.025em; color:var(--cream); }
-  .jn-quote blockquote em{ color:#ff5c39; }
-  .jn-quote .jn-by{ margin-top:1.8rem; }
-  .jn-kit{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.8rem; }
-  @media (max-width:640px){ .jn-kit{ grid-template-columns:1fr; } }
-  .jn-kit div{ padding:1.3rem 1.4rem; border-radius:16px; background:var(--paper); box-shadow:0 0 0 1px var(--hairline); }
-  .jn-kit b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.25rem; color:var(--ink); }
-  .jn-kit span{ display:block; margin-top:0.35rem; color:var(--ink-soft); }
-  .jn-code{ margin-top:1.6rem; padding:1.4rem; border-radius:16px; background:var(--night); color:var(--cream); }
-  .jn-code .code-chip{ display:inline-block; margin-top:0.6rem; font-family:var(--font-display); font-weight:900; font-size:1.6rem; letter-spacing:0.02em; color:var(--orange-display); }
-  .jn-code p{ color:var(--cream-mute); font-size:0.95rem; margin-top:0.6rem; }
-  .jn-code a{ color:var(--orange); font-weight:700; }
-  .jn-chair{ margin-top:1.8rem; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); border-radius:22px; overflow:hidden; background:var(--night); color:var(--cream); box-shadow:0 30px 70px -34px rgba(0,0,0,0.6); position:relative; isolation:isolate; }
-  .jn-chair::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 90% 20%, rgba(255,92,57,0.18) 0%, transparent 70%); }
-  .jn-chair figure{ margin:0; min-height:100%; }
-  .jn-chair figure img{ width:100%; height:100%; object-fit:cover; object-position:55% 60%; display:block; }
-  .jn-chair-body{ padding:clamp(1.6rem,3.4vw,2.6rem); }
-  .jn-chair h3{ margin-top:0.4rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,3.6vw,2.8rem); letter-spacing:-0.02em; line-height:1; color:var(--cream); }
-  .jn-chair-body > p{ margin-top:0.9rem; color:var(--cream-mute); }
-  .jn-next{ margin-top:1.2rem !important; color:var(--cream) !important; }
-  .jn-next span{ display:block; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:0.35rem; }
-  .jn-chair-q{ margin-top:1.2rem !important; padding-left:1rem; border-left:3px solid var(--orange); color:var(--cream) !important; font-weight:600; }
-  @media (max-width:760px){ .jn-chair{ grid-template-columns:1fr; } .jn-chair figure{ aspect-ratio:1600/1345; } }
-  .jn-kit{ grid-template-columns:1fr !important; }
-  .jn-paddle{ grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); }
-  .jn-paddle figure{ order:2; background:var(--night); }
-  .jn-paddle figure img{ object-position:50% 40%; }
-  .jn-code-in{ margin-top:1.3rem; padding:1.1rem 0; border-top:1px solid rgba(249,247,242,0.12); border-bottom:1px solid rgba(249,247,242,0.12); }
-  .jn-code-in > span{ display:block; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); }
-  .jn-code-in .code-chip{ display:inline-block; margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:0.01em; color:var(--orange-display); }
-  .jn-code-in p{ margin-top:0.6rem; font-size:0.92rem; color:var(--cream-mute); }
-  .jn-code-in a{ color:var(--orange); font-weight:700; }
-  @media (max-width:760px){ .jn-paddle{ grid-template-columns:1fr; } .jn-paddle figure{ order:0; aspect-ratio:4/5; } }
-  .jn-seat-total{ margin-top:1.4rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.6rem,3vw,2.2rem); color:#ff5c39; }
-  .jn-bnb{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:1.3rem; font-weight:700; color:var(--orange); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px; }
-  .jn-news{ list-style:none; padding:0; margin:1.8rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.9rem,2vw,1.4rem); }
+  .jn-ch-go{ align-self:flex-start; display:inline-flex; align-items:center; gap:0.4rem; margin-top:1.5rem; font-weight:800; color:var(--orange); text-decoration:none; border-bottom:1.5px solid currentColor; padding-bottom:3px; }
+  .jn-ch-go .ix-svg{ width:1em; height:1em; }
+
+  /* Chapter 3 & editorial splits: calm editorial dialogue, no repetitive left bars */
+  .jn-split{ display:grid; grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+  @media (max-width:860px){ .jn-split{ grid-template-columns:1fr; } }
+  .jn-photo{ margin:0; border-radius:20px; overflow:hidden; aspect-ratio:4/5; background:var(--hairline); box-shadow:0 26px 60px -34px rgba(15,14,13,0.45); }
+  .jn-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .jn-lead-q{ margin-top:1.25rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.22rem,1.9vw,1.42rem); line-height:1.34; letter-spacing:-0.015em; color:var(--ink); max-width:44ch; }
+  .jn-body-q{ margin-top:1rem; font-size:1.02rem; line-height:1.58; color:var(--ink-soft); max-width:52ch; }
+  .jn-foot-note{ margin-top:1.3rem; padding-top:1rem; border-top:1px solid var(--hairline); font-weight:700; color:var(--ink); font-size:0.98rem; }
+
+  /* Chapter 4 (Monster Smash) & Chapter 6 (Building the sport): 2-up real media stages */
+  .jn-moment .jn-split{ grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr); gap:clamp(2rem,4.5vw,3.5rem); }
+  .jn-moment h2{ margin-top:0.8rem; }
+  .jn-moment .prose{ margin-top:1rem; max-width:38ch; }
+  .jn-moment-links{ display:flex; flex-wrap:wrap; gap:1rem 1.5rem; margin-top:1.45rem; }
+  .jn-media-duo{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(0.85rem,1.8vw,1.25rem); align-items:stretch; }
+  .jn-media-duo .clip{ width:100%; aspect-ratio:4/5; border-radius:18px; background-color:var(--night-raised); background-position:50% 64%; box-shadow:0 0 0 1px rgba(249,247,242,0.1), 0 24px 54px -30px rgba(0,0,0,0.7); }
+  .jn-media-duo .clip video{ width:100%; height:100%; object-fit:cover; object-position:50% 64%; }
+  .jn-media-still{ position:relative; margin:0; border-radius:18px; overflow:hidden; aspect-ratio:4/5; background-color:var(--night-raised); box-shadow:0 0 0 1px rgba(249,247,242,0.1), 0 24px 54px -30px rgba(0,0,0,0.7); }
+  .jn-media-still img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+  /* Chapter 5: quote */
+  .jn-quote{ text-align:center; border-top:1px solid rgba(249,247,242,0.08); }
+  .jn-quote blockquote{ margin:0 auto; max-width:25ch; font-family:var(--font-display); font-weight:800; font-size:clamp(1.75rem,3.8vw,3rem); line-height:1.12; letter-spacing:-0.028em; color:var(--cream); text-wrap:balance; }
+  .jn-quote blockquote em{ color:var(--orange); font-style:italic; }
+  .jn-quote .jn-by{ margin-top:1.7rem; }
+
+  /* Chapter 6: Building the sport split with live APP Tour + Brick House videos */
+  .jn-build-grid{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,0.94fr); gap:clamp(2rem,4.5vw,3.8rem); align-items:center; }
+  @media (max-width:960px){ .jn-build-grid{ grid-template-columns:1fr; } }
+  .jn-build-clips{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.75rem,1.6vw,1.1rem); }
+  .jn-build-clips .clip{ aspect-ratio:9/16; border-radius:18px; background-color:var(--night-raised); }
+  .jn-pull{ margin-top:1.3rem; padding-top:1rem; border-top:1px solid var(--hairline); font-family:var(--font-display); font-weight:800; font-size:1.14rem; line-height:1.38; color:var(--ink); max-width:48ch; }
+  .jn-pull + .jn-pull{ margin-top:1rem; }
+
+  /* Chapter 7: In the news */
+  .jn-news{ list-style:none; padding:0; margin:1.8rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.9rem,2vw,1.35rem); }
   @media (max-width:760px){ .jn-news{ grid-template-columns:1fr; } }
   .jn-news > li{ display:flex; }
-  .jn-news-card{ width:100%; display:flex; flex-direction:column; padding:clamp(1.2rem,2.4vw,1.6rem); background:var(--paper); border:1px solid var(--hairline); border-radius:18px; color:inherit; text-decoration:none; transition:transform .3s ease, border-color .3s ease; }
-  .jn-news-card:hover{ transform:translateY(-4px); border-color:rgba(255,92,57,0.45); }
+  .jn-news-card{ width:100%; display:flex; flex-direction:column; padding:clamp(1.25rem,2.4vw,1.65rem); background:var(--paper); border:1px solid var(--hairline); border-radius:18px; color:inherit; text-decoration:none; transition:transform .28s var(--ease), border-color .28s ease; }
+  .jn-news-card:hover{ transform:translateY(-3px); border-color:rgba(185,57,30,0.45); }
   .jn-news-src{ font-family:var(--font-label); font-size:0.68rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
   .jn-news-src b{ color:var(--orange-ink); margin-right:0.3rem; }
-  .jn-news-t{ margin-top:0.6rem; font-family:var(--font-display); font-weight:800; font-size:1.15rem; line-height:1.25; }
-  .jn-news-n{ margin-top:0.5rem; color:var(--ink-soft); font-size:0.95rem; }
-  .jn-news-go{ margin-top:auto; padding-top:0.9rem; font-family:var(--font-label); font-size:0.66rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange-ink); display:inline-flex; gap:0.3rem; align-items:center; }
+  .jn-news-t{ margin-top:0.55rem; font-family:var(--font-display); font-weight:800; font-size:1.16rem; line-height:1.25; color:var(--ink); }
+  .jn-news-n{ margin-top:0.5rem; color:var(--ink-soft); font-size:0.95rem; line-height:1.48; }
+  .jn-news-go{ margin-top:auto; padding-top:0.95rem; font-family:var(--font-label); font-size:0.68rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange-ink); display:inline-flex; gap:0.35rem; align-items:center; }
   .jn-news-go .arrow svg{ width:0.9em; height:0.9em; }
-</style>
-<style>
-  /* Meet Juan before the film. Keep his entire photograph visible at every width. */
-  .jn-hero .ath-grid{ grid-template-areas:"heading portrait" "intro portrait"; row-gap:0; align-items:center; }
-  .jn-heading{ grid-area:heading; align-self:end; }
-  .jn-intro{ grid-area:intro; align-self:start; }
-  .jn-hero .ath-figure{ grid-area:portrait; margin:0; padding-block:0.6rem; }
-  .jn-moment .jn-split{ grid-template-columns:minmax(0,1fr) minmax(0,0.8fr); }
-  .jn-moment-film{ width:min(100%,300px); justify-self:center; aspect-ratio:auto; }
-  .jn-moment-film video{ height:auto; aspect-ratio:9/16; object-fit:contain; }
-  .jn-moment-film .clip-cap{ position:static; padding:1rem; background:var(--night); }
-  .jn-moment h2{ margin-top:0.8rem; }
-  .jn-moment .prose{ margin-top:1.2rem; max-width:34ch; }
-  .jn-moment-links{ display:flex; flex-wrap:wrap; gap:1rem 1.5rem; margin-top:1.4rem; }
+
+  /* Chapter 8: The setup (chair + Bread & Butter Loco) */
+  .jn-chair{ margin-top:1.75rem; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,0.96fr); border-radius:22px; overflow:hidden; background:var(--night); color:var(--cream); box-shadow:0 28px 66px -34px rgba(15,14,13,0.58); position:relative; isolation:isolate; }
+  .jn-chair figure{ margin:0; min-height:100%; background:var(--night-raised); }
+  .jn-chair figure img{ width:100%; height:100%; object-fit:cover; object-position:55% 60%; display:block; }
+  .jn-chair-body{ padding:clamp(1.6rem,3.4vw,2.5rem); display:flex; flex-direction:column; justify-content:center; }
+  .jn-chair h3{ margin-top:0.4rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.9rem,3.4vw,2.65rem); letter-spacing:-0.025em; line-height:1; color:var(--cream); }
+  .jn-chair-body > p{ margin-top:0.9rem; color:var(--cream-mute); line-height:1.54; }
+  .jn-next{ margin-top:1.25rem !important; padding-top:1.1rem; border-top:1px solid rgba(249,247,242,0.1); color:var(--cream) !important; }
+  .jn-next span{ display:block; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:0.35rem; }
+  .jn-chair-q{ margin-top:1.1rem !important; font-family:var(--font-display); font-size:1.12rem; line-height:1.38; color:var(--cream) !important; font-weight:700; }
+  .jn-paddle{ grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); }
+  .jn-paddle figure{ order:2; background:var(--night-raised); }
+  .jn-paddle figure img{ object-position:50% 42%; }
+  .jn-code-in{ margin-top:1.25rem; padding:1.15rem 0; border-top:1px solid rgba(249,247,242,0.12); border-bottom:1px solid rgba(249,247,242,0.12); }
+  .jn-code-in > span{ display:block; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); }
+  .jn-code-in .code-chip{ display:inline-block; margin-top:0.55rem; padding:0.42rem 0.9rem; border-radius:10px; background:rgba(255,92,57,0.14); border:1px solid rgba(255,92,57,0.45); font-family:var(--font-display); font-weight:900; font-size:clamp(1.45rem,2.6vw,1.85rem); letter-spacing:0.01em; color:var(--cream); }
+  .jn-code-in p{ margin-top:0.65rem; font-size:0.93rem; line-height:1.5; color:var(--cream-mute); }
+  .jn-code-in a{ color:var(--orange); font-weight:700; }
+  .jn-bnb{ align-self:flex-start; display:inline-flex; align-items:center; gap:0.38rem; margin-top:1.25rem; font-weight:800; color:var(--orange); text-decoration:none; border-bottom:1.5px solid currentColor; padding-bottom:2px; }
+  .jn-bnb .ix-svg{ width:1em; height:1em; }
+  @media (max-width:760px){ .jn-chair{ grid-template-columns:1fr; } .jn-chair figure{ aspect-ratio:1600/1345; } .jn-paddle{ grid-template-columns:1fr; } .jn-paddle figure{ order:0; aspect-ratio:4/5; } }
+
+  /* Chapter 9: The road */
+  .jn-road-q{ margin-top:1.4rem; padding:1.15rem 1.35rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.1); font-family:var(--font-display); font-weight:700; font-size:1.14rem; line-height:1.42; color:var(--cream); }
+  .jn-seat-total{ margin-top:1.45rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.55rem,2.8vw,2.15rem); line-height:1.12; letter-spacing:-0.02em; color:var(--orange); }
+
+  /* Chapter 10: Share row upgraded to modern pill craft */
+  .jn-share-row{ display:flex; flex-wrap:wrap; gap:0.7rem; align-items:center; margin-top:1.65rem; }
+  .jn-share-url{ font-family:var(--font-label); font-weight:700; font-size:0.92rem; color:var(--ink); background:var(--paper); border:1px solid var(--hairline); border-radius:999px; padding:0.72rem 1.15rem; }
+  .jn-share-btn{ display:inline-flex; align-items:center; gap:0.45rem; min-height:46px; padding:0 1.25rem; border-radius:999px; border:0; background:var(--night); color:var(--cream); font:inherit; font-weight:800; font-size:0.92rem; cursor:pointer; transition:background-color 0.18s ease; }
+  .jn-share-btn:hover{ background:var(--orange-ink); }
+  .jn-share-btn:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:3px; }
+  .jn-share-btn .ix-svg{ width:1.05em; height:1.05em; }
+  .jn-share-msg{ font-size:0.9rem; font-weight:700; color:var(--ok); }
+
   @media (max-width:880px){
-    .jn-hero .ath-grid{ grid-template-areas:"heading" "portrait" "intro"; gap:1.2rem; }
-    .jn-hero .ath-figure{ max-width:240px; order:0; }
+    .jn-hero{ padding-top:clamp(4.6rem,12vw,5.6rem); }
+    .jn-hero .ath-grid{ grid-template-columns:1fr; grid-template-areas:"heading" "portrait" "intro"; gap:1.35rem; }
+    .jn-hero .ath-figure{ max-width:420px; justify-self:start; order:0; }
     .jn-hero .tick{ margin-bottom:0; }
     .jn-hero .sub{ margin-top:0; }
     .jn-moment .jn-split{ grid-template-columns:1fr; }
+  }
+  @media (max-width:520px){
+    .jn-trophy{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .jn-news-card, .jn-share-btn{ transition:none; }
   }
 </style>
 </head>
@@ -362,7 +395,10 @@ fill="currentColor" stroke="none">
           </div>
         </div>
         <figure class="ath-figure reveal">
-          <img src="/images/hero/trace-juan.webp" width="752" height="1100" alt="Juan Ortiz turning into a forehand in his sport wheelchair" fetchpriority="high" decoding="async">
+          <div class="jn-hero-frame">
+            <img src="/images/crew/juan.webp" width="720" height="900" alt="Juan Ortiz grins and gives a thumbs-up wearing his Monster Smash gold medal lanyard, paddle in his lap" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="jn-hero-cap"><span>Monster Smash, Oct 2026</span><b>Singles Gold</b></figcaption>
         </figure>
       </div>
     </div>
@@ -383,30 +419,30 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- THE CAREER: three chapters, not a log. The champion (a trophy case),
-       the sports dad (still), the pioneer (pointing at his road with the crew).
-       Details live in the sections around it; this is the shape of it. -->
+  <!-- THE CAREER: balanced asymmetric 2-column layout (no stretched empty voids). -->
   <section class="band">
     <div class="wrap">
       <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="regular"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m112 131.06l-36.43-18.21a8 8 0 0 0-7.16 0L88 227.06v-52.69a87.89 87.89 0 0 0 80 0ZM128 152a56 56 0 1 0-56-56a56.06 56.06 0 0 0 56 56m0-96a40 40 0 1 1-40 40a40 40 0 0 1 40-40"/></svg>Twenty years in the game</span>
       <h2 class="serif h2 reveal" style="margin-top:0.8rem;">He&rsquo;s been to the top before.</h2>
       <div class="jn-ch">
-        <article class="jn-ch-card reveal">
-          <p class="jn-ch-era">Basketball and softball</p>
-          <h3>The champion</h3>
-          <dl class="jn-trophy">
-            <div><dt>MVP</dt><dd>High school and men&rsquo;s wheelchair basketball</dd></div>
-            <div><dt>Illinois</dt><dd>Wheelchair basketball under Coach Mike Frogley</dd></div>
-            <div><dt>Champion</dt><dd>Wheelchair softball national titles</dd></div>
-            <div><dt>Hall of Fame</dt><dd>Wheelchair Softball Hall of Fame</dd></div>
-          </dl>
-        </article>
-        <article class="jn-ch-card reveal">
-          <p class="jn-ch-era">Always</p>
-          <h3>The sports dad</h3>
-          <p class="jn-ch-text">Steps back from competing to be there for his three kids: practices, catch, Saturdays from diamond to diamond.</p>
-          <p class="jn-ch-q">&ldquo;That became my new championship.&rdquo;</p>
-        </article>
+        <div class="jn-ch-stack">
+          <article class="jn-ch-card reveal">
+            <p class="jn-ch-era">Basketball and softball</p>
+            <h3>The champion</h3>
+            <dl class="jn-trophy">
+              <div><dt>MVP</dt><dd>High school and men&rsquo;s wheelchair basketball</dd></div>
+              <div><dt>Illinois</dt><dd>Wheelchair basketball under Coach Mike Frogley</dd></div>
+              <div><dt>Champion</dt><dd>Wheelchair softball national titles</dd></div>
+              <div><dt>Hall of Fame</dt><dd>Wheelchair Softball Hall of Fame</dd></div>
+            </dl>
+          </article>
+          <article class="jn-ch-card reveal">
+            <p class="jn-ch-era">Always</p>
+            <h3>The sports dad</h3>
+            <p class="jn-ch-text">Steps back from competing to be there for his three kids: practices, catch, Saturdays from diamond to diamond.</p>
+            <p class="jn-ch-q">&ldquo;That became my new championship.&rdquo;</p>
+          </article>
+        </div>
         <article class="jn-ch-card is-now on-dark reveal">
           <p class="jn-ch-era">Now</p>
           <h3>The pioneer</h3>
@@ -423,24 +459,24 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- PULLED BACK IN: the clinic, in his words. -->
+  <!-- PULLED BACK IN: mid-swing action portrait + clean editorial dialogue. -->
   <section class="band tint">
     <div class="wrap jn-split">
       <figure class="jn-photo reveal">
-        <img src="/images/athletes/juan-serve.webp" alt="Juan Ortiz tosses the ball to serve from his sport wheelchair" loading="lazy" decoding="async" width="1500" height="1474">
+        <img src="/images/crew/juan-action.webp" alt="Juan Ortiz leans forward from his sport wheelchair, reaching his paddle down to meet a yellow pickleball on a blue indoor court" loading="lazy" decoding="async" width="720" height="900">
       </figure>
       <div class="reveal">
         <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="regular"><path fill="currentColor" d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></svg>Pulled back in</span>
         <h2 class="serif h2" style="margin-top:0.8rem;">Still the sports dad. A competitor again.</h2>
-        <p class="jn-q">&ldquo;That first day was hilarious and humbling. None of us knew what we were doing. If we managed to get to a third shot in a rally, everyone congratulated each other.&rdquo;</p>
-        <p class="jn-q">&ldquo;At the end of that first session, the coach asked, &lsquo;Who&rsquo;s coming back next week?&rsquo; It was an immediate, hard yes from everyone.&rdquo;</p>
-        <p class="jn-q">&ldquo;My time as a sideline cheerleader for my kids is completely nonnegotiable. I had to make a hard choice between the sports I&rsquo;ve played for 20 years and this new game where I&rsquo;m still grinding to learn as a rookie. I chose pickleball.&rdquo;</p>
-        <p class="prose" style="margin-top:1.2rem;">In 2026 he passed on softball nationals to focus on it.</p>
+        <p class="jn-lead-q">&ldquo;That first day was hilarious and humbling. None of us knew what we were doing. If we managed to get to a third shot in a rally, everyone congratulated each other.&rdquo;</p>
+        <p class="jn-body-q">&ldquo;At the end of that first session, the coach asked, &lsquo;Who&rsquo;s coming back next week?&rsquo; It was an immediate, hard yes from everyone.&rdquo;</p>
+        <p class="jn-body-q">&ldquo;My time as a sideline cheerleader for my kids is completely nonnegotiable. I had to make a hard choice between the sports I&rsquo;ve played for 20 years and this new game where I&rsquo;m still grinding to learn as a rookie. I chose pickleball.&rdquo;</p>
+        <p class="jn-foot-note">In 2026 he passed on softball nationals to focus on it.</p>
       </div>
     </div>
   </section>
 
-  <!-- One film, beside the moment it documents; the portrait leads the page. -->
+  <!-- MONSTER SMASH: real gold-medal film paired with courtside portrait. -->
   <section class="band dark jn-moment" aria-labelledby="juan-gold">
     <div class="wrap jn-split">
       <div class="reveal">
@@ -452,7 +488,13 @@ fill="currentColor" stroke="none">
           <a class="textlink" href="https://www.instagram.com/reel/De5I8l7tqFr/" rel="noopener" target="_blank">Watch on Instagram</a>
         </div>
       </div>
-      <figure class="clip jn-moment-film reveal" data-clip><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Juan at Monster Smash</b><span>Monster Smash, October 2026</span></figcaption></figure>
+      <div class="jn-media-duo reveal">
+        <figure class="clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court in Cincinnati</b><span>Monster Smash, October 2026</span></figcaption></figure>
+        <figure class="jn-media-still">
+          <img src="/images/crew/juan-podium.webp" width="720" height="900" alt="Juan Ortiz smiles on the Monster Smash podium holding his first-place singles gold medal and paddle" loading="lazy" decoding="async">
+          <figcaption class="clip-cap"><b>First place, singles</b><span>The Pickle Lodge</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -464,24 +506,22 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- ON COURT: the raw ones. Variety is the point; this is Juan, unposed. -->
-  <section class="band-sm" style="background:var(--night);">
-    <div class="wrap jn-pair">
-      <figure class="jn-photo reveal"><img src="/images/athletes/juan-celebrate.webp" width="1600" height="1200" alt="Juan Ortiz sticks his tongue out and throws his arms wide courtside, paddle in his lap" loading="lazy" decoding="async"></figure>
-      <figure class="jn-photo reveal"><img src="/images/athletes/juan-portrait.webp" width="1000" height="1500" alt="Juan Ortiz sits in his sport wheelchair with his paddle, looking straight at the camera" loading="lazy" decoding="async"></figure>
-    </div>
-  </section>
-
-  <!-- BUILDING IT FOR EVERYONE: the pioneer. -->
+  <!-- BUILDING IT FOR EVERYONE: paired with real APP Tour Court 29 + Brick House crew footage. -->
   <section class="band">
-    <div class="wrap reading">
-      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="building" data-style="regular"><path fill="currentColor" d="m251.34 112l-67.46-67.92a96.1 96.1 0 0 0-135.77 0l-.09.09L34.25 58.4a8 8 0 0 0 11.49 11.13l13.73-14.18a80 80 0 0 1 18.71-13.9L124.68 88l-96 96a16 16 0 0 0 0 22.63l20.69 20.69a16 16 0 0 0 22.63 0l96-96l14.34 14.34L200 163.3a16 16 0 0 0 22.63 0l28.69-28.69a16 16 0 0 0 .02-22.61M60.68 216L40 195.31l68-68L128.68 148Zm101.66-101.68L140 136.67L119.31 116l22.35-22.35a8 8 0 0 0 0-11.32L94.32 35a80 80 0 0 1 78.23 20.41l44.22 44.51L188 128.66l-14.34-14.34a8 8 0 0 0-11.32 0m49 37.66l-12-12L228 111.25l12 12Z"/></svg>Building the sport</span>
-      <h2 class="serif h2 reveal" style="margin-top:0.8rem;">&ldquo;That sport has to exist first.&rdquo;</h2>
-      <p class="prose reveal" style="margin-top:1.2rem;">In August 2026, Juan asked the APP Tour&rsquo;s <a class="textlink" href="https://app.pickleballden.com/external-tournament/1359608" rel="noopener" target="_blank" style="font:inherit;letter-spacing:inherit;">Vlasic Classic</a> for a wheelchair division, and got one: the APP&rsquo;s first. Five full teams played it, more than any other amateur bracket there. When lightning stopped play outside, the tournament moved indoors and they finished it.</p>
-      <p class="prose reveal" style="margin-top:1rem;">He has not stopped since. This fall he helped the Chicago Park District start a free adaptive pickleball program. He is asking tournament directors for more wheelchair divisions, talking with local adaptive programs about a Chicago tournament, and getting his crew, <a class="textlink" href="/pickleball" style="font:inherit;letter-spacing:inherit;">Chicago Pickleball: Wheelie Big Dills</a>, on court every week. When a tournament has no wheelchair division, he signs up anyway and plays able bodied players.</p>
-      <p class="jn-q reveal">&ldquo;In basketball and softball, I was lucky to have huge, established adaptive programs supporting us. Wheelchair pickleball doesn&rsquo;t have that infrastructure yet. If an adaptive athlete wants to try a sport, that sport has to exist first.&rdquo;</p>
-      <p class="jn-q reveal">&ldquo;Selfishly, I want to build this program so I can compete at the highest level, but the real goal is building it for everyone else too.&rdquo;</p>
-      <p class="prose reveal" style="margin-top:1.2rem;">Juan is leading his crew&rsquo;s fundraising for <a class="textlink" href="/road" style="font:inherit;letter-spacing:inherit;">The Road to the US Open</a>, and he is the first of our <a class="textlink" href="/ambassadors" style="font:inherit;letter-spacing:inherit;">ambassadors</a>. Ambassadors show the Hustle &amp; Heart Fund where it will do the most, and we pay the clubs and vendors directly.</p>
+    <div class="wrap jn-build-grid">
+      <div class="reveal">
+        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="building" data-style="regular"><path fill="currentColor" d="m251.34 112l-67.46-67.92a96.1 96.1 0 0 0-135.77 0l-.09.09L34.25 58.4a8 8 0 0 0 11.49 11.13l13.73-14.18a80 80 0 0 1 18.71-13.9L124.68 88l-96 96a16 16 0 0 0 0 22.63l20.69 20.69a16 16 0 0 0 22.63 0l96-96l14.34 14.34L200 163.3a16 16 0 0 0 22.63 0l28.69-28.69a16 16 0 0 0 .02-22.61M60.68 216L40 195.31l68-68L128.68 148Zm101.66-101.68L140 136.67L119.31 116l22.35-22.35a8 8 0 0 0 0-11.32L94.32 35a80 80 0 0 1 78.23 20.41l44.22 44.51L188 128.66l-14.34-14.34a8 8 0 0 0-11.32 0m49 37.66l-12-12L228 111.25l12 12Z"/></svg>Building the sport</span>
+        <h2 class="serif h2" style="margin-top:0.8rem;">&ldquo;That sport has to exist first.&rdquo;</h2>
+        <p class="prose" style="margin-top:1.2rem;">In August 2026, Juan asked the APP Tour&rsquo;s <a class="textlink" href="https://app.pickleballden.com/external-tournament/1359608" rel="noopener" target="_blank" style="font:inherit;letter-spacing:inherit;">Vlasic Classic</a> for a wheelchair division, and got one: the APP&rsquo;s first. Five full teams played it, more than any other amateur bracket there. When lightning stopped play outside, the tournament moved indoors and they finished it.</p>
+        <p class="prose" style="margin-top:1rem;">He has not stopped since. This fall he helped the Chicago Park District start a free adaptive pickleball program. He is asking tournament directors for more wheelchair divisions, talking with local adaptive programs about a Chicago tournament, and getting his crew, <a class="textlink" href="/pickleball" style="font:inherit;letter-spacing:inherit;">Chicago Pickleball: Wheelie Big Dills</a>, on court every week. When a tournament has no wheelchair division, he signs up anyway and plays able bodied players.</p>
+        <p class="jn-pull">&ldquo;In basketball and softball, I was lucky to have huge, established adaptive programs supporting us. Wheelchair pickleball doesn&rsquo;t have that infrastructure yet. If an adaptive athlete wants to try a sport, that sport has to exist first.&rdquo;</p>
+        <p class="jn-pull">&ldquo;Selfishly, I want to build this program so I can compete at the highest level, but the real goal is building it for everyone else too.&rdquo;</p>
+        <p class="prose" style="margin-top:1.25rem;">Juan is leading his crew&rsquo;s fundraising for <a class="textlink" href="/road" style="font:inherit;letter-spacing:inherit;">The Road to the US Open</a>, and he is the first of our <a class="textlink" href="/ambassadors" style="font:inherit;letter-spacing:inherit;">ambassadors</a>. Ambassadors show the Hustle &amp; Heart Fund where it will do the most, and we pay the clubs and vendors directly.</p>
+      </div>
+      <div class="jn-build-clips">
+        <figure class="clip reveal" data-clip><video muted loop playsinline preload="none" poster="/videos/road/app-court.0625e898.webp" data-src="/videos/road/app-court.ccb1dddd.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>APP Court 29</b><span>Highland Park, Aug 2026</span></figcaption></figure>
+        <figure class="clip reveal" data-clip><video muted loop playsinline preload="none" poster="/videos/crew/full-house.298ca1a8.webp" data-src="/videos/crew/full-house.3c1fb1b0.mp4" width="720" height="1280" aria-hidden="true"></video><figcaption class="clip-cap"><b>A practice night</b><span>Brick House, Lake Forest</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -561,7 +601,7 @@ fill="currentColor" stroke="none">
       <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="travel" data-style="regular"><path fill="currentColor" d="m185.33 114.21l29.14-27.42l.17-.17a32 32 0 0 0-45.26-45.26c0 .06-.11.11-.17.17l-27.42 29.14l-83-30.2a8 8 0 0 0-8.39 1.86l-24 24a8 8 0 0 0 1.22 12.31l63.89 42.59L76.69 136H56a8 8 0 0 0-5.65 2.34l-24 24A8 8 0 0 0 29 175.42l36.82 14.73l14.7 36.75l.06.16a8 8 0 0 0 13.18 2.47l23.87-23.88A8 8 0 0 0 120 200v-20.69l14.76-14.76l42.59 63.89a8 8 0 0 0 12.31 1.22l24-24a8 8 0 0 0 1.86-8.39Zm-.07 97.23l-42.59-63.88a8 8 0 0 0-5.87-3.56h-.79a8 8 0 0 0-5.66 2.35l-24 24A8 8 0 0 0 104 176v20.69l-13.07 13.07L79.43 181a8 8 0 0 0-4.43-4.43l-28.74-11.5L59.32 152H80a8 8 0 0 0 5.66-2.34l24-24a8 8 0 0 0-1.22-12.32l-63.88-42.6l13.5-13.49l83.22 30.26a8 8 0 0 0 8.56-2l30.94-32.91a16 16 0 0 1 22.62 22.63l-32.87 30.93a8 8 0 0 0-2 8.56l30.26 83.22Z"/></svg>The road</span>
       <h2 class="serif display reveal" style="margin-top:1rem;">On the road <em class="italic" style="color:var(--orange)">with his crew.</em></h2>
       <p class="lead sub reveal">Juan won singles gold at Monster Smash in October. The Road to the US Open is a season of tournament travel for Chicago Pickleball: Wheelie Big Dills, ending at the US Open in Naples in spring 2027. The US Open picks players by lottery, so nothing is guaranteed. Two of his crewmates know the way: Robby Wolf has played two US Opens, and Brian Liss has won silver and bronze there. Juan wants to be next.</p>
-      <p class="jn-q reveal" style="color:var(--cream); border-color:var(--orange); margin-top:1.4rem;">&ldquo;Going to Naples brings back that giddy, nervous excitement I felt as a kid heading to my very first tournaments. It&rsquo;s the ultimate proving ground.&rdquo;</p>
+      <p class="jn-road-q reveal">&ldquo;Going to Naples brings back that giddy, nervous excitement I felt as a kid heading to my very first tournaments. It&rsquo;s the ultimate proving ground.&rdquo;</p>
       <p class="jn-seat-total reveal">If his name comes up, money shouldn&rsquo;t keep him home.</p>
       <p class="prose reveal" style="margin-top:1rem; font-size:0.92rem; color:var(--cream-mute);">Every gift goes to the Hustle &amp; Heart Fund for the Wheelie Big Dills, every week first, then the road to the US Open. <a class="textlink" href="/promise" style="font:inherit;letter-spacing:inherit;">How giving works</a></p>
       <div class="actions reveal" style="display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:2.2rem;">
@@ -571,17 +611,17 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- SHARE — the whole point of a page with his name on it -->
+  <!-- SHARE: native phone share sheet with clipboard fallback -->
   <section class="band">
     <div class="wrap reading">
       <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="share" data-style="regular"><path fill="currentColor" d="M216 112v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16v-96a16 16 0 0 1 16-16h24a8 8 0 0 1 0 16H56v96h144v-96h-24a8 8 0 0 1 0-16h24a16 16 0 0 1 16 16M93.66 69.66L120 43.31V136a8 8 0 0 0 16 0V43.31l26.34 26.35a8 8 0 0 0 11.32-11.32l-40-40a8 8 0 0 0-11.32 0l-40 40a8 8 0 0 0 11.32 11.32"/></svg>Share</span>
       <h2 class="serif statement italic reveal" style="margin-top:1rem;">Share Juan&rsquo;s story.</h2>
       <hr class="tick orange reveal">
       <p class="prose reveal">People give to someone they know. Share his page with yours and help his crew on the road.</p>
-      <div class="share-row reveal">
-        <span class="share-url" id="shareUrl">adapttolife.org/juan</span>
-        <button class="share-btn" type="button" id="shareBtn">Copy link</button>
-        <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
+      <div class="jn-share-row reveal">
+        <span class="jn-share-url" id="shareUrl">adapttolife.org/juan</span>
+        <button class="jn-share-btn" type="button" id="shareBtn"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="share" data-style="bold"><path fill="currentColor" d="M220 112v96a20 20 0 0 1-20 20H56a20 20 0 0 1-20-20v-96a20 20 0 0 1 20-20h20a12 12 0 0 1 0 24H60v88h136v-88h-16a12 12 0 0 1 0-24h20a20 20 0 0 1 20 20M96.49 72.49L116 53v83a12 12 0 0 0 24 0V53l19.51 19.52a12 12 0 1 0 17-17l-40-40a12 12 0 0 0-17 0l-40 40a12 12 0 1 0 17 17Z"/></svg>Share page</button>
+        <span class="jn-share-msg" id="shareMsg" role="status" aria-live="polite"></span>
       </div>
     </div>
   </section>
@@ -750,22 +790,34 @@ fill="currentColor" stroke="none">
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
 
 <script>
-  // Copy-link, with the 2013 fallback for any browser that refuses the
-  // clipboard API on a non-secure origin (a preview URL, usually).
+  // Native share sheet on phone, with clean clipboard fallback on desktop.
   (function(){
     var btn = document.getElementById('shareBtn');
     var msg = document.getElementById('shareMsg');
     if (!btn) return;
     btn.addEventListener('click', function(){
       var url = 'https://adapttolife.org/juan';
-      var done = function(){ msg.textContent = 'Copied.'; setTimeout(function(){ msg.textContent=''; }, 2600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, function(){ msg.textContent = url; });
+      var done = function(word){ msg.textContent = word; setTimeout(function(){ msg.textContent=''; }, 2600); };
+      function copyFallback(){
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function(){ done('Link copied.'); }, function(){ msg.textContent = url; });
+        } else {
+          var t = document.createElement('textarea');
+          t.value = url; document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); done('Link copied.'); } catch (e) { msg.textContent = url; }
+          document.body.removeChild(t);
+        }
+      }
+      if (navigator.share) {
+        navigator.share({
+          title: 'Juan Ortiz | Adapt To Life',
+          text: 'Meet Juan Ortiz, Adapt To Life\u2019s first ambassador and wheelchair pickleball gold medalist.',
+          url: url
+        }).then(function(){ done('Shared.'); }, function(err){
+          if (!err || err.name !== 'AbortError') copyFallback();
+        });
       } else {
-        var t = document.createElement('textarea');
-        t.value = url; document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = url; }
-        document.body.removeChild(t);
+        copyFallback();
       }
     });
   })();

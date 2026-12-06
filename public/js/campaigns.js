@@ -977,23 +977,102 @@
 
   /* The Givebutter form on the off-white (see the matching block at the end
      of site.css). The form's frame lives two shadow roots down; once it is
-     there and has a height, its .gb-card gets .gb-ready and the blend turns
-     on. No frame within 20 seconds, no change: the form stays white. */
+     there and has a height, its .gb-card gets .gb-ready, the multiply blend
+     turns on, and gb:ready fires so /donate can start its background clip.
+     Polling starts once the custom element is defined so lazy-loaded forms
+     below the fold never time out before the donor scrolls down. If a card
+     stays visible for 6.5 seconds without mounting (slow cellular or a strict
+     blocker), show a quiet direct fallback link carrying amount and UTMs. */
   function gbOffWhite() {
     var cards = document.querySelectorAll(".gb-card");
+    if (!cards.length) return;
+    function hostedHref() {
+      var q = new URLSearchParams(location.search);
+      var out = new URLSearchParams();
+      [
+        "amount",
+        "frequency",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "gba_source",
+      ].forEach(function (k) {
+        if (q.get(k)) out.set(k, q.get(k));
+      });
+      var qs = out.toString();
+      return "https://givebutter.com/hustle-heart-fund" + (qs ? "?" + qs : "");
+    }
     Array.prototype.forEach.call(cards, function (card) {
-      var tries = 0;
-      (function check() {
-        var gb = card.querySelector("givebutter-giving-form");
-        var host =
-          gb && gb.shadowRoot && gb.shadowRoot.querySelector("givebutter-iframe");
-        var frame = host && host.shadowRoot && host.shadowRoot.querySelector("iframe");
-        if (frame && frame.getBoundingClientRect().height > 120) {
-          card.classList.add("gb-ready");
-          return;
-        }
-        if (++tries < 80) setTimeout(check, 250);
-      })();
+      var polling = false;
+      function startPoll() {
+        if (polling || card.classList.contains("gb-ready")) return;
+        polling = true;
+        var tries = 0;
+        (function check() {
+          var gb = card.querySelector("givebutter-giving-form");
+          var host =
+            gb && gb.shadowRoot && gb.shadowRoot.querySelector("givebutter-iframe");
+          var frame =
+            host && host.shadowRoot && host.shadowRoot.querySelector("iframe");
+          if (frame && frame.getBoundingClientRect().height > 120) {
+            card.classList.add("gb-ready");
+            document.dispatchEvent(new Event("gb:ready"));
+            return;
+          }
+          if (++tries < 120) setTimeout(check, 250);
+        })();
+      }
+      if (
+        window.customElements &&
+        typeof window.customElements.whenDefined === "function"
+      ) {
+        window.customElements.whenDefined("givebutter-giving-form").then(startPoll);
+      } else {
+        startPoll();
+      }
+      var slowTimer = 0;
+      function armFallback() {
+        if (slowTimer || card.classList.contains("gb-ready")) return;
+        slowTimer = setTimeout(function () {
+          if (
+            card.classList.contains("gb-ready") ||
+            document.hidden ||
+            card.querySelector(".gb-wait")
+          )
+            return;
+          card.classList.add("gb-slow");
+          var p = document.createElement("p");
+          p.className = "gb-wait";
+          p.appendChild(document.createTextNode("Taking a moment? "));
+          var a = document.createElement("a");
+          a.href = hostedHref();
+          a.rel = "noopener";
+          a.textContent = "Donate on Givebutter";
+          p.appendChild(a);
+          var formEl = card.querySelector("givebutter-giving-form");
+          if (formEl && formEl.parentNode === card) {
+            formEl.insertAdjacentElement("afterend", p);
+          } else {
+            card.appendChild(p);
+          }
+        }, 6500);
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            if (entries[0] && entries[0].isIntersecting) {
+              armFallback();
+              io.disconnect();
+            }
+          },
+          { threshold: 0.1 },
+        );
+        io.observe(card);
+      } else {
+        armFallback();
+      }
     });
   }
   gbOffWhite();

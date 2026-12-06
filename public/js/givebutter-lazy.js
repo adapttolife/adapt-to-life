@@ -27,23 +27,19 @@
   var SRC = "https://widgets.givebutter.com/latest.umd.cjs?acct=" + ACCT;
   var loading = false;
 
-  // Warm the connections the embed will need the moment we know it is coming.
-  // These are handshakes we can pay early and in parallel rather than serially
-  // once the bundle starts pulling its own dependencies.
-  function preconnect(origin) {
+  // Warm the connections the loader actually uses on the parent page:
+  // widgets.givebutter.com is a classic no-cors script (NO crossOrigin);
+  // givebutter.com serves the anonymous CORS campaign lookup (WITH crossOrigin).
+  function preconnect(origin, cors) {
     var l = document.createElement("link");
     l.rel = "preconnect";
     l.href = origin;
-    l.crossOrigin = "";
+    if (cors) l.crossOrigin = "";
     document.head.appendChild(l);
   }
 
-  [
-    "https://widgets.givebutter.com",
-    "https://givebuttercdn.com",
-    "https://givebutter.com",
-    "https://js.stripe.com",
-  ].forEach(preconnect);
+  preconnect("https://widgets.givebutter.com", false);
+  preconnect("https://givebutter.com", true);
 
   function load() {
     if (loading) return;

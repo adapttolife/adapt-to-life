@@ -94,11 +94,11 @@
 <meta name="twitter:description" content="Adapt To Life is a Chicago area 501(c)(3) that expands access to adaptive sports. We fund athletes and the clubs that make room for them, and we built Adaptive Sports Near Me, a free directory of adaptive sports programs.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/home-v5-wall.jpg">
 <meta name="twitter:image:alt" content="Adapt To Life. Your place in adaptive sports. A wall of black and white photographs of wheelchair pickleball players, smiling and playing on indoor courts.">
-<link rel="preload" href="/css/site.css?v=32d1d0a3" as="style">
+<link rel="preload" href="/css/site.css?v=441b72c0" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=32d1d0a3">
+<link rel="stylesheet" href="/css/site.css?v=441b72c0">
 <link rel="stylesheet" href="/css/roll-band.css?v=1ef355f0">
 <!-- hero:sheet -->
 <link rel="stylesheet" href="/css/hero-mosaic.css?v=1abe1e15">
@@ -106,7 +106,7 @@
      which downloaded a below-fold picture before the hero and, once the hero
      became a photograph, kept fetching an image the page no longer uses at
      all (60KB for nothing). The hero background is the LCP element now. -->
-<script src="/js/attribution.js?v=bd94ad92" defer></script>
+<script src="/js/attribution.js?v=27f3106f" defer></script>
 <style>
   /* Homepage-only composition. No new fonts, image crops, or shared overrides. */
   /* The mission sits with the headline as one unit (Alec, 2026-11-08). */
@@ -801,7 +801,7 @@ fill="currentColor" stroke="none">
         <li><img src="/images/team/alec-tranel.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Alec Tranel</span><span class="tm-r">Founder</span></li>
         <li><img src="/images/team/karen-atkinson.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Karen Atkinson</span><span class="tm-r">Board, Ambassador</span></li>
         <li><img src="/images/team/doug-salcedo.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Doug Salcedo</span><span class="tm-r">Board Member</span></li>
-        <li><img src="/images/team/juan-ortiz.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Juan Ortiz</span><span class="tm-r">Ambassador</span></li>
+        <li><img src="/images/team/juan-ortiz-2026.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="tm-n">Juan Ortiz</span><span class="tm-r">Ambassador</span></li>
         <li><img src="/images/team/pete-petersen.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Pete Petersen</span><span class="tm-r">Leadership Team</span></li>
         <li><img src="/images/team/ryan-anthony.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Ryan Anthony</span><span class="tm-r">Leadership Team</span></li>
         <li><img src="/images/team/mike-carrico.webp" alt="" width="384" height="480" loading="lazy" decoding="async"><span class="tm-n">Mike Carrico</span><span class="tm-r">Leadership Team</span></li>
@@ -1121,7 +1121,7 @@ fill="currentColor" stroke="none">
 </script>
 
 <script src="/js/add-to-calendar.js?v=1865647d"></script>
-<script src="/js/campaigns.js?v=3b7059c1"></script>
+<script src="/js/campaigns.js?v=ab568367"></script>
 <script>
 (function(){
   var C = window.ATLCampaigns;
@@ -1152,27 +1152,6 @@ fill="currentColor" stroke="none">
 
 <script src="/js/subscribe.js?v=7efaf550" defer></script>
 <script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
-<script>
-  // Warm the Givebutter widget script when a donor aims at /donate.
-  // Prefetch only — do not load the full widget on the homepage.
-  (function(){
-    var href = "https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn";
-    var done = false;
-    function warm(){
-      if (done) return;
-      done = true;
-      var l = document.createElement("link");
-      l.rel = "prefetch";
-      l.as = "script";
-      l.href = href;
-      document.head.appendChild(l);
-    }
-    document.querySelectorAll('a[href="/donate"]').forEach(function(a){
-      a.addEventListener("pointerenter", warm, { passive:true });
-      a.addEventListener("focus", warm);
-    });
-  })();
-</script>
 
 <!-- hero:script -->
 <script>

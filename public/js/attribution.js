@@ -122,3 +122,45 @@
     rewriteLinks();
   }
 })();
+
+// Warm Givebutter connections and the 82 KB loader script when a visitor aims
+// at /donate on any page. Hints only: never mounts the 8.5 MB checkout iframe
+// on non-checkout pages, and skips Save-Data or 2G connections.
+(function () {
+  if (document.querySelector("givebutter-giving-form")) return;
+  var c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+  var done = false;
+  function hint(rel, href, cors) {
+    var l = document.createElement("link");
+    l.rel = rel;
+    l.href = href;
+    if (cors) l.crossOrigin = "";
+    document.head.appendChild(l);
+  }
+  function warm() {
+    if (done) return;
+    done = true;
+    hint("preconnect", "https://widgets.givebutter.com");
+    hint("preconnect", "https://givebutter.com", true);
+    hint(
+      "prefetch",
+      "https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn",
+    );
+    hint("prefetch", "/donate");
+  }
+  function intent(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('a[href^="/donate"]')) warm();
+  }
+  ["pointerdown", "touchstart", "mouseover", "focusin"].forEach(function (ev) {
+    document.addEventListener(ev, intent, { capture: true, passive: true });
+  });
+  if (document.documentElement.hasAttribute("data-gb-warm")) {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(warm, { timeout: 2000 });
+    } else {
+      setTimeout(warm, 1200);
+    }
+  }
+})();

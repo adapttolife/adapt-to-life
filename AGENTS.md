@@ -88,6 +88,16 @@ document it points to for the job at hand.
   multiply or convert (no "at $15 each", no "$129 a month, or $1,548 a year", no "52 nights × $225",
   no per-day figures). A simple contrast or an obvious relationship is fine. `npm test` guards the
   worst patterns ("no page asks the reader to do math").
+- Video on the site has no play or pause buttons (Alec, Dec 5 2026). A decorative or storytelling
+  clip is a muted autoplay loop (`public/js/clips.js`) that falls back to its full poster on
+  reduced motion and Save-Data, or it is a still photo. Clips pause off screen and in a hidden tab.
+  Lessons with sound (such as `/selkirk`) keep the browser's own controls, and the photo strip
+  keeps its pause control (`.rb-pause`).
+- Optimize for real speed on phone and desktop: the hero poster paints at once (LCP), nothing
+  shifts (width and height or aspect-ratio on every image and video, so CLS is zero), video streams
+  in when it comes into view, and assets are fingerprinted and edge cached. Never let a fixed KB
+  cap block great media or animation; measure the page in a browser instead (`check-layout`).
+  Page budgets catch accidents, they are not targets.
 - Standing copy rules: Adapt To Life funds and supports the crew and does not run it; the crew is
   "Chicago Pickleball: Wheelie Big Dills" at first mention on a page and "the Wheelie Big Dills"
   after; no absolutes in money or partner copy ("every week" is a campaign name); every money

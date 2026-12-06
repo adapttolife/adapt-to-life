@@ -22,7 +22,6 @@ import { icon } from "./lib/icons.mjs";
 import { moreFromBlog } from "./lib/blog-index.mjs";
 import { resultsList, competitors } from "./lib/results.mjs";
 
-const CLIP_BTN = '<button type="button" class="clip-btn" data-state="paused" aria-label="Play the video"><svg data-when="playing" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pause" data-style="bold"><path fill="currentColor" d="M200 28h-40a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176h-32V52h32ZM96 28H56a20 20 0 0 0-20 20v160a20 20 0 0 0 20 20h40a20 20 0 0 0 20-20V48a20 20 0 0 0-20-20m-4 176H60V52h32Z"/></svg><svg data-when="paused" class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="resume" data-style="bold"><path fill="currentColor" d="M234.49 111.07L90.41 22.94A20 20 0 0 0 60 39.87v176.26a20 20 0 0 0 30.41 16.93l144.08-88.13a19.82 19.82 0 0 0 0-33.86M84 208.85V47.15L216.16 128Z"/></svg></button>';
 const CLIPS_JS = versionHtml('<script src="/js/clips.js" defer></script>');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://adapttolife.org";
@@ -88,7 +87,6 @@ const STYLE = `<style>
   .ev-trio[data-n="1"] .clip{ transform:rotate(2deg); }
   .ev-trio .clip-cap{ padding:2.2rem 0.65rem 0.7rem; }
   .ev-trio .clip-cap b{ font-size:0.98rem; }
-  .ev-trio .clip-btn{ top:0.5rem; right:0.5rem; width:38px; height:38px; }
   @media (max-width:880px){ .ev-trio{ order:-1; margin-bottom:0.6rem; } }
   .ev-hero .display{ margin-top:1.1rem; max-width:16ch; font-size:clamp(2.6rem,5.6vw,4.8rem); line-height:0.98; }
   .ev-hero .sub{ margin-top:1.2rem; max-width:52ch; color:var(--cream-mute); }
@@ -278,7 +276,7 @@ ${HEADER}
       <p class="lead sub">${s.lead}</p>
       ${d.result ? `<div class="es-tags"><span class="tag tag--win">${d.result}</span></div>` : ""}
       </div>
-      ${s.clips ? `<div class="ev-trio" data-n="${s.clips.length}" style="--n:${s.clips.length}">${s.clips.map((c) => `<figure class="clip" data-clip><video muted loop playsinline preload="none" poster="${c.poster}" data-src="${c.src}" width="540" height="960" aria-hidden="true"></video>${CLIP_BTN}<figcaption class="clip-cap"><b>${c.b}</b><span>${c.span}</span></figcaption></figure>`).join("")}</div>` : ""}
+      ${s.clips ? `<div class="ev-trio" data-n="${s.clips.length}" style="--n:${s.clips.length}">${s.clips.map((c) => `<figure class="clip" data-clip><video muted loop playsinline preload="none" poster="${c.poster}" data-src="${c.src}" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>${c.b}</b><span>${c.span}</span></figcaption></figure>`).join("")}</div>` : ""}
     </div>
   </section>
 

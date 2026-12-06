@@ -38,6 +38,7 @@ import { SECTIONS, AUTHORS, LISTED, POSTS } from "../data/blog.mjs";
 import { blogIndex, photoName, moreFromBlog, MORE_START, MORE_END } from "./lib/blog-index.mjs";
 import { icon } from "./lib/icons.mjs";
 import { pageShell, metaBlock, esc, text } from "./lib/page-shell.mjs";
+import { versionHtml } from "./version-assets.mjs";
 import { STORIES } from "../data/event-stories.mjs";
 import { resultLine } from "./lib/results.mjs";
 
@@ -250,11 +251,29 @@ const STYLE = `<style>
   @media (min-width:700px){ .bp-body p, .bp-body ul{ font-size:1.1875rem; } }
   .bp-body b{ color:var(--ink); }
   .bp-body a{ color:var(--orange-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-  .bp-stats{ list-style:none; padding:0.2rem 1.2rem; margin:1.6rem 0 0.4rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
-  .bp-stats li{ display:grid; grid-template-columns:7.4rem minmax(0,1fr); align-items:baseline; gap:0.8rem; padding:0.85rem 0; }
-  .bp-stats li + li{ border-top:1px solid var(--rule); }
-  .bp-stats b{ font-family:var(--font-display); font-weight:900; font-size:1.6rem; line-height:1; letter-spacing:-0.02em; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .bp-stats span{ font-size:0.98rem; color:var(--ink-soft); }
+  .bp-body blockquote{ margin:1.7rem 0 0.4rem; padding:1.45rem 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+  .bp-body blockquote p{ margin:0; font-family:var(--font-display); font-weight:700; font-size:clamp(1.32rem,3.1vw,1.66rem); line-height:1.34; letter-spacing:-0.018em; color:var(--ink); }
+  .bp-body blockquote cite{ display:block; margin-top:0.8rem; font-style:normal; font-size:0.92rem; font-weight:700; color:var(--muted); }
+  .bp-body .bp-stats{ list-style:none; padding:0; margin:1.4rem 0 0.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem,1fr)); gap:0.85rem; }
+  .bp-stats li{ display:flex; flex-direction:column; gap:0.35rem; padding:1.25rem 1.35rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .bp-stats b{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.1rem,5vw,2.7rem); line-height:1; letter-spacing:-0.03em; color:var(--orange-ink); font-variant-numeric:tabular-nums; }
+  .bp-stats span{ font-size:0.98rem; line-height:1.42; color:var(--ink-soft); }
+  .bp-diptych{ margin-top:1.7rem; display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bp-diptych{ grid-template-columns:1fr 1fr; } }
+  .bp-clip{ aspect-ratio:4/5; background-color:var(--night-raised); background-position:center 48%; }
+  .bp-clip video{ object-position:center 48%; }
+  .bp-frame{ position:relative; margin:0; overflow:hidden; border-radius:16px; aspect-ratio:4/5; background-color:var(--night-raised); box-shadow:0 24px 50px -32px rgba(15,14,13,0.7); }
+  .bp-frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
+  .bp-body .clip-cap b{ color:var(--cream); }
+  .bp-body .clip-cap span{ color:var(--cream-mute); }
+  .bp-cta{ margin-top:2.4rem; padding:clamp(1.5rem,4vw,2.1rem); background:var(--night); color:var(--cream); border-radius:var(--r-xl); }
+  .bp-cta-k{ font-weight:700; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange); }
+  .bp-cta h2{ margin-top:0.45rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,3.4vw,1.8rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); }
+  .bp-cta p{ margin-top:0.65rem; font-size:1.02rem; line-height:1.58; color:var(--cream-mute); max-width:44ch; }
+  .bp-cta-row{ margin-top:1.25rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem 1.35rem; }
+  .bp-cta-sec{ display:inline-flex; align-items:center; gap:0.35rem; min-height:44px; font-weight:700; font-size:0.96rem; color:var(--cream); text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(249,247,242,0.38); }
+  .bp-cta-sec:hover{ color:var(--orange); text-decoration-color:var(--orange); }
+  .bp-cta-sec:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; border-radius:4px; }
   .bp-sources{ margin-top:2.6rem; padding-top:1.4rem; border-top:1px solid var(--rule); }
   .bp-sources h2{ font-family:var(--font-display); font-weight:800; font-size:1.05rem; color:var(--ink); }
   .bp-sources ul{ list-style:none; padding:0; margin:0.8rem 0 0; display:grid; gap:0.8rem; }
@@ -555,24 +574,50 @@ function post(e, all) {
 ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join("\n")}
       </ul>`
     : "";
+  const hasClip = p.body.includes("data-clip");
+  const clipsTag = hasClip ? versionHtml('<script src="/js/clips.js" defer></script>\n') : "";
   // Share: the phone's share sheet, or copy the link. Shared links carry
   // utm_source=share so a gift from one can be traced back to the post.
-  const script = `<script>
+  const script = `${clipsTag}<script>
   (function(){
     var b = document.querySelector(".bp-share");
     if (!b) return;
     var label = b.querySelector("span");
+    function copy(link){
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(link).then(function(){
+        label.textContent = "Link copied";
+        setTimeout(function(){ label.textContent = "Share"; }, 2000);
+      }).catch(function(){});
+    }
     b.addEventListener("click", function(){
       var link = location.origin + location.pathname + "?utm_source=share&utm_medium=web&utm_campaign=blog-${e.slug}";
       var data = { title: document.title.replace(/ \\| Adapt To Life$/, ""), url: link };
-      if (navigator.share) { navigator.share(data).catch(function(){}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function(){
-        label.textContent = "Link copied";
-        setTimeout(function(){ label.textContent = "Share"; }, 2000);
-      });
+      if (navigator.share) {
+        navigator.share(data).catch(function(err){
+          if (!err || err.name !== "AbortError") copy(link);
+        });
+        return;
+      }
+      copy(link);
     });
   })();
 </script>`;
+  const ctaBlock = p.cta
+    ? `    <aside class="bp-cta" aria-labelledby="bpCtaHead">
+      <p class="bp-cta-k">${p.cta.kicker}</p>
+      <h2 id="bpCtaHead">${p.cta.heading}</h2>
+      <p>${p.cta.copy}</p>
+      <div class="bp-cta-row">
+        <a class="btn" href="${p.cta.href}" data-gb-warm>Donate</a>${
+          p.cta.secondaryHref
+            ? `\n        <a class="bp-cta-sec" href="${p.cta.secondaryHref}">${p.cta.secondaryLabel} ${ARROW}</a>`
+            : ""
+        }
+      </div>
+    </aside>
+`
+    : "";
   return (
     head({ title, desc, url, og, ogAlt: p.og.alt, type: "article", published: p.published, ld }) +
     `
@@ -604,7 +649,7 @@ ${p.keyPoints.map((k) => `        <li>${k}</li>`).join("\n")}
     <div class="bp-body">
 ${p.body.trim().replace("{{stats}}", stats)}
     </div>
-${
+${ctaBlock}${
   p.sources?.length
     ? `    <section class="bp-sources">
       <h2>Sources</h2>

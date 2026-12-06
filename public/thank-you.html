@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0e0d">
+<meta name="color-scheme" content="light only">
+<title>Thank You | Adapt To Life</title>
+<meta name="description" content="Thank you for supporting Chicago Pickleball: Wheelie Big Dills and adaptive athletes through the Hustle &amp; Heart Fund.">
+<link rel="canonical" href="https://adapttolife.org/thank-you">
+<link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
+<link rel="preload" href="/css/site.css?v=65bd6e90" as="style">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=65bd6e90">
+<script src="/js/attribution.js?v=83feda35" defer></script>
+<style>
+  /* Post-gift experience — Night & Orange celebration + effortless sharing */
+  .ty-hero{ position:relative; overflow:hidden; padding-top:clamp(7rem,11vw,9.4rem); padding-bottom:clamp(3.2rem,7vw,5.4rem); background:var(--night); color:var(--cream); }
+  .ty-hero::after{ content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse 68% 54% at 14% 22%, rgba(255,92,57,0.22) 0%, transparent 66%),
+               radial-gradient(ellipse 46% 42% at 86% 78%, rgba(246,190,0,0.12) 0%, transparent 64%); }
+  .ty-canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  .ty-hero > .wrap{ position:relative; z-index:1; }
+  .ty-grid{ display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:881px){
+    .ty-grid{
+      grid-template-columns:1.06fr 0.94fr;
+      grid-template-rows:auto 1fr;
+      grid-template-areas:"intro media" "bar media";
+      column-gap:clamp(2rem,5vw,4rem);
+      row-gap:1.5rem;
+    }
+    .ty-intro{ grid-area:intro; }
+    .ty-media{ grid-area:media; align-self:center; }
+    .ty-bar{ grid-area:bar; align-self:start; }
+  }
+  .ty-hero h1{ margin:0; }
+  .ty-lead{ margin-top:1.1rem; font-size:clamp(1.06rem,1.8vw,1.22rem); line-height:1.55; color:rgba(249,247,242,0.86); max-width:46ch; }
+  .ty-inbox{ margin-top:0.85rem; font-size:0.94rem; line-height:1.55; color:rgba(249,247,242,0.68); max-width:48ch; }
+
+  /* Live momentum meter */
+  .dm-card{ margin:0; padding:1.15rem 1.3rem 1.2rem; border-radius:16px; max-width:34rem;
+    background:rgba(23,21,19,0.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12), 0 20px 44px -26px rgba(0,0,0,0.65); }
+  .dm-top{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; }
+  .dm-live{ display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-label); font-size:0.74rem;
+    font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#4cc38a; }
+  .dm-live-dot{ width:7px; height:7px; border-radius:50%; background:#4cc38a; animation:cmPulseLive 1.8s var(--ease) infinite; }
+  .dm-donors{ font-size:0.8rem; font-weight:700; color:rgba(249,247,242,0.72); font-variant-numeric:tabular-nums; }
+  .dm-nums{ margin:0.65rem 0 0; display:flex; align-items:baseline; flex-wrap:wrap; gap:0.2rem 0.65rem; }
+  .dm-nums b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.1rem,6vw,2.85rem);
+    line-height:0.94; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; color:var(--yellow); }
+  .dm-nums span{ font-size:0.94rem; font-weight:600; color:rgba(249,247,242,0.78); }
+  .dm-pct{ margin-left:auto; font-size:0.9rem; font-weight:800; font-variant-numeric:tabular-nums; color:#4cc38a; }
+  .dm-track{ position:relative; display:flex; margin-top:0.75rem; height:10px; border-radius:999px;
+    background:rgba(249,247,242,0.14); overflow:hidden; }
+  .dm-fill{ position:relative; display:block; height:100%; width:0; border-radius:999px;
+    transition:width 1.4s var(--ease); overflow:hidden; }
+  .dm-fill--kind{ background:repeating-linear-gradient(135deg, #3987e5 0 3px, rgba(57,135,229,0.55) 3px 6px); }
+  .dm-fill--gifts{ background:#008300; }
+  .dm-fill--gifts::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent 0%, rgba(249,247,242,0.32) 50%, transparent 100%);
+    transform:translateX(-100%); animation:cmBarSheen 3.6s var(--ease) 1.2s infinite; }
+  .dm-card.has-gifts .dm-fill--kind{ margin-right:2px; }
+  .dm-parts{ display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem 1.25rem; margin-top:0.8rem;
+    padding-top:0.75rem; border-top:1px solid rgba(249,247,242,0.09); font-size:0.84rem; color:rgba(249,247,242,0.72); }
+  .dm-part{ display:inline-flex; align-items:baseline; gap:0.4rem; }
+  .dm-part strong{ color:var(--cream); font-weight:800; font-variant-numeric:tabular-nums; }
+  .dm-more{ margin-left:auto; color:var(--cream); font-weight:700; font-size:0.84rem; text-decoration:underline;
+    text-decoration-color:rgba(255,92,57,0.75); text-underline-offset:3px; }
+  .dm-more:hover{ color:var(--orange); }
+  @media (prefers-reduced-motion: reduce){ .dm-live-dot, .dm-fill--gifts::after{ animation:none; } .dm-fill{ transition:none; } }
+
+  /* Court video frame */
+  .ty-media{ position:relative; border-radius:20px; overflow:hidden; background:#171513;
+    box-shadow:0 0 0 1px rgba(249,247,242,0.14), 0 32px 72px -24px rgba(0,0,0,0.68); }
+  .ty-video-stage{ position:relative; aspect-ratio:16/10; background:#171513; overflow:hidden; }
+  .ty-video-stage img, .ty-video-stage video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ty-video-stage video{ opacity:0; transition:opacity 0.5s var(--ease); }
+  .ty-video-stage video.is-playing{ opacity:1; }
+  .ty-media-foot{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    padding:1rem 1.25rem; background:#171513; border-top:1px solid rgba(249,247,242,0.09); }
+  .ty-media-cap{ margin:0; font-size:0.88rem; color:rgba(249,247,242,0.78); }
+  .ty-reel-link{ color:var(--yellow); font-weight:800; font-size:0.88rem; text-decoration:none; white-space:nowrap; }
+  .ty-reel-link:hover{ color:var(--orange); }
+
+  /* Supporter share card band */
+  .ty-share{ background:var(--canvas); }
+  .ty-share-grid{ display:grid; grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr); gap:clamp(2rem,4.5vw,4rem); align-items:center; margin-top:clamp(1.6rem,3vw,2.4rem); }
+  @media (max-width:860px){ .ty-share-grid{ grid-template-columns:1fr; } }
+  .ty-card-stage{ display:flex; justify-content:center; align-items:center; padding:clamp(1.2rem,2.6vw,1.8rem);
+    border-radius:22px; background:var(--paper); box-shadow:inset 0 0 0 1px rgba(59,59,70,0.09), 0 24px 52px -34px rgba(23,21,19,0.45); }
+  #supporterCard{ display:block; width:min(100%, 270px); height:auto; border-radius:16px;
+    box-shadow:0 24px 48px -20px rgba(15,14,13,0.52); transition:width 0.25s var(--ease); }
+  #supporterCard.is-feed{ width:min(100%, 440px); }
+
+  .ty-controls{ display:flex; flex-direction:column; gap:1.25rem; }
+  .ty-seg{ display:inline-flex; gap:0.45rem; padding:0.32rem; border-radius:999px; background:var(--paper);
+    box-shadow:inset 0 0 0 1px rgba(59,59,70,0.12); align-self:flex-start; }
+  .ty-seg button{ border:0; background:transparent; color:var(--ink-soft); font-family:var(--font-body); font-size:0.88rem;
+    font-weight:700; padding:0.55rem 1.05rem; border-radius:999px; cursor:pointer; transition:background-color 0.16s var(--ease), color 0.16s var(--ease); }
+  .ty-seg button[aria-pressed="true"]{ background:var(--night); color:var(--cream); }
+
+  .ty-field{ display:flex; flex-direction:column; gap:0.4rem; max-width:24rem; }
+  .ty-field label{ font-family:var(--font-label); font-size:0.74rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .ty-field input{ font-family:var(--font-body); font-size:0.98rem; color:var(--ink); background:var(--paper);
+    border:1px solid rgba(59,59,70,0.18); border-radius:12px; padding:0.7rem 0.95rem; }
+  .ty-field input:focus{ outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange); }
+
+  .ty-primary-acts{ display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; }
+  .ty-btn-ghost{ display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; padding:0.88rem 1.4rem;
+    border-radius:999px; font-family:var(--font-body); font-weight:700; font-size:0.96rem; cursor:pointer;
+    background:var(--paper); color:var(--ink); border:1px solid rgba(59,59,70,0.2); text-decoration:none;
+    transition:border-color 0.16s var(--ease), transform 0.16s var(--ease); }
+  .ty-btn-ghost:hover{ border-color:var(--orange); transform:translateY(-1px); }
+  .ty-status{ margin:0; min-height:1.3em; font-size:0.88rem; font-weight:600; color:#008300; }
+
+  .ty-quick-label{ margin:0.2rem 0 0; font-family:var(--font-label); font-size:0.74rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .ty-quick{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .ty-pill{ display:inline-flex; align-items:center; gap:0.4rem; padding:0.58rem 0.98rem; border-radius:999px;
+    font-family:var(--font-body); font-size:0.88rem; font-weight:700; background:var(--paper); color:var(--ink);
+    border:1px solid rgba(59,59,70,0.16); text-decoration:none; cursor:pointer; transition:border-color 0.15s var(--ease), background-color 0.15s var(--ease); }
+  .ty-pill:hover{ border-color:var(--orange); }
+  .ty-pill.is-copied{ background:var(--night); color:var(--cream); border-color:var(--night); }
+
+  /* Employer match band */
+  .ty-match{ background:var(--paper); }
+  .ty-match-box{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:clamp(1.6rem,4vw,3.4rem); align-items:center;
+    padding:clamp(1.6rem,3.5vw,2.6rem); border-radius:20px; background:var(--canvas);
+    box-shadow:inset 0 0 0 1px rgba(59,59,70,0.09); }
+  @media (max-width:820px){ .ty-match-box{ grid-template-columns:1fr; } }
+  .ty-copy-grid{ display:flex; flex-direction:column; gap:0.75rem; }
+  .ty-copy-row{ display:flex; align-items:center; justify-content:space-between; gap:0.85rem; padding:0.85rem 1rem;
+    border-radius:14px; background:var(--paper); box-shadow:inset 0 0 0 1px rgba(59,59,70,0.1); }
+  .ty-copy-row small{ display:block; font-family:var(--font-label); font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .ty-copy-row strong{ display:block; font-size:1rem; font-weight:800; color:var(--ink); margin-top:0.15rem; font-variant-numeric:tabular-nums; }
+  .ty-copy-btn{ flex-shrink:0; border:1px solid rgba(59,59,70,0.2); background:var(--canvas); color:var(--ink);
+    font-family:var(--font-body); font-size:0.84rem; font-weight:700; padding:0.46rem 0.9rem; border-radius:999px; cursor:pointer; }
+  .ty-copy-btn:hover{ border-color:var(--orange); }
+  .ty-copy-btn.is-copied{ background:var(--night); color:var(--cream); border-color:var(--night); }
+
+  /* Follow the crew dark band */
+  .ty-follow{ background:var(--night); color:var(--cream); }
+  .ty-follow-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,0.95fr); gap:clamp(1.8rem,4vw,3.6rem); align-items:center; }
+  @media (max-width:820px){ .ty-follow-grid{ grid-template-columns:1fr; } }
+  .ty-sub-form{ display:flex; flex-direction:column; gap:0.75rem; padding:clamp(1.4rem,3vw,2rem); border-radius:18px;
+    background:#171513; box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12); }
+  .ty-sub-row{ display:flex; gap:0.55rem; flex-wrap:wrap; }
+  .ty-sub-row input{ flex:1 1 13rem; font-family:var(--font-body); font-size:0.98rem; color:var(--cream);
+    background:rgba(249,247,242,0.06); border:1px solid rgba(249,247,242,0.18); border-radius:999px; padding:0.78rem 1.1rem; }
+  .ty-sub-row input::placeholder{ color:rgba(249,247,242,0.48); }
+  .ty-sub-row input:focus{ outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange); }
+  .ty-links{ display:flex; flex-wrap:wrap; gap:1.25rem; margin-top:1.35rem; }
+</style>
+</head>
+<body>
+
+<header class="nav over-dark" id="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+    <nav class="nav-links">
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navOurWork">Our Work<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navOurWork">
+          <a href="/hustle-and-heart"><span class="np-t">Hustle &amp; Heart Fund</span><span class="np-d">Support for equipment, training, and travel</span></a>
+          <a href="/adaptive-sports-near-me"><span class="np-t">Adaptive Sports Near Me</span><span class="np-d"><span class="tag tag--info">In beta</span> Find adaptive programs by sport and location</span></a>
+          <a href="/adapt-body-shop"><span class="np-t">Adapt Body Shop</span><span class="np-d"><span class="tag tag--neutral">Coming soon</span> Gear for the community</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navJoin">Get Involved<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navJoin">
+          <a href="/volunteer"><span class="np-t">Volunteer</span><span class="np-d">Roles to fill, and our ambassador program</span></a>
+          <a href="/sponsorship"><span class="np-t">Partners</span><span class="np-d">Our partners, and how to join them</span></a>
+          <a href="/events"><span class="np-t">Events</span><span class="np-d">Tournaments, fundraisers, and gatherings</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navAbout">About<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navAbout">
+          <a href="/promise"><span class="np-t">How Giving Works</span><span class="np-d">How gifts support athletes and the work around them</span></a>
+          <a href="/about"><span class="np-t">Our Team</span><span class="np-d">Board, leadership, ambassadors, and how it started</span></a>
+          <a href="/blog"><span class="np-t">Blog</span><span class="np-d">Stories, guides and the numbers, in public</span></a>
+        </div>
+      </div>
+      <a class="lk featured" href="/apply">Apply for support</a>
+      <a class="nav-cta" href="/donate">Donate</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <div class="wrap mwrap">
+      <span class="m-group">Our Work</span>
+      <a class="m-sub" href="/hustle-and-heart">Hustle &amp; Heart Fund</a>
+      <a class="m-sub" href="/adaptive-sports-near-me">Adaptive Sports Near Me <span class="tag tag--info">In beta</span></a>
+      <a class="m-sub" href="/adapt-body-shop">Adapt Body Shop <span class="tag tag--neutral">Coming soon</span></a>
+      <span class="m-group">Get Involved</span>
+      <a class="m-sub" href="/volunteer">Volunteer</a>
+      <a class="m-sub" href="/sponsorship">Partners</a>
+      <a class="m-sub" href="/events">Events</a>
+      <span class="m-group">About</span>
+      <a class="m-sub" href="/promise">How Giving Works</a>
+      <a class="m-sub" href="/about">Our Team</a>
+      <a class="m-sub" href="/blog">Blog</a>
+      <a class="featured" href="/apply">Apply for support</a>
+      <a class="m-cta" href="/donate">Donate <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: warm welcome, live campaign progress, and real athletes on court -->
+  <section class="hero dark ty-hero">
+    <canvas id="tyGlow" class="ty-canvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="ty-grid">
+        <div class="ty-intro">
+          <h1 class="serif display reveal" id="tyTitle">Thank you. <em class="italic" style="color:var(--orange)">You kept the crew on court.</em></h1>
+          <p class="ty-lead reveal" id="tyLead">Your gift goes straight to the Hustle &amp; Heart Fund, backing Chicago Pickleball: Wheelie Big Dills on court every week and on the road to the US Open.</p>
+          <p class="ty-inbox reveal">Your official tax receipt from Givebutter and a personal thank you from Alec are on the way to your inbox.</p>
+        </div>
+
+        <figure class="ty-media reveal">
+          <div class="ty-video-stage">
+            <img src="/videos/crew/full-house.298ca1a8.webp" alt="Chicago Pickleball: Wheelie Big Dills athletes playing wheelchair pickleball on indoor courts." width="1280" height="720">
+            <video id="tyVideo" muted loop playsinline preload="metadata" poster="/videos/crew/full-house.298ca1a8.webp" aria-hidden="true">
+              <source src="/videos/crew/full-house.3c1fb1b0.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="ty-media-foot">
+            <p class="ty-media-cap">Chicago Pickleball: Wheelie Big Dills at Open Court.</p>
+            <a class="ty-reel-link" href="https://videos.adapttolife.org/watch/crew-hype-15s" target="_blank" rel="noopener noreferrer">Watch the 15-second reel with sound <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+          </figcaption>
+        </figure>
+
+        <div class="ty-bar reveal">
+          <div class="dm-card" data-dm aria-label="Live campaign progress">
+            <div class="dm-top">
+              <span class="dm-live"><span class="dm-live-dot" aria-hidden="true"></span>Look what you just moved</span>
+              <span class="dm-donors" data-dm-donors hidden></span>
+            </div>
+            <p class="dm-nums">
+              <b data-dm-total>$50,000</b>
+              <span data-dm-sub>our goal for the year ahead</span>
+              <span class="dm-pct" data-dm-pct hidden></span>
+            </p>
+            <div class="dm-track" aria-hidden="true">
+              <span class="dm-fill dm-fill--kind" data-dm-kind></span>
+              <span class="dm-fill dm-fill--gifts" data-dm-gifts></span>
+            </div>
+            <div class="dm-parts">
+              <span class="dm-part">Every week <strong data-dm-year>$27,180</strong></span>
+              <span class="dm-part">The Road <strong data-dm-road>$21,000</strong></span>
+              <a class="dm-more" href="/numbers">See full numbers</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTER SHARE CARD -->
+  <section class="band ty-share" id="share-card">
+    <div class="wrap">
+      <div class="reveal sec-head">
+        <h2 class="serif h2" style="margin-top:0;">Share your card. Bring one friend to court.</h2>
+        <p class="prose" style="margin-top:0.85rem;">Most people hear about the Wheelie Big Dills from a friend who gave first. Save or share your supporter card below.</p>
+      </div>
+
+      <div class="ty-share-grid reveal">
+        <div class="ty-card-stage">
+          <canvas id="supporterCard" width="1080" height="1920" aria-label="Adapt To Life supporter card preview"></canvas>
+        </div>
+
+        <div class="ty-controls">
+          <div class="ty-seg" role="group" aria-label="Card shape">
+            <button type="button" data-card-fmt="story" aria-pressed="true">Story (9:16)</button>
+            <button type="button" data-card-fmt="feed" aria-pressed="false">Feed (16:9)</button>
+          </div>
+
+          <div class="ty-field">
+            <label for="cardNameInput">Add your first name (optional)</label>
+            <input id="cardNameInput" type="text" maxlength="24" autocomplete="given-name" placeholder="e.g. Sarah">
+          </div>
+
+          <div class="ty-primary-acts">
+            <button type="button" class="btn" id="shareCardBtn">Share card</button>
+            <button type="button" class="ty-btn-ghost" id="downloadCardBtn">Download PNG</button>
+          </div>
+          <p class="ty-status" id="shareStatus" role="status" aria-live="polite"></p>
+
+          <div>
+            <p class="ty-quick-label">Or send the link directly</p>
+            <div class="ty-quick" style="margin-top:0.55rem;">
+              <button type="button" class="ty-pill" data-copy-text="https://adapttolife.org/donate">Copy donate link</button>
+              <a class="ty-pill" id="shareSms" href="sms:?&amp;body=https%3A%2F%2Fadapttolife.org%2Fdonate">Text a friend</a>
+              <a class="ty-pill" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fadapttolife.org%2Fdonate" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="ty-pill" id="shareLi" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fadapttolife.org%2Fdonate" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO-MINUTE EMPLOYER MATCH -->
+  <section class="band ty-match" id="employer-match">
+    <div class="wrap">
+      <div class="ty-match-box reveal">
+        <div>
+          <h2 class="serif h2" style="margin-top:0;">Does your employer match gifts?</h2>
+          <p class="prose" style="margin-top:0.85rem;">Many companies match gifts to 501(c)(3) nonprofits. It usually takes a few minutes in your HR or giving portal.</p>
+          <p style="margin-top:1.15rem; display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center;">
+            <a class="textlink" href="/corporate-matching">How employer matching works <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+            <a class="textlink" href="/docs/adapt-to-life-501c3-determination-letter.pdf">IRS 501(c)(3) letter</a>
+          </p>
+          <p class="prose" style="margin-top:1rem; font-size:0.94rem;">Gave through a business? <a class="textlink" href="/contact?rsn=sponsor" style="font:inherit;letter-spacing:inherit;">Tell us how to list your name</a>.</p>
+        </div>
+
+        <div class="ty-copy-grid">
+          <div class="ty-copy-row">
+            <div>
+              <small>Legal name</small>
+              <strong>Adapt To Life NFP</strong>
+            </div>
+            <button type="button" class="ty-copy-btn" data-copy-text="Adapt To Life NFP">Copy</button>
+          </div>
+          <div class="ty-copy-row">
+            <div>
+              <small>Tax ID / EIN</small>
+              <strong>41-3213344</strong>
+            </div>
+            <button type="button" class="ty-copy-btn" data-copy-text="41-3213344">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOLLOW THE CREW -->
+  <section class="band ty-follow">
+    <div class="wrap">
+      <div class="ty-follow-grid reveal">
+        <div>
+          <h2 class="serif h2" style="margin-top:0; color:var(--cream);">See where your gift goes next.</h2>
+          <p class="prose" style="margin-top:0.9rem; color:rgba(249,247,242,0.78);">Short updates when the Wheelie Big Dills hit the road, play tournaments, or open new court nights. No filler, and you can leave any time.</p>
+          <div class="ty-links">
+            <a class="textlink" href="/road" style="color:var(--cream); border-color:var(--orange);">Follow the Road to the US Open <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+            <a class="textlink" href="/events" style="color:var(--cream); border-color:rgba(249,247,242,0.35);">Upcoming events</a>
+          </div>
+        </div>
+
+        <form class="ty-sub-form js-subscribe" data-source="thank-you" novalidate>
+          <label for="tySubEm" style="font-family:var(--font-label); font-size:0.74rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange);">Crew updates</label>
+          <div class="ty-sub-row">
+            <input id="tySubEm" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+            <button type="submit" class="btn">Join updates</button>
+          </div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
+          <p class="form-status" role="status" aria-live="polite" style="margin:0; font-size:0.88rem;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="brandcol">
+        <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+        <p class="tagline">Your place in adaptive sports.</p>
+        <form class="foot-sub js-subscribe" data-source="footer" novalidate>
+          <label class="foot-sub-label" for="footEm">Follow the work</label>
+          <div class="foot-sub-row">
+            <input class="foot-sub-input" id="footEm" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+            <button class="foot-sub-btn" type="submit" aria-label="Join the list"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+          </div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
+          <p class="foot-sub-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="foot-follow">
+          <span class="foot-sub-label">Follow us</span>
+          <div class="social">
+        <a href="https://www.instagram.com/adapt_to_life_org/" aria-label="Adapt To Life on Instagram" target="_blank" rel="me noopener noreferrer"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="instagram"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61592619668321" aria-label="Adapt To Life on Facebook" target="_blank" rel="me noopener noreferrer"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="facebook"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978c.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036a27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103l-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></svg></a>
+      </div>
+        </div>
+        <p class="legal">Adapt To Life is a recognized 501(c)(3) nonprofit organization. Donations are tax deductible to the extent allowed by law. EIN 41-3213344.</p>
+      </div>
+      <div class="col col--work">
+        <h2>Our Work</h2>
+        <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>
+        <a href="/adaptive-sports-near-me">Adaptive Sports Near Me <span class="tag tag--info">In beta</span></a>
+        <a href="/adapt-body-shop">Adapt Body Shop <span class="tag tag--neutral">Coming soon</span></a>
+        <a href="/roadmap">Roadmap</a>
+      </div>
+      <div class="col">
+        <h2>Get Involved</h2>
+        <a href="/donate">Donate</a>
+        <a href="/sponsorship">Become a partner</a>
+        <a href="/volunteer">Volunteer</a>
+        <a href="/ambassadors">Ambassadors</a>
+        <a href="/events">Events</a>
+        <a href="/apply">Apply for support</a>
+      </div>
+      <div class="col">
+        <h2>About</h2>
+        <a href="/promise">How Giving Works</a>
+        <a href="/about">Our Team</a>
+        <a href="/blog">Blog</a>
+        <a href="/social">Social</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Adapt To Life</span>
+      <span class="foot-meta"><a href="mailto:hello@adapttolife.org">hello@adapttolife.org</a><a href="https://sign.adapttolife.org/waiver?source=atl">Photo and media release</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var toggles = document.querySelectorAll('.nav-toggle');
+    function closeAll(except){
+      toggles.forEach(function(t){
+        if (t === except) return;
+        t.setAttribute('aria-expanded','false');
+        var pnl = document.getElementById(t.getAttribute('aria-controls'));
+        if (pnl) pnl.classList.remove('open');
+      });
+    }
+    toggles.forEach(function(t){
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = t.getAttribute('aria-expanded') === 'true';
+        closeAll(t);
+        t.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (panel) panel.classList.toggle('open', !open);
+      });
+    });
+    document.addEventListener('click', function(){ closeAll(null); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeAll(null);
+    });
+  })();
+  (function(){
+    var nav = document.getElementById('nav');
+    var menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.mobile-menu a').forEach(function(a){
+      a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+    });
+    var onScroll = function(){ if(window.scrollY > 8){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); } };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      reveals.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+      reveals.forEach(function(el){ io.observe(el); });
+      window.addEventListener('load', function(){
+        document.querySelectorAll('.hero .reveal').forEach(function(el, i){
+          setTimeout(function(){ el.classList.add('in'); }, 60 + i*70);
+        });
+      });
+    }
+  })();
+</script>
+<script src="/js/campaigns.js?v=fe9e2637"></script>
+<script>window.ATLCampaigns.module();</script>
+<script src="/js/thank-you.js?v=9a6e4000"></script>
+<script src="/js/subscribe.js?v=ae0e28c8" defer></script>
+<script src="/js/turnstile-lazy.js?v=2f1d349f" defer></script>
+</body>
+</html>

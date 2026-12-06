@@ -119,9 +119,25 @@ test("a bad signature is refused and nothing is stored", async () => {
 test("a stale or future timestamp is refused even with a valid signature", async () => {
   const e = env();
   const now = Math.floor(Date.now() / 1000);
-  for (const ts of [now - 301, now + 301, now - 3600]) {
+  // Leave a small buffer over 300s here so a 1-second wall-clock tick between
+  // computing `now` and running handleResendEvents cannot turn +301 into +300.
+  for (const ts of [now - 305, now + 305, now - 3600]) {
     const res = await handleResendEvents(request(event(), { ts }), e);
     assert.equal(res.status, 401, String(ts));
+  }
+  // Exact 301-second boundary check with a pinned clock.
+  for (const ts of [now - 301, now + 301]) {
+    const body = JSON.stringify(event());
+    const check = await verifySvix({
+      id: "msg_edge",
+      timestamp: String(ts),
+      signature: sign("msg_edge", ts, body),
+      body,
+      secret: SECRET,
+      nowSeconds: now,
+    });
+    assert.equal(check.ok, false, String(ts));
+    assert.equal(check.why, "stale");
   }
   assert.equal(
     (await handleResendEvents(request(event(), { ts: now - 290 }), e)).status,

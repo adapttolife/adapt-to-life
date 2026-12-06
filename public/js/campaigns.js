@@ -581,6 +581,10 @@
     // way to articulate this?"). /donate and /numbers use these same lines.
     monthly: [
       {
+        a: 15,
+        t: "One night on court every month for one athlete.",
+      },
+      {
         a: 60,
         t: "Four nights on court every month for one athlete.",
       },
@@ -834,8 +838,76 @@
     }, "wbd");
   }
 
+  /* Above-the-fold live momentum bar on /donate and /thank-you. Shares the
+     single /api/raised?c=wbd fetch with module() and numbersBars(). */
+  function donateMeter() {
+    var hosts = document.querySelectorAll("[data-dm]");
+    if (!hosts.length) return;
+    raised(function (d) {
+      if (!d || !d.raised) return;
+      var goal = Number(d.goal) || 0;
+      var gifts = Number(d.raised) || 0;
+      var kind = Number(d.inkind) || 0;
+      var total = gifts + kind;
+      var parts = d.parts || {};
+      var year = parts.year || {};
+      var road = parts["send-6"] || {};
+      Array.prototype.forEach.call(hosts, function (h) {
+        h.classList.add("is-live");
+        h.classList.toggle("has-gifts", gifts > 0 && kind > 0);
+        each(h, "[data-dm-total]", function (n) {
+          n.textContent = "$0";
+          whenSeen(n, function () {
+            countUp(n, total);
+          });
+        });
+        if (goal) {
+          each(h, "[data-dm-goal]", function (n) {
+            n.textContent = money(goal);
+          });
+          each(h, "[data-dm-sub]", function (n) {
+            n.textContent =
+              (kind ? "toward our " : "raised toward our ") + money(goal) + " goal";
+          });
+          each(h, "[data-dm-pct]", function (n) {
+            n.textContent = Math.round((total / goal) * 100) + "%";
+            n.hidden = false;
+          });
+          each(h, "[data-dm-kind]", function (n) {
+            whenSeen(n, function () {
+              n.style.width = pctW(kind, goal);
+            });
+          });
+          each(h, "[data-dm-gifts]", function (n) {
+            whenSeen(n, function () {
+              n.style.width = pctW(gifts, goal);
+            });
+          });
+        }
+        if (year.raised && year.goal) {
+          each(h, "[data-dm-year]", function (n) {
+            n.textContent = money(year.raised) + " of " + money(year.goal);
+          });
+        }
+        if (road.raised && road.goal) {
+          each(h, "[data-dm-road]", function (n) {
+            n.textContent = money(road.raised) + " of " + money(road.goal);
+          });
+        }
+        if (d.donors) {
+          each(h, "[data-dm-donors]", function (n) {
+            n.textContent =
+              d.donors + (d.donors === 1 ? " online donor" : " online donors");
+            n.hidden = false;
+          });
+        }
+      });
+    }, "wbd");
+  }
+
   function module(root) {
     numbersBars();
+    donateMeter();
     var scope = root || document;
     var mods = scope.querySelectorAll("[data-cm]");
     if (!mods.length) return;
@@ -905,23 +977,102 @@
 
   /* The Givebutter form on the off-white (see the matching block at the end
      of site.css). The form's frame lives two shadow roots down; once it is
-     there and has a height, its .gb-card gets .gb-ready and the blend turns
-     on. No frame within 20 seconds, no change: the form stays white. */
+     there and has a height, its .gb-card gets .gb-ready, the multiply blend
+     turns on, and gb:ready fires so /donate can start its background clip.
+     Polling starts once the custom element is defined so lazy-loaded forms
+     below the fold never time out before the donor scrolls down. If a card
+     stays visible for 6.5 seconds without mounting (slow cellular or a strict
+     blocker), show a quiet direct fallback link carrying amount and UTMs. */
   function gbOffWhite() {
     var cards = document.querySelectorAll(".gb-card");
+    if (!cards.length) return;
+    function hostedHref() {
+      var q = new URLSearchParams(location.search);
+      var out = new URLSearchParams();
+      [
+        "amount",
+        "frequency",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "gba_source",
+      ].forEach(function (k) {
+        if (q.get(k)) out.set(k, q.get(k));
+      });
+      var qs = out.toString();
+      return "https://givebutter.com/hustle-heart-fund" + (qs ? "?" + qs : "");
+    }
     Array.prototype.forEach.call(cards, function (card) {
-      var tries = 0;
-      (function check() {
-        var gb = card.querySelector("givebutter-giving-form");
-        var host =
-          gb && gb.shadowRoot && gb.shadowRoot.querySelector("givebutter-iframe");
-        var frame = host && host.shadowRoot && host.shadowRoot.querySelector("iframe");
-        if (frame && frame.getBoundingClientRect().height > 120) {
-          card.classList.add("gb-ready");
-          return;
-        }
-        if (++tries < 80) setTimeout(check, 250);
-      })();
+      var polling = false;
+      function startPoll() {
+        if (polling || card.classList.contains("gb-ready")) return;
+        polling = true;
+        var tries = 0;
+        (function check() {
+          var gb = card.querySelector("givebutter-giving-form");
+          var host =
+            gb && gb.shadowRoot && gb.shadowRoot.querySelector("givebutter-iframe");
+          var frame =
+            host && host.shadowRoot && host.shadowRoot.querySelector("iframe");
+          if (frame && frame.getBoundingClientRect().height > 120) {
+            card.classList.add("gb-ready");
+            document.dispatchEvent(new Event("gb:ready"));
+            return;
+          }
+          if (++tries < 120) setTimeout(check, 250);
+        })();
+      }
+      if (
+        window.customElements &&
+        typeof window.customElements.whenDefined === "function"
+      ) {
+        window.customElements.whenDefined("givebutter-giving-form").then(startPoll);
+      } else {
+        startPoll();
+      }
+      var slowTimer = 0;
+      function armFallback() {
+        if (slowTimer || card.classList.contains("gb-ready")) return;
+        slowTimer = setTimeout(function () {
+          if (
+            card.classList.contains("gb-ready") ||
+            document.hidden ||
+            card.querySelector(".gb-wait")
+          )
+            return;
+          card.classList.add("gb-slow");
+          var p = document.createElement("p");
+          p.className = "gb-wait";
+          p.appendChild(document.createTextNode("Taking a moment? "));
+          var a = document.createElement("a");
+          a.href = hostedHref();
+          a.rel = "noopener";
+          a.textContent = "Donate on Givebutter";
+          p.appendChild(a);
+          var formEl = card.querySelector("givebutter-giving-form");
+          if (formEl && formEl.parentNode === card) {
+            formEl.insertAdjacentElement("afterend", p);
+          } else {
+            card.appendChild(p);
+          }
+        }, 6500);
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            if (entries[0] && entries[0].isIntersecting) {
+              armFallback();
+              io.disconnect();
+            }
+          },
+          { threshold: 0.1 },
+        );
+        io.observe(card);
+      } else {
+        armFallback();
+      }
     });
   }
   gbOffWhite();

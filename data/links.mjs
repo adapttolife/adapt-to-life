@@ -6,28 +6,80 @@
 //
 // Why it is a page and not a list: a reel viewer taps through to find out who
 // these athletes are. So the page opens on the same court they just watched,
-// then the people, then the medals, then one tap to give or to follow along.
-// 32 posts in 90 days earned 7 Facebook link clicks (Rose, Nov 8), so every
-// button carries utm tags (public/js/attribution.js carries them into a
-// Givebutter gift). A post can link /links?from=<key> to open on its own
-// section and tag what follows with that post.
+// then a visual gift studio, the reels, the people, the medals, and one field
+// to follow along. Every internal button carries utm tags (public/js/attribution.js
+// carries them into a Givebutter gift). A post can link /links?from=<key> to
+// open on its own section and tag what follows with that post.
 //
 // Built by scripts/build-guides.mjs (npm run guides) through
 // scripts/lib/links-page.mjs. Facts here repeat what /pickleball and the event
 // stories already say; change them there first.
 
-// Dec 1 2026 (Giving Tuesday): a faster multi-cut loop of play at Brick House
-// replaced the single rally (rally-brickhouse.44e69db0.mp4 stays on disk for
-// old links and test/video_range.test.js). The hero opens on one amount and
-// one tap to give: the $15 line is the picker's own "One night on court for
-// one athlete."
+// Dec 6 2026: 720x1280 10-shot 16.5s flagship highlight reel (Astra + Opus +
+// Fable + Neon council cut & delivery pass), encoded from native 4K camera
+// originals spanning Aug-Dec 2026 across Brick House, Monster Smash, and ACE
+// (zero proxy upscaling, zero concat glitches, zero cans, zero GLASA):
+// Bob arms-wide celebration (Frame 0 poster, 50% slow-mo from 60fps), Robby
+// drop serve, Alec's favorite Brick House full-house sweep, August doubles
+// (Ken & Brian), Brick House net applause, Amanda forehand -> bronze-medal
+// smile, Samir net paddle rip, 5-chair Brick House net talk & thumbs-up, and
+// Dave's low forehand lunge into the lens looping straight back to Bob.
 export const HERO = {
-  video: "/videos/links/court-loop.c5f2384e.mp4",
-  poster: "/videos/links/court-loop.8ef83797.webp",
-  label: "Wheelchair pickleball at Brick House Pickleball in Lake Forest",
-  sub: "A $15 donation covers an athlete’s night on court.",
+  video: "/videos/links/crew-reel.62cbf13c.mp4",
+  poster: "/videos/links/crew-reel.bc1654d1.webp",
+  label: "Wheelchair pickleball athletes from Chicago Pickleball: Wheelie Big Dills playing, congratulating each other at the net, and celebrating across Brick House, Monster Smash, and ACE",
+  sub: "Chicago Pickleball: Wheelie Big Dills. A $15 donation covers an athlete’s night on court.",
   gift: 15,
 };
+
+// Mini Impact Studio scenes inside #give: every gift offered on /links covers
+// court nights, so every scene stays strictly on court-night play (zero
+// sidelines or tournament mismatch). Videos load lazily when visible and fall
+// back cleanly to the crisp still image on reduced motion or Save-Data.
+export const GIVE_SCENES = [
+  {
+    key: "night",
+    amounts: [15],
+    img: "/images/links/court-swing.c9c6d061.webp",
+    w: 900,
+    h: 600,
+    pos: "58% 50%",
+    alt: "A wheelchair pickleball athlete reaching wide for a forehand on an indoor court",
+    tag: "One night on court",
+  },
+  {
+    key: "rally",
+    amounts: [60],
+    img: "/videos/brickhouse/rally.b2aaa4e5.webp",
+    w: 720,
+    h: 1280,
+    video: "/videos/brickhouse/rally.40af1f04.mp4",
+    pos: "50% 62%",
+    alt: "Wheelchair pickleball athletes rallying on court at Brick House Pickleball",
+    tag: "Brick House Open Court",
+  },
+  {
+    key: "compete",
+    amounts: [129],
+    img: "/images/links/hero-fistbump.c4ee797a.webp",
+    w: 900,
+    h: 600,
+    pos: "56% 42%",
+    alt: "A wheelchair athlete and a standing player bumping fists across the pickleball net",
+    tag: "Open Court nights",
+  },
+  {
+    key: "gym",
+    amounts: [225, 900],
+    img: "/videos/crew/full-house.298ca1a8.webp",
+    w: 720,
+    h: 1280,
+    video: "/videos/crew/full-house.3c1fb1b0.mp4",
+    pos: "50% 60%",
+    alt: "A full house of wheelchair pickleball athletes playing at Brick House Pickleball",
+    tag: "10 to 15 athletes a night",
+  },
+];
 
 // "Watch the reels": vertical cuts on our own video hub (videos.adapttolife.org,
 // served from Cloudflare). [watch slug, title, line, duration, poster]
@@ -39,13 +91,15 @@ export const REELS = [
 ];
 
 // Same people, order and facts as the crew cards on /pickleball.
+// Dec 6 2026: upgraded from cutouts to 4K-sourced editorial 4:5 court portraits
+// (public/images/crew/*.webp) and expanded to include Ben, Dave, Samir and Kurt.
 export const CREW = [
   {
     slug: "juan",
     name: "Juan",
     tag: "Ambassador",
-    img: "/images/pickleball/juan.webp",
-    w: 616,
+    img: "/images/crew/juan.webp",
+    w: 720,
     h: 900,
     fact: "Singles gold at Monster Smash. He asked the APP Tour for its first wheelchair division, and got it.",
     href: "/juan",
@@ -55,19 +109,19 @@ export const CREW = [
   {
     slug: "brian",
     name: "Brian",
-    img: "/images/pickleball/brian.webp",
-    w: 952,
+    img: "/images/crew/brian.webp",
+    w: 720,
     h: 900,
     fact: "US Open silver and bronze. Six medals in all, two of them gold.",
-    href: "/pickleball#brian",
-    cta: "See more",
-    share: "/pickleball#brian",
+    href: "/blog/brian-liss",
+    cta: "Read his story",
+    share: "/blog/brian-liss",
   },
   {
     slug: "bob",
     name: "Bob",
-    img: "/images/pickleball/bob.webp",
-    w: 552,
+    img: "/images/crew/bob.webp",
+    w: 720,
     h: 900,
     fact: "Doubles gold at Monster Smash, with Kenneth Holman.",
     href: "/pickleball#bob",
@@ -77,8 +131,8 @@ export const CREW = [
   {
     slug: "robby",
     name: "Robby",
-    img: "/images/pickleball/robby.webp",
-    w: 649,
+    img: "/images/crew/robby.webp",
+    w: 720,
     h: 900,
     fact: "Two US Opens, plus singles bronze and doubles silver at Monster Smash.",
     href: "/pickleball#robby",
@@ -88,8 +142,8 @@ export const CREW = [
   {
     slug: "ken",
     name: "Ken",
-    img: "/images/pickleball/ken.webp",
-    w: 659,
+    img: "/images/crew/ken.webp",
+    w: 720,
     h: 900,
     fact: "Doubles silver at Monster Smash, with Robby.",
     href: "/pickleball#ken",
@@ -99,13 +153,57 @@ export const CREW = [
   {
     slug: "amanda",
     name: "Amanda",
-    img: "/images/pickleball/amanda.webp",
-    w: 919,
+    img: "/images/crew/amanda.webp",
+    w: 720,
     h: 900,
     fact: "Doubles bronze at Monster Smash, with Kasey Stelter.",
     href: "/pickleball#amanda",
     cta: "See more",
     share: "/pickleball#amanda",
+  },
+  {
+    slug: "ben",
+    name: "Ben",
+    img: "/images/crew/ben.webp",
+    w: 720,
+    h: 900,
+    fact: "Wheelie Big Dills regular at Brick House and ACE Pickleball Club.",
+    href: "/pickleball#ben",
+    cta: "See more",
+    share: "/pickleball#ben",
+  },
+  {
+    slug: "dave",
+    name: "Dave",
+    img: "/images/crew/dave.webp",
+    w: 720,
+    h: 900,
+    fact: "On court with the Wheelie Big Dills at ACE Pickleball Club.",
+    href: "/pickleball#dave",
+    cta: "See more",
+    share: "/pickleball#dave",
+  },
+  {
+    slug: "samir",
+    name: "Samir",
+    img: "/images/crew/samir.webp",
+    w: 720,
+    h: 900,
+    fact: "Plays wheelchair doubles with the crew at ACE Pickleball Club.",
+    href: "/pickleball#samir",
+    cta: "See more",
+    share: "/pickleball#samir",
+  },
+  {
+    slug: "kurt",
+    name: "Kurt",
+    img: "/images/crew/kurt.webp",
+    w: 720,
+    h: 900,
+    fact: "Plays wheelchair doubles with the crew at ACE Pickleball Club.",
+    href: "/pickleball#kurt",
+    cta: "See more",
+    share: "/pickleball#kurt",
   },
 ];
 
@@ -120,16 +218,26 @@ export const MEDALS = [
   ["1-amanda", "Amanda Tworek, bronze, doubles with Kasey Stelter."],
 ];
 
-// More stories, newest push first, then the three Open Court clubs.
-// [href, title, line, thumbnail]
+// Featured lead story in #stories (looping Court 29 video) + sharp 352x352 rows.
+export const LEAD_STORY = {
+  href: "/events/app-vlasic-classic-2026",
+  title: "The APP Tour’s first wheelchair division",
+  line: "How Juan got the APP to say yes, live from Court 29 in Highland Park.",
+  img: "/videos/road/app-court.0625e898.webp",
+  video: "/videos/road/app-court.ccb1dddd.mp4",
+  w: 540,
+  h: 960,
+  alt: "Wheelchair pickleball players competing on APP Tour Court 29 in Highland Park",
+};
+
+// [href, title, line, thumbnail, w, h, darkTile?]
 export const STORIES = [
-  ["/events/app-vlasic-classic-2026", "The APP Tour’s first wheelchair division", "How Juan got the APP to say yes", "/images/links/app-court.e96d1f7e.webp"],
-  ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-face.3b2b05b6.webp"],
-  ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.a731e45d.webp"],
-  ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.c69abf82.webp"],
-  ["/ace", "ACE Pickleball Club, Des Plaines", "An Open Court club, and Try Adaptive Night", "/images/links/ace-court.ed4a355f.webp"],
-  ["/picklr", "The Picklr, Mount Prospect", "An Open Court club for open play", "/images/links/picklr-logo.e8b9601a.webp"],
-  ["/sponsor-adaptive-athletes", "Sponsor an athlete", "Court time, training and tournament travel", "/images/links/sponsor-swing.680e5b35.webp"],
+  ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-celebrate.f467454d.webp", 352, 352, false],
+  ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.dbb155df.webp", 352, 352, false],
+  ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.6da91f42.webp", 352, 352, false],
+  ["/ace", "ACE Pickleball Club, Des Plaines", "An Open Court club, and Try Adaptive Night", "/images/links/ace-adaptive.48cbd772.webp", 352, 352, false],
+  ["/picklr", "The Picklr, Mount Prospect", "An Open Court club for open play", "/images/partners/picklr-mount-prospect-white.png", 723, 236, true],
+  ["/sponsor-adaptive-athletes", "Sponsor an athlete", "Court time, training and tournament travel", "/images/links/sponsor-reach.7bfeed45.webp", 352, 352, false],
 ];
 
 // /links?from=<key>: the section a post's link opens on. Rose's captions and

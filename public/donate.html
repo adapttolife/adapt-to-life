@@ -24,83 +24,149 @@
 <meta name="twitter:description" content="Give to the Hustle &amp; Heart Fund. It works through ambassadors and crews, and right now keeps Chicago Pickleball: Wheelie Big Dills on court every week.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/donate-v3-athlete.jpg">
 <meta name="twitter:image:alt" content="Put an athlete in the game. Adapt To Life. A wheelchair pickleball player swings, the ball in the air beside her.">
-<link rel="preconnect" href="https://widgets.givebutter.com" crossorigin>
-<link rel="preconnect" href="https://givebuttercdn.com" crossorigin>
-<link rel="preconnect" href="https://givebutter.com">
-<link rel="preconnect" href="https://js.stripe.com" crossorigin>
-<link rel="dns-prefetch" href="https://widgets.givebutter.com">
-<link rel="dns-prefetch" href="https://givebuttercdn.com">
-<link rel="dns-prefetch" href="https://js.stripe.com">
-<link rel="preload" as="script" href="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn">
-<script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn"></script>
-<link rel="preload" href="/css/site.css?v=306b2ec8" as="style">
+<link rel="preconnect" href="https://widgets.givebutter.com">
+<link rel="preconnect" href="https://givebutter.com" crossorigin>
+<link rel="preload" as="image" href="/videos/wall/practice.webp" fetchpriority="high">
+<script async fetchpriority="high" src="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn"></script>
+<link rel="preload" href="/css/site.css?v=65bd6e90" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=306b2ec8">
+<link rel="stylesheet" href="/css/site.css?v=65bd6e90">
 <link rel="stylesheet" href="/css/page-header.css?v=3a1b1f4e">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-4-wide.4c52877e.webp');--pg-band-tall:url('/images/hero/panels/pg-band-4-tall.f6e94afc.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
-<link rel="stylesheet" href="/css/roll-band.css?v=f8359b6f">
-<script src="/js/attribution.js?v=9d7a5c4e" defer></script>
+<link rel="stylesheet" href="/css/roll-band.css?v=e3bca764">
+<script src="/js/attribution.js?v=83feda35" defer></script>
 <style>
-  /* Donate page — give panel */
-  .give-hero{ padding-top:clamp(7rem,12vw,9.5rem); padding-bottom:clamp(2.6rem,7vw,5rem); }
+  /* Donate page — fluid Night & Orange giving flow with living court backdrop */
+  .give-hero{ position:relative; background:var(--night); padding-top:clamp(4.9rem,9vw,8.6rem); padding-bottom:clamp(2.8rem,6.5vw,4.8rem); }
+  .give-hero::after{ content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse 68% 54% at 16% 24%, rgba(255,92,57,0.16) 0%, transparent 66%),
+               radial-gradient(ellipse 46% 42% at 86% 78%, rgba(246,190,0,0.08) 0%, transparent 64%); }
+  .give-court{ position:absolute; inset:0 0 auto 0; height:min(100%,46rem); margin:0; overflow:hidden;
+    pointer-events:none; z-index:0; background:#0F0E0D url("/videos/wall/practice.webp") 50% 62% / cover no-repeat; }
+  .give-court video{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 62%;
+    opacity:0; transition:opacity .9s cubic-bezier(.16,1,.3,1); }
+  .give-court.is-live video{ opacity:1; }
+  /* Scrim, top layer first: dissolve into night, warm orange wash, dark veil for >6:1 text contrast. */
+  .give-court::after{ content:""; position:absolute; inset:0; background:
+    linear-gradient(180deg, transparent 52%, var(--night) 100%),
+    radial-gradient(120% 90% at 0% 0%, rgba(255,92,57,0.32) 0%, rgba(185,57,30,0.14) 38%, transparent 64%),
+    linear-gradient(rgba(15,14,13,0.58), rgba(15,14,13,0.62)); }
+  @media (min-width:881px){
+    .give-court{ inset:0 auto 0 0; height:auto; width:min(62%,58rem); }
+    .give-court::after{ background:
+      linear-gradient(90deg, transparent 52%, var(--night) 100%),
+      linear-gradient(180deg, transparent 66%, var(--night) 100%),
+      radial-gradient(120% 90% at 0% 0%, rgba(255,92,57,0.32) 0%, rgba(185,57,30,0.14) 38%, transparent 64%),
+      linear-gradient(rgba(15,14,13,0.56), rgba(15,14,13,0.62)); }
+  }
+  .give-hero > .wrap{ position:relative; z-index:1; }
+  .give-intro h1, .give-intro .lead{ text-shadow:0 1px 18px rgba(15,14,13,0.75); }
+  .give-hero .dm-card{ background:rgba(23,21,19,0.88); }
+  @media (prefers-reduced-motion: reduce){ .give-court video{ transition:none; } }
   /* align-items:start, not center. Givebutter's form measures 508px, then
      709px, then 508px again while its iframe boots — its own behaviour, not
-     something this page can prevent. With the columns centred, that 200px
-     swing dragged the whole copy column up 99px and back down, and a large
-     element moving 99px is most of a 0.269 CLS on the page where somebody is
-     entering a card. Anchored to the top, the form can breathe however it
-     likes and nothing beside it moves. */
-  .give-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
-  @media (max-width:880px){ .give-grid{ grid-template-columns:1fr; gap:1.8rem; } }
-  .give-assure{ list-style:none; padding:0; margin:1.5rem 0 0; display:flex; flex-wrap:wrap; gap:0.5rem 1.4rem; }
-  .give-assure li{ font-family:var(--font-body); font-size:0.88rem; color:rgba(249,247,242,0.72); }
-  .give-assure .ga-k{ color:var(--cream); font-weight:600; }
-  /* Who is behind the checkout, for the donor who checks before a larger gift. */
-  .give-trust{ margin-top:1.3rem; padding-top:1.1rem; border-top:1px solid rgba(249,247,242,0.14); max-width:46ch; font-size:0.92rem; line-height:1.55; color:rgba(249,247,242,0.72); }
-  .give-trust a{ color:var(--cream); font-weight:600; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px; }
-  .give-panel{ background:var(--paper); border-radius:18px; padding:clamp(1.3rem,3vw,1.9rem); box-shadow:0 24px 60px rgba(0,0,0,0.34);
-    position:relative; width:100%; min-width:min(100%,320px); max-width:600px;
-    /* RESERVE THE HEIGHT. Givebutter renders its form into this box after its
-       iframe boots, and until then the box was only as tall as its padding —
-       so everything below it jumped when the form arrived. Measured CLS 0.249
-       on desktop, which fails Core Web Vitals outright (0.1) and is the kind
-       of thing a donor feels as the page moving under their thumb.
-       The form settles at 593px on desktop and 618px on mobile; 600 covers
-       both closely enough that any residual shift is a few pixels, and
-       min-height means a taller form still grows rather than clipping. */
-    min-height:600px; }
+     something this page can prevent. Anchored to the top, the form can breathe
+     however it likes and nothing beside it moves. On phones, DOM order puts
+     headline -> lead -> checkout form -> live proof so the form lands in
+     thumb reach without scrolling past six stacked blocks. */
+  .give-grid{ display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  .give-intro h1{ margin-top:0; }
+  .give-intro .lead{ max-width:44ch; }
   @media (min-width:881px){
-    /* 700 on desktop, not 600. Givebutter's form briefly renders ~100px taller
-       than it settles at while its iframe boots — measured as the hero
-       oscillating 720 -> 820 -> 753px at about 1.5s, which is CLS 0.247 and a
-       clear Core Web Vitals failure on the page where somebody is entering a
-       card. Reserving the tall state absorbs the whole sequence. The form
-       centres in the box, so the spare space reads as padding rather than as a
-       gap under the button. */
-    .give-panel{ min-height:600px; }
+    .give-grid{
+      grid-template-columns:1.06fr 0.94fr;
+      grid-template-rows:auto 1fr;
+      grid-template-areas:"intro panel" "proof panel";
+      column-gap:clamp(2rem,5vw,4rem);
+      row-gap:1.6rem;
+    }
+    .give-intro{ grid-area:intro; }
+    .give-proof{ grid-area:proof; align-self:start; }
+    .give-panel{ grid-area:panel; justify-self:end; }
   }
-  @media (min-width:881px){ .give-panel{ justify-self:end; } }
-  /* In-flow placeholder only. Givebutter hides the real form until its iframe
-     boots; this keeps the white box from reading as empty. Not a fake checkout. */
-  .gb-boot{ position:absolute; inset:clamp(1.3rem,3vw,1.9rem); pointer-events:none; z-index:0;
-    display:flex; flex-direction:column; align-items:center; padding-top:2.4rem; }
-  .gb-boot-pulse{ width:36px; height:36px; border-radius:50%; background:var(--canvas);
-    animation:gb-pulse 1.1s ease-in-out infinite; }
-  .gb-boot-line{ display:block; height:10px; border-radius:6px; background:var(--canvas); margin-top:1rem; width:62%; }
-  .gb-boot-line-s{ width:38%; }
-  @keyframes gb-pulse{ 50%{ opacity:0.4; } }
-  @media (prefers-reduced-motion: reduce){ .gb-boot-pulse{ animation:none; } }
-  /* #9a9a9a on the panel's white is 2.8:1 — under the 4.5 floor for body
-     text. Pre-existing, nothing to do with the band behind it; the contrast
-     probe found it while measuring the header and it is a one-word fix, so
-     it is fixed. #6b6b6b clears at 5.0:1. */
-  .gp-note{ text-align:center; font-family:var(--font-label); font-size:0.76rem; color:var(--muted); margin:0.3rem 0 0; }
+
+  /* Slim live campaign momentum card: brings the live total and bar right
+     beside checkout while #where-it-goes below carries the full breakdown. */
+  .dm-card{ padding:1.1rem 1.25rem 1.15rem; border-radius:16px; max-width:34rem;
+    background:rgba(23,21,19,0.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12), 0 20px 44px -26px rgba(0,0,0,0.65); }
+  .dm-top{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; }
+  .dm-live{ display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-label); font-size:0.74rem;
+    font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#4cc38a; }
+  .dm-live-dot{ width:7px; height:7px; border-radius:50%; background:#4cc38a; animation:cmPulseLive 1.8s var(--ease) infinite; }
+  .dm-donors{ font-size:0.8rem; font-weight:700; color:rgba(249,247,242,0.74); font-variant-numeric:tabular-nums; }
+  .dm-nums{ margin:0.6rem 0 0; display:flex; align-items:baseline; flex-wrap:wrap; gap:0.2rem 0.65rem; }
+  .dm-nums b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.1rem,6vw,2.85rem);
+    line-height:0.94; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; color:var(--yellow); }
+  .dm-nums span{ font-size:0.94rem; font-weight:600; color:rgba(249,247,242,0.8); }
+  .dm-pct{ margin-left:auto; font-size:0.9rem; font-weight:800; font-variant-numeric:tabular-nums; color:#4cc38a; }
+  .dm-track{ position:relative; display:flex; margin-top:0.75rem; height:10px; border-radius:999px;
+    background:rgba(249,247,242,0.14); overflow:hidden; }
+  .dm-fill{ position:relative; display:block; height:100%; width:0; border-radius:999px;
+    transition:width 1.4s var(--ease); overflow:hidden; }
+  .dm-fill--kind{ background:repeating-linear-gradient(135deg, #3987e5 0 3px, rgba(57,135,229,0.55) 3px 6px); }
+  .dm-fill--gifts{ background:#008300; }
+  .dm-fill--gifts::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent 0%, rgba(249,247,242,0.32) 50%, transparent 100%);
+    transform:translateX(-100%); animation:cmBarSheen 3.6s var(--ease) 1.2s infinite; }
+  .dm-card.has-gifts .dm-fill--kind{ margin-right:2px; }
+  @media (prefers-reduced-motion: reduce){ .dm-live-dot, .dm-fill--gifts::after{ animation:none; } .dm-fill{ transition:none; } }
+
+  /* Single concise trust line beside checkout. */
+  .give-trust{ margin-top:1.05rem; max-width:46ch; font-size:0.9rem; line-height:1.55; color:rgba(249,247,242,0.86); text-shadow:0 1px 12px rgba(15,14,13,0.92); }
+  .give-trust strong{ color:var(--cream); font-weight:700; }
+  .give-trust a{ color:var(--cream); font-weight:600; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px; }
+  .give-panel{ background:var(--paper); border-radius:20px; padding:clamp(1.3rem,3vw,1.9rem);
+    box-shadow:0 0 0 1px rgba(249,247,242,0.16), 0 32px 72px -24px rgba(0,0,0,0.58);
+    overflow:hidden; position:relative; width:100%; min-width:0; max-width:600px;
+    /* RESERVE THE HEIGHT so Givebutter's late mount never causes CLS. */
+    min-height:600px; }
+  .gp-note{ text-align:center; font-family:var(--font-body); font-size:0.82rem; color:var(--muted); margin:0.65rem 0 0; line-height:1.45; }
+  .gp-note a{ color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--orange-ink); text-underline-offset:3px; }
+
+  /* See what your gift builds: asymmetric real-media showcase (Equipment,
+     Training, Travel) directly beneath the hero so donors see the chair, the
+     weekly court, and tournament travel before choosing an amount. */
+  .see{ padding-top:clamp(3.2rem,7vw,5.4rem); padding-bottom:0; }
+  #impact{ padding-top:clamp(3.2rem,6vw,4.8rem); }
+  .see-h{ margin:0; max-width:20ch; text-wrap:balance; }
+  .see-row{ list-style:none; margin:clamp(1.6rem,3.2vw,2.4rem) 0 0; padding:0;
+    display:grid; grid-template-columns:30fr 17fr 13fr; grid-template-rows:auto auto auto;
+    column-gap:clamp(1rem,2.2vw,1.5rem); }
+  .see-item{ display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0; min-width:0; }
+  .see-shot, .see-clip{ align-self:end; margin:0; }
+  .see-shot{ aspect-ratio:6/5; overflow:hidden; border-radius:16px; background:#171513;
+    box-shadow:0 24px 50px -32px rgba(15,14,13,0.7); }
+  .see-shot img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .see-t{ margin:1rem 0 0; font-family:var(--font-display); font-weight:800;
+    font-size:clamp(1.2rem,1.7vw,1.45rem); letter-spacing:-0.015em; color:var(--ink); }
+  .see-d{ margin:0.35rem 0 0; max-width:34ch; color:var(--ink-soft); line-height:1.5; }
+  @media (max-width:760px){
+    .see-row{ grid-template-columns:1fr 1fr; grid-template-rows:none; row-gap:1.5rem; column-gap:0.85rem; }
+    .see-item{ display:block; }
+    .see-item:first-child{ grid-column:1 / -1; }
+    .see-d{ font-size:0.94rem; }
+  }
+  /* Progressive CSS-only scroll-driven depth for .see (always visible by default). */
+  @media (prefers-reduced-motion: no-preference){
+    @supports (animation-timeline: view()){
+      @keyframes see-rise{ from{ transform:translate3d(0,var(--rise,40px),0) scale(0.94); } to{ transform:none; } }
+      @keyframes see-crop{ from{ transform:scale(1.16) translateY(-2.5%); } to{ transform:scale(1.06) translateY(2%); } }
+      .see-row.reveal{ transform:none; }
+      .see-item{ transform-origin:50% 100%; animation:see-rise linear both; animation-timeline:view(); animation-range:entry 0% cover 30%; }
+      .see-item:nth-child(2){ --rise:64px; animation-range:entry 8% cover 36%; }
+      .see-item:nth-child(3){ --rise:88px; animation-range:entry 16% cover 42%; }
+      .see-shot img{ animation:see-crop linear both; animation-timeline:view(); animation-range:cover 0% cover 100%; }
+      @media (max-width:760px){
+        .see-item:nth-child(n){ --rise:28px; animation-range:entry 0% cover 24%; }
+      }
+    }
+  }
   /* More ways to give: a ledger of the four ways, and the advisor's card
-     beside it (below it on a phone). Hairline rows like the facts, no icons:
-     the names say what each way is. */
-  .gm-head .h2{ margin-top:0.8rem; }
+     beside it (below it on a phone). Hairline rows like the facts, no icons. */
+  .gm-head .h2{ margin-top:0; }
   .gm-grid{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,4.5vw,4.5rem); align-items:start; margin-top:clamp(1.8rem,3.4vw,2.6rem); }
   .gm-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--hairline); }
   .gm-way{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:2rem; padding:1.4rem 0 1.5rem; border-bottom:1px solid var(--hairline); }
@@ -119,11 +185,6 @@
   .gm-card .give-fact-v{ color:var(--cream); }
   @media (max-width:899px){ .gm-grid{ grid-template-columns:1fr; } }
   @media (max-width:560px){ .gm-way{ grid-template-columns:1fr; } .gm-go{ grid-column:1; grid-row:auto; justify-self:start; margin-top:0.85rem; } }
-  /* Space held for the Givebutter embed so its late mount cannot shove the
-     page. Measured on prod: the settled form is 552px on a phone and 508px on
-     a desktop, so these sit just under each. */
-  givebutter-giving-form{ display:block; position:relative; z-index:1; min-height:552px; }
-  @media (min-width:881px){ givebutter-giving-form{ min-height:508px; } }
 
   /* Advisor / broker / attorney facts (the card in More ways to give). */
   .give-facts{ list-style:none; padding:0; margin:clamp(1.6rem,3vw,2.2rem) 0 0; max-width:var(--reading); margin-inline:auto; }
@@ -131,15 +192,88 @@
   .give-fact:first-child{ border-top:1px solid var(--hairline); }
   .give-fact-k{ flex:0 0 11rem; font-family:var(--font-label); font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); padding-top:0.28rem; }
   .give-fact-v{ flex:1 1 14rem; color:var(--ink); }
-  .impact-any{ margin-top:1.4rem; color:var(--ink-soft); text-align:center; }
-  /* Two short lists side by side, Monthly then One time, each one column. */
-  .gift-groups{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2.4vw,1.6rem); max-width:920px; margin:clamp(1.6rem,3vw,2.2rem) auto 0; align-items:start; }
-  @media (max-width:760px){ .gift-groups{ grid-template-columns:1fr; } }
-  .gift-group-k{ margin:0 0 0.6rem; font-family:var(--font-label); font-size:0.78rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
-  .gift-groups .gift-list{ margin:0; max-width:none; grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-flow:row; }
-  .gift-groups .gift-list li:nth-child(4){ border-top:1px solid rgba(59,59,70,0.1); }
+  .impact-any{ margin-top:1.6rem; color:var(--ink-soft); text-align:center; }
+  /* Impact Studio: sliding Monthly / One time switch, focused list on the left
+     and a live crossfading visual stage on the right (sticky top stage on phones). */
+  .gift-tabs{ position:relative; display:inline-flex; gap:0.3rem; padding:0.3rem; border-radius:999px; background:var(--canvas);
+    box-shadow:inset 0 0 0 1px var(--hairline); margin:clamp(1.4rem,3vw,2rem) auto 0; }
+  .gift-tabs-wrap{ display:flex; justify-content:center; }
+  .gift-tab{ position:relative; z-index:1; flex:1 1 0; min-width:7.25rem; border:0; background:transparent; color:var(--ink-soft);
+    font-family:var(--font-display); font-weight:800; font-size:0.94rem; padding:0.6rem 1.25rem; min-height:44px;
+    border-radius:999px; cursor:pointer; transition:color 0.16s var(--ease); }
+  .gift-tab[aria-pressed="true"]{ background:var(--night); color:var(--cream);
+    box-shadow:0 8px 20px -10px rgba(15,14,13,0.55); }
+  .gift-tabs.has-pill::before{ content:""; position:absolute; top:0.3rem; bottom:0.3rem; left:0.3rem;
+    width:calc((100% - 0.9rem) / 2); border-radius:999px; background:var(--night);
+    box-shadow:0 8px 20px -10px rgba(15,14,13,0.55); transition:transform 0.22s cubic-bezier(0.16,1,0.3,1); }
+  .gift-tabs.has-pill[data-freq="once"]::before{ transform:translateX(calc(100% + 0.3rem)); }
+  .gift-tabs.has-pill .gift-tab[aria-pressed="true"]{ background:transparent; box-shadow:none; }
+  .gift-tab:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .gift-groups{ display:grid; grid-template-columns:minmax(0,1fr); gap:1.4rem; max-width:700px; margin:1.25rem auto 0; align-items:start; }
+  .gift-group[hidden]{ display:none; }
+  .gift-group{ padding:clamp(1.2rem,2.6vw,1.65rem); border-radius:20px; background:var(--paper);
+    box-shadow:inset 0 0 0 1px rgba(59,59,70,0.09), 0 18px 40px -30px rgba(23,21,19,0.42); }
+  .gift-group-k{ margin:0 0 0.55rem; font-family:var(--font-label); font-size:0.78rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange-ink); }
+  .gift-groups.is-tabbed .gift-group-k{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .gift-groups .gift-list{ margin:0; padding:0; max-width:none; border:0; border-radius:0; background:transparent; box-shadow:none;
+    grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-flow:row; }
+  .gift-groups .gift-list li{ position:relative; border-radius:12px; padding:0.95rem 0.9rem 0.95rem 1.05rem; margin:0 -0.5rem; cursor:pointer;
+    transition:background-color 0.18s var(--ease); }
+  .gift-groups .gift-list li::before{ content:""; position:absolute; left:0.2rem; top:0.8rem; bottom:0.8rem; width:3px;
+    border-radius:3px; background:var(--orange); transform:scaleY(0); transition:transform 0.22s cubic-bezier(0.16,1,0.3,1); }
+  .gift-groups .gift-list li:hover, .gift-groups .gift-list li[data-on]{ background:var(--canvas); }
+  .gift-groups .gift-list li[data-on]::before{ transform:scaleY(1); }
+  .gift-groups .gift-list li:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .gift-groups .gift-list li + li{ border-top:1px solid rgba(59,59,70,0.09); }
   /* How often, under every amount, as on /numbers. */
   .gift-groups .gift-list b small{ display:block; margin-top:0.35rem; font-family:var(--font-label); font-style:normal; font-size:0.64rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  @keyframes studio-rows{ from{ opacity:0; transform:translateY(8px); } }
+  .is-tabbed .gift-group li{ animation:studio-rows 0.28s cubic-bezier(0.16,1,0.3,1) backwards; }
+  .is-tabbed .gift-group li:nth-child(2){ animation-delay:30ms; }
+  .is-tabbed .gift-group li:nth-child(3){ animation-delay:60ms; }
+  .is-tabbed .gift-group li:nth-child(4){ animation-delay:90ms; }
+  .is-tabbed .gift-group li:nth-child(5){ animation-delay:120ms; }
+  .is-tabbed .gift-group li:nth-child(6){ animation-delay:150ms; }
+  .studio{ margin-top:1.25rem; }
+  .studio.is-live{ display:grid; gap:1rem; }
+  .studio.is-live .gift-groups{ order:2; max-width:none; margin:0; }
+  .studio-stage{ order:1; position:sticky; top:calc(70px + 0.5rem); z-index:2; overflow:hidden; isolation:isolate;
+    border-radius:20px; background:#0F0E0D; box-shadow:0 26px 60px -30px rgba(15,14,13,0.7); }
+  .studio-stage[hidden]{ display:none; }
+  .studio-frame{ position:relative; aspect-ratio:3/2; }
+  .scene{ position:absolute; inset:0; margin:0; z-index:1; opacity:0; transform:scale(1.04);
+    transition:opacity 0s 0.3s, transform 0s 0.3s; }
+  .scene.is-on{ z-index:2; opacity:1; transform:none;
+    transition:opacity 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+  .scene img, .scene video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .scene video{ opacity:0; transition:opacity 0.25s ease; }
+  .scene.is-rolling video{ opacity:1; }
+  .studio-bar{ position:absolute; inset:auto 0 0 0; z-index:3; padding:3rem 0.9rem 0.9rem;
+    background:linear-gradient(180deg, transparent, rgba(15,14,13,0.88)); }
+  .studio-line{ display:none; margin:0 0 0.75rem; color:var(--cream); font-size:0.98rem; line-height:1.4; max-width:34ch; }
+  .studio-go{ display:flex; align-items:center; justify-content:center; gap:0.35em; min-height:48px; padding:0.7rem 1.35rem;
+    border-radius:999px; background:#FF5C39; color:#0F0E0D; font-family:var(--font-display); font-weight:800;
+    font-size:1rem; text-decoration:none; transition:background-color 0.15s ease; }
+  .studio-go b{ font-weight:900; font-variant-numeric:tabular-nums; }
+  .studio-go:hover{ background:#F6BE00; }
+  .studio-go:active{ background:#B9391E; color:var(--cream); }
+  .studio-go:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+  @media (min-width:900px){
+    .studio.is-live{ grid-template-columns:minmax(0,1fr) minmax(0,27rem); gap:clamp(1.5rem,3.5vw,3rem);
+      align-items:start; max-width:66rem; margin-inline:auto; }
+    .studio.is-live .gift-groups{ order:1; }
+    .studio-stage{ order:2; top:calc(70px + 1.5rem); }
+    .studio-frame{ aspect-ratio:4/5; }
+    .studio-bar{ padding:4rem 1.25rem 1.25rem; }
+    .studio-line{ display:block; }
+    .studio-go{ display:inline-flex; }
+  }
+  @media (max-height:520px){ .studio-stage{ position:static; } }
+  @media (prefers-reduced-motion: reduce){
+    .gift-tabs.has-pill::before, .gift-groups .gift-list li::before{ transition:none; }
+    .is-tabbed .gift-group li{ animation:none; }
+    .scene, .scene.is-on{ transform:none; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -272,68 +406,130 @@ fill="currentColor" stroke="none">
 <main>
 
   <!-- HERO + GIVE PANEL -->
-  <section class="hero dark give-hero pg-band pg-head--give">
+  <section class="hero dark give-hero">
+    <figure class="give-court" data-court aria-hidden="true">
+      <video autoplay muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture poster="/videos/wall/practice.webp" data-src="/videos/wall/practice.mp4" width="360" height="640"></video>
+    </figure>
     <div class="wrap">
       <div class="give-grid">
         <div class="give-intro">
-          <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="regular"><path fill="currentColor" d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></svg>Your turn</span>
           <h1 class="serif display reveal">Put an athlete <em class="italic" style="color:var(--orange)">in the game.</em></h1>
-          <p class="lead sub reveal">The Hustle &amp; Heart Fund works through ambassadors and the crews who keep showing up.</p>
           <p class="lead sub reveal">Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open.</p>
-          <ul class="give-assure reveal">
-            <li><a href="/promise" style="color:inherit; text-decoration:none; border-bottom:1px dotted rgba(249,247,242,0.45);"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="funding" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40"/></svg><span class="ga-k">Direct</span> support</a></li>
-            <li><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="secure" data-style="regular"><path fill="currentColor" d="M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></svg><span class="ga-k">Secure</span> checkout</li>
-            <li><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="receipt" data-style="regular"><path fill="currentColor" d="M72 104a8 8 0 0 1 8-8h96a8 8 0 0 1 0 16H80a8 8 0 0 1-8-8m8 40h96a8 8 0 0 0 0-16H80a8 8 0 0 0 0 16m152-88v152a8 8 0 0 1-11.58 7.15L192 200.94l-28.42 14.21a8 8 0 0 1-7.16 0L128 200.94l-28.42 14.21a8 8 0 0 1-7.16 0L64 200.94l-28.42 14.21A8 8 0 0 1 24 208V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-16 0H40v139.06l20.42-10.22a8 8 0 0 1 7.16 0L96 199.06l28.42-14.22a8 8 0 0 1 7.16 0L160 199.06l28.42-14.22a8 8 0 0 1 7.16 0L216 195.06Z"/></svg><span class="ga-k">Tax-deductible</span> &middot; EIN 41-3213344</li>
-          </ul>
-          <p class="give-trust reveal">501(c)(3) nonprofit. Today, everyone on <a href="/about#team">our team</a> serves as an unpaid volunteer. <a href="/hustle-and-heart#how-it-works">How the fund works</a>.</p>
         </div>
 
         <!-- GIVE PANEL — Givebutter embedded giving form (campaign IXM5DR,
-             account 7FsgcjXFnW6fabQn). Renders once the campaign is published. -->
+             account 7FsgcjXFnW6fabQn). Placed second in DOM so phones land
+             straight on checkout while desktop anchors it to the right. -->
         <div class="give-panel gb-card reveal" id="givePanel">
-          <div class="gb-boot" aria-hidden="true">
-            <span class="gb-boot-pulse"></span>
-            <span class="gb-boot-line"></span>
-            <span class="gb-boot-line gb-boot-line-s"></span>
-          </div>
           <givebutter-giving-form campaign="IXM5DR"></givebutter-giving-form>
-          <p class="gp-note">Gifts support the Hustle &amp; Heart Fund. You&rsquo;ll get a tax receipt by email, and a thank you that shows where your gift goes. <a href="/promise#campaign-gifts">How Giving Works</a>. Secure checkout by Givebutter.</p>
+          <p class="gp-note">Tax receipt &amp; personal thank you from Alec. <a href="/promise#campaign-gifts">How Giving Works</a>.</p>
+        </div>
+
+        <div class="give-proof reveal">
+          <div class="dm-card" data-dm aria-label="Live campaign progress">
+            <div class="dm-top">
+              <span class="dm-live"><span class="dm-live-dot" aria-hidden="true"></span>Raising now</span>
+              <span class="dm-donors" data-dm-donors hidden></span>
+            </div>
+            <p class="dm-nums">
+              <b data-dm-total>$50,000</b>
+              <span data-dm-sub>our goal for the year ahead</span>
+              <span class="dm-pct" data-dm-pct hidden></span>
+            </p>
+            <div class="dm-track" aria-hidden="true">
+              <span class="dm-fill dm-fill--kind" data-dm-kind></span>
+              <span class="dm-fill dm-fill--gifts" data-dm-gifts></span>
+            </div>
+          </div>
+          <p class="give-trust"><strong>501(c)(3) nonprofit</strong> &middot; EIN 41-3213344 &middot; Today, everyone on <a href="/about#team">our team</a> serves as an unpaid volunteer. <a href="/hustle-and-heart#how-it-works">How the fund works</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- IMPACT — what each gift does, in the same amounts and words as the
-       campaign card and the checkout (campaigns.js, GIFTS), Monthly first
-       because the form opens on Monthly. The arithmetic behind each amount is
-       on /numbers (#gifts); this page only says what a gift does. -->
+  <!-- SEE WHAT YOUR GIFT BUILDS — real athlete photo + two muted court clips
+       (Equipment, Training, Travel) so donors see the sport chair, weekly
+       Open Court nights, and tournament play before scrolling to numbers. -->
+  <section class="see" aria-labelledby="seeTitle">
+    <div class="wrap">
+      <h2 class="serif h2 see-h reveal" id="seeTitle">See what your gift builds.</h2>
+      <ul class="see-row reveal">
+        <li class="see-item">
+          <figure class="see-shot"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s PER4MAX sport wheelchair mid serve: green spokes, white frame, red rims, and orange casters" width="1600" height="1345" loading="lazy" decoding="async"></figure>
+          <h3 class="see-t">Equipment</h3>
+          <p class="see-d">This is Juan&rsquo;s sport chair, built for the game. Insurance doesn&rsquo;t cover one.</p>
+        </li>
+        <li class="see-item">
+          <figure class="clip see-clip" data-clip data-clip-nolink>
+            <video autoplay muted loop playsinline preload="none" poster="/videos/crew/full-house.298ca1a8.webp" data-src="/videos/crew/full-house.3c1fb1b0.mp4" width="720" height="1280" aria-hidden="true"></video>
+            <figcaption class="clip-cap"><b>A practice night</b><span>Brick House, Lake Forest</span></figcaption>
+          </figure>
+          <h3 class="see-t">Training</h3>
+          <p class="see-d">Court time at our partner clubs, so the Wheelie Big Dills play week after week.</p>
+        </li>
+        <li class="see-item">
+          <figure class="clip see-clip" data-clip data-clip-nolink>
+            <video autoplay muted loop playsinline preload="none" poster="/videos/road/app-court.0625e898.webp" data-src="/videos/road/app-court.ccb1dddd.mp4" width="540" height="960" aria-hidden="true"></video>
+            <figcaption class="clip-cap"><b>Court 29</b><span>APP Tour, Highland Park</span></figcaption>
+          </figure>
+          <h3 class="see-t">Travel</h3>
+          <p class="see-d">Entry, travel and a room at tournaments on the road to the US Open.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- IMPACT — Impact Studio: what each gift does beside a live visual stage
+       showing the athletes and courts it funds. Monthly first because the form
+       opens on Monthly. The arithmetic behind each amount is on /numbers (#gifts). -->
   <section class="band" id="impact">
     <div class="wrap">
       <div class="reveal sec-head">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="funding" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40"/></svg>Your impact</span>
-        <h2 class="serif h2" style="margin-top:0.8rem;">What your gift does</h2>
-        <p class="prose" style="margin-top:1rem;">Ambassadors show us where the fund will do the most. In Chicago right now, it looks like this.</p>
+        <h2 class="serif h2" style="margin-top:0;">What your gift does</h2>
+        <p class="prose" data-hint style="margin-top:0.85rem;">Tap any amount to select it in the form above.</p>
       </div>
-      <div class="gift-groups reveal">
-        <div class="gift-group">
-          <h3 class="gift-group-k">Monthly</h3>
-          <ul class="gift-list" aria-label="Monthly gifts">
-            <li><b>$60<small>a month</small></b><span>Four nights on court every month for one athlete.</span></li>
-            <li><b>$129<small>a month</small></b><span>Unlimited sessions every month for one athlete to compete.</span></li>
-            <li><b>$900<small>a month</small></b><span>Four nights on court every month for up to 15 athletes.</span></li>
-          </ul>
+      <div class="gift-tabs-wrap">
+        <div class="gift-tabs" role="group" aria-label="Gift frequency" data-gift-tabs>
+          <button type="button" class="gift-tab" data-tab-freq="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="gift-tab" data-tab-freq="once" aria-pressed="false">One time</button>
         </div>
-        <div class="gift-group">
-          <h3 class="gift-group-k">One time</h3>
-          <ul class="gift-list" aria-label="One-time gifts">
-            <li><b>$15<small>one time</small></b><span>One night on court for one athlete.</span></li>
-            <li><b>$60<small>one time</small></b><span>Four nights on court for one athlete.</span></li>
-            <li><b>$225<small>one time</small></b><span>One night on court for up to 15 athletes.</span></li>
-            <li><b>$1,000<small>one time</small></b><span>About one tournament trip for one athlete: entry, travel and a room.</span></li>
-            <li><b>$1,548<small>one time</small></b><span>A year of unlimited sessions for one athlete.</span></li>
-            <li><b>$3,500<small>one time</small></b><span>About one athlete&rsquo;s US Open: entry, travel and a room.</span></li>
-          </ul>
+      </div>
+      <div class="studio reveal" data-studio>
+        <div class="gift-groups" data-gift-groups>
+          <div class="gift-group" data-group-freq="monthly">
+            <h3 class="gift-group-k">Monthly</h3>
+            <ul class="gift-list" data-pick-freq="monthly" aria-label="Monthly gifts">
+              <li><b>$15<small>a month</small></b><span>One night on court every month for one athlete.</span></li>
+              <li><b>$60<small>a month</small></b><span>Four nights on court every month for one athlete.</span></li>
+              <li><b>$129<small>a month</small></b><span>Unlimited sessions every month for one athlete to compete.</span></li>
+              <li><b>$900<small>a month</small></b><span>Four nights on court every month for up to 15 athletes.</span></li>
+            </ul>
+          </div>
+          <div class="gift-group" data-group-freq="once">
+            <h3 class="gift-group-k">One time</h3>
+            <ul class="gift-list" data-pick-freq="once" aria-label="One-time gifts">
+              <li><b>$15<small>one time</small></b><span>One night on court for one athlete.</span></li>
+              <li><b>$60<small>one time</small></b><span>Four nights on court for one athlete.</span></li>
+              <li><b>$225<small>one time</small></b><span>One night on court for up to 15 athletes.</span></li>
+              <li><b>$1,000<small>one time</small></b><span>About one tournament trip for one athlete: entry, travel and a room.</span></li>
+              <li><b>$1,548<small>one time</small></b><span>A year of unlimited sessions for one athlete.</span></li>
+              <li><b>$3,500<small>one time</small></b><span>About one athlete&rsquo;s US Open: entry, travel and a room.</span></li>
+            </ul>
+          </div>
         </div>
+        <aside class="studio-stage" data-stage aria-label="Your gift in action" hidden>
+          <div class="studio-frame">
+            <figure class="scene is-on" data-scene="court"><img src="/images/ace/court-swing.webp" loading="lazy" decoding="async" width="1800" height="1200" style="object-position:58% 50%" alt="A player in a sport wheelchair stretches wide for a backhand, eyes on the ball"></figure>
+            <figure class="scene" data-scene="train"><img src="/images/ace/hero-fistbump.webp" loading="lazy" decoding="async" width="2000" height="1333" style="object-position:56% 42%" alt="A player in a sport wheelchair bumps fists with a player across the net"></figure>
+            <figure class="scene" data-scene="crew"><img src="/videos/crew/full-house.298ca1a8.webp" loading="lazy" decoding="async" width="720" height="1280" style="object-position:50% 60%" alt="The Wheelie Big Dills gathered on court at a practice night"><video autoplay muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/videos/crew/full-house.3c1fb1b0.mp4" style="object-position:50% 60%"></video></figure>
+            <figure class="scene" data-scene="trip"><img src="/videos/road/app-court.0625e898.webp" loading="lazy" decoding="async" width="540" height="960" style="object-position:50% 70%" alt="A wheelchair athlete on a tournament court at the APP Tour stop in Highland Park"><video autoplay muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/videos/road/app-court.ccb1dddd.mp4" style="object-position:50% 70%"></video></figure>
+            <figure class="scene" data-scene="open"><img src="/images/selkirk/pete-us-open.webp" loading="lazy" decoding="async" width="582" height="660" style="object-position:center 22%" alt="Pete Petersen and a wheelchair athlete smiling at the US Open in Naples, holding up medals"></figure>
+          </div>
+          <div class="studio-bar">
+            <p class="studio-line" data-go-line aria-hidden="true"></p>
+            <a class="studio-go" data-go href="/donate?amount=60&amp;frequency=monthly#givePanel">Choose <b data-go-amt>$60</b> <span data-go-freq>a month</span></a>
+          </div>
+        </aside>
       </div>
       <p class="impact-any reveal">Any amount helps. <a href="/numbers#gifts" class="textlink" style="font:inherit;letter-spacing:inherit;">See the numbers breakdown</a></p>
     </div>
@@ -342,8 +538,9 @@ fill="currentColor" stroke="none">
   <!-- WHERE IT GOES — after what each gift does (just above), where the goal
        stands. No picker here: the form is at the top, and the button goes
        back to it. -->
-  <!-- campaign-module {"id":"where-it-goes","theme":"light","athlete":null,"give":false,"cta":{"href":"#givePanel","label":"Choose an amount"}} -->
+  <!-- campaign-module {"id":"where-it-goes","theme":"light","athlete":"brian","give":false,"cta":{"href":"#givePanel","label":"Choose an amount"}} -->
   <section class="cm" id="where-it-goes" data-cm data-theme="light" aria-labelledby="where-it-goes-title">
+      <div class="cm-bg" aria-hidden="true" style="--ghost:url(/images/pickleball/ghost/brian-gray.webp);--ghost-ar:677/640"></div>
       <div class="cm-wrap">
         <div class="cm-head">
           <p class="cm-status"><span class="cm-dot" aria-hidden="true"></span>Raising now<span class="cm-status-sep" aria-hidden="true"></span>Chicago Pickleball: Wheelie Big Dills</p>
@@ -381,7 +578,6 @@ fill="currentColor" stroke="none">
   <section class="band give-more" aria-labelledby="giveMoreTitle">
     <div class="wrap">
       <div class="gm-head reveal">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="giving" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.34 24.34 0 0 0-18.61-4.77C230.5 117.33 240 98.48 240 80c0-26.47-21.29-48-47.46-48A47.58 47.58 0 0 0 156 48.75A47.58 47.58 0 0 0 119.46 32C93.29 32 72 53.53 72 80c0 11 3.24 21.69 10.06 33a31.87 31.87 0 0 0-14.75 8.4L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM119.46 48a31.15 31.15 0 0 1 29.14 19a8 8 0 0 0 14.8 0a31.15 31.15 0 0 1 29.14-19C209.59 48 224 62.65 224 80c0 19.51-15.79 41.58-45.66 63.9l-11.09 2.55A28 28 0 0 0 140 112h-39.32C92.05 100.36 88 90.12 88 80c0-17.35 14.41-32 31.46-32M16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9Z"/></svg>More ways to give</span>
         <h2 class="serif h2" id="giveMoreTitle">Give the way that fits you.</h2>
       </div>
       <div class="gm-grid">
@@ -402,7 +598,7 @@ fill="currentColor" stroke="none">
           </li>
           <li class="gm-way">
             <h3 class="gm-t">Stock, DAF, or employer match</h3>
-            <p class="gm-d">Talk to us before you arrange it, so we can confirm the process for your gift. <a class="textlink" href="/corporate-matching" style="font:inherit;letter-spacing:inherit;">How employer matching works</a></p>
+            <p class="gm-d">Give directly from a Donor-Advised Fund using DAFpay on the form above, or talk to us before arranging stock or a custom grant. <a class="textlink" href="/corporate-matching" style="font:inherit;letter-spacing:inherit;">How employer matching works</a></p>
             <a class="textlink gm-go" href="/contact?rsn=donor">Talk to us <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
           </li>
         </ul>
@@ -442,6 +638,7 @@ fill="currentColor" stroke="none">
       .dn-partners li a.dn-cas{ flex-direction:column; gap:0.45rem; }
       .dn-partners li a.dn-cas img.dn-mark{ height:40%; }
       .dn-partners .dn-name{ font-family:var(--font-display); font-weight:800; font-size:0.85rem; line-height:1.1; color:var(--ink); text-align:center; }
+      .dn-partners .dn-partners-h{ margin:0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.15rem,1.8vw,1.35rem); letter-spacing:-0.015em; color:var(--ink); }
       .dn-partners .textlink{ margin-top:1.4rem; }
       @media (max-width:600px){
         .dn-partners ul{ gap:0.6rem; }
@@ -451,7 +648,7 @@ fill="currentColor" stroke="none">
       }
     </style>
     <div class="wrap reveal">
-      <span class="eyebrow orange" id="dnPartnersTitle"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="connections" data-style="regular"><path fill="currentColor" d="m254.3 107.91l-25.52-51.06a16 16 0 0 0-21.47-7.15l-24.87 12.43l-52.39-13.86a8.14 8.14 0 0 0-4.1 0L73.56 62.13L48.69 49.7a16 16 0 0 0-21.47 7.15L1.7 107.9a16 16 0 0 0 7.15 21.47l27 13.51l55.49 39.63a8.1 8.1 0 0 0 2.71 1.25l64 16a8 8 0 0 0 7.6-2.1l55.07-55.08l26.42-13.21a16 16 0 0 0 7.15-21.46Zm-54.89 33.37L165 113.72a8 8 0 0 0-10.68.61C136.51 132.27 116.66 130 104 122l43.24-42h31.81l27.21 54.41ZM41.53 64L62 74.22l-25.57 51.05L16 115.06Zm116 119.13l-58.11-14.52l-49.2-35.14l28-56L128 64.28l9.8 2.59l-45 43.68l-.08.09a16 16 0 0 0 2.72 24.81c20.56 13.13 45.37 11 64.91-5L188 152.66Zm62-57.87l-25.52-51L214.47 64L240 115.06Zm-87.75 92.67a8 8 0 0 1-7.75 6.06a8 8 0 0 1-1.95-.24l-41.67-10.42a7.9 7.9 0 0 1-2.71-1.25l-26.35-18.82a8 8 0 0 1 9.3-13l25.11 17.94L126 208.24a8 8 0 0 1 5.82 9.7Z"/></svg>With thanks to our partners</span>
+      <h2 class="dn-partners-h" id="dnPartnersTitle">With thanks to our partners</h2>
       <ul>
         <li><a href="/chicago-adaptive-sports" class="dn-cas" aria-label="Chicago Adaptive Sports, our partner nonprofit"><img class="dn-mark" src="/images/partners/cas-mark.png" alt="" width="240" height="193" loading="lazy"><span class="dn-name">Chicago<br>Adaptive Sports</span></a></li>
         <li><a href="/amp" aria-label="AMP Adaptive Sports, our partner nonprofit"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy"></a></li>
@@ -470,8 +667,7 @@ fill="currentColor" stroke="none">
        not cost this page's load budget. -->
   <section class="closing roll-band dark">
     <div class="wrap center rb-copy rb-top">
-      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="secure" data-style="regular"><path fill="currentColor" d="M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></svg>Almost there</span>
-      <h2 class="serif display reveal">Finish your gift.</h2>
+      <h2 class="serif display reveal">Ready when you are.</h2>
     </div>
 
     <div class="rb-stage">
@@ -691,9 +887,155 @@ fill="currentColor" stroke="none">
   })();
 </script>
 
-<!-- Donation form is the embedded Givebutter giving form above; no custom JS needed. -->
+<!-- Living court hero backdrop + Impact Studio controller (pure autoplay/loop, no play buttons) -->
+<script>
+  (function(){
+    var court = document.querySelector('[data-court]');
+    if (!court) return;
+    var v = court.querySelector('video');
+    if (!v) return;
+    var still = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+                (navigator.connection && navigator.connection.saveData);
+    if (still) return;
+    var inView = true, started = false;
+    function play(){
+      if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    function auto(){ if (started && inView && !document.hidden) play(); }
+    v.addEventListener('timeupdate', function live(){
+      if (v.currentTime > 0){
+        court.classList.add('is-live');
+        v.removeEventListener('timeupdate', live);
+      }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+      inView = es[0].intersectionRatio >= 0.15;
+      if (inView) auto(); else v.pause();
+    }, { threshold:[0, 0.15] }).observe(court);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) v.pause(); else auto(); });
+    function start(){ if (started) return; started = true; auto(); }
+    document.addEventListener('gb:ready', start, { once:true });
+    setTimeout(start, 6000);
+  })();
+  (function(){
+    var wrap = document.querySelector('[data-gift-groups]'), tabsBox = document.querySelector('[data-gift-tabs]');
+    var tabs = document.querySelectorAll('[data-tab-freq]'), groups = document.querySelectorAll('[data-group-freq]');
+    var studio = document.querySelector('[data-studio]'), stage = document.querySelector('[data-stage]');
+    if (!wrap || !tabsBox || !tabs.length || !groups.length || !studio || !stage) return;
+    var scenes = stage.querySelectorAll('[data-scene]'), go = stage.querySelector('[data-go]');
+    var goAmt = stage.querySelector('[data-go-amt]'), goFreq = stage.querySelector('[data-go-freq]');
+    var goLine = stage.querySelector('[data-go-line]');
+    var hint = document.querySelector('[data-hint]');
+    function mq(q){ return window.matchMedia && window.matchMedia(q).matches; }
+    var still = mq('(prefers-reduced-motion: reduce)') || !!(navigator.connection && navigator.connection.saveData);
+    var MAP = { monthly:{15:'court',60:'court',129:'train',900:'crew'},
+                once:{15:'court',60:'court',225:'crew',1000:'trip',1548:'train',3500:'open'} };
+    var rows = [], current = null, inView = false, settle = 0;
 
-<script src="/js/campaigns.js?v=3d8727db"></script>
+    function direct(){ return mq('(hover: hover) and (pointer: fine)') || mq('(max-height: 520px)'); }
+    function href(r){ return '/donate?amount=' + encodeURIComponent(r.amt) + (r.freq === 'monthly' ? '&frequency=monthly' : '') + '#givePanel'; }
+    function find(freq, amt){ return rows.filter(function(r){ return r.freq === freq && r.amt === String(amt); })[0]; }
+    function activeVideo(){ var s = stage.querySelector('.scene.is-on'); return s && s.querySelector('video'); }
+
+    function film(){
+      var active = activeVideo();
+      scenes.forEach(function(s){
+        var v = s.querySelector('video');
+        if (!v) return;
+        if (v === active && inView && !still && !document.hidden) {
+          if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+          v.muted = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function(){});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }
+    function show(r){
+      if (!r || r === current) return;
+      current = r;
+      var tap = !direct();
+      rows.forEach(function(x){
+        x.li.toggleAttribute('data-on', x === r);
+        if (tap) x.li.setAttribute('aria-pressed', x === r ? 'true' : 'false');
+        else x.li.removeAttribute('aria-pressed');
+      });
+      scenes.forEach(function(s){ s.classList.toggle('is-on', s.getAttribute('data-scene') === r.scene); });
+      go.setAttribute('href', href(r));
+      goAmt.textContent = r.label;
+      goFreq.textContent = r.freq === 'monthly' ? 'a month' : 'one time';
+      goLine.textContent = r.line;
+      film();
+    }
+    function showFreq(freq){
+      tabsBox.setAttribute('data-freq', freq);
+      tabs.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-tab-freq') === freq ? 'true' : 'false'); });
+      groups.forEach(function(g){ g.hidden = g.getAttribute('data-group-freq') !== freq; });
+      show((current && find(freq, current.amt)) || find(freq, 60));
+    }
+
+    document.querySelectorAll('[data-pick-freq]').forEach(function(list){
+      var freq = list.getAttribute('data-pick-freq');
+      list.querySelectorAll('li').forEach(function(li){
+        var b = li.querySelector('b'), span = li.querySelector('span');
+        var label = b && b.firstChild ? b.firstChild.textContent.trim() : '';
+        var amt = label.replace(/[^0-9]/g, '');
+        if (!amt) return;
+        var r = { li:li, freq:freq, amt:amt, label:label, line:span ? span.textContent : '', scene:MAP[freq][amt] || 'court' };
+        rows.push(r);
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('role', 'button');
+        li.addEventListener('pointerenter', function(e){
+          if (e.pointerType !== 'mouse') return;
+          clearTimeout(settle);
+          settle = setTimeout(function(){ show(r); }, 80);
+        });
+        li.addEventListener('pointerleave', function(){ clearTimeout(settle); });
+        li.addEventListener('focus', function(){ show(r); });
+        li.addEventListener('click', function(){
+          if (direct()) window.location.href = href(r);
+          else show(r);
+        });
+        li.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = href(r); }
+        });
+      });
+    });
+
+    scenes.forEach(function(s){
+      var v = s.querySelector('video');
+      if (!v) return;
+      v.addEventListener('playing', function(){ s.classList.add('is-rolling'); });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+      inView = es[0].intersectionRatio >= 0.2;
+      film();
+    }, { threshold:[0, 0.2] }).observe(stage);
+    else inView = true;
+    document.addEventListener('visibilitychange', film);
+
+    stage.hidden = false;
+    studio.classList.add('is-live');
+    wrap.classList.add('is-tabbed');
+    tabsBox.classList.add('has-pill');
+    if (hint) hint.textContent = direct() ? 'Click any amount to select it in the form above.' : 'Tap an amount to see it, then choose it.';
+    var q = new URLSearchParams(window.location.search);
+    var first = q.get('frequency') === 'once' || (q.get('amount') && q.get('frequency') !== 'monthly') ? 'once' : 'monthly';
+    current = find(first, q.get('amount')) || null;
+    var keep = current;
+    current = null;
+    showFreq(first);
+    if (keep) show(keep);
+    tabs.forEach(function(b){ b.addEventListener('click', function(){ showFreq(b.getAttribute('data-tab-freq')); }); });
+  })();
+</script>
+
+<script src="/js/clips.js?v=f203f6e2" defer></script>
+<script src="/js/campaigns.js?v=fe9e2637"></script>
 <script>window.ATLCampaigns.module();</script>
 <script src="/js/subscribe.js?v=ae0e28c8" defer></script>
 <script src="/js/turnstile-lazy.js?v=2f1d349f" defer></script>

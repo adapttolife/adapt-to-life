@@ -106,7 +106,9 @@ and every one carries:
 | sends the contact form | "We got your message", with what they sent | ATL | Live (Resend, outbox) |
 | offers to volunteer | "Thanks for offering to help", with the roles they picked | ATL | Live (Resend, outbox) |
 | signs a waiver (ATL or ASNM) | The signed PDF for their records | ATL | Live (Resend): its own outbox (`waiver_emails`) with the 23 hour retry (PR B). Before that it never arrived: the waiver outage, a code bug (fixed in #434), then Gmail |
-| gives through Givebutter | Thank you, where the money goes | ATL | Live (Resend), retried for 23 hours |
+| gives through Givebutter | Personal thank you from Alec (gift impact, live standing, 15s court reel, employer-match P.S.); Givebutter sends the official IRS tax receipt | ATL (`Alec at Adapt To Life`) | Live (Resend), retried for 23 hours |
+| gives through Givebutter and opts in to updates | Synced to ATL Resend Segment + `Adapt To Life news` Topic; Day-14 impact note (no ask); Day-45 gentle monthly invite (one-time donors only, skips anyone who becomes recurring) | ATL (`Alec at Adapt To Life`) | Queued in `donor_followups` (`src/donor_journey.js`), strictly gated on `communication_opt_in = 1`, `DONOR_FOLLOWUP_CUTOFF`, and Resend `brandStatus` |
+| crosses a campaign milestone (`$12.5k`, `$15k`, `$20k`, `$25k`, `Every week funded`, `$35k`, `$40k`, `$50k`) | Staff notice to hello@ with ready-to-share social caption | ATL | One-shot per milestone key in `donor_followups`, checked on hourly cron |
 | joins the ATL newsletter | "You're on the list", with an unsubscribe link up top | ATL | Live (Resend): recorded first, Topic, the tightened welcome, keyed retry, signed unsubscribe |
 | joins the ASNM list | "You're on the list" | ASNM | Live (Resend via `asnm-gate`, Topic opt-in, welcome + signed `/unsubscribe`) |
 | submits a program, organization, event or listing fix (ASNM) | "We received your submission" | ASNM | Live (Resend, failures ledgered in `atl-intake.send_failures`) |
@@ -118,7 +120,8 @@ and every one carries:
 | submits anything | Staff notice to hello@ | each | ATL: live, retried (#449). Body Shop: live, sent once. ASNM: live, retried via `asnm-gate` |
 
 Copy lives with the code that sends it (`src/receipts.js`, `src/newsletter-series.js` (both
-welcomes, the unsubscribe page), `src/waiver.js`, `src/givebutter_webhook.js`, `src/shop_contact.js`),
+welcomes, the unsubscribe page), `src/waiver.js`, `src/givebutter_webhook.js`,
+`src/donor_journey.js`, `src/shop_contact.js`),
 in the house shells in `src/email.js`. Follow the brand voice skills; a new email gets Alec's read before it ships.
 
 ## Contacts, lists and unsubscribing

@@ -745,102 +745,12 @@ const BUDGET = {
   // requests the workers.dev review link never loads, so 44 (42 on review
   // plus two) was set two short. 47 is the live 45 plus two. Own bytes on
   // the live site: 617KB, inside 635.
-  // Re-ruled by Alec, 2026-11-07: "Idc about the page size limit - stop being
-  // too rigid." The caps stay only as accident detectors (a 5MB image, a
-  // third-party script that doubles), so they sit well above what the pages
-  // weigh now: home measured 643KB own on the live site that day (Ryan's
-  // faded figure and the six seat faces, both Alec's calls), /donate 251KB.
-  // Nothing he chooses gets trimmed to fit a cap; the cap moves.
-  "/": { own: 800, total: 1100, reqs: 60, hosts: 4, cls: 0.1 },
-  // cls:null, still — but for a smaller and better-understood reason than
-  // before. The Givebutter cause IS fixed: reserving the panel's height took
-  // MOBILE from 0.12-0.76 down to a flat 0 across five runs in every condition
-  // tried, and mobile is where the donors and the original complaint are.
-  //
-  // What is left is desktop-only and bimodal: roughly half of 1440x900 runs
-  // score ~0.108, the rest ~0.002, from something landing near 1.7s that moves
-  // .give-intro / .gp-note / SECTION.band-sm. Ruled out by measurement, not
-  // guesswork: it is not the form height (reserving the exact settled 508px
-  // changed nothing), not the reveal animation (it reproduces under
-  // reducedMotion), and not only the webfont swap (it reproduces with
-  // fonts.googleapis and fonts.gstatic blocked).
-  //
-  // A ceiling that flaps between 0.002 and 0.108 would teach us to ignore red,
-  // so this stays null until that race is named. Tracked, not forgotten.
-  // Raised 115 -> 120 on 2026-09-04, and here is the reason in writing, per
-  // the ratchet rule above. /ways-to-give was merged into /donate and its
-  // page deleted: the advisor block (legal name, status, EIN, determination
-  // letter, contact) now lives here because a donor giving through a broker
-  // or a will needs those five facts on the page they are already on. That is
-  // ~4KB of markup and CSS on this page against one fewer page on the site,
-  // so total weight went DOWN and this one number went up. 120 is measured
-  // prod own (119KB) plus ~1% for CF script variance, nothing more.
-  // Raised 125 -> 131 on 2026-09-08, per the ratchet rule, and here is the
-  // arithmetic. /donate gained a closing section: the rolling band Alec asked
-  // for as the last thing before the footer, faces passing between the two
-  // halves of the ask.
-  //
-  // The 49KB strip itself is NOT in this number and that is the point. It was
-  // marked loading="lazy" and Chrome fetched it anyway on a no-scroll load —
-  // its distance-from-viewport threshold is generous and this measurement waits
-  // 9s for Givebutter's tail — which put 177KB on the page and failed here,
-  // correctly. It is now swapped in by IntersectionObserver, so a visitor who
-  // never scrolls to it never pays for it. A visitor who does still downloads
-  // 49KB; nothing was made free, it was made conditional.
-  //
-  // What is left is the section's real weight on every load: 1.7KB of gzipped
-  // stylesheet, one request for it, and ~2KB of markup. Measured own went
-  // 123 -> 128. 131 is that plus the same ~2% for CF-script variance the rest
-  // of this table carries — our own content would have to grow 3KB to trip it.
-  //
-  // The alternative was raising this cap by 52KB to let decoration ride on the
-  // initial load of a page with a payment form. That would have been the wrong
-  // answer, and the check is what made it obvious.
-  // Raised 131 -> 146 on 2026-09-08. Second raise to this page in a day, so
-  // the bar is higher, not lower.
-  //
-  // What changed: the interior header band went from a texture nobody could see
-  // to the vertical column design Alec actually asked for — "the vertical
-  // design I think looks great on the other pages". That is content, not
-  // decoration: it is the athletes, at readable brightness, on every interior
-  // page. The asset tripled because it became visible.
-  //
-  // Cut before raising, as last time. The band was 1600px at q66 and 58KB; a
-  // background at `cover` behind a 60-96% veil, with its back row blurred, does
-  // not need that. 1100 at q56 is 28KB and the difference does not survive the
-  // veil, the blur or a 2x screen — checked at a 100% crop. Half the weight,
-  // no visible change.
-  //
-  // Measured own after that work: 142KB. 146 is that plus the same ~2% CF
-  // allowance the rest of this table carries. The 49KB rolling strip is still
-  // outside this number, deferred behind an IntersectionObserver.
-  //
-  // Running total for the day on this page: 125 -> 146. 100KB of it is what was
-  // always here; the other ~40 is one closing section and one visible header
-  // band, both asked for by name. If it needs to come back down, the lever is
-  // the band asset, not the design.
-  // 146 -> 160 on 2026-09-08. The interior band carried a baked blur that read
-  // as a bad photograph rather than as depth, and it was undersized on top.
-  // Blur removed, resolution raised — then trimmed back hard once it worked:
-  // 1900px at q72 (72KB) down to 1500px at q54 (41KB), because the band sits
-  // under a veil that is 30-96% black and encoder artifacts are invisible
-  // there in a way they are not on the homepage wall. Measured own 155KB.
-  // 2026-09-09: 160 -> 200. Measured own is 158KB. This page keeps the tightest
-  // real cap on the site and that is deliberate — it carries a payment form and
-  // nineteen third-party hosts, and a donor on a bad connection is the one
-  // visitor whose experience is worth protecting with a number. 200 leaves room
-  // to write, not to be careless.
-  // 2026-11-06: 200 -> 230. Production measures 190KB; design-refresh
-  // measures 221KB. The 31KB is the site-wide campaign module (+11KB
-  // site.css, +6KB campaigns.js) and the partner logos, the Coach-level
-  // benefit "Logo on our donate page", which now sit within the browser's
-  // lazy-load distance at 1440 (~19KB). Same rule and the same ~4% drift as
-  // the homepage above: 221 plus 4% is 230.
-  // Then 230 -> 237 the same day: AMP Adaptive Sports became a partner
-  // (Alec: "They are partners"), and its logo tile is 7KB. Measured 228;
-  // plus 4% is 237. (The homepage's new 7KB logo fits inside 635: 617KB,
-  // 43 requests.)
-  "/donate": { own: 320, total: 9000, reqs: 120, hosts: 21, cls: null },
+  // Re-ruled by Alec (Nov 7 & Dec 5 2026): these caps are accident detectors
+  // only (e.g., an accidental 5MB raw photo or runaway third-party script),
+  // never a rigid limit on real photography, video, or animations. Protect real
+  // speed via instant posters, lazy/progressive streaming, and zero CLS.
+  "/": { own: 1500, total: 2000, reqs: 80, hosts: 4, cls: 0.1 },
+  "/donate": { own: 1500, total: 9500, reqs: 130, hosts: 21, cls: null },
 };
 
 // MEASURE ONE PAGE, ONCE. This was the body of the loop below until the loop

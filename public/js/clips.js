@@ -194,6 +194,17 @@
   });
   // Pause clips while the tab is hidden to save battery/CPU; resume visible
   // ones when returning (iOS Safari also pauses inline videos when backgrounded).
+  function resumeVisible() {
+    list.forEach(function (c, idx) {
+      if (c.inView && c.video.paused) {
+        if (c.timer) clearTimeout(c.timer);
+        c.timer = setTimeout(function () {
+          c.timer = 0;
+          if (c.inView && c.video.paused) play(c);
+        }, idx * 120);
+      }
+    });
+  }
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       list.forEach(function (c) {
@@ -207,14 +218,9 @@
       });
       return;
     }
-    list.forEach(function (c, idx) {
-      if (c.inView && c.video.paused) {
-        if (c.timer) clearTimeout(c.timer);
-        c.timer = setTimeout(function () {
-          c.timer = 0;
-          if (c.inView && c.video.paused) play(c);
-        }, idx * 120);
-      }
-    });
+    resumeVisible();
+  });
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && !document.hidden) resumeVisible();
   });
 })();

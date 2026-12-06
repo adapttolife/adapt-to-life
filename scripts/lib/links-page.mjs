@@ -81,7 +81,7 @@ export function linksPage({ root, shell, metaBlock, esc, icon }) {
 
   const crewCards = CREW.map(
     (c, i) => `        <li class="lx-card">
-          <a class="lx-card-media${c.zoom ? " is-zoom" : ""}" href="${utm(c.href, "crew-" + c.slug)}" tabindex="-1" aria-hidden="true"><img src="${c.img}" alt="" width="${c.w}" height="${c.h}" ${i < 2 ? 'fetchpriority="low"' : 'loading="lazy"'} decoding="async"></a>
+          <a class="lx-card-media" href="${utm(c.href, "crew-" + c.slug)}" tabindex="-1" aria-hidden="true"><img src="${c.img}" alt="" width="${c.w}" height="${c.h}" ${i < 2 ? 'fetchpriority="low"' : 'loading="lazy"'} decoding="async"></a>
           <div class="lx-card-body">
             <h3 class="lx-card-name">${esc(c.name)}${c.tag ? ` <span class="lx-tag">${esc(c.tag)}</span>` : ""}</h3>
             <p class="lx-card-fact">${esc(c.fact)}</p>
@@ -228,6 +228,7 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   .lx-rail{ list-style:none; margin:1.15rem -1.25rem 0; padding:0 1.25rem 0.6rem; display:grid; grid-auto-flow:column; gap:0.8rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 1.25rem; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lx-rail::-webkit-scrollbar{ display:none; }
   .lx-rail > li{ scroll-snap-align:start; min-width:0; }
+  .lx-rail > li:last-child{ scroll-snap-align:end; }
 
   /* 3. #reels: vertical video cards, zero play-button overlay, titles below */
   .lx-reels{ padding-top:1.75rem; }
@@ -248,12 +249,12 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   .lx-reel-all span{ display:inline-flex; align-items:center; gap:0.4rem; font-weight:800; font-size:0.9rem; color:var(--orange); }
   .lx-reel-all .ix-svg{ width:1em; height:1em; }
 
-  /* 4. #crew: warm cream surface, crisp paper portrait cards */
+  /* 4. #crew: warm cream surface, full-bleed 4:5 editorial court portraits */
   .lx-crew .lx-rail{ grid-auto-columns:76%; }
   .lx-card{ display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:var(--paper); border:1px solid var(--hairline); color:var(--ink); box-shadow:0 18px 40px -30px rgba(15,14,13,0.35); }
-  .lx-card-media{ display:block; aspect-ratio:3/3.6; background:var(--canvas); overflow:hidden; }
-  .lx-card-media img{ width:100%; height:100%; object-fit:contain; object-position:50% 100%; }
-  .lx-card-media.is-zoom img{ transform:scale(1.14); transform-origin:50% 100%; }
+  .lx-card-media{ display:block; aspect-ratio:4/5; background:var(--hairline); overflow:hidden; }
+  .lx-card-media img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform 480ms var(--ease); }
+  .lx-card:hover .lx-card-media img{ transform:scale(1.03); }
   .lx-card-body{ padding:1rem 1.05rem 1.05rem; display:flex; flex-direction:column; gap:0.45rem; flex:1; }
   .lx-card-name{ font-family:var(--font-display); font-weight:900; font-size:1.5rem; line-height:1; letter-spacing:-0.02em; color:var(--ink); display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
   .lx-tag{ font-family:var(--font-body); font-size:0.7rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange-ink); border:1px solid rgba(185,57,30,0.4); border-radius:999px; padding:0.15rem 0.5rem; }
@@ -287,7 +288,7 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   /* 7. #stories: featured APP video lead card + crisp hairline rows */
   .lx-stories{ padding-bottom:1.5rem; }
   .lx-lead{ display:block; margin-top:1.1rem; border-radius:20px; overflow:hidden; background:var(--paper); border:1px solid var(--hairline); color:var(--ink); text-decoration:none; box-shadow:0 18px 40px -30px rgba(15,14,13,0.32); }
-  .lx-lead-media{ position:relative; display:block; aspect-ratio:16/10; background:var(--photo-black); overflow:hidden; }
+  .lx-lead-media{ position:relative; display:block; aspect-ratio:16/10; background:var(--hairline); overflow:hidden; }
   .lx-lead-media img, .lx-lead-media video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 56%; }
   .lx-lead-media video{ opacity:0; transition:opacity 240ms ease; }
   .lx-lead-media video.is-live{ opacity:1; }
@@ -565,8 +566,16 @@ ${shell.navJs}
   var saver = navigator.connection && navigator.connection.saveData;
   var still = reduced || saver;
 
+  function revealVid(v) {
+    if (v && v.readyState >= 2 && v.videoWidth > 0) v.classList.add("is-live");
+  }
+
   function playVid(v) {
     if (!v || still) return;
+    if (v.getAttribute("src") && !v.paused && !v.ended) {
+      revealVid(v);
+      return;
+    }
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
@@ -580,15 +589,17 @@ ${shell.navJs}
     }
     var p = v.play();
     if (p && p.then) {
-      p.then(function () { v.classList.add("is-live"); }, function () { v.classList.remove("is-live"); });
+      p.then(function () { revealVid(v); }, function () { v.classList.remove("is-live"); });
     } else {
-      v.classList.add("is-live");
+      revealVid(v);
     }
   }
 
   function wireFade(v) {
     if (!v) return;
-    v.addEventListener("playing", function () { v.classList.add("is-live"); });
+    v.addEventListener("loadeddata", function () { if (!v.paused) revealVid(v); });
+    v.addEventListener("playing", function () { revealVid(v); });
+    v.addEventListener("timeupdate", function () { if (!v.paused && v.currentTime > 0) revealVid(v); });
     v.addEventListener("error", function () { v.classList.remove("is-live"); });
   }
 
@@ -660,6 +671,18 @@ ${shell.navJs}
     if (leadWrap) vidIO.observe(leadWrap);
   }
 
+  // Rails: iOS Safari lazy-loads late inside horizontal scrollers, so warm each rail as it approaches view.
+  if ("IntersectionObserver" in window) {
+    var railIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = "eager"; });
+        railIO.unobserve(e.target);
+      });
+    }, { rootMargin: "900px 0px" });
+    document.querySelectorAll(".lx-rail").forEach(function (r) { railIO.observe(r); });
+  }
+
   // Gentle push on the first visible reel card (disabled on reduced motion).
   if (!reduced && "IntersectionObserver" in window) {
     var reelItems = [].slice.call(document.querySelectorAll(".lx-reel-item"));
@@ -724,10 +747,17 @@ ${shell.navJs}
         btn.classList.add("is-done");
         setTimeout(function () { label.textContent = "Share"; btn.classList.remove("is-done"); }, 2200);
       }
+      function copyFallback() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(function () { done("Copied"); }, function () { done("Copy link"); });
+        }
+      }
       if (navigator.share) {
-        navigator.share({ title: title, text: text, url: u }).then(function () { done("Shared"); }, function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(u).then(function () { done("Copied"); }, function () { done("Copy link"); });
+        navigator.share({ title: title, text: text, url: u }).then(function () { done("Shared"); }, function (err) {
+          if (!err || err.name !== "AbortError") copyFallback();
+        });
+      } else {
+        copyFallback();
       }
     });
   });

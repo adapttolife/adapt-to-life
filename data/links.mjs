@@ -15,14 +15,19 @@
 // scripts/lib/links-page.mjs. Facts here repeat what /pickleball and the event
 // stories already say; change them there first.
 
-// Dec 6 2026: recut court-loop cleanly at 3.0s (5.4s loop of serve toss, swing,
-// lunge, arms-wide celebration; Frame 0 is the exact poster so there is zero
-// jump and zero Instagram watermark). Older clips stay on disk for old links
-// and test/video_range.test.js.
+// Dec 6 2026: 720x1280 10-shot 16.5s flagship highlight reel (Astra + Opus +
+// Fable + Neon council cut & delivery pass), encoded from native 4K camera
+// originals spanning Aug-Dec 2026 across Brick House, Monster Smash, and ACE
+// (zero proxy upscaling, zero concat glitches, zero cans, zero GLASA):
+// Bob arms-wide celebration (Frame 0 poster, 50% slow-mo from 60fps), Robby
+// drop serve, Alec's favorite Brick House full-house sweep, August doubles
+// (Ken & Brian), Brick House net applause, Amanda forehand -> bronze-medal
+// smile, Samir net paddle rip, 5-chair Brick House net talk & thumbs-up, and
+// Dave's low forehand lunge into the lens looping straight back to Bob.
 export const HERO = {
-  video: "/videos/links/court-loop.79e0c195.mp4",
-  poster: "/videos/links/court-loop.243217ee.webp",
-  label: "Wheelchair pickleball at Brick House Pickleball in Lake Forest",
+  video: "/videos/links/crew-reel.62cbf13c.mp4",
+  poster: "/videos/links/crew-reel.bc1654d1.webp",
+  label: "Wheelchair pickleball athletes from Chicago Pickleball: Wheelie Big Dills playing, congratulating each other at the net, and celebrating across Brick House, Monster Smash, and ACE",
   sub: "Chicago Pickleball: Wheelie Big Dills. A $15 donation covers an athlete’s night on court.",
   gift: 15,
 };
@@ -35,9 +40,9 @@ export const GIVE_SCENES = [
   {
     key: "night",
     amounts: [15],
-    img: "/images/ace/court-swing.webp",
-    w: 1800,
-    h: 1200,
+    img: "/images/links/court-swing.c9c6d061.webp",
+    w: 900,
+    h: 600,
     pos: "58% 50%",
     alt: "A wheelchair pickleball athlete reaching wide for a forehand on an indoor court",
     tag: "One night on court",
@@ -56,9 +61,9 @@ export const GIVE_SCENES = [
   {
     key: "compete",
     amounts: [129],
-    img: "/images/ace/hero-fistbump.webp",
-    w: 2000,
-    h: 1333,
+    img: "/images/links/hero-fistbump.c4ee797a.webp",
+    w: 900,
+    h: 600,
     pos: "56% 42%",
     alt: "A wheelchair athlete and a standing player bumping fists across the pickleball net",
     tag: "Open Court nights",
@@ -86,13 +91,15 @@ export const REELS = [
 ];
 
 // Same people, order and facts as the crew cards on /pickleball.
+// Dec 6 2026: upgraded from cutouts to 4K-sourced editorial 4:5 court portraits
+// (public/images/crew/*.webp) and expanded to include Ben, Dave, Samir and Kurt.
 export const CREW = [
   {
     slug: "juan",
     name: "Juan",
     tag: "Ambassador",
-    img: "/images/pickleball/juan.webp",
-    w: 616,
+    img: "/images/crew/juan.webp",
+    w: 720,
     h: 900,
     fact: "Singles gold at Monster Smash. He asked the APP Tour for its first wheelchair division, and got it.",
     href: "/juan",
@@ -102,20 +109,19 @@ export const CREW = [
   {
     slug: "brian",
     name: "Brian",
-    img: "/images/pickleball/brian.webp",
-    w: 952,
+    img: "/images/crew/brian.webp",
+    w: 720,
     h: 900,
-    zoom: true,
     fact: "US Open silver and bronze. Six medals in all, two of them gold.",
-    href: "/pickleball#brian",
-    cta: "See more",
-    share: "/pickleball#brian",
+    href: "/blog/brian-liss",
+    cta: "Read his story",
+    share: "/blog/brian-liss",
   },
   {
     slug: "bob",
     name: "Bob",
-    img: "/images/pickleball/bob.webp",
-    w: 552,
+    img: "/images/crew/bob.webp",
+    w: 720,
     h: 900,
     fact: "Doubles gold at Monster Smash, with Kenneth Holman.",
     href: "/pickleball#bob",
@@ -125,8 +131,8 @@ export const CREW = [
   {
     slug: "robby",
     name: "Robby",
-    img: "/images/pickleball/robby.webp",
-    w: 649,
+    img: "/images/crew/robby.webp",
+    w: 720,
     h: 900,
     fact: "Two US Opens, plus singles bronze and doubles silver at Monster Smash.",
     href: "/pickleball#robby",
@@ -136,8 +142,8 @@ export const CREW = [
   {
     slug: "ken",
     name: "Ken",
-    img: "/images/pickleball/ken.webp",
-    w: 659,
+    img: "/images/crew/ken.webp",
+    w: 720,
     h: 900,
     fact: "Doubles silver at Monster Smash, with Robby.",
     href: "/pickleball#ken",
@@ -147,14 +153,57 @@ export const CREW = [
   {
     slug: "amanda",
     name: "Amanda",
-    img: "/images/pickleball/amanda.webp",
-    w: 919,
+    img: "/images/crew/amanda.webp",
+    w: 720,
     h: 900,
-    zoom: true,
     fact: "Doubles bronze at Monster Smash, with Kasey Stelter.",
     href: "/pickleball#amanda",
     cta: "See more",
     share: "/pickleball#amanda",
+  },
+  {
+    slug: "ben",
+    name: "Ben",
+    img: "/images/crew/ben.webp",
+    w: 720,
+    h: 900,
+    fact: "Wheelie Big Dills regular at Brick House and ACE Pickleball Club.",
+    href: "/pickleball#ben",
+    cta: "See more",
+    share: "/pickleball#ben",
+  },
+  {
+    slug: "dave",
+    name: "Dave",
+    img: "/images/crew/dave.webp",
+    w: 720,
+    h: 900,
+    fact: "On court with the Wheelie Big Dills at ACE Pickleball Club.",
+    href: "/pickleball#dave",
+    cta: "See more",
+    share: "/pickleball#dave",
+  },
+  {
+    slug: "samir",
+    name: "Samir",
+    img: "/images/crew/samir.webp",
+    w: 720,
+    h: 900,
+    fact: "Plays wheelchair doubles with the crew at ACE Pickleball Club.",
+    href: "/pickleball#samir",
+    cta: "See more",
+    share: "/pickleball#samir",
+  },
+  {
+    slug: "kurt",
+    name: "Kurt",
+    img: "/images/crew/kurt.webp",
+    w: 720,
+    h: 900,
+    fact: "Plays wheelchair doubles with the crew at ACE Pickleball Club.",
+    href: "/pickleball#kurt",
+    cta: "See more",
+    share: "/pickleball#kurt",
   },
 ];
 

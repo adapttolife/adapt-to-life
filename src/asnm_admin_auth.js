@@ -116,6 +116,10 @@ export async function consumeLogin(db, raw, secret, { secure = true } = {}) {
     .bind(now(), row.id)
     .run();
   if (!Number(result.meta?.changes || 0)) return null;
+  return createAdminSession(db, email, secret, { secure });
+}
+
+export async function createAdminSession(db, email, secret, { secure = true } = {}) {
   const id = crypto.randomUUID();
   await db
     .prepare(

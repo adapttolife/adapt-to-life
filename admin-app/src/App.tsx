@@ -19,41 +19,53 @@ const routeFromPath = () => {
 };
 
 function Login() {
-  const [status, setStatus] = useState("");
+  const authIssue = new URLSearchParams(location.search).get("auth");
+  const message =
+    authIssue === "failed"
+      ? "Google sign-in failed. Use an approved Google Workspace account and try again."
+      : authIssue === "unconfigured"
+        ? "Google Workspace sign-in is not configured for this environment yet."
+        : "";
   return (
     <div className="lapsed">
       <h1>Admin dashboard</h1>
-      <p>Enter an approved admin email and we’ll send a one-time sign-in link.</p>
-      <form
-        onSubmit={async (event) => {
-          event.preventDefault();
-          const email = new FormData(event.currentTarget).get("email");
-          const response = await fetch("/admin/auth/request-link", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ email, origin: window.location.origin }),
-          });
-          const body = await response.json().catch(() => ({}));
-          setStatus(
-            body.ok
-              ? "Check your email for a sign-in link."
-              : body.error || "We could not send a sign-in link.",
-          );
-        }}
-      >
-        <label htmlFor="admin-email">Email address</label>
-        <input
-          id="admin-email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-        />
-        <button className="btn" type="submit">
-          Email me a sign-in link
-        </button>
-        <p role="status">{status}</p>
-      </form>
+      <p>Sign in with an approved Google Workspace account.</p>
+      <a className="btn google-sign-in" href="/admin/auth/google">
+        Continue with Google
+      </a>
+      <p className="admin-login-domains">
+        Restricted to Adapt To Life accounts.
+      </p>
+      <p className="admin-login-status" role="status">
+        {message}
+      </p>
+      <div className="legacy-login" hidden aria-hidden="true">
+        <fieldset disabled>
+          <form
+            onSubmit={async (event) => {
+              event.preventDefault();
+              const email = new FormData(event.currentTarget).get("email");
+              await fetch("/admin/auth/request-link", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ email, origin: window.location.origin }),
+              });
+            }}
+          >
+            <label htmlFor="admin-email">Email address</label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+            />
+            <button className="btn" type="submit">
+              Email me a sign-in link
+            </button>
+          </form>
+        </fieldset>
+      </div>
     </div>
   );
 }

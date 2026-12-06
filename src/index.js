@@ -53,11 +53,18 @@ import {
   adminEmail,
   clearAdminSessionCookie,
   consumeLogin,
+  createAdminSession,
   readAdminSession,
   revokeAdminSession,
   requestLogin,
   sendAdminLink,
 } from "./asnm_admin_auth.js";
+import {
+  beginGoogleAdminLogin,
+  clearGoogleStateCookie,
+  googleAdminCallbackUrl,
+  completeGoogleAdminLogin,
+} from "./google_admin_auth.js";
 import { CAMPAIGN_KEYS, campaignPosition } from "./fund.js";
 import { handleGivebutterWebhook } from "./givebutter_webhook.js";
 import { runGivebutterJobs } from "./givebutter_cron.js";
@@ -157,6 +164,35 @@ export function adminLoginOrigin(request, url, requestedOrigin = "") {
   const explicitOrigin = approvedAdminOrigin(requestedOrigin);
   if (explicitOrigin) {
     return explicitOrigin;
+  }
+
+  const localHost = [
+    request.headers.get("Host"),
+    request.headers.get("X-Forwarded-Host"),
+    url.host,
+  ]
+    .flatMap((value) => String(value || "").split(","))
+    .map((value) => value.trim())
+    .find((host) => {
+      try {
+        const candidate = new URL(`${url.protocol}//${host}`);
+        return ["127.0.0.1", "localhost", "[::1]"].includes(candidate.hostname);
+      } catch {
+        return false;
+      }
+    });
+
+  if (localHost) {
+    const forwardedProtocol = String(request.headers.get("X-Forwarded-Proto") || "")
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    const protocol = ["http", "https"].includes(forwardedProtocol)
+      ? `${forwardedProtocol}:`
+      : ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)
+        ? url.protocol
+        : "http:";
+    return approvedAdminOrigin(`${protocol}//${localHost}`) || url.origin;
   }
 
   const forwardedHost = String(request.headers.get("X-Forwarded-Host") || "")
@@ -1279,6 +1315,98 @@ async function adminSession(request, env) {
   return readAdminSession(request, env.ASNM_DB, adminSecret(env));
 }
 
+function googleAdminAuthConfigured(env) {
+  return Boolean(
+    env.ADMIN_GOOGLE_CLIENT_ID &&
+    env.ADMIN_GOOGLE_CLIENT_SECRET &&
+    env.ASNM_DB &&
+    adminSecret(env),
+  );
+}
+
+function googleAdminLocalAuthOrigin(env) {
+  const origin = approvedAdminOrigin(env.ADMIN_LOCAL_AUTH_ORIGIN);
+  if (!origin) return "";
+
+  return ["127.0.0.1", "localhost", "[::1]"].includes(new URL(origin).hostname)
+    ? origin
+    : "";
+}
+
+async function adminGoogleLogin(request, env, url) {
+  if (!googleAdminAuthConfigured(env)) {
+    const origin = adminLoginOrigin(request, url, googleAdminLocalAuthOrigin(env));
+    const headers = new Headers({
+      Location: new URL("/admin?auth=unconfigured", origin).toString(),
+      "Cache-Control": "no-store",
+    });
+    return new Response(null, { status: 303, headers });
+  }
+
+  try {
+    const origin = adminLoginOrigin(request, url, googleAdminLocalAuthOrigin(env));
+    const login = await beginGoogleAdminLogin({
+      origin,
+      clientId: env.ADMIN_GOOGLE_CLIENT_ID,
+      signingKey: adminSecret(env),
+    });
+    const headers = new Headers({
+      Location: login.authorizationUrl,
+      "Cache-Control": "no-store",
+    });
+    headers.append("Set-Cookie", login.cookie);
+    return new Response(null, { status: 302, headers });
+  } catch (error) {
+    console.error("Google admin login could not start", {
+      reason: error instanceof Error ? error.message : "unknown",
+    });
+    return json(
+      { ok: false, error: "Google Workspace sign-in could not start." },
+      503,
+      ADMIN_CACHE,
+    );
+  }
+}
+
+async function adminGoogleCallback(request, env, url) {
+  const origin = adminLoginOrigin(request, url, googleAdminLocalAuthOrigin(env));
+  const secure = origin.startsWith("https:");
+  const headers = new Headers({
+    Location: new URL("/admin?auth=failed", origin).toString(),
+    "Cache-Control": "no-store",
+  });
+  headers.append("Set-Cookie", clearGoogleStateCookie({ secure }));
+
+  if (!googleAdminAuthConfigured(env))
+    return new Response(null, { status: 303, headers });
+
+  try {
+    if (url.searchParams.has("error")) throw new Error("google-sign-in-cancelled");
+    const callbackUrl = googleAdminCallbackUrl(url, origin);
+    const result = await completeGoogleAdminLogin({
+      request,
+      url: callbackUrl,
+      clientId: env.ADMIN_GOOGLE_CLIENT_ID,
+      clientSecret: env.ADMIN_GOOGLE_CLIENT_SECRET,
+      signingKey: adminSecret(env),
+    });
+    const email = adminEmail(result.email);
+    if (!email) throw new Error("google-admin-account-not-allowed");
+
+    const session = await createAdminSession(env.ASNM_DB, email, adminSecret(env), {
+      secure,
+    });
+    headers.set("Location", new URL("/admin", result.origin).toString());
+    headers.append("Set-Cookie", session.cookie);
+    return new Response(null, { status: 303, headers });
+  } catch (error) {
+    console.error("Google admin sign-in failed", {
+      reason: error instanceof Error ? error.message : "unknown",
+    });
+    return new Response(null, { status: 303, headers });
+  }
+}
+
 async function adminRequestLink(request, env, url) {
   if (!env.ASNM_DB || !adminSecret(env))
     return json(
@@ -1594,10 +1722,27 @@ export default {
     }
 
     if (url.pathname.startsWith("/admin")) {
-      if (url.pathname === "/admin/auth/request-link" && request.method === "POST")
-        return adminRequestLink(request, env, url);
+      if (url.pathname === "/admin/auth/request-link")
+        return json(
+          { ok: false, error: "Use Google Workspace sign-in." },
+          410,
+          ADMIN_CACHE,
+        );
       if (url.pathname === "/admin/auth/verify")
-        return adminVerifyLink(request, env, url);
+        return json(
+          { ok: false, error: "Email sign-in links are disabled." },
+          410,
+          ADMIN_CACHE,
+        );
+      if (url.pathname === "/admin/auth/google" && request.method === "GET")
+        return adminGoogleLogin(request, env, url);
+      if (url.pathname === "/admin/auth/google/callback" && request.method === "GET")
+        return adminGoogleCallback(request, env, url);
+      if (
+        url.pathname === "/admin/auth/google" ||
+        url.pathname === "/admin/auth/google/callback"
+      )
+        return json({ ok: false, error: "Method not allowed." }, 405, ADMIN_CACHE);
       if (url.pathname === "/admin/auth/logout" && request.method === "POST")
         return adminLogout(request, env, url);
       const session = await adminSession(request, env);

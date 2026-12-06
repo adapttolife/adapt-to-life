@@ -12,7 +12,7 @@ test("admin login links use the host that requested the link", () => {
   );
   const url = new URL(request.url);
 
-  assert.equal(adminLoginOrigin(request, url), "https://127.0.0.1:8787");
+  assert.equal(adminLoginOrigin(request, url), "http://127.0.0.1:8787");
 });
 
 test("admin login links honor a proxy's original host", () => {
@@ -35,6 +35,37 @@ test("admin login links preserve the browser's local development origin", () => 
 
   assert.equal(
     adminLoginOrigin(request, url, "http://127.0.0.1:8787"),
+    "http://127.0.0.1:8787",
+  );
+});
+
+test("admin login links prefer the local browser origin to Wrangler's forwarded host", () => {
+  const request = new Request("http://127.0.0.1:8787/admin/auth/google", {
+    headers: {
+      "X-Forwarded-Host": "adapt-to-life-staging.adapt-to-life.workers.dev",
+    },
+  });
+
+  assert.equal(
+    adminLoginOrigin(request, new URL(request.url)),
+    "http://127.0.0.1:8787",
+  );
+});
+
+test("admin login links keep Wrangler's remote request on its local callback host", () => {
+  const request = new Request(
+    "https://adapt-to-life-staging.adapt-to-life.workers.dev/admin/auth/google",
+    {
+      headers: {
+        Host: "127.0.0.1:8787",
+        "X-Forwarded-Host": "adapt-to-life-staging.adapt-to-life.workers.dev",
+        "X-Forwarded-Proto": "http",
+      },
+    },
+  );
+
+  assert.equal(
+    adminLoginOrigin(request, new URL(request.url)),
     "http://127.0.0.1:8787",
   );
 });

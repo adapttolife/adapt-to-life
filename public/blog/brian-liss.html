@@ -106,10 +106,10 @@
       "mainEntityOfPage": "https://adapttolife.org/blog/brian-liss",
       "image": [
         "https://adapttolife.org/images/og/blog-brian-liss-v1-card.jpg",
-        "https://adapttolife.org/images/blog/brian-liss-1200.17e499f4.webp"
+        "https://adapttolife.org/images/blog/brian-liss-1200.c811cb0b.webp"
       ],
       "articleSection": "Stories",
-      "wordCount": 96,
+      "wordCount": 112,
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://adapttolife.org/blog#blog"
@@ -244,11 +244,29 @@
   @media (min-width:700px){ .bp-body p, .bp-body ul{ font-size:1.1875rem; } }
   .bp-body b{ color:var(--ink); }
   .bp-body a{ color:var(--orange-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-  .bp-stats{ list-style:none; padding:0.2rem 1.2rem; margin:1.6rem 0 0.4rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
-  .bp-stats li{ display:grid; grid-template-columns:7.4rem minmax(0,1fr); align-items:baseline; gap:0.8rem; padding:0.85rem 0; }
-  .bp-stats li + li{ border-top:1px solid var(--rule); }
-  .bp-stats b{ font-family:var(--font-display); font-weight:900; font-size:1.6rem; line-height:1; letter-spacing:-0.02em; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .bp-stats span{ font-size:0.98rem; color:var(--ink-soft); }
+  .bp-body blockquote{ margin:1.7rem 0 0.4rem; padding:1.45rem 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+  .bp-body blockquote p{ margin:0; font-family:var(--font-display); font-weight:700; font-size:clamp(1.32rem,3.1vw,1.66rem); line-height:1.34; letter-spacing:-0.018em; color:var(--ink); }
+  .bp-body blockquote cite{ display:block; margin-top:0.8rem; font-style:normal; font-size:0.92rem; font-weight:700; color:var(--muted); }
+  .bp-body .bp-stats{ list-style:none; padding:0; margin:1.4rem 0 0.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem,1fr)); gap:0.85rem; }
+  .bp-stats li{ display:flex; flex-direction:column; gap:0.35rem; padding:1.25rem 1.35rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .bp-stats b{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.1rem,5vw,2.7rem); line-height:1; letter-spacing:-0.03em; color:var(--orange-ink); font-variant-numeric:tabular-nums; }
+  .bp-stats span{ font-size:0.98rem; line-height:1.42; color:var(--ink-soft); }
+  .bp-diptych{ margin-top:1.7rem; display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bp-diptych{ grid-template-columns:1fr 1fr; } }
+  .bp-clip{ aspect-ratio:4/5; background-color:var(--night-raised); background-position:center 48%; }
+  .bp-clip video{ object-position:center 48%; }
+  .bp-frame{ position:relative; margin:0; overflow:hidden; border-radius:16px; aspect-ratio:4/5; background-color:var(--night-raised); box-shadow:0 24px 50px -32px rgba(15,14,13,0.7); }
+  .bp-frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
+  .bp-body .clip-cap b{ color:var(--cream); }
+  .bp-body .clip-cap span{ color:var(--cream-mute); }
+  .bp-cta{ margin-top:2.4rem; padding:clamp(1.5rem,4vw,2.1rem); background:var(--night); color:var(--cream); border-radius:var(--r-xl); }
+  .bp-cta-k{ font-weight:700; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange); }
+  .bp-cta h2{ margin-top:0.45rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,3.4vw,1.8rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); }
+  .bp-cta p{ margin-top:0.65rem; font-size:1.02rem; line-height:1.58; color:var(--cream-mute); max-width:44ch; }
+  .bp-cta-row{ margin-top:1.25rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem 1.35rem; }
+  .bp-cta-sec{ display:inline-flex; align-items:center; gap:0.35rem; min-height:44px; font-weight:700; font-size:0.96rem; color:var(--cream); text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(249,247,242,0.38); }
+  .bp-cta-sec:hover{ color:var(--orange); text-decoration-color:var(--orange); }
+  .bp-cta-sec:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; border-radius:4px; }
   .bp-sources{ margin-top:2.6rem; padding-top:1.4rem; border-top:1px solid var(--rule); }
   .bp-sources h2{ font-family:var(--font-display); font-weight:800; font-size:1.05rem; color:var(--ink); }
   .bp-sources ul{ list-style:none; padding:0; margin:0.8rem 0 0; display:grid; gap:0.8rem; }
@@ -382,7 +400,7 @@ fill="currentColor" stroke="none">
         <button class="bp-share" type="button"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="share" data-style="regular"><path fill="currentColor" d="M216 112v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16v-96a16 16 0 0 1 16-16h24a8 8 0 0 1 0 16H56v96h144v-96h-24a8 8 0 0 1 0-16h24a16 16 0 0 1 16 16M93.66 69.66L120 43.31V136a8 8 0 0 0 16 0V43.31l26.34 26.35a8 8 0 0 0 11.32-11.32l-40-40a8 8 0 0 0-11.32 0l-40 40a8 8 0 0 0 11.32 11.32"/></svg> <span>Share</span></button>
       </div>
     </header>
-    <figure class="bp-cover"><img class="bp-ph" src="/images/blog/brian-liss-800.1e31b784.webp" srcset="/images/blog/brian-liss-480.02065466.webp 480w, /images/blog/brian-liss-800.1e31b784.webp 800w, /images/blog/brian-liss-1200.17e499f4.webp 1200w" sizes="(min-width: 760px) 652px, 100vw" alt="Brian Liss smiling on an indoor court, paddle in hand" width="1200" height="800" fetchpriority="high" decoding="async"></figure>
+    <figure class="bp-cover"><img class="bp-ph" src="/images/blog/brian-liss-800.906df9c0.webp" srcset="/images/blog/brian-liss-480.0376a648.webp 480w, /images/blog/brian-liss-800.906df9c0.webp 800w, /images/blog/brian-liss-1200.c811cb0b.webp 1200w" sizes="(min-width: 760px) 652px, 100vw" alt="Brian Liss leaning into a forehand in his sport wheelchair, neon pickleball suspended in front of him at ACE Pickleball Club" width="1200" height="800" fetchpriority="high" decoding="async"></figure>
     <aside class="bp-short" aria-label="In short">
       <h2>In short</h2>
       <ul>
@@ -393,7 +411,10 @@ fill="currentColor" stroke="none">
     </aside>
     <div class="bp-body">
 <h2>In his words</h2>
-      <blockquote><p>&ldquo;Now I can play pickleball, keep up with my kid, and choose how I move. The chair didn&rsquo;t fix me. It gave me options I didn&rsquo;t have before.&rdquo;</p></blockquote>
+      <blockquote>
+        <p>&ldquo;Now I can play pickleball, keep up with my kid, and choose how I move. The chair didn&rsquo;t fix me. It gave me options I didn&rsquo;t have before.&rdquo;</p>
+        <cite>Brian Liss, Chicago Pickleball: Wheelie Big Dills</cite>
+      </blockquote>
       <h2>The record</h2>
       <ul class="bp-stats">
         <li><b>2</b><span>US Open medals, silver and bronze</span></li>
@@ -402,7 +423,26 @@ fill="currentColor" stroke="none">
       <p>Brian plays with the Wheelie Big Dills at Open Court clubs across the Chicago area, beside the clubs&rsquo; own members.</p>
       <h2>On the road</h2>
       <p>The Road to the US Open is a season of tournament travel for the crew. Its last stop is the US Open in Naples in spring 2027, for athletes whose names come up in the lottery. <a href="/road">See the road</a>.</p>
+      <div class="bp-diptych">
+        <figure class="clip bp-clip" data-clip>
+          <video muted loop playsinline preload="none" width="540" height="960" poster="/videos/road/app-court.0625e898.webp" data-src="/videos/road/app-court.ccb1dddd.mp4" aria-hidden="true"></video>
+          <figcaption class="clip-cap"><b>APP Court 29</b><span>Highland Park</span></figcaption>
+        </figure>
+        <figure class="bp-frame">
+          <img src="/images/crew/juan-action.webp" alt="Juan Ortiz swinging through a forehand while Brian Liss watches from the baseline in an Adapt To Life shirt" width="720" height="900" loading="lazy" decoding="async">
+          <figcaption class="clip-cap"><b>With Juan Ortiz</b><span>Open Court session</span></figcaption>
+        </figure>
+      </div>
     </div>
+    <aside class="bp-cta" aria-labelledby="bpCtaHead">
+      <p class="bp-cta-k">Hustle &amp; Heart Fund</p>
+      <h2 id="bpCtaHead">Keep the crew on court</h2>
+      <p>A $15 donation covers an athlete&rsquo;s night on court at Open Court clubs across the Chicago area.</p>
+      <div class="bp-cta-row">
+        <a class="btn" href="/donate?amount=15&amp;utm_source=blog&amp;utm_medium=web&amp;utm_campaign=blog-brian-liss" data-gb-warm>Donate</a>
+        <a class="bp-cta-sec" href="/pickleball#brian">Meet the crew <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+      </div>
+    </aside>
     <section class="bp-sources">
       <h2>Sources</h2>
       <ul>
@@ -450,7 +490,7 @@ fill="currentColor" stroke="none">
               <p class="bp-d">Paralyzed at 14, Hall of Famer in wheelchair softball, dad of three, and Adapt To Life’s first ambassador.</p>
               <p class="bp-meta"><span>Stories</span><span>Ambassador</span><span>5 min read</span></p>
             </div>
-            <img class="bp-ph" src="/images/blog/juan-480.659034a9.webp" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <img class="bp-ph" src="/images/blog/juan-480.bf7103e6.webp" alt="" width="480" height="320" loading="lazy" decoding="async">
           </li>
           <li class="bp-item" data-section="stories">
             <div>
@@ -612,19 +652,29 @@ fill="currentColor" stroke="none">
     }
   })();
 </script>
+<script src="/js/clips.js?v=3a4e158a" defer></script>
 <script>
   (function(){
     var b = document.querySelector(".bp-share");
     if (!b) return;
     var label = b.querySelector("span");
+    function copy(link){
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(link).then(function(){
+        label.textContent = "Link copied";
+        setTimeout(function(){ label.textContent = "Share"; }, 2000);
+      }).catch(function(){});
+    }
     b.addEventListener("click", function(){
       var link = location.origin + location.pathname + "?utm_source=share&utm_medium=web&utm_campaign=blog-brian-liss";
       var data = { title: document.title.replace(/ \| Adapt To Life$/, ""), url: link };
-      if (navigator.share) { navigator.share(data).catch(function(){}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function(){
-        label.textContent = "Link copied";
-        setTimeout(function(){ label.textContent = "Share"; }, 2000);
-      });
+      if (navigator.share) {
+        navigator.share(data).catch(function(err){
+          if (!err || err.name !== "AbortError") copy(link);
+        });
+        return;
+      }
+      copy(link);
     });
   })();
 </script>

@@ -82,9 +82,9 @@ export const AUTHORS = {
 // a crop writes new files and drops the old ones. Look at every new photo
 // before it ships: no GLASA or "Great Lakes Games" shirts.
 const PHOTO = {
-  // Juan serving, black and white (as on /juan). Alec, Nov 12 2026, on the
-  // tight portrait crop it replaced: "let's get a better picture for Juan".
-  juan: { src: "public/images/athletes/juan-serve.webp", x: 0, y: 130, w: 1500, h: 1000 },
+  // Juan mid-swing in color with Brian in an Adapt To Life shirt behind him
+  // (matches the upgraded /juan page and /links crew rail).
+  juan: { src: "public/images/crew/juan-action.webp", x: 0, y: 155, w: 720, h: 480 },
   // Karen's profile photo, as on /karen and /about. Alec, Nov 12 2026: "For
   // Karen, use her profile image" (it replaced a water-skiing crop).
   karen: { src: "public/images/karen.jpg", x: 0, y: 0, w: 900, h: 600 },
@@ -108,7 +108,7 @@ const PHOTO = {
   matching: { src: "assets/photos/paddle-portrait.jpg", x: 0, y: 0, w: 3900, h: 2600 },
   numbers: { src: "assets/photos/pickleball-court.jpg", x: 0, y: 145, w: 3467, h: 2311 },
   rcos: { src: "public/images/asnm-directory.f2c97ef83f.webp", x: 26, y: 0, w: 1388, h: 925 },
-  roadmap: { src: "public/images/athletes/wheelie-5.webp", x: 0, y: 0, w: 1500, h: 1000 },
+  roadmap: { src: "public/images/athletes/wheelie-58.webp", x: 0, y: 0, w: 1500, h: 1000 },
 };
 
 // Pages that already exist. `label` replaces the date for evergreen pages.
@@ -246,19 +246,40 @@ export const POSTS = {
     ],
     body: `
       <h2>In his words</h2>
-      <blockquote><p>&ldquo;Now I can play pickleball, keep up with my kid, and choose how I move. The chair didn&rsquo;t fix me. It gave me options I didn&rsquo;t have before.&rdquo;</p></blockquote>
+      <blockquote>
+        <p>&ldquo;Now I can play pickleball, keep up with my kid, and choose how I move. The chair didn&rsquo;t fix me. It gave me options I didn&rsquo;t have before.&rdquo;</p>
+        <cite>Brian Liss, Chicago Pickleball: Wheelie Big Dills</cite>
+      </blockquote>
       <h2>The record</h2>
       {{stats}}
       <p>Brian plays with the Wheelie Big Dills at Open Court clubs across the Chicago area, beside the clubs&rsquo; own members.</p>
       <h2>On the road</h2>
       <p>The Road to the US Open is a season of tournament travel for the crew. Its last stop is the US Open in Naples in spring 2027, for athletes whose names come up in the lottery. <a href="/road">See the road</a>.</p>
+      <div class="bp-diptych">
+        <figure class="clip bp-clip" data-clip>
+          <video muted loop playsinline preload="none" width="540" height="960" poster="/videos/road/app-court.0625e898.webp" data-src="/videos/road/app-court.ccb1dddd.mp4" aria-hidden="true"></video>
+          <figcaption class="clip-cap"><b>APP Court 29</b><span>Highland Park</span></figcaption>
+        </figure>
+        <figure class="bp-frame">
+          <img src="/images/crew/juan-action.webp" alt="Juan Ortiz swinging through a forehand while Brian Liss watches from the baseline in an Adapt To Life shirt" width="720" height="900" loading="lazy" decoding="async">
+          <figcaption class="clip-cap"><b>With Juan Ortiz</b><span>Open Court session</span></figcaption>
+        </figure>
+      </div>
     `,
+    cta: {
+      kicker: "Hustle &amp; Heart Fund",
+      heading: "Keep the crew on court",
+      copy: "A $15 donation covers an athlete&rsquo;s night on court at Open Court clubs across the Chicago area.",
+      href: "/donate?amount=15&amp;utm_source=blog&amp;utm_medium=web&amp;utm_campaign=blog-brian-liss",
+      secondaryLabel: "Meet the crew",
+      secondaryHref: "/pickleball#brian",
+    },
     sources: [
       ["Hustle &amp; Heart Fund", "Brian&rsquo;s words, as published on the fund page", "/hustle-and-heart"],
       ["Chicago Pickleball: Wheelie Big Dills", "Brian&rsquo;s record, on the crew page", "/pickleball#brian"],
       ["The Road to the US Open", "the season ahead", "/road"],
     ],
     og: { file: "blog-brian-liss-v1-card.jpg", alt: "The chair didn't fix me. Adapt To Life. Brian Liss smiling on an indoor court, paddle in hand." },
-    photo: { src: "public/images/athletes/brian-slk.webp", x: 150, y: 0, w: 1600, h: 1067, alt: "Brian Liss smiling on an indoor court, paddle in hand" },
+    photo: { src: "public/images/athletes/wheelie-5.webp", x: 0, y: 0, w: 1500, h: 1000, alt: "Brian Liss leaning into a forehand in his sport wheelchair, neon pickleball suspended in front of him at ACE Pickleball Club" },
   },
 };

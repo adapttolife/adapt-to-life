@@ -6,7 +6,7 @@ import { readWranglerConfig } from "./branch-preview.mjs";
 
 const config = readWranglerConfig();
 
-test("staging uses its ASNM staging binding, supports passwordless admin mail, and has no cron", () => {
+test("staging uses its ASNM staging binding and has no cron", () => {
   const preview = config.env.staging;
   assert.deepEqual(preview.ratelimits, config.ratelimits);
   assert.equal(preview.d1_databases.at(-1).database_name, "asnm-db-staging");

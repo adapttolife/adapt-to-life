@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "../styles/directory.css";
 
 const KINDS = ["organizations", "programs", "events", "grants", "blog"] as const;
 

@@ -140,7 +140,7 @@ test("staging returns 404 for the Givebutter webhook and never touches the donor
   assert.deepEqual(mailCalls, []);
 });
 
-test("staging supports the passwordless admin mail transport", async () => {
+test("staging retains its team-restricted Resend mail transport", async () => {
   assert.equal(staging.vars.MAIL_TRANSPORT, "resend");
   assert.deepEqual(staging.send_email, [{ name: "SEND_EMAIL" }]);
   assert.equal(atl.vars.MAIL_TRANSPORT, "resend");

@@ -1,29 +1,36 @@
 #!/usr/bin/env python3
-"""Karen tab -> ASNM beta_testers sync (additive, deterministic, read-only on Sheets).
+"""Karen tab -> ASNM beta_testers sync (additive, deterministic, optional new-tester welcome mail).
 
 Reads the Karen tab of the Adapt To Life CRM (reusing karen_sync.py's header contract
 and is_beta predicate) and syncs beta tester rows into Adaptive Sports Near Me's
 Cloudflare D1 `beta_testers` table via the parameterized D1 REST API.
 
 Safety invariants:
-  * dry run by default (prints the exact diff, writes nothing); pass --apply to write
+  * dry run by default (prints counts only, writes nothing); pass --apply to write
   * additive only: never deletes or disables a beta tester
   * never re-enables a tester disabled by an admin on /admin (enabled is never
     overwritten on conflict, and disabled rows are skipped in planning)
   * production testers not on the Karen tab are left untouched
-  * Google Sheet is strictly read-only (no writes to Beta invite col E or any cell)
-  * zero outbound mail (no invitation emails, magic links, or mail credentials)
-  * exclusive flock covers read, plan, apply, and readback verification
+  * zero outbound mail unless --apply and --send-invites are both passed; even then,
+    only genuinely newly inserted testers whose Beta invite column is blank or
+    "Not invited" (and not in the hash-only sent ledger) receive the official ASNM
+    beta invitation via Resend with ASNM's exact idempotency key
+  * Google Sheet stays read-only unless --apply --send-invites --mark-invited are all
+    passed, in which case only verified newly invited rows get Karen!E<row> = "Invited"
+  * counts-only output on stdout, stderr, and JSON (zero tester contact details)
+  * exclusive flock covers read, plan, apply, readback verification, and invites
   * circuit breakers refuse to write on 0 valid beta rows or >50 inserts without
     --allow-large-batch
 
-Stdlib Python 3.9+ only. Reads Sheets via gog (`GOG`, default `gogrun`) and D1 via
-Cloudflare REST API (`CLOUDFLARE_API_TOKEN`, e.g. wrapped with `cfrun`).
+Stdlib Python 3.9+ only. Reads Sheets via gog (`GOG`, default `gogrun`), writes D1 via
+Cloudflare REST API (`CLOUDFLARE_API_TOKEN`, e.g. wrapped with `cfrun`), and optionally
+sends beta invitations via Resend (`RESEND_API_KEY`).
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -45,11 +52,22 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 MAX_INSERT_BATCH = 50
 D1_TIMEOUT_SECONDS = 30
+RESEND_TIMEOUT_SECONDS = 20
 DEFAULT_LOCK_PATH = os.path.join(tempfile.gettempdir(), "adapt-to-life-karen-beta-sync.lock")
+
+RESEND_ENDPOINT = "https://api.resend.com/emails"
+ASNM_SITE_URL = "https://adaptivesportsnearme.com"
+ASNM_MAIL_FROM = "Adaptive Sports Near Me <hello@mail.adaptivesportsnearme.com>"
+ASNM_MAIL_REPLY_TO = "hello@adaptivesportsnearme.com"
+INVITE_ELIGIBLE_STATUSES = frozenset({"", "not invited"})
 
 
 class D1Error(Exception):
     """Cloudflare D1 API request or readback verification failed."""
+
+
+class InviteError(Exception):
+    """Beta tester invitation email configuration or delivery failed."""
 
 
 def clean_text(value) -> str:
@@ -155,7 +173,7 @@ def plan_beta_sync(
         }
 
     # Collect beta rows from the Karen tab.
-    # Columns per ks.KAREN_HEADERS: 0=Email, 1=Full name, 2=What kind, 3=Organization, 5=Phone.
+    # Columns per ks.KAREN_HEADERS: 0=Email, 1=Full name, 2=What kind, 3=Organization, 4=Beta invite, 5=Phone.
     grouped: dict[str, list[dict]] = {}
     for idx, row in enumerate(karen_rows):
         krow = karen_first_row + idx
@@ -165,6 +183,7 @@ def plan_beta_sync(
         name = clean_text(_row_cell(row, 1))
         kind = _row_cell(row, 2)
         org = null_if_empty(_row_cell(row, 3))
+        invite_status = clean_text(_row_cell(row, 4))
         phone = null_if_empty(_row_cell(row, 5))
 
         if not ks.is_beta(kind):
@@ -195,6 +214,7 @@ def plan_beta_sync(
             "name": name,
             "organization": org,
             "phone": phone,
+            "invite_status": invite_status,
         })
 
     # Deduplicate valid Karen beta rows deterministically.
@@ -208,7 +228,14 @@ def plan_beta_sync(
 
         first_meta = _row_meta(entries[0])
         if all(_row_meta(e) == first_meta for e in entries[1:]):
-            candidates[email] = entries[0]
+            # If any collapsed duplicate already carries a non-eligible status (Invited/Accepted/Declined),
+            # preserve it so we never re-invite a tester who was already marked invited on another row.
+            chosen = dict(entries[0])
+            for e in entries:
+                if e.get("invite_status", "").casefold() not in INVITE_ELIGIBLE_STATUSES:
+                    chosen["invite_status"] = e["invite_status"]
+                    break
+            candidates[email] = chosen
             for dup in entries[1:]:
                 plan.skipped_duplicate.append({
                     "row": dup["row"],
@@ -250,6 +277,7 @@ def plan_beta_sync(
                 "name": cand["name"],
                 "organization": cand["organization"],
                 "phone": cand["phone"],
+                "invite_status": cand.get("invite_status", ""),
             })
             continue
 
@@ -357,14 +385,22 @@ def d1_query(
             status = getattr(resp, "status", 200)
             body = resp.read().decode("utf-8")
     except urllib.error.HTTPError as e:
-        err_body = ""
+        # Drain the body so the socket can close, but never include it in the error.
         try:
-            err_body = e.read().decode("utf-8", errors="replace")[:400]
+            e.read()
         except Exception:
             pass
-        raise D1Error(f"D1 HTTP {e.code}: {err_body}") from e
+        reason = str(getattr(e, "reason", None) or "error").splitlines()[0].strip()[:80]
+        raise D1Error(f"D1 HTTP {e.code} {reason}") from e
+    except urllib.error.URLError as e:
+        reason = getattr(e, "reason", None)
+        if isinstance(reason, BaseException):
+            reason = type(reason).__name__
+        else:
+            reason = str(reason or type(e).__name__).splitlines()[0].strip()[:80]
+        raise D1Error(f"D1 request failed: {reason}") from e
     except Exception as e:
-        raise D1Error(f"D1 request failed: {e}") from e
+        raise D1Error(f"D1 request failed: {type(e).__name__}") from e
 
     if status != 200:
         raise D1Error(f"D1 unexpected HTTP status {status}")
@@ -473,15 +509,22 @@ def verify_readback(
     if len(after) < len(before):
         problems.append(f"row count shrank: before={len(before)} after={len(after)}")
 
+    n_vanished = 0
     for email in sorted(before):
         if email not in after:
-            problems.append(f"previously existing email vanished: {email}")
+            n_vanished += 1
+    if n_vanished:
+        problems.append(f"previously existing tester vanished ({n_vanished})")
 
+    n_disabled = 0
     for item in plan.existing_disabled_preserved:
         cur = after.get(item["email"])
         if cur is None or cur["enabled"] != 0:
-            problems.append(f"disabled tester was not preserved: {item['email']} -> {cur}")
+            n_disabled += 1
+    if n_disabled:
+        problems.append(f"disabled tester was not preserved ({n_disabled})")
 
+    n_untouched = 0
     for item in plan.non_karen_prod_untouched:
         cur = after.get(item["email"])
         expected = {
@@ -491,10 +534,11 @@ def verify_readback(
             "phone": item["phone"],
         }
         if cur != expected:
-            problems.append(
-                f"non-Karen prod tester changed: {item['email']} expected={expected} got={cur}"
-            )
+            n_untouched += 1
+    if n_untouched:
+        problems.append(f"non-Karen prod tester changed ({n_untouched})")
 
+    n_insert = 0
     for item in plan.to_insert:
         cur = after.get(item["email"])
         expected = {
@@ -504,10 +548,11 @@ def verify_readback(
             "phone": item["phone"],
         }
         if cur != expected:
-            problems.append(
-                f"inserted tester mismatch: {item['email']} expected={expected} got={cur}"
-            )
+            n_insert += 1
+    if n_insert:
+        problems.append(f"inserted tester mismatch ({n_insert})")
 
+    n_update = 0
     for item in plan.to_update:
         cur = after.get(item["email"])
         expected = {
@@ -517,65 +562,339 @@ def verify_readback(
             "phone": item["phone"],
         }
         if cur != expected:
-            problems.append(
-                f"updated tester mismatch: {item['email']} expected={expected} got={cur}"
-            )
+            n_update += 1
+    if n_update:
+        problems.append(f"updated tester mismatch ({n_update})")
 
     if problems:
         raise D1Error("readback verification failed: " + "; ".join(problems))
 
 
+# ---------------------------------------------------------------- beta invite mail
+
+
+def _esc_html(value: str) -> str:
+    return (
+        str(value or "")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&#39;")
+    )
+
+
+def email_key_digest(email: str) -> str:
+    """First 16 bytes (32 hex chars) of SHA-256(email.lower()), matching ASNM src/email.js."""
+    return hashlib.sha256(normalize_email(email).encode("utf-8")).hexdigest()[:32]
+
+
+def email_ledger_hash(email: str) -> str:
+    """Full SHA-256 hex digest of normalized email for zero-PII invite deduplication."""
+    return hashlib.sha256(normalize_email(email).encode("utf-8")).hexdigest()
+
+
+def invite_eligible(item: dict) -> bool:
+    """True when the Karen tab Beta invite status is blank or 'Not invited'."""
+    return ks.s(item.get("invite_status", "")).casefold() in INVITE_ELIGIBLE_STATUSES
+
+
+def build_invite_payload(
+    email: str,
+    name: str,
+    *,
+    site_url: str = ASNM_SITE_URL,
+    mail_from: str | None = None,
+    reply_to: str = ASNM_MAIL_REPLY_TO,
+) -> tuple[str, dict]:
+    """Build ASNM's exact Resend beta invitation payload and idempotency key."""
+    norm = normalize_email(email)
+    display_name = clean_text(name)
+    greeting = f"Hi {display_name}," if display_name else "Hi there,"
+    subject = "You are invited to the Adaptive Sports Near Me beta"
+    text = (
+        f"{greeting}\n\n"
+        f"You have been added to the Adaptive Sports Near Me beta. "
+        f"Visit the website to get started:\n\n"
+        f"{site_url}\n\n"
+        f"When the beta sign-in form asks for your email address, use:\n"
+        f"{norm}\n\n"
+        f"We will send a one-time sign-in link to that address."
+    )
+    body_html = (
+        f"<p>{_esc_html(greeting)}</p>"
+        f"<p>You have been added to the Adaptive Sports Near Me beta.</p>"
+        f'<p><a href="{_esc_html(site_url)}">Visit Adaptive Sports Near Me</a></p>'
+        f"<p>When the beta sign-in form asks for your email address, use:</p>"
+        f"<p><strong>{_esc_html(norm)}</strong></p>"
+        f"<p>We will send a one-time sign-in link to that address.</p>"
+    )
+    html = (
+        '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;'
+        'font-size:16px;line-height:1.6;color:#1c1a15;max-width:560px">'
+        f"{body_html}"
+        '<p style="margin-top:28px;color:#6b6b70;font-size:14px">Adaptive Sports Near Me<br>'
+        "Made with ❤️ by Adapt To Life &middot; 501(c)(3) nonprofit &middot; EIN 41-3213344</p>"
+        "</div>"
+    )
+    sender = mail_from or os.environ.get("ASNM_MAIL_FROM") or ASNM_MAIL_FROM
+    idempotency_key = f"invite:{email_key_digest(norm)}"
+    payload = {
+        "from": sender,
+        "to": [norm],
+        "reply_to": [reply_to],
+        "subject": subject,
+        "text": text,
+        "html": html,
+        "tags": [
+            {"name": "brand", "value": "asnm"},
+            {"name": "kind", "value": "beta-invite"},
+            {"name": "env", "value": "production"},
+        ],
+    }
+    return idempotency_key, payload
+
+
+def load_invite_ledger(path: str | None) -> dict[str, dict]:
+    """Load zero-PII SHA-256 sent-invite ledger. Missing file returns empty dict."""
+    if not path:
+        return {}
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception as e:
+        raise InviteError("invite ledger is unreadable") from e
+    if not isinstance(data, dict):
+        raise InviteError("invite ledger is malformed")
+    return data
+
+
+def save_invite_ledger(path: str | None, ledger: dict[str, dict]):
+    """Atomically write the zero-PII sent-invite ledger (mode 0600)."""
+    if not path:
+        return
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=".karen-beta-invites.", dir=parent)
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(ledger, fh, indent=2, sort_keys=True)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+
+
+def send_resend_invite(
+    email: str,
+    name: str,
+    *,
+    api_key: str | None = None,
+    urlopen=urllib.request.urlopen,
+    site_url: str = ASNM_SITE_URL,
+) -> str:
+    """Send ASNM's beta tester invitation once via Resend. Returns Resend message id."""
+    key = api_key if api_key is not None else os.environ.get("RESEND_API_KEY", "")
+    if not key:
+        raise InviteError("RESEND_API_KEY is not set")
+
+    idempotency_key, payload = build_invite_payload(email, name, site_url=site_url)
+    req = urllib.request.Request(
+        RESEND_ENDPOINT,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotency_key,
+            "User-Agent": "adapt-to-life-karen-beta-sync/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=RESEND_TIMEOUT_SECONDS) as resp:
+            status = getattr(resp, "status", 200)
+            body = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        try:
+            e.read()
+        except Exception:
+            pass
+        reason = str(getattr(e, "reason", None) or "error").splitlines()[0].strip()[:80]
+        raise InviteError(f"Resend HTTP {e.code} {reason}") from e
+    except urllib.error.URLError as e:
+        reason = getattr(e, "reason", None)
+        if isinstance(reason, BaseException):
+            reason = type(reason).__name__
+        else:
+            reason = str(reason or type(e).__name__).splitlines()[0].strip()[:80]
+        raise InviteError(f"Resend request failed: {reason}") from e
+    except Exception as e:
+        raise InviteError(f"Resend request failed: {type(e).__name__}") from e
+
+    if status not in (200, 201):
+        raise InviteError(f"Resend unexpected HTTP status {status}")
+
+    try:
+        receipt = json.loads(body)
+    except json.JSONDecodeError as e:
+        raise InviteError("Resend returned invalid JSON") from e
+
+    msg_id = receipt.get("id") if isinstance(receipt, dict) else None
+    if not isinstance(msg_id, str) or not msg_id.strip():
+        raise InviteError("Resend returned no message id")
+    return msg_id.strip()
+
+
+def mark_karen_invited(
+    row_num: int,
+    email: str,
+    *,
+    read_range_fn=ks.read_range,
+    batch_fn=ks.batch,
+) -> bool:
+    """Write 'Invited' to Karen!E<row> only if col A still matches email and col E is unset/'Not invited'."""
+    vals = read_range_fn(f"Karen!A{row_num}:E{row_num}")
+    if not vals or not vals[0]:
+        return False
+    row = vals[0]
+    live_email = normalize_email(_row_cell(row, 0))
+    live_status = clean_text(_row_cell(row, 4)).casefold()
+    if live_email != normalize_email(email):
+        return False
+    if live_status not in INVITE_ELIGIBLE_STATUSES:
+        return False
+    batch_fn([{"range": f"Karen!E{row_num}", "values": [["Invited"]]}], "RAW")
+    return True
+
+
+def count_planned_invites(plan: BetaSyncPlan, ledger: dict[str, dict]) -> dict[str, int]:
+    """Count how many newly inserted testers would be emailed vs skipped."""
+    planned = 0
+    skipped_status = 0
+    skipped_ledger = 0
+    for item in plan.to_insert:
+        if not invite_eligible(item):
+            skipped_status += 1
+            continue
+        if email_ledger_hash(item["email"]) in ledger:
+            skipped_ledger += 1
+            continue
+        planned += 1
+    return {
+        "planned": planned,
+        "skipped_status": skipped_status,
+        "skipped_ledger": skipped_ledger,
+    }
+
+
+def send_new_tester_invites(
+    plan: BetaSyncPlan,
+    *,
+    ledger_path: str | None = None,
+    send_fn=None,
+    mark_invited: bool = False,
+    mark_fn=None,
+    now_iso: str | None = None,
+) -> dict[str, int]:
+    """Send beta welcome emails ONLY for newly inserted testers (plan.to_insert)."""
+    if send_fn is None:
+        send_fn = send_resend_invite
+    if mark_fn is None:
+        mark_fn = mark_karen_invited
+    ledger = load_invite_ledger(ledger_path)
+    counts = {
+        "sent": 0,
+        "skipped_status": 0,
+        "skipped_ledger": 0,
+        "failed": 0,
+        "marked": 0,
+        "mark_failed": 0,
+    }
+    for item in plan.to_insert:
+        if not invite_eligible(item):
+            counts["skipped_status"] += 1
+            continue
+        h = email_ledger_hash(item["email"])
+        if h in ledger:
+            counts["skipped_ledger"] += 1
+            continue
+        try:
+            msg_id = send_fn(item["email"], item["name"])
+        except Exception:
+            counts["failed"] += 1
+            continue
+
+        counts["sent"] += 1
+        ledger[h] = {"sent_at": now_iso or iso_utc_now(), "id": msg_id}
+        try:
+            save_invite_ledger(ledger_path, ledger)
+        except Exception:
+            # Invite already went out; mark ledger write failure in failed count without resending.
+            counts["failed"] += 1
+            continue
+
+        if mark_invited:
+            try:
+                if mark_fn(item["row"], item["email"]):
+                    counts["marked"] += 1
+                else:
+                    counts["mark_failed"] += 1
+            except Exception:
+                counts["mark_failed"] += 1
+    return counts
+
+
 # ---------------------------------------------------------------- output & CLI
 
-def _fmt_meta(item: dict) -> str:
-    bits = []
-    if item.get("name"):
-        bits.append(f"name={item['name']!r}")
-    if item.get("organization"):
-        bits.append(f"org={item['organization']!r}")
-    if item.get("phone"):
-        bits.append(f"phone={item['phone']!r}")
-    return " ".join(bits) or "(no metadata)"
+# Messages built only from counts or fixed operational text. Safe to print.
+# Any message starting with "readback verification failed:" must contain
+# counts only, never tester names, emails, phones, or organizations.
+_SAFE_CLI_ERROR_PREFIXES = (
+    "readback verification failed:",
+    "Karen tab returned 0 valid beta tester rows",
+    "planned inserts (",
+    "CLOUDFLARE_API_TOKEN is not set",
+    "D1 HTTP ",
+    "D1 request failed:",
+    "RESEND_API_KEY is not set",
+    "Resend HTTP ",
+    "Resend request failed:",
+    "invite ledger is ",
+)
 
 
-def print_plan(plan: BetaSyncPlan, mode: str):
+def cli_error_text(label: str, exc: BaseException | None = None) -> str:
+    """Build a stderr line that never includes tester contact details."""
+    if exc is None:
+        return label
+    msg = str(exc)
+    if any(msg.startswith(prefix) for prefix in _SAFE_CLI_ERROR_PREFIXES):
+        return f"{label}: {msg}"
+    return label
+
+
+def print_plan(plan: BetaSyncPlan, mode: str, *, invite_preview: dict[str, int] | None = None):
     print(f"Karen -> ASNM beta_testers sync ({mode})")
     print(f"  to_insert:                   {len(plan.to_insert)}")
-    for x in plan.to_insert:
-        print(f"    row {x['row']}: {x['email']} | {_fmt_meta(x)}")
-
     print(f"  to_update:                   {len(plan.to_update)}")
-    for x in plan.to_update:
-        diff = ", ".join(
-            f"{k}: {v['old']!r} -> {v['new']!r}" for k, v in x["changes"].items()
-        )
-        print(f"    row {x['row']}: {x['email']} | {diff}")
-
     print(f"  unchanged:                   {len(plan.unchanged)}")
-    for x in plan.unchanged:
-        print(f"    row {x['row']}: {x['email']} | {_fmt_meta(x)}")
-
     print(f"  existing_disabled_preserved: {len(plan.existing_disabled_preserved)}")
-    for x in plan.existing_disabled_preserved:
-        print(f"    row {x['row']}: {x['email']} (enabled=0 kept)")
-
     print(f"  skipped_invalid:             {len(plan.skipped_invalid)}")
-    for x in plan.skipped_invalid:
-        print(f"    row {x['row']}: {x['email']!r} ({x['reason']})")
-
     print(f"  skipped_duplicate:           {len(plan.skipped_duplicate)}")
-    for x in plan.skipped_duplicate:
-        if x.get("conflict"):
-            print(f"    rows {x['rows']}: {x['email']} ({x['reason']})")
-        else:
-            print(f"    row {x['row']} (dup of {x['first_row']}): {x['email']} ({x['reason']})")
-
     print(f"  non_karen_prod_untouched:    {len(plan.non_karen_prod_untouched)}")
-    for x in plan.non_karen_prod_untouched:
-        print(f"    {x['email']} (enabled={x['enabled']}) | {_fmt_meta(x)}")
-
     if plan.non_beta_rows_ignored:
         print(f"  non_beta_rows_ignored:       {plan.non_beta_rows_ignored}")
+    if invite_preview is not None:
+        print(f"  invites_planned:             {invite_preview['planned']}")
     if not plan.has_writes():
         print("  nothing to write")
 
@@ -583,14 +902,19 @@ def print_plan(plan: BetaSyncPlan, mode: str):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group()
-    mode.add_argument("--dry-run", action="store_true", default=True, help="print the diff only (default)")
+    mode.add_argument("--dry-run", action="store_true", default=True, help="print counts only (default)")
     mode.add_argument("--apply", action="store_true", help="apply additive upserts to ASNM D1 beta_testers")
     ap.add_argument("--allow-large-batch", action="store_true",
                     help=f"allow inserting more than {MAX_INSERT_BATCH} new testers in one run")
-    ap.add_argument("--json", action="store_true", help="print plan output as JSON")
+    ap.add_argument("--send-invites", action="store_true",
+                    help="send ASNM beta welcome email via Resend to newly inserted testers only")
+    ap.add_argument("--mark-invited", action="store_true",
+                    help="write 'Invited' to Karen!E<row> after each accepted invite (requires --send-invites)")
+    ap.add_argument("--json", action="store_true", help="print counts only as JSON")
     args = ap.parse_args(argv)
 
     lock_path = os.environ.get("KAREN_BETA_SYNC_LOCK") or DEFAULT_LOCK_PATH
+    ledger_path = os.environ.get("KAREN_BETA_INVITE_LEDGER") or None
     try:
         with ks.run_lock(path=lock_path, blocking=False):
             try:
@@ -598,16 +922,16 @@ def main(argv=None) -> int:
                 check_karen_header(karen_head)
                 karen_rows = ks.read_range(f"Karen!A{ks.KAREN_FIRST_ROW}:N{ks.KAREN_LAST_ROW}")
             except ks.ReadError as e:
-                print(f"READ CHECK FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("READ CHECK FAILED, nothing written", e), file=sys.stderr)
                 return 2
             except Exception as e:
-                print(f"SHEET READ FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("SHEET READ FAILED, nothing written", e), file=sys.stderr)
                 return 2
 
             try:
                 before_rows = fetch_beta_testers()
             except D1Error as e:
-                print(f"D1 READ FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("D1 READ FAILED, nothing written", e), file=sys.stderr)
                 return 4
 
             try:
@@ -617,30 +941,88 @@ def main(argv=None) -> int:
                     allow_large_batch=args.allow_large_batch,
                 )
             except ks.ReadError as e:
-                print(f"PLAN CHECK FAILED, nothing written: {e}", file=sys.stderr)
+                print(cli_error_text("PLAN CHECK FAILED, nothing written", e), file=sys.stderr)
                 return 2
 
-            if args.json:
-                out = plan.to_dict()
-                out["mode"] = "apply" if args.apply else "dry-run"
-                print(json.dumps(out, indent=2))
-            else:
-                print_plan(plan, "apply" if args.apply else "dry run")
+            invite_preview: dict[str, int] | None = None
+            if args.send_invites:
+                try:
+                    ledger = load_invite_ledger(ledger_path)
+                except InviteError as e:
+                    print(cli_error_text("INVITE LEDGER FAILED, nothing written", e), file=sys.stderr)
+                    return 6
+                invite_preview = count_planned_invites(plan, ledger)
+                # Fail fast before writing to D1 if invites are planned and RESEND_API_KEY is missing,
+                # so new testers are never inserted into D1 and then stranded without welcome mail.
+                if args.apply and invite_preview["planned"] > 0 and not os.environ.get("RESEND_API_KEY"):
+                    print(
+                        cli_error_text("INVITE CONFIG FAILED, nothing written", InviteError("RESEND_API_KEY is not set")),
+                        file=sys.stderr,
+                    )
+                    return 6
 
+            if not args.json:
+                print_plan(plan, "apply" if args.apply else "dry run", invite_preview=invite_preview)
+
+            invite_counts: dict[str, int] | None = None
             if args.apply and plan.has_writes():
                 try:
                     apply_plan(plan)
                     after_rows = fetch_beta_testers()
                     verify_readback(before_rows, after_rows, plan)
                 except D1Error as e:
-                    print(f"D1 APPLY/VERIFY FAILED: {e}", file=sys.stderr)
+                    print(cli_error_text("D1 APPLY/VERIFY FAILED", e), file=sys.stderr)
                     return 4
+                except Exception as e:
+                    # Writes are idempotent but may already have landed. Label and type only.
+                    print(f"APPLY/VERIFY FAILED, writes may have landed: {type(e).__name__}", file=sys.stderr)
+                    return 5
                 if not args.json:
                     print(f"  applied and verified ({len(after_rows)} total beta_testers in D1)")
+
+                if args.send_invites and plan.to_insert:
+                    invite_counts = send_new_tester_invites(
+                        plan,
+                        ledger_path=ledger_path,
+                        mark_invited=args.mark_invited,
+                    )
+                    if not args.json:
+                        print(
+                            f"  invites: sent={invite_counts['sent']} "
+                            f"skipped_status={invite_counts['skipped_status']} "
+                            f"skipped_ledger={invite_counts['skipped_ledger']} "
+                            f"failed={invite_counts['failed']}"
+                            + (
+                                f" marked={invite_counts['marked']} mark_failed={invite_counts['mark_failed']}"
+                                if args.mark_invited
+                                else ""
+                            )
+                        )
+
+            if args.json:
+                out: dict = {
+                    "mode": "apply" if args.apply else "dry-run",
+                    "counts": plan.to_dict()["counts"],
+                }
+                if args.send_invites:
+                    out["invites"] = invite_counts if invite_counts is not None else invite_preview
+                print(json.dumps(out, indent=2))
+
+            if invite_counts and invite_counts["failed"] > 0:
+                print(
+                    f"INVITE SEND PARTIAL/FAILED (failed={invite_counts['failed']}, sent={invite_counts['sent']})",
+                    file=sys.stderr,
+                )
+                return 6
             return 0
     except ks.LockError as e:
-        print(f"LOCKED, nothing written: {e}", file=sys.stderr)
+        print(cli_error_text("LOCKED, nothing written", e), file=sys.stderr)
         return 3
+    except Exception as e:
+        # Label and type only: never args or a traceback (those can carry row data).
+        # No "nothing written" claim: this can fire after the apply step started.
+        print(f"UNEXPECTED ERROR: {type(e).__name__}", file=sys.stderr)
+        return 5
 
 
 if __name__ == "__main__":

@@ -712,5 +712,219 @@ class CountsOnlyOutputTests(unittest.TestCase):
             self.assertIn("D1 READ FAILED, nothing written: D1 HTTP 401 Unauthorized", err)
 
 
+class TestBetaWelcomeInvites(unittest.TestCase):
+    def test_build_invite_payload_matches_asnm_contract(self):
+        key, payload = kbs.build_invite_payload("Vicberr13@Hotmail.com", "Vic <Test>")
+        # Exact SHA-256[:32] of "vicberr13@hotmail.com" matches ASNM src/email.js
+        self.assertEqual(key, "invite:f6cb8e51843d0a739e564c59e3e93395")
+        self.assertEqual(payload["to"], ["vicberr13@hotmail.com"])
+        self.assertEqual(payload["from"], kbs.ASNM_MAIL_FROM)
+        self.assertEqual(payload["reply_to"], [kbs.ASNM_MAIL_REPLY_TO])
+        self.assertEqual(payload["subject"], "You are invited to the Adaptive Sports Near Me beta")
+        self.assertIn("Hi Vic <Test>,", payload["text"])
+        self.assertIn("Hi Vic &lt;Test&gt;,", payload["html"])
+        self.assertIn("https://adaptivesportsnearme.com", payload["text"])
+        self.assertIn("vicberr13@hotmail.com", payload["text"])
+        self.assertEqual(
+            payload["tags"],
+            [
+                {"name": "brand", "value": "asnm"},
+                {"name": "kind", "value": "beta-invite"},
+                {"name": "env", "value": "production"},
+            ],
+        )
+
+        # Blank name falls back cleanly to "Hi there,"
+        _, blank_payload = kbs.build_invite_payload("alex@example.org", "")
+        self.assertTrue(blank_payload["text"].startswith("Hi there,\n\n"))
+
+    def test_invites_only_newly_inserted_and_never_existing_or_already_invited(self):
+        karen_rows = [
+            krow("new1@example.org", "New One", "Beta tester", "", ""),
+            krow("new2@example.org", "New Two", "Beta tester", "", "Not invited"),
+            krow("already@example.org", "Already Invited", "Beta tester", "", "Invited"),
+            krow("existing@example.org", "Existing Tester", "Beta tester", "", ""),
+            krow("updated@example.org", "Updated Name", "Beta tester", "", ""),
+            krow("disabled@example.org", "Disabled Tester", "Beta tester", "", ""),
+        ]
+        existing = [
+            d1_row("existing@example.org", 1, "Existing Tester"),
+            d1_row("updated@example.org", 1, "Old Name"),
+            d1_row("disabled@example.org", 0, "Disabled Tester"),
+        ]
+        plan = kbs.plan_beta_sync(karen_rows, existing)
+        sent = []
+        marked = []
+
+        def fake_send(email, name):
+            sent.append((email, name))
+            return f"re_{len(sent)}"
+
+        def fake_mark(row_num, email):
+            marked.append((row_num, email))
+            return True
+
+        with tempfile.TemporaryDirectory() as td:
+            ledger_path = os.path.join(td, "state", "invites.json")
+            counts = kbs.send_new_tester_invites(
+                plan,
+                ledger_path=ledger_path,
+                send_fn=fake_send,
+                mark_invited=True,
+                mark_fn=fake_mark,
+                now_iso="2026-12-07T04:40:00.000Z",
+            )
+            self.assertEqual(counts, {
+                "sent": 2,
+                "skipped_status": 1,
+                "skipped_ledger": 0,
+                "failed": 0,
+                "marked": 2,
+                "mark_failed": 0,
+            })
+            self.assertEqual(sent, [("new1@example.org", "New One"), ("new2@example.org", "New Two")])
+            self.assertEqual(marked, [(3, "new1@example.org"), (4, "new2@example.org")])
+
+            # Ledger file stores SHA-256 hashes only — zero PII on disk.
+            with open(ledger_path, "r", encoding="utf-8") as fh:
+                raw_ledger = fh.read()
+            self.assertNotIn("new1@example.org", raw_ledger)
+            self.assertNotIn("New One", raw_ledger)
+            parsed = json.loads(raw_ledger)
+            self.assertIn(kbs.email_ledger_hash("new1@example.org"), parsed)
+            self.assertIn(kbs.email_ledger_hash("new2@example.org"), parsed)
+
+            # Second call with same plan skips both via ledger (never double-sends).
+            sent.clear()
+            marked.clear()
+            counts2 = kbs.send_new_tester_invites(
+                plan,
+                ledger_path=ledger_path,
+                send_fn=fake_send,
+                mark_invited=True,
+                mark_fn=fake_mark,
+            )
+            self.assertEqual(counts2["sent"], 0)
+            self.assertEqual(counts2["skipped_ledger"], 2)
+            self.assertEqual(counts2["skipped_status"], 1)
+            self.assertEqual(sent, [])
+            self.assertEqual(marked, [])
+
+    def test_mark_karen_invited_verifies_row_before_writing(self):
+        writes = []
+
+        def fake_batch(data, mode):
+            writes.append((data, mode))
+
+        # Matching row + blank E writes Invited
+        ok = kbs.mark_karen_invited(
+            35,
+            "vic@example.org",
+            read_range_fn=lambda rng: [["Vic@Example.org", "Vic", "Beta tester", "", ""]],
+            batch_fn=fake_batch,
+        )
+        self.assertTrue(ok)
+        self.assertEqual(writes, [([{"range": "Karen!E35", "values": [["Invited"]]}], "RAW")])
+
+        # Mismatched email refuses to write
+        writes.clear()
+        ok_mismatch = kbs.mark_karen_invited(
+            35,
+            "vic@example.org",
+            read_range_fn=lambda rng: [["someoneelse@example.org", "Other", "Beta tester", "", ""]],
+            batch_fn=fake_batch,
+        )
+        self.assertFalse(ok_mismatch)
+        self.assertEqual(writes, [])
+
+        # Already Declined refuses to overwrite
+        ok_declined = kbs.mark_karen_invited(
+            35,
+            "vic@example.org",
+            read_range_fn=lambda rng: [["vic@example.org", "Vic", "Beta tester", "", "Declined"]],
+            batch_fn=fake_batch,
+        )
+        self.assertFalse(ok_declined)
+        self.assertEqual(writes, [])
+
+    def test_send_resend_invite_strips_http_error_body(self):
+        secret_body = b'{"message":"bad address secret.person@example.test"}'
+
+        def raise_http(req, timeout=20):
+            raise urllib.error.HTTPError(req.full_url, 422, "Unprocessable Entity", {}, io.BytesIO(secret_body))
+
+        with self.assertRaises(kbs.InviteError) as caught:
+            kbs.send_resend_invite("secret.person@example.test", "Secret Person", api_key="re_test", urlopen=raise_http)
+        msg = str(caught.exception)
+        self.assertIn("Resend HTTP 422", msg)
+        self.assertNotIn("secret.person@example.test", msg)
+        self.assertNotIn("Secret Person", msg)
+
+    def test_main_dry_run_never_sends_and_missing_resend_key_fails_before_d1_write(self):
+        karen_head = [list(ks.KAREN_HEADERS)]
+        karen_rows = [krow("new.tester@example.test", "New Tester", "Beta tester", "", "")]
+
+        def fake_read(rng):
+            return karen_head if "A2:N2" in rng else karen_rows
+
+        d1_applied = []
+        sent_called = []
+
+        with tempfile.TemporaryDirectory() as td:
+            lock_path = os.path.join(td, "beta.lock")
+            ledger_path = os.path.join(td, "invites.json")
+
+            # 1) Dry run with --send-invites prints invites_planned count only, sends nothing
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with mock.patch.object(ks, "read_range", side_effect=fake_read), \
+                    mock.patch.object(kbs, "fetch_beta_testers", return_value=[]), \
+                    mock.patch.object(kbs, "send_resend_invite", side_effect=lambda *a, **k: sent_called.append(a)), \
+                    mock.patch.dict(os.environ, {"KAREN_BETA_SYNC_LOCK": lock_path, "KAREN_BETA_INVITE_LEDGER": ledger_path}, clear=False), \
+                    contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                rc = kbs.main(["--send-invites"])
+            self.assertEqual(rc, 0)
+            self.assertIn("invites_planned:             1", stdout.getvalue())
+            self.assertNotIn("new.tester@example.test", stdout.getvalue() + stderr.getvalue())
+            self.assertEqual(sent_called, [])
+
+            # 2) --apply --send-invites without RESEND_API_KEY fails fast BEFORE D1 write
+            stdout, stderr = io.StringIO(), io.StringIO()
+            env = {k: v for k, v in os.environ.items() if k != "RESEND_API_KEY"}
+            env["KAREN_BETA_SYNC_LOCK"] = lock_path
+            env["KAREN_BETA_INVITE_LEDGER"] = ledger_path
+            with mock.patch.object(ks, "read_range", side_effect=fake_read), \
+                    mock.patch.object(kbs, "fetch_beta_testers", return_value=[]), \
+                    mock.patch.object(kbs, "apply_plan", side_effect=lambda p: d1_applied.append(p)), \
+                    mock.patch.dict(os.environ, env, clear=True), \
+                    contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                rc = kbs.main(["--apply", "--send-invites"])
+            self.assertEqual(rc, 6)
+            self.assertEqual(d1_applied, [])
+            self.assertIn("INVITE CONFIG FAILED, nothing written: RESEND_API_KEY is not set", stderr.getvalue())
+            self.assertNotIn("new.tester@example.test", stdout.getvalue() + stderr.getvalue())
+
+            # 3) --apply --send-invites with RESEND_API_KEY inserts, verifies, sends once, prints counts only
+            stdout, stderr = io.StringIO(), io.StringIO()
+            after_d1 = [d1_row("new.tester@example.test", 1, "New Tester")]
+            fetch_calls = [[], after_d1]
+            with mock.patch.object(ks, "read_range", side_effect=fake_read), \
+                    mock.patch.object(kbs, "fetch_beta_testers", side_effect=lambda: fetch_calls.pop(0)), \
+                    mock.patch.object(kbs, "apply_plan", side_effect=lambda p: d1_applied.append(p)), \
+                    mock.patch.object(kbs, "send_resend_invite", side_effect=lambda e, n: (sent_called.append((e, n)) or "re_ok_1")), \
+                    mock.patch.dict(os.environ, {
+                        "KAREN_BETA_SYNC_LOCK": lock_path,
+                        "KAREN_BETA_INVITE_LEDGER": ledger_path,
+                        "RESEND_API_KEY": "re_test_key",
+                    }), \
+                    contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                rc = kbs.main(["--apply", "--send-invites"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(d1_applied), 1)
+            self.assertEqual(sent_called, [("new.tester@example.test", "New Tester")])
+            self.assertIn("invites: sent=1 skipped_status=0 skipped_ledger=0 failed=0", stdout.getvalue())
+            self.assertNotIn("new.tester@example.test", stdout.getvalue() + stderr.getvalue())
+            self.assertNotIn("New Tester", stdout.getvalue() + stderr.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

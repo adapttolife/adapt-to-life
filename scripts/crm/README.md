@@ -50,9 +50,12 @@ Rules:
 - The Sheet stays strictly read-only (no writes to `Beta invite` col E or any cell).
 - Zero outbound mail (no invitation emails or magic links).
 - Exclusive lock (`KAREN_BETA_SYNC_LOCK`) and post-apply readback verification.
+- Every run (dry run, `--apply`, `--json`, and every error path) prints counts only.
+  Tester names, emails, phone numbers, and organizations never go to stdout or stderr,
+  so they cannot reach the journal or a failure email.
 
 ```sh
-cfrun python3 scripts/crm/karen_beta_sync.py            # dry run: prints diff, writes nothing
+cfrun python3 scripts/crm/karen_beta_sync.py            # dry run: prints counts only, writes nothing
 cfrun python3 scripts/crm/karen_beta_sync.py --apply    # applies additive upserts and verifies
 ```
 

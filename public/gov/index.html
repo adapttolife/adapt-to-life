@@ -951,22 +951,27 @@ async function init() {
         return enterSigningFlow();
       }
     }
-    $("authRole").textContent = d.capacity_label;
-    $("authTitle").textContent = d.envelope_title;
-    $("otpMask").textContent = d.masked_email;
-    if (d.signing_summary) {
-      $("authSummary").textContent = d.signing_summary;
-      $("authSummary").classList.remove("hidden");
-    }
     if (!d.step_ready) {
-      $("authDesc").textContent = `Hi ${d.person_name}. Earlier signers must complete their step before this link unlocks. You will receive an email as soon as it is your turn.`;
+      $("authRole").textContent = d.capacity_label;
+      $("authTitle").textContent = d.envelope_title;
+      $("authDesc").textContent = `Hi ${d.person_name}. Earlier signers must complete their step before this link unlocks. You will receive a link as soon as it is your turn.`;
       $("btnSendCode").disabled = true;
-    } else if (d.status === "signed") {
-      $("authDesc").textContent = `Hi ${d.person_name}. You have already signed as ${d.capacity_label}. Confirm your email (${d.masked_email}) with a 6-digit code to download your signed copy.`;
-    } else {
-      $("authDesc").textContent = `Hi ${d.person_name}. To protect Adapt To Life corporate records, confirm your email (${d.masked_email}) with a one-time 6-digit code before viewing or signing.`;
+      show("secAuth");
+      return;
     }
-    show("secAuth");
+    // Direct 1-click DocuSign/PandaDoc entry: exchange the private 256-bit link token
+    // via scanner-safe POST /start straight into the signing session (no 6-digit code needed).
+    const started = await api(`/gov/i/${inviteToken}/start`, { method: "POST", body: JSON.stringify({}) });
+    if (started.data.ok) {
+      const m = await api("/gov/s/meta");
+      if (m.status === 200 && m.data.ok) {
+        meta = m.data;
+        if (meta.status === "signed") return renderDone(meta);
+        return enterSigningFlow();
+      }
+    }
+    $("loadTitle").textContent = "Could not open document";
+    $("loadMsg").textContent = started.data.error || "Please refresh this link and try again.";
     return;
   }
 

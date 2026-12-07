@@ -3,7 +3,7 @@
 //   - Own D1 database binding (GOV_DB) and optional R2 bucket (GOV_R2)
 //   - Permanent write-once, content-addressed storage (never purged)
 //   - Concurrency-safe, hash-chained append-only audit log (gov_events)
-//   - Per-signer invite tokens + 6-digit email OTP + HttpOnly SameSite=Strict session
+//   - Per-signer invite tokens (direct link or optional 6-digit email OTP) + HttpOnly SameSite=Strict session
 //   - Scanner-safe GET landing pages (GET never mutates or sends codes)
 //   - Exact frozen PDF bytes + pdf-lib coordinate stamping (overflow-safe) + embedded original source
 //   - Server-enforced sequential signing order (e.g., Mike & Tom -> Alec Director -> Alec Founder Member)
@@ -782,6 +782,10 @@ function stampAuditFooters(pdf, font, envelopeId, label, sourceSha, pageIndices)
   }
 }
 
+function signerUsedEmailOtp(signer, events) {
+  return (events || []).some((e) => e.signer_id === signer.id && e.type === "signer.verified");
+}
+
 function appendCertificatePages(
   pdf,
   font,
@@ -870,16 +874,25 @@ function appendCertificatePages(
     cur.page.drawLine({ start: { x: M, y: cur.y }, end: { x: 612 - M, y: cur.y }, thickness: 0.5, color: rule });
     cur.y -= 11;
     para(`SIGNER: ${s.person_name} (${s.capacity_label}), Step ${s.step}`, { size: 9.8, f: bold, gap: 4 });
+    const usedOtp = signerUsedEmailOtp(s, events);
     kv("Role Key", s.role_key);
-    kv("Verified Email", s.email);
+    kv(usedOtp ? "Verified Email" : "Signer Email", s.email);
     if (s.signing_summary) kv("Signing Notice Shown", s.signing_summary);
     const placements = (fieldMap || [])
       .filter((f) => f.role === s.role_key && f.kind === "signature")
       .map((f) => `${f.label || f.key} (p. ${f.page})`);
     if (placements.length) kv("Signature Placements", placements.join("; "));
-    kv("Auth Method", "Unique 256-bit invite token + 6-digit email OTP + HttpOnly SameSite=Strict session");
+    kv(
+      "Auth Method",
+      usedOtp
+        ? "Unique 256-bit invite token + 6-digit email OTP + HttpOnly SameSite=Strict session"
+        : "Unique 256-bit private invite token (direct link) + HttpOnly SameSite=Strict session",
+    );
     kv("Invited At", s.invited_at ? `${formatCentral(s.invited_at)} (${s.invited_at})` : "n/a");
-    kv("Email Verified At", s.verified_at ? `${formatCentral(s.verified_at)} (${s.verified_at})` : "n/a");
+    kv(
+      usedOtp ? "Email Verified At" : "Session Opened At",
+      s.verified_at ? `${formatCentral(s.verified_at)} (${s.verified_at})` : "n/a",
+    );
     kv("Reported Viewed", `${s.pages_viewed}/${envelope.source_pages} pages at ${s.viewed_at ? formatCentral(s.viewed_at) : "n/a"}`);
     kv("E-Sign Consent At", s.consent_at ? `${formatCentral(s.consent_at)} (${s.consent_at})` : "n/a");
     kv("Consent Text Shown", s.consent_text || CONSENT_VERBATIM);
@@ -1355,8 +1368,16 @@ async function buildAuditPackageBundle(db, env, envelope) {
   lines.push("   This electronic signing record satisfies the Federal ESIGN Act (15 U.S.C. 7001),");
   lines.push("   the Illinois Uniform Electronic Transactions Act (815 ILCS 333), and the");
   lines.push("   Illinois General Not For Profit Corporation Act (805 ILCS 105):");
+  const allUsedOtp = signers.length > 0 && signers.every((s) => signerUsedEmailOtp(s, events));
+  const anyUsedOtp = signers.some((s) => signerUsedEmailOtp(s, events));
   lines.push("   a) Attribution (815 ILCS 333/9): Every signer accessed a unique 64-character");
-  lines.push("      private invite token, passed single-use 6-digit email OTP verification,");
+  if (allUsedOtp) {
+    lines.push("      private invite token, passed single-use 6-digit email OTP verification,");
+  } else if (anyUsedOtp) {
+    lines.push("      private invite token (via 6-digit email OTP or direct private link),");
+  } else {
+    lines.push("      private invite token via direct link into an HttpOnly SameSite=Strict session,");
+  }
   lines.push("      and had their IP address, user agent, and timestamps logged.");
   lines.push("   b) Affirmative Consent & Intent (815 ILCS 333/5 & 333/7): Signers could not");
   lines.push("      unlock consent boxes until reviewing all pages, then explicitly checked");
@@ -1388,10 +1409,15 @@ async function buildAuditPackageBundle(db, env, envelope) {
   lines.push("");
   lines.push("4. SIGNER ATTRIBUTION, CONSENT & DELIVERY RECORD");
   for (const s of signers) {
+    const usedOtp = signerUsedEmailOtp(s, events);
     lines.push(`   [${s.step}] ${s.person_name} <${s.email}> (${s.capacity_label}, role: ${s.role_key})`);
     lines.push(`       Status:              ${s.status}`);
     lines.push(`       Invited (UTC):       ${s.invited_at || "n/a"}`);
-    lines.push(`       OTP Verified (UTC):  ${s.verified_at || "n/a"}`);
+    lines.push(
+      usedOtp
+        ? `       OTP Verified (UTC):  ${s.verified_at || "n/a"}`
+        : `       Session Opened (UTC): ${s.verified_at || "n/a"}`,
+    );
     lines.push(`       Pages Viewed:        ${s.pages_viewed || 0} of ${envelope.source_pages}`);
     lines.push(`       ESIGN Consent (UTC): ${s.consent_at || "n/a"}`);
     lines.push(`       Signed (CT / UTC):   ${s.signed_at ? `${formatCentral(s.signed_at)} (${s.signed_at})` : "n/a"}`);

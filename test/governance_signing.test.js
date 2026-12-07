@@ -1185,4 +1185,31 @@ test("Direct 1-click signing (/gov/i/:token/start without OTP) and reissue skip_
   const signed = await signRes.json();
   assert.equal(signed.ok, true);
   assert.equal(signed.envelope_completed, true);
+
+  // Verify Audit Trail Report truthfully describes direct private link auth (never claims 6-digit email OTP)
+  const reportRes = await req(env, `/gov/admin/envelopes/${created.envelope_id}/download/report`, { headers: adminHdr });
+  assert.equal(reportRes.status, 200);
+  const directReport = await reportRes.text();
+  assert.ok(directReport.includes("direct link into an HttpOnly SameSite=Strict session"), "Direct-link report must record direct-link auth");
+  assert.ok(directReport.includes("Session Opened (UTC):"), "Direct-link report must label session open timestamp accurately");
+  assert.ok(!/6-digit email OTP|OTP Verified/.test(directReport), "Direct-link report must not falsely claim 6-digit email OTP");
+
+  // Verify Executed PDF Audit Certificate also accurately omits 6-digit email OTP
+  const { inflateSync } = await import("node:zlib");
+  const execPdfRes = await req(env, `/gov/admin/envelopes/${created.envelope_id}/download/executed`, { headers: adminHdr });
+  assert.equal(execPdfRes.status, 200);
+  const execBuf = Buffer.from(await execPdfRes.arrayBuffer());
+  let rawStreams = execBuf.toString("latin1");
+  for (const m of rawStreams.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)) {
+    try {
+      rawStreams += "\n" + inflateSync(Buffer.from(m[1], "latin1")).toString("latin1");
+    } catch {}
+  }
+  const decodedHex = [...rawStreams.matchAll(/<([0-9a-fA-F]{8,})>\s*Tj/g)]
+    .map((m) => Buffer.from(m[1], "hex").toString("latin1"))
+    .join("\n");
+  const certText = `${rawStreams}\n${decodedHex}`;
+  assert.ok(certText.includes("direct link"), "Executed PDF certificate must record direct link auth");
+  assert.ok(certText.includes("Session Opened At"), "Executed PDF certificate must record Session Opened At");
+  assert.ok(!certText.includes("6-digit email OTP"), "Executed PDF certificate must not falsely claim 6-digit email OTP");
 });

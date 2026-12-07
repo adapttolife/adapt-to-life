@@ -1639,7 +1639,7 @@ async function archiveExecutedToDrive(env, envelopeId, { ensureMissingFiles = fa
 // ---------------------------------------------------------------------------
 // Atomic Invite Helper (WHERE status = 'waiting', never double-invites)
 // ---------------------------------------------------------------------------
-async function sendInvitesForStep(env, origin, envelope, step, ip = "", ua = "") {
+async function sendInvitesForStep(env, origin, envelope, step, ip = "", ua = "", { skipEmail = false } = {}) {
   const db = env.GOV_DB;
   const signers =
     (
@@ -1671,35 +1671,30 @@ async function sendInvitesForStep(env, origin, envelope, step, ip = "", ua = "")
       at,
       ip,
       ua,
-      data: { role_key: s.role_key, step: s.step, email: s.email, expires_at: expiresAt },
+      data: { role_key: s.role_key, step: s.step, email: s.email, expires_at: expiresAt, skip_email: skipEmail },
     });
-    const subject = `Signature requested: ${envelope.title}`;
-    const textBody =
-      `Hi ${s.person_name},\n\n` +
-      `You have been invited to review and sign "${envelope.title}" for Adapt To Life NFP in your capacity as ${s.capacity_label}.\n` +
-      (s.signing_summary ? `${s.signing_summary}\n\n` : "\n") +
-      `Open your secure signing link:\n${link}\n\n` +
-      `For security, you will request a 6-digit verification code sent to this address before viewing or signing. You may also ask to sign on paper instead. Link expires ${formatCentral(expiresAt)}.\n\n` +
-      `Source document SHA-256: ${envelope.source_sha256}\n\n` +
-      `Adapt To Life NFP · Illinois 501(c)(3) (EIN 41-3213344)`;
-    const htmlBody = houseShell(
-      `<p>Hi ${esc(s.person_name)},</p>` +
-        `<p>You have been invited to review and sign <strong>${esc(envelope.title)}</strong> for Adapt To Life NFP as <strong>${esc(s.capacity_label)}</strong>.</p>` +
-        (s.signing_summary ? `<p>${esc(s.signing_summary)}</p>` : "") +
-        `<p style="margin:20px 0"><a href="${esc(link)}" style="display:inline-block;background:#FF5C39;color:#F9F7F2;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">Review &amp; Sign Document</a></p>` +
-        `<p style="font-size:13px;color:#555">For security, you will request a 6-digit code sent to this address before viewing or signing. You may also ask to sign on paper instead. Link expires ${esc(formatCentral(expiresAt))}.</p>` +
-        `<p style="font-size:12px;color:#777;font-family:monospace">Source SHA-256: ${esc(envelope.source_sha256)}</p>`,
-    );
-    await enqueueEmail(env, {
-      envelopeId: envelope.id,
-      signerId: s.id,
-      kind: "invite",
-      toEmail: s.email,
-      replyToEmail: envelope.records_email,
-      subject,
-      textBody,
-      htmlBody,
-    });
+    if (!skipEmail) {
+      const subject = `Link to sign: ${envelope.title}`;
+      const textBody =
+        `Hi ${s.person_name},\n\n` +
+        `Here is your link to review and sign "${envelope.title}":\n${link}\n\n` +
+        `Adapt To Life NFP`;
+      const htmlBody = houseShell(
+        `<p>Hi ${esc(s.person_name)},</p>` +
+          `<p>Here is your link to review and sign <strong>${esc(envelope.title)}</strong>:</p>` +
+          `<p style="margin:20px 0"><a href="${esc(link)}" style="display:inline-block;background:#FF5C39;color:#F9F7F2;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">Review &amp; Sign Document</a></p>`,
+      );
+      await enqueueEmail(env, {
+        envelopeId: envelope.id,
+        signerId: s.id,
+        kind: "invite",
+        toEmail: s.email,
+        replyToEmail: envelope.records_email,
+        subject,
+        textBody,
+        htmlBody,
+      });
+    }
     issued.push({ signer_id: s.id, role_key: s.role_key, email: s.email, step: s.step, link });
   }
   return issued;
@@ -1863,8 +1858,8 @@ export async function handleGovernance(request, env, url, ctx) {
     return handleAdminRoutes(request, env, url, path, method, ip, ua);
   }
 
-  // 3. Signer invite routes (/gov/i/:token[/info|/code|/verify])
-  const invMatch = path.match(/^\/gov\/i\/([0-9a-f]{64})(?:\/(info|code|verify))?$/);
+  // 3. Signer invite routes (/gov/i/:token[/info|/start|/code|/verify])
+  const invMatch = path.match(/^\/gov\/i\/([0-9a-f]{64})(?:\/(info|start|code|verify))?$/);
   if (invMatch) {
     const [, rawToken, sub] = invMatch;
     if (!sub && method === "GET") {
@@ -1918,6 +1913,43 @@ export async function handleGovernance(request, env, url, ctx) {
         step_ready: unlocked,
         session_matches: sessionMatches,
       });
+    }
+
+    if (sub === "start" && method === "POST") {
+      if (!checkSameOrigin(request, url)) return json({ ok: false, error: "Invalid origin." }, 403);
+      if (await overFormLimit(env, request)) return json({ ok: false, error: "Too many requests. Wait a minute and try again." }, 429);
+      if (!(await isStepUnlocked(env.GOV_DB, signer.envelope_id, signer.step))) {
+        return json({ ok: false, error: "Earlier signers must complete their step first." }, 409);
+      }
+      const at = new Date().toISOString();
+      await env.GOV_DB.prepare(
+        `UPDATE gov_signers
+         SET verified_at = COALESCE(verified_at, ?),
+             status = CASE WHEN status = 'invited' THEN 'verified' ELSE status END
+         WHERE id = ?`,
+      )
+        .bind(at, signer.id)
+        .run();
+      await env.GOV_DB.prepare(
+        "UPDATE gov_envelopes SET status = 'in_progress' WHERE id = ? AND status = 'sent'",
+      )
+        .bind(signer.envelope_id)
+        .run();
+      await appendEvent(env.GOV_DB, {
+        envelopeId: signer.envelope_id,
+        signerId: signer.id,
+        type: "signer.link_opened",
+        at,
+        ip,
+        ua,
+        data: { role_key: signer.role_key, method: "direct_private_link" },
+      });
+      const sess = await createSession(env, url, signer.id, ip, ua);
+      return json(
+        { ok: true, signer_id: signer.id, status: signer.status === "signed" ? "signed" : "verified" },
+        200,
+        { "Set-Cookie": sess.cookie },
+      );
     }
 
     if (sub === "code" && method === "POST") {
@@ -2622,7 +2654,8 @@ async function handleAdminRoutes(request, env, url, path, method, ip, ua) {
       .bind(signer.id)
       .run();
     if (Number(reset?.meta?.changes || 0) !== 1) return json({ ok: false, error: "Could not reissue invite." }, 409);
-    const issued = await sendInvitesForStep(env, url.origin, envelope, signer.step, ip, ua);
+    const skipEmail = Boolean(body?.skip_email);
+    const issued = await sendInvitesForStep(env, url.origin, envelope, signer.step, ip, ua, { skipEmail });
     return json({ ok: true, reissued: issued.filter((x) => x.role_key === roleKey) });
   }
 

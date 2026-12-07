@@ -186,7 +186,7 @@ function extractLastOtp(email) {
 }
 
 function extractLastInviteToken(email) {
-  const hits = sentEmails.filter((m) => m.body.to.includes(email) && /Signature requested:/i.test(m.body.subject));
+  const hits = sentEmails.filter((m) => m.body.to.includes(email) && /(Signature requested|Link to sign):/i.test(m.body.subject));
   assert.ok(hits.length > 0, `Expected invite email to ${email}`);
   const match = hits[hits.length - 1].body.text.match(/\/gov\/i\/([0-9a-f]{64})/);
   assert.ok(match, "Expected 64-hex invite token in invite email");
@@ -711,7 +711,7 @@ test("concurrency, reissue, stuck-finalize recovery, and staging 404 isolation",
   const chain = await verifyEventChain(db, envRow.envelope_id);
   assert.equal(chain.ok, true, `Concurrent signing must never fork event chain: ${JSON.stringify(chain)}`);
 
-  const s3Invites = sentEmails.filter((m) => m.body.to.includes("s3@example.com") && /Signature requested/.test(m.body.subject));
+  const s3Invites = sentEmails.filter((m) => m.body.to.includes("s3@example.com") && /(Signature requested|Link to sign)/.test(m.body.subject));
   assert.equal(s3Invites.length, 1, "Concurrent Step 1 completion must invite Step 2 EXACTLY ONCE");
 
   // Simulate stuck 'finalizing' recovery via sweepGovernance (Opus M4):
@@ -1126,4 +1126,63 @@ test("Waiver Audit Parity: corrupt PNG rejected, unified /gov/verify (zero PII),
   const auditTxt = await auditTxtRes.text();
   assert.ok(auditTxt.includes("Federal ESIGN Act") && auditTxt.includes(signed.pdf_sha256));
   assert.ok(!/[\u2014\u2013]| - /.test(auditTxt), "Waiver Audit Trail Report must contain zero em-dashes or spaced hyphens");
+});
+
+test("Direct 1-click signing (/gov/i/:token/start without OTP) and reissue skip_email", async () => {
+  const db = sqliteD1(SCHEMA_SQL);
+  const { privJwk } = await makeEd25519Pair();
+  const env = makeEnv(db, privJwk);
+  const adminHdr = { Authorization: `Bearer ${env.GOV_ADMIN_TOKEN}` };
+  const pdfBytes = await makeDummyPdf(1);
+
+  const created = await (
+    await req(env, "/gov/admin/envelopes", {
+      method: "POST",
+      headers: adminHdr,
+      body: {
+        title: "Direct Link Sign Test",
+        records_email: "cindy@adapttolife.org",
+        source_pdf_base64: Buffer.from(pdfBytes).toString("base64"),
+        field_map: [{ role: "r1", page: 1, kind: "signature", key: "r1_sig", rect: { x: 60, y: 500, w: 160, h: 30 } }],
+        signers: [{ role_key: "r1", person_name: "Direct Signer", email: "direct@example.com", capacity_label: "Dir", step: 1 }],
+      },
+    })
+  ).json();
+
+  await req(env, `/gov/admin/envelopes/${created.envelope_id}/send`, { method: "POST", headers: adminHdr });
+  const beforeReissue = sentEmails.length;
+  const reiss = await (
+    await req(env, `/gov/admin/envelopes/${created.envelope_id}/reissue`, {
+      method: "POST",
+      headers: adminHdr,
+      body: { role_key: "r1", skip_email: true },
+    })
+  ).json();
+  assert.equal(reiss.ok, true);
+  assert.equal(sentEmails.length, beforeReissue, "reissue with skip_email:true must not enqueue a second email");
+  const rawToken = reiss.reissued[0].link.match(/\/gov\/i\/([0-9a-f]{64})/)[1];
+
+  // Exchange private link via scanner-safe POST /start with ZERO OTP code
+  const startRes = await req(env, `/gov/i/${rawToken}/start`, {
+    method: "POST",
+    headers: { Origin: "https://sign.adapttolife.org" },
+    body: {},
+  });
+  assert.equal(startRes.status, 200);
+  const cookie = startRes.headers.get("set-cookie").split(";")[0];
+
+  // Immediately access /gov/s/meta -> view -> consent -> sign!
+  const metaRes = await req(env, "/gov/s/meta", { headers: { Cookie: cookie } });
+  assert.equal(metaRes.status, 200);
+  await req(env, "/gov/s/viewed", { method: "POST", headers: { Cookie: cookie, Origin: "https://sign.adapttolife.org" }, body: { pages_viewed: 1 } });
+  await req(env, "/gov/s/consent", { method: "POST", headers: { Cookie: cookie, Origin: "https://sign.adapttolife.org" }, body: { accepted: true } });
+  const signRes = await req(env, "/gov/s/sign", {
+    method: "POST",
+    headers: { Cookie: cookie, Origin: "https://sign.adapttolife.org" },
+    body: { source_sha256: created.source_sha256, signature_png: PNG_1X1, signature_type: "drawn", fields: {} },
+  });
+  assert.equal(signRes.status, 200);
+  const signed = await signRes.json();
+  assert.equal(signed.ok, true);
+  assert.equal(signed.envelope_completed, true);
 });

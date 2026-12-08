@@ -501,7 +501,7 @@ ${all.map((e) => item(e, { lead: e === lead })).join("\n")}
     </div>
     <div>
       <h2>Looking for a place to play?</h2>
-      <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in beta now: beta testers are using it before it opens to everyone.</p>
+      <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in early access beta and always free: anyone can try the live preview, and beta testers search every listing.</p>
       <a href="/adaptive-sports-near-me">See the directory ${ARROW}</a>
     </div>
   </section>
@@ -751,7 +751,7 @@ const KEY_PAGES = [
   ["/about", "Our Team", "The board of directors, leadership team, ambassadors, and admin behind Adapt To Life, and how it started."],
   ["/roadmap", "Roadmap", "What is live now, what we are building with RCOS and our community, and where we are headed."],
   ["/rcos", "Rensselaer Center for Open Source", "Our technology partner: students at Rensselaer Polytechnic Institute help build Adaptive Sports Near Me as open source work."],
-  ["/adaptive-sports-near-me", "Adaptive Sports Near Me", "Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in beta now: beta testers are using it before it opens to everyone."],
+  ["/adaptive-sports-near-me", "Adaptive Sports Near Me", "Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in early access beta and always free: anyone can try the live preview, and beta testers search every listing."],
 ];
 // Facts AI answers get wrong, stated once in plain words. Results come from
 // data/event-stories.mjs, the same list the event pages are built from.
@@ -779,7 +779,7 @@ ${results.join("\n")}
 function llms(all) {
   return `# Adapt To Life
 
-> Adapt To Life is a Chicago-area adaptive sports nonprofit, a 501(c)(3) (EIN 41-3213344). We expand access to adaptive sports so athletes can find their place. We fund and support athletes and the programs they play in; clubs and partners host and run the play. Adaptive Sports Near Me (https://adaptivesportsnearme.com), our free directory for finding a place to play, is in beta now: beta testers are using it before it opens to everyone.
+> Adapt To Life is a Chicago-area adaptive sports nonprofit, a 501(c)(3) (EIN 41-3213344). We expand access to adaptive sports so athletes can find their place. We fund and support athletes and the programs they play in; clubs and partners host and run the play. Adaptive Sports Near Me (https://adaptivesportsnearme.com), our free directory for finding a place to play, is in early access beta and always free: anyone can try the live preview, and beta testers search every listing.
 
 Our blog shares what it takes to build adaptive sports, in public: the people, the tournaments, what things cost, and what we learn.
 

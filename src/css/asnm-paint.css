@@ -927,13 +927,17 @@
   opacity: 0;
 }
 
-/* The directory's emblems: one black drawing per sport, coloured by its tile. */
+/* The directory's emblems: one black drawing per sport, coloured by its tile.
+ * Each figure carries an optical scale (--fig-s) derived from its SVG bounding
+ * box and ink density so flat/wide and tall/compact athletes carry equal weight. */
 .asnm-fig {
   display: block;
   aspect-ratio: 1;
   background: currentColor;
   -webkit-mask: var(--src) center / contain no-repeat;
   mask: var(--src) center / contain no-repeat;
+  scale: calc(var(--fig-s, 1) * var(--fig-hover, 1));
+  transition: scale 180ms ease-out;
 }
 @media (forced-colors: active) {
   .asnm-fig {
@@ -941,18 +945,18 @@
     background: CanvasText;
   }
 }
-.asnm-fig[data-fig="pickleball"] { --src: url("/images/asnm-emblems/pickleball.svg"); }
-.asnm-fig[data-fig="waterskiing"] { --src: url("/images/asnm-emblems/waterskiing.svg"); }
-.asnm-fig[data-fig="basketball"] { --src: url("/images/asnm-emblems/basketball.svg"); }
-.asnm-fig[data-fig="tennis"] { --src: url("/images/asnm-emblems/tennis.svg"); }
-.asnm-fig[data-fig="swimming"] { --src: url("/images/asnm-emblems/swimming.svg"); }
-.asnm-fig[data-fig="skiing"] { --src: url("/images/asnm-emblems/skiing.svg"); }
-.asnm-fig[data-fig="equestrian"] { --src: url("/images/asnm-emblems/equestrian.svg"); }
-.asnm-fig[data-fig="sledhockey"] { --src: url("/images/asnm-emblems/sledhockey.svg"); }
-.asnm-fig[data-fig="cycling"] { --src: url("/images/asnm-emblems/cycling.svg"); }
-.asnm-fig[data-fig="rowing"] { --src: url("/images/asnm-emblems/rowing.svg"); }
-.asnm-fig[data-fig="sailing"] { --src: url("/images/asnm-emblems/sailing.svg"); }
-.asnm-fig[data-fig="multi"] { --src: url("/images/asnm-emblems/multi.svg"); }
+.asnm-fig[data-fig="pickleball"] { --src: url("/images/asnm-emblems/pickleball.svg"); --fig-s: 0.86; }
+.asnm-fig[data-fig="waterskiing"] { --src: url("/images/asnm-emblems/waterskiing.svg"); --fig-s: 1.06; }
+.asnm-fig[data-fig="basketball"] { --src: url("/images/asnm-emblems/basketball.svg"); --fig-s: 0.84; }
+.asnm-fig[data-fig="tennis"] { --src: url("/images/asnm-emblems/tennis.svg"); --fig-s: 0.85; }
+.asnm-fig[data-fig="swimming"] { --src: url("/images/asnm-emblems/swimming.svg"); --fig-s: 1.09; }
+.asnm-fig[data-fig="skiing"] { --src: url("/images/asnm-emblems/skiing.svg"); --fig-s: 0.98; }
+.asnm-fig[data-fig="equestrian"] { --src: url("/images/asnm-emblems/equestrian.svg"); --fig-s: 0.88; }
+.asnm-fig[data-fig="sledhockey"] { --src: url("/images/asnm-emblems/sledhockey.svg"); --fig-s: 1.03; }
+.asnm-fig[data-fig="cycling"] { --src: url("/images/asnm-emblems/cycling.svg"); --fig-s: 1.09; }
+.asnm-fig[data-fig="rowing"] { --src: url("/images/asnm-emblems/rowing.svg"); --fig-s: 0.96; }
+.asnm-fig[data-fig="sailing"] { --src: url("/images/asnm-emblems/sailing.svg"); --fig-s: 0.83; }
+.asnm-fig[data-fig="multi"] { --src: url("/images/asnm-emblems/multi.svg"); --fig-s: 0.95; }
 
 /* 1. Signal Block hero */
 .asnm-hb {
@@ -976,6 +980,7 @@
   right: 0;
   bottom: 0;
   height: 100%;
+  scale: 1;
   -webkit-mask-position: right bottom;
   mask-position: right bottom;
   opacity: 0;
@@ -1222,7 +1227,10 @@
 .asnm-st__plate {
   display: grid;
   place-items: center;
+  width: 100%;
   aspect-ratio: 1;
+  container-type: size;
+  overflow: hidden;
   border-radius: 10px;
   background: var(--t);
   color: var(--d);
@@ -1234,8 +1242,14 @@
   width: 68%;
   transition: scale 180ms ease-out;
 }
-.asnm-st:hover .asnm-fig {
-  scale: 1.05;
+@media (hover: hover) {
+  .asnm-st:hover .asnm-st__plate {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -10px rgba(22, 19, 15, 0.32);
+  }
+  .asnm-st:hover .asnm-fig {
+    --fig-hover: 1.06;
+  }
 }
 .asnm-st__plate.is-tour-press {
   transform: scale(0.955);
@@ -1251,18 +1265,20 @@
 }
 .asnm-st__allbox {
   align-content: center;
-  gap: 6px;
+  gap: 5px;
+  padding: 6px;
   background: var(--w-ink);
   color: var(--w-paper);
 }
 .asnm-st__allbox b {
-  font-size: 15px;
+  font-size: clamp(12.5px, 16cqw, 15px);
   font-weight: 800;
   line-height: 1.1;
+  text-align: center;
 }
 .asnm-st__grid {
-  width: 30px;
-  height: 30px;
+  width: clamp(22px, 32cqw, 30px);
+  height: clamp(22px, 32cqw, 30px);
 }
 .asnm-st__name {
   display: block;
@@ -1273,6 +1289,7 @@
   line-height: 1.05;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 .asnm-st__n {
   display: block;
@@ -1369,6 +1386,13 @@
   background: #fff;
   border: 1px solid var(--w-line);
   border-radius: 10px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.asnm-row:hover {
+  border-color: rgba(22, 19, 15, 0.26);
+  box-shadow: 0 6px 16px -12px rgba(22, 19, 15, 0.26);
 }
 .asnm-row__h {
   margin: 0;
@@ -1793,8 +1817,11 @@
   .asnm-wf__label {
     transition: none;
   }
+  .asnm-st:hover .asnm-st__plate {
+    transform: none;
+  }
   .asnm-st:hover .asnm-fig {
-    scale: 1;
+    --fig-hover: 1;
   }
 }
 @keyframes asnm-ripple-calm {
@@ -3318,24 +3345,34 @@
 /* Crisp flat geometric sport symbols pairing with the painterly background */
 .asnm-hero__emblems {
   list-style: none;
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: inline-grid;
+  grid-template-columns: repeat(8, 34px);
   align-items: center;
-  gap: 0.65rem 0.9rem;
+  gap: 6px;
   margin: 1.35rem 0 0;
-  padding: 0.55rem 0.85rem;
-  border-radius: 10px;
-  background: rgba(244, 240, 230, 0.82);
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(249, 247, 242, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(22, 19, 15, 0.1);
+  box-shadow: 0 8px 22px -14px rgba(22, 19, 15, 0.28);
   color: var(--asnm-ink);
 }
 .asnm-hero__emblems li {
   display: grid;
   place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(22, 19, 15, 0.055);
+  border: 1px solid rgba(22, 19, 15, 0.065);
 }
 .asnm-hero__emblems .asnm-fig {
-  width: 24px;
-  height: 24px;
-  opacity: 0.86;
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
 }
 
 @media (max-width: 820px) {
@@ -3392,13 +3429,18 @@
     margin-top: 0.65rem;
   }
   .asnm-hero__emblems {
-    gap: 0.55rem 0.7rem;
-    margin-top: 0.7rem;
-    padding: 0.45rem 0.7rem;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    width: 100%;
+    gap: 5px;
+    margin-top: 0.75rem;
+    padding: 6px;
   }
-  .asnm-hero__emblems .asnm-fig {
-    width: 21px;
-    height: 21px;
+  .asnm-hero__emblems li {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 5px;
   }
 }
 

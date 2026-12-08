@@ -1,6 +1,6 @@
 # Adapt To Life
 
-> Adapt To Life is a Chicago-area adaptive sports nonprofit, a 501(c)(3) (EIN 41-3213344). We expand access to adaptive sports so athletes can find their place. We fund and support athletes and the programs they play in; clubs and partners host and run the play. Adaptive Sports Near Me (https://adaptivesportsnearme.com), our free directory for finding a place to play, is in beta now: beta testers are using it before it opens to everyone.
+> Adapt To Life is a Chicago-area adaptive sports nonprofit, a 501(c)(3) (EIN 41-3213344). We expand access to adaptive sports so athletes can find their place. We fund and support athletes and the programs they play in; clubs and partners host and run the play. Adaptive Sports Near Me (https://adaptivesportsnearme.com), our free directory for finding a place to play, is in early access beta and always free: anyone can try the live preview, and beta testers search every listing.
 
 Our blog shares what it takes to build adaptive sports, in public: the people, the tournaments, what things cost, and what we learn.
 
@@ -36,7 +36,7 @@ Our blog shares what it takes to build adaptive sports, in public: the people, t
 - [Our Team](https://adapttolife.org/about): The board of directors, leadership team, ambassadors, and admin behind Adapt To Life, and how it started.
 - [Roadmap](https://adapttolife.org/roadmap): What is live now, what we are building with RCOS and our community, and where we are headed.
 - [Rensselaer Center for Open Source](https://adapttolife.org/rcos): Our technology partner: students at Rensselaer Polytechnic Institute help build Adaptive Sports Near Me as open source work.
-- [Adaptive Sports Near Me](https://adapttolife.org/adaptive-sports-near-me): Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in beta now: beta testers are using it before it opens to everyone.
+- [Adaptive Sports Near Me](https://adapttolife.org/adaptive-sports-near-me): Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in early access beta and always free: anyone can try the live preview, and beta testers search every listing.
 
 ## Blog
 

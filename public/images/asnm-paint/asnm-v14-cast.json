@@ -1,0 +1,552 @@
+{
+ "version": 1,
+ "generator": "scripts/hero/build_cast_atlas.py (Blender 5.2.5 LTS, Cycles matte emission x AO, NumPy gouache pass)",
+ "image": "hero-cast-v1.webp",
+ "bytes": 57328,
+ "pxPerMeter": 128,
+ "atlas": [
+  1024,
+  1024
+ ],
+ "camera": {
+  "projection": "orthographic",
+  "pitchDeg": -1.5,
+  "matches": "buildCamera pitch"
+ },
+ "conventions": {
+  "world": "metres, +X right, +Y up, +Z into the screen; people face -X, boat and skier face +X",
+  "rect": "[x, y, w, h] in atlas pixels, top-left origin",
+  "anchor": "[u, v] normalised inside the rect, bottom-up; v = 0 is the rect bottom = waterline / feet baseline",
+  "px": "pivot, shoulder, headPx: continuous pixels from the rect top-left (+y down, pixel centres at .5)",
+  "arms": "draw 'behind' arms before the body and 'front' arms after it; rotate each arm about its pivot and place the pivot on the body's shoulder",
+  "alpha": "straight (unpremultiplied); RGB is bled through every transparent pixel, so premultiplied or straight sampling and mipmaps are halo-free"
+ },
+ "dockPlankTopY": 0.56,
+ "dockSeats": [
+  {
+   "sprite": "p0",
+   "name": "person_a",
+   "pos": [
+    -2.05,
+    0.56,
+    -0.28
+   ],
+   "yaw": -0.3,
+   "uv": [
+    0.1783,
+    0.6044
+   ]
+  },
+  {
+   "sprite": "p1",
+   "name": "person_b",
+   "pos": [
+    -1.05,
+    0.56,
+    -0.48
+   ],
+   "yaw": -0.38,
+   "uv": [
+    0.3395,
+    0.5987
+   ]
+  },
+  {
+   "sprite": "p2",
+   "name": "person_c",
+   "pos": [
+    0.2,
+    0.56,
+    -0.22
+   ],
+   "yaw": -0.22,
+   "uv": [
+    0.5411,
+    0.6061
+   ]
+  },
+  {
+   "sprite": "p3",
+   "name": "person_d",
+   "pos": [
+    1.8,
+    0.56,
+    0.36
+   ],
+   "yaw": -0.34,
+   "uv": [
+    0.799,
+    0.6227
+   ]
+  }
+ ],
+ "wheelchairRollStart": [
+  2.55,
+  0.56,
+  -0.22
+ ],
+ "sprites": {
+  "boat": {
+   "rect": [
+    140,
+    8,
+    677,
+    196
+   ],
+   "anchor": [
+    0.5037,
+    0.0
+   ],
+   "metric": {
+    "widthM": 5.2891,
+    "heightM": 1.5312
+   },
+   "anchors": {
+    "pylon": [
+     0.4942,
+     0.8095
+    ],
+    "stern": [
+     0.0726,
+     0.0
+    ],
+    "bow": [
+     0.946,
+     0.0
+    ]
+   },
+   "anchorsWorld": {
+    "pylon": [
+     -0.05,
+     1.24,
+     0.0
+    ],
+    "stern": [
+     -2.28,
+     0.0,
+     0.0
+    ],
+    "bow": [
+     2.3394,
+     0.0,
+     0.0
+    ]
+   },
+   "label": "Classic compact ski runabout, 5.20 m overall (4.86 m hull + teak swim platform), 1.24 m centre pylon, driver + spotter"
+  },
+  "skier": {
+   "rect": [
+    8,
+    245,
+    241,
+    143
+   ],
+   "anchor": [
+    0.5311,
+    0.0
+   ],
+   "metric": {
+    "widthM": 1.8828,
+    "heightM": 1.1172
+   },
+   "anchors": {
+    "handle": [
+     0.7542,
+     0.4635
+    ],
+    "tail": [
+     0.0209,
+     0.0
+    ]
+   },
+   "anchorsWorld": {
+    "handle": [
+     0.42,
+     0.518,
+     0.0
+    ],
+    "tail": [
+     -0.9606,
+     0.0,
+     0.0
+    ]
+   },
+   "label": "Adaptive water sit-skier on a 1.82 m ski, low coral cage, yellow PFD, tow handle"
+  },
+  "dock": {
+   "rect": [
+    8,
+    399,
+    794,
+    117
+   ],
+   "anchor": [
+    0.5088,
+    0.0
+   ],
+   "metric": {
+    "widthM": 6.2031,
+    "heightM": 0.9141
+   },
+   "anchors": {
+    "plankTopV": 0.6124
+   },
+   "label": "6.00 m weathered cedar pier, 6 pilings, X-bracing, coral life ring (no people)"
+  },
+  "p0_body": {
+   "rect": [
+    8,
+    10,
+    53,
+    226
+   ],
+   "anchor": [
+    0.566,
+    0.0
+   ],
+   "metric": {
+    "widthM": 0.4141,
+    "heightM": 1.7656
+   },
+   "label": "Adult A, 1.72 m, coral-red jacket",
+   "yaw": -0.3,
+   "headPx": [
+    30.41,
+    28.22,
+    32.37
+   ],
+   "arms": [
+    "p0_armL",
+    "p0_armR"
+   ],
+   "shoulders": {
+    "p0_armL": [
+     37.57,
+     48.47
+    ],
+    "p0_armR": [
+     22.43,
+     47.19
+    ]
+   }
+  },
+  "p0_armL": {
+   "rect": [
+    810,
+    396,
+    41,
+    97
+   ],
+   "anchor": [
+    0.6967,
+    0.8612
+   ],
+   "pivot": [
+    28.57,
+    13.47
+   ],
+   "metric": {
+    "widthM": 0.3203,
+    "heightM": 0.7578
+   },
+   "body": "p0_body",
+   "shoulder": [
+    37.57,
+    48.47
+   ],
+   "layer": "front",
+   "side": "left(-Z, camera side)"
+  },
+  "p0_armR": {
+   "rect": [
+    917,
+    396,
+    50,
+    95
+   ],
+   "anchor": [
+    0.7487,
+    0.8612
+   ],
+   "pivot": [
+    37.43,
+    13.19
+   ],
+   "metric": {
+    "widthM": 0.3906,
+    "heightM": 0.7422
+   },
+   "body": "p0_body",
+   "shoulder": [
+    22.43,
+    47.19
+   ],
+   "layer": "behind",
+   "side": "right(+Z, far side)"
+  },
+  "p1_body": {
+   "rect": [
+    963,
+    10,
+    46,
+    162
+   ],
+   "anchor": [
+    0.5652,
+    0.0
+   ],
+   "metric": {
+    "widthM": 0.3594,
+    "heightM": 1.2656
+   },
+   "label": "Kid B, 1.22 m, golden-yellow sweater",
+   "yaw": -0.38,
+   "headPx": [
+    26.51,
+    24.61,
+    27.38
+   ],
+   "arms": [
+    "p1_armL",
+    "p1_armR"
+   ],
+   "shoulders": {
+    "p1_armL": [
+     33.6,
+     41.16
+    ],
+    "p1_armR": [
+     18.4,
+     40.16
+    ]
+   }
+  },
+  "p1_armL": {
+   "rect": [
+    168,
+    524,
+    40,
+    66
+   ],
+   "anchor": [
+    0.7149,
+    0.8158
+   ],
+   "pivot": [
+    28.6,
+    12.16
+   ],
+   "metric": {
+    "widthM": 0.3125,
+    "heightM": 0.5156
+   },
+   "body": "p1_body",
+   "shoulder": [
+    33.6,
+    41.16
+   ],
+   "layer": "front",
+   "side": "left(-Z, camera side)"
+  },
+  "p1_armR": {
+   "rect": [
+    112,
+    524,
+    48,
+    66
+   ],
+   "anchor": [
+    0.7584,
+    0.8157
+   ],
+   "pivot": [
+    36.4,
+    12.16
+   ],
+   "metric": {
+    "widthM": 0.375,
+    "heightM": 0.5156
+   },
+   "body": "p1_body",
+   "shoulder": [
+    18.4,
+    40.16
+   ],
+   "layer": "behind",
+   "side": "right(+Z, far side)"
+  },
+  "p2_body": {
+   "rect": [
+    825,
+    14,
+    130,
+    182
+   ],
+   "anchor": [
+    0.4846,
+    0.0
+   ],
+   "metric": {
+    "widthM": 1.0156,
+    "heightM": 1.4219
+   },
+   "label": "Adult C in a sports wheelchair, 1.38 m crown, warm terracotta-coral sweater",
+   "yaw": -0.22,
+   "headPx": [
+    60.27,
+    28.14,
+    32.07
+   ],
+   "arms": [
+    "p2_armL",
+    "p2_armR"
+   ],
+   "shoulders": {
+    "p2_armL": [
+     69.76,
+     48.87
+    ],
+    "p2_armR": [
+     58.59,
+     47.56
+    ]
+   }
+  },
+  "p2_armL": {
+   "rect": [
+    8,
+    524,
+    48,
+    90
+   ],
+   "anchor": [
+    0.2867,
+    0.8459
+   ],
+   "pivot": [
+    13.76,
+    13.87
+   ],
+   "metric": {
+    "widthM": 0.375,
+    "heightM": 0.7031
+   },
+   "body": "p2_body",
+   "shoulder": [
+    69.76,
+    48.87
+   ],
+   "layer": "front",
+   "side": "left(-Z, camera side)"
+  },
+  "p2_armR": {
+   "rect": [
+    64,
+    524,
+    40,
+    89
+   ],
+   "anchor": [
+    0.3397,
+    0.8476
+   ],
+   "pivot": [
+    13.59,
+    13.56
+   ],
+   "metric": {
+    "widthM": 0.3125,
+    "heightM": 0.6953
+   },
+   "body": "p2_body",
+   "shoulder": [
+    58.59,
+    47.56
+   ],
+   "layer": "behind",
+   "side": "right(+Z, far side)"
+  },
+  "p3_body": {
+   "rect": [
+    69,
+    10,
+    63,
+    218
+   ],
+   "anchor": [
+    0.6032,
+    0.0
+   ],
+   "metric": {
+    "widthM": 0.4922,
+    "heightM": 1.7031
+   },
+   "label": "Adult D with a grounded forearm crutch, 1.66 m, warm cream pullover",
+   "yaw": -0.34,
+   "headPx": [
+    39.88,
+    27.9,
+    34.91
+   ],
+   "arms": [
+    "p3_armR"
+   ],
+   "shoulders": {
+    "p3_armR": [
+     29.46,
+     46.88
+    ]
+   }
+  },
+  "p3_armR": {
+   "rect": [
+    859,
+    396,
+    50,
+    96
+   ],
+   "anchor": [
+    0.7493,
+    0.8554
+   ],
+   "pivot": [
+    37.46,
+    13.88
+   ],
+   "metric": {
+    "widthM": 0.3906,
+    "heightM": 0.75
+   },
+   "body": "p3_body",
+   "shoulder": [
+    29.46,
+    46.88
+   ],
+   "layer": "behind",
+   "side": "right(+Z, far side)"
+  }
+ },
+ "metric": {
+  "boatOverallM": 5.2266,
+  "boatHeightAboveWaterM": 1.4844,
+  "skierLengthM": 1.7891,
+  "skierHeightAboveWaterM": 1.0781,
+  "dockDeckLengthM": 6.0035,
+  "dockOverallM": 6.1172,
+  "dockHeightAboveWaterM": 0.8906,
+  "dockOverallNote": "the coral life ring hangs ~0.12 m past the lake (-X) end of the 6.00 m deck",
+  "personHeightsM": {
+   "p0": 1.7188,
+   "p1": 1.2188,
+   "p2": 1.3828,
+   "p3": 1.6797
+  },
+  "adultHeadWidthPx": {
+   "p0": 32.37,
+   "p2": 32.07,
+   "p3": 34.91
+  },
+  "pylonHeightM": 1.24,
+  "note": "measured from the encoded atlas alpha (> 0.5) at 128 px/m; heights include the -1.5 deg pitch (cos = 0.99966)"
+ }
+}

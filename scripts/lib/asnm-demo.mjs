@@ -218,7 +218,7 @@ export function renderAsnmDemo(stats) {
           </div>
 
           <div class="asnm-win" data-win>
-            <p class="asnm-win__strip">This preview runs on real examples. The full directory is in beta. <a href="/contact?rsn=beta">Help us test it</a></p>
+            <p class="asnm-win__strip">This preview runs on real public examples. <a href="/contact?rsn=beta">Request beta access</a> to search every listing.</p>
             <div class="asnm-win__bar">
               <button type="button" class="asnm-win__menu" data-win-menu aria-label="Open directory menu" aria-expanded="false" aria-controls="asnm-demo-drawer"></button>
               <span class="asnm-win__brand">${atlMark()}<span class="asnm-win__word"><span>Adaptive Sports</span> <span>Near Me</span></span></span>
@@ -278,9 +278,9 @@ export function renderAsnmDemo(stats) {
                     <button type="button" class="asnm-demo__btn asnm-demo__btn--quiet" data-demo-reset hidden>Clear filters</button>
                   </div>
                   <div class="asnm-res__foot">
-                    <p>Want to search all <strong>${fmt.format(stats.programs)}</strong> programs by city or ZIP? Beta testers sign in with their email.</p>
+                    <p>Want to search all <strong>${fmt.format(stats.programs)}</strong> programs by ZIP code, on a map, with grants and events? Request beta access. It&rsquo;s always free.</p>
                     <div class="asnm-res__foot-links">
-                      <a href="/contact?rsn=beta" class="asnm-demo__btn">Become a beta tester</a>
+                      <a href="/contact?rsn=beta" class="asnm-demo__btn">Request beta access</a>
                       <a href="${SITE}" target="_blank" rel="noopener" class="asnm-res__signin">Beta tester sign in</a>
                     </div>
                   </div>
@@ -336,7 +336,7 @@ export function renderAsnmDemo(stats) {
                   </div>
                 </div>
                 <div class="asnm-drawer__foot">
-                  <a class="asnm-drawer__cta" href="/contact?rsn=beta">Become a beta tester</a>
+                  <a class="asnm-drawer__cta" href="/contact?rsn=beta">Request beta access</a>
                   <a class="asnm-drawer__link" href="${SITE}" target="_blank" rel="noopener">Beta tester sign in</a>
                 </div>
               </nav>
@@ -360,16 +360,16 @@ export function renderAsnmDemo(stats) {
 
       <div class="asnm-cols">
         <div class="asnm-col">
-          <h3>Search near you</h3>
-          <p>Type a city, state, or ZIP, then pick a sport. Beta testers are using it now.</p>
+          <h3>Search by place and sport</h3>
+          <p>Type a city, state, or ZIP, then pick a sport. Inside the beta, a map sorts programs by distance.</p>
         </div>
         <div class="asnm-col">
-          <h3>Dated listings</h3>
-          <p>Every listing shows its last check. Confirm schedules with the program before you go.</p>
+          <h3>Every listing shows its check date</h3>
+          <p>See when each listing was last checked, then confirm schedules with the program before you go.</p>
         </div>
         <div class="asnm-col">
           <h3>Always free</h3>
-          <p>Free to search and free to list. Your next call is straight to the program.</p>
+          <p>Free for athletes and families to search. Free for every adaptive sports program to be listed. No paywall.</p>
         </div>
       </div>
     </div>
@@ -410,7 +410,7 @@ export function renderAsnmStats(stats) {
           <p class="asnm-card__k">Programs</p>
           <p class="asnm-card__num">${fmt.format(stats.programs)}</p>
           <p class="asnm-card__l">adaptive sports programs</p>
-          <p class="asnm-card__q">In the beta today.</p>
+          <p class="asnm-card__q">In the early access beta today.</p>
         </article>
         <article class="asnm-card">
           <p class="asnm-card__k">Reach</p>
@@ -440,6 +440,21 @@ export function renderAsnmStats(stats) {
         <ol class="asnm-bars">
           ${bars}
         </ol>
+      </div>
+
+      <div class="asnm-cols">
+        <div class="asnm-col">
+          <h3>Local programs and map</h3>
+          <p>Clubs, clinics, and teams near your ZIP code, from water skiing and pickleball to wheelchair basketball and snow skiing.</p>
+        </div>
+        <div class="asnm-col">
+          <h3>Grants for gear and travel</h3>
+          <p>Funding programs that help with sports wheelchairs, sit-skis, entry fees, and competition travel.</p>
+        </div>
+        <div class="asnm-col">
+          <h3>Events and sport guides</h3>
+          <p>Clinics, tryouts, and adaptive tournaments, plus plain-English guides to getting started.</p>
+        </div>
       </div>
 
       <details class="asnm-smallprint">

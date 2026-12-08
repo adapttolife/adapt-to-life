@@ -3149,44 +3149,6 @@
 .asnm-hero__dawn {
   opacity: 0;
 }
-.asnm-hero__glow {
-  position: absolute;
-  left: var(--hero-sun-x, 72%);
-  top: var(--hero-sun-y, 27%);
-  width: clamp(260px, 44vw, 720px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 244, 214, 0.52), rgba(255, 232, 180, 0.16) 55%, transparent 72%);
-  opacity: 0;
-}
-.asnm-hero__mist {
-  position: absolute;
-  left: -10%;
-  width: 220%;
-  top: calc(var(--hero-horizon, 56%) - 9%);
-  height: 20%;
-  background: url("/images/asnm-paint/hero-mist-1600.webp") 0 50% / 50% 100% repeat-x;
-  opacity: 0.5;
-}
-.asnm-hero__mist--b {
-  top: calc(var(--hero-horizon, 56%) - 4%);
-  height: 14%;
-  opacity: 0.32;
-  scale: -1 1;
-}
-.asnm-hero__shimmer {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--hero-horizon, 56%) + 1%);
-  height: 16%;
-  background: var(--paint-strong) 0 0 / 300px 300px;
-  mix-blend-mode: soft-light;
-  opacity: 0.48;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 62%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 62%, transparent);
-}
 /* Torn brushstroke edges at top (matching light nav) and bottom (into band 2) */
 .asnm-hero__scene::before,
 .asnm-hero__scene::after {
@@ -3392,15 +3354,12 @@
 }
 @media (max-width: 640px) {
   .asnm-hero {
-    --hero-sun-x: 64%;
-    --hero-sun-y: 35%;
-    --hero-horizon: 52%;
     min-height: 820px;
     padding-top: 1.4rem;
     padding-bottom: 2.8rem;
   }
   .asnm-hero__scene picture img {
-    object-position: 50% 45%;
+    object-position: 78% 45%;
   }
   .asnm-hero__inner {
     display: flex;
@@ -3445,29 +3404,29 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Hold the dawn poster while WebGL2 boots: the engine paints its own sunrise,
+     so a CSS dawn-to-day fade would flash daylight before it takes over. The
+     fade runs only when the engine is unavailable. */
   .asnm-hero__dawn {
     opacity: 1;
-    animation: asnm-dawn-lift 2.8s var(--asnm-ease-io) 0.7s both;
   }
-  .asnm-hero__glow {
-    animation: asnm-glow-in 2.8s var(--asnm-ease-io) 0.7s both, asnm-glow-breathe 11s ease-in-out 3.5s infinite alternate;
+  .asnm-hero.is-fallback .asnm-hero__dawn {
+    animation: asnm-dawn-lift 4.5s var(--asnm-ease-io) 0.2s both;
   }
-  .asnm-hero.is-seen .asnm-hero__dawn {
-    animation: none;
+  .asnm-hero.is-seen:not(.is-live) .asnm-hero__dawn {
     opacity: 0;
   }
-  .asnm-hero.is-seen .asnm-hero__glow {
+  .asnm-hero[data-sunrise="hold"] .asnm-hero__dawn {
+    animation: none;
     opacity: 1;
-    animation: asnm-glow-breathe 11s ease-in-out infinite alternate;
   }
-  .asnm-hero__mist {
-    animation: asnm-mist 90s linear infinite;
+  .asnm-hero__title {
+    transition: color 0.85s var(--asnm-ease-io), text-shadow 0.85s var(--asnm-ease-io);
   }
-  .asnm-hero__mist--b {
-    animation-duration: 140s;
-  }
-  .asnm-hero__shimmer {
-    animation: asnm-shimmer 14s ease-in-out infinite alternate;
+  .asnm-hero:not([data-sky="light"]):not(.is-seen):not(.is-fallback) .asnm-hero__title,
+  .asnm-hero[data-sky="dark"] .asnm-hero__title {
+    color: #fcf9f2;
+    text-shadow: 0 1px 2px rgba(8, 12, 26, 0.45), 0 10px 30px rgba(8, 12, 26, 0.34);
   }
   @supports (animation-timeline: view()) {
     .asnm-hero__canvas {
@@ -3476,15 +3435,9 @@
       animation-range: exit 0% exit 100%;
     }
   }
-  .asnm-hero[data-sunrise="hold"] :is(.asnm-hero__dawn, .asnm-hero__glow) {
-    animation-play-state: paused;
-  }
 }
 @keyframes asnm-dawn-lift { to { opacity: 0; } }
-@keyframes asnm-glow-in { from { opacity: 0; scale: 0.7; } to { opacity: 1; scale: 1; } }
 @keyframes asnm-glow-breathe { from { opacity: 1; scale: 1; } to { opacity: 0.88; scale: 1.03; } }
-@keyframes asnm-mist { to { transform: translate3d(-50%, 0, 0); } }
-@keyframes asnm-shimmer { from { transform: translate3d(-12px, 0, 0); } to { transform: translate3d(12px, 2px, 0); } }
 @keyframes asnm-hero-sink { to { transform: translate3d(0, 6%, 0); } }
 
 /* ==========================================================================
@@ -4036,11 +3989,31 @@
     font-size: 1.08rem;
     line-height: 1.38;
   }
+  /* One compact row of buttons over the grass, so the skier, boat and dock
+     keep open water above them. */
   .asnm-hero__actions {
     padding-top: 17rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
   }
   .asnm-btn-split {
     font-size: 1rem;
+  }
+  .asnm-hero .asnm-btn-split {
+    --h: 50px;
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 0.94rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  .asnm-hero .asnm-btn-split__meta {
+    display: none;
   }
   .asnm-h2 {
     font-size: clamp(2.25rem, 9.5vw, 2.85rem);
@@ -4050,9 +4023,8 @@
   }
 }
 
-/* ---- Hero Living Canvas & Ardia WebGL2 Grass (Lauderdale Lakes cinemagraph) */
-.asnm-hero__live,
-.asnm-hero__grass {
+/* ---- Hero: the directory's v14 WebGL2 Lauderdale Lakes engine ---------- */
+.asnm-hero__world {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -4063,18 +4035,11 @@
   pointer-events: none;
   transition: opacity 0.45s var(--asnm-ease-out);
 }
-.asnm-hero__grass {
-  z-index: 3;
-}
-.asnm-hero.is-live .asnm-hero__live {
-  opacity: 1;
-}
-.asnm-hero.is-grass .asnm-hero__grass {
+.asnm-hero.is-live .asnm-hero__world {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .asnm-hero__live,
-  .asnm-hero__grass {
+  .asnm-hero__world {
     display: none !important;
   }
 }

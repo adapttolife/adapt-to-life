@@ -512,7 +512,7 @@ ${storyRows}
          button goes to our page about it, not straight to the sign-in screen.
          Alec, Nov 12 2026: "fix /links and the three guides so they say
          Adaptive Sports Near Me is in beta". -->
-    <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in beta now: beta testers are using it before it opens to everyone.</p>
+    <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in early access beta and always free: anyone can try the live preview, and beta testers search every listing.</p>
     <a class="lx-play-btn" href="${utm("/adaptive-sports-near-me", "play")}">See the directory ${ARROW}</a>
     <details class="lx-rules">
       <summary>How wheelchair pickleball works ${ARROW}</summary>

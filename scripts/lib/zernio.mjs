@@ -1,16 +1,20 @@
-// scripts/lib/zernio.mjs: Zernio SDK client and safety helpers for Adapt To Life.
-// Integrated per https://zernio.com/agent-quickstart.md using @zernio/node.
+// scripts/lib/zernio.mjs: Zernio API v2 SDK client and safety helpers for Adapt To Life.
+// Uses @zernio/node's `client.v2` namespace (https://api.zernio.com/v2).
 // Never hardcodes secrets: reads ZERNIO_API_KEY from env, or optionally from
 // 1Password ("Zernio API Keys" in the Engineering vault) in memory only.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import Zernio from "@zernio/node";
+import Zernio, { ZernioV2Error, ZernioV2JobError } from "@zernio/node";
+
+export { ZernioV2Error, ZernioV2JobError };
 
 export const OP_ITEM_NAME = "Zernio API Keys";
 export const OP_VAULT_NAME = "Engineering";
 export const OP_FIELD_LABEL = "credential";
 export const MIN_SCHEDULE_LEAD_MS = 10 * 60 * 1000;
 export const DEFAULT_TIMEZONE = "America/Chicago";
+export const MAX_METRICS_WINDOW_DAYS = 365;
+export const MAX_ACCOUNT_SCOPE_BATCH = 25;
 export const WATCH_HUB_VIDEO_RE = /^https:\/\/videos\.adapttolife\.org\/v\/[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\.mp4$/;
 export const WATCH_HUB_POSTER_RE = /^https:\/\/videos\.adapttolife\.org\/poster\/[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\.jpg$/;
 
@@ -23,6 +27,27 @@ const STAGE_A_FORBIDDEN_KEYS = [
   "queueId",
   "dryRun",
 ];
+const STAGE_A_ALLOWED_INPUT_KEYS = new Set([
+  "content",
+  "title",
+  "platforms",
+  "mediaItems",
+  "isDraft",
+  "externalId",
+  "tags",
+  "hashtags",
+  "mentions",
+  "metadata",
+  "profileId",
+  "visibility",
+]);
+const STAGE_A_ALLOWED_PLATFORM_KEYS = new Set([
+  "platform",
+  "accountId",
+  "customContent",
+  "customMedia",
+  "platformOptions",
+]);
 const UUID_NAMESPACE_URL = Buffer.from("6ba7b8119dad11d180b400c04fd430c8", "hex");
 
 export function normalizeZernioPlatform(raw) {
@@ -89,19 +114,145 @@ export function createZernioClient(opts = {}) {
   return new Zernio({ apiKey });
 }
 
-export async function fetchAllAnalyticsPosts(client, { limit = 100, maxPages = 10 } = {}) {
-  const posts = [];
-  let overview = null;
-  for (let page = 1; page <= maxPages; page += 1) {
-    const res = await client.analytics.getAnalytics({ query: { limit, page } });
-    const data = res?.data ?? res ?? {};
-    if (page === 1 && data.overview) overview = data.overview;
-    const batch = Array.isArray(data.posts) ? data.posts : [];
-    posts.push(...batch);
-    const totalPages = data.pagination?.pages ?? 1;
-    if (page >= totalPages || batch.length === 0) break;
+function parseRetryAfterMs(err) {
+  const direct = err?.retryAfter ?? err?.details?.retryAfterSeconds;
+  if (typeof direct === "number" && Number.isFinite(direct) && direct >= 0) return direct * 1000;
+  const header = err?.headers?.get?.("retry-after") ?? err?.headers?.["retry-after"];
+  if (header !== undefined && header !== null) {
+    const secs = Number(header);
+    if (Number.isFinite(secs) && secs >= 0) return secs * 1000;
+    const dateMs = Date.parse(String(header));
+    if (Number.isFinite(dateMs)) return Math.max(0, dateMs - Date.now());
   }
-  return { overview, posts };
+  return null;
+}
+
+/**
+ * Execute a Zernio v2 call with retryable-only error handling:
+ * retries ONLY when `error.retryable === true`, and waits `Retry-After` on 429 when sent.
+ */
+export async function withV2Retry(
+  fn,
+  { maxRetries = 3, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {},
+) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await fn();
+    } catch (err) {
+      const retryable = err?.retryable === true;
+      if (!retryable || attempt >= maxRetries) throw err;
+      const retryAfterMs = err?.status === 429 ? parseRetryAfterMs(err) : null;
+      const delayMs = retryAfterMs !== null ? retryAfterMs : Math.min(2 ** attempt * 1000, 30_000);
+      await sleep(delayMs);
+    }
+  }
+}
+
+function isoDate(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * List connected accounts via `GET /v2/accounts` (`client.v2.accounts.listAccounts`)
+ * using cursor pagination, optionally enriched with follower counts via
+ * `GET /v2/metrics/accounts` (`client.v2.metrics.getAccountMetrics`).
+ */
+export async function listConnectedAccounts(
+  client,
+  { limit = 100, maxPages = 10, includeFollowers = false } = {},
+) {
+  const raw = [];
+  let cursor = undefined;
+  for (let page = 0; page < maxPages; page += 1) {
+    const query = { limit, ...(cursor ? { cursor } : {}) };
+    const res = await withV2Retry(() => client.v2.accounts.listAccounts({ query }));
+    const batch = Array.isArray(res?.data) ? res.data : [];
+    raw.push(...batch);
+    if (!res?.pagination?.hasMore || !res?.pagination?.nextCursor) break;
+    cursor = res.pagination.nextCursor;
+  }
+
+  const followersById = new Map();
+  if (includeFollowers && raw.length > 0 && client.v2?.metrics?.getAccountMetrics) {
+    const ids = raw.map((a) => a.id).filter(Boolean);
+    for (let i = 0; i < ids.length; i += MAX_ACCOUNT_SCOPE_BATCH) {
+      const chunk = ids.slice(i, i + MAX_ACCOUNT_SCOPE_BATCH);
+      let mCursor = undefined;
+      for (let page = 0; page < maxPages; page += 1) {
+        const res = await withV2Retry(() =>
+          client.v2.metrics.getAccountMetrics({
+            query: {
+              accountId: chunk.join(","),
+              metrics: "followers",
+              limit: 100,
+              ...(mCursor ? { cursor: mCursor } : {}),
+            },
+          }),
+        );
+        for (const row of Array.isArray(res?.data) ? res.data : []) {
+          const val = row?.metrics?.followers;
+          if (row?.accountId && typeof val === "number" && Number.isFinite(val)) {
+            followersById.set(row.accountId, val);
+          }
+        }
+        if (!res?.pagination?.hasMore || !res?.pagination?.nextCursor) break;
+        mCursor = res.pagination.nextCursor;
+      }
+    }
+  }
+
+  return raw.map((a) => ({
+    id: a.id,
+    platform: a.platform,
+    username: a.username || "",
+    displayName: a.displayName || "",
+    followers: followersById.has(a.id) ? followersById.get(a.id) : null,
+    active: a.status === "connected",
+    status: a.status || "connected",
+    url: a.profileUrl || "",
+  }));
+}
+
+/**
+ * Fetch post analytics via `GET /v2/metrics/posts` (`client.v2.metrics.getPostMetrics`)
+ * using cursor pagination (`pagination.nextCursor` until `pagination.hasMore` is false).
+ */
+export async function fetchAllAnalyticsPosts(
+  client,
+  { accountIds = null, days = null, limit = 100, maxPages = 10, now = new Date() } = {},
+) {
+  let ids = Array.isArray(accountIds) ? accountIds.filter(Boolean) : null;
+  if (!ids) {
+    const accounts = await listConnectedAccounts(client);
+    ids = accounts.map((a) => a.id).filter(Boolean);
+  }
+  if (ids.length === 0) return { overview: null, posts: [] };
+
+  const windowDays = days ? Math.min(Math.ceil(days), MAX_METRICS_WINDOW_DAYS) : MAX_METRICS_WINDOW_DAYS;
+  const fromDate = isoDate(new Date(now.getTime() - windowDays * 86_400_000));
+  const toDate = isoDate(now);
+
+  const posts = [];
+  for (let i = 0; i < ids.length; i += MAX_ACCOUNT_SCOPE_BATCH) {
+    const chunk = ids.slice(i, i + MAX_ACCOUNT_SCOPE_BATCH);
+    let cursor = undefined;
+    for (let page = 0; page < maxPages; page += 1) {
+      const query = {
+        accountId: chunk.join(","),
+        include: "post",
+        fromDate,
+        toDate,
+        limit,
+        ...(cursor ? { cursor } : {}),
+      };
+      const res = await withV2Retry(() => client.v2.metrics.getPostMetrics({ query }));
+      const batch = Array.isArray(res?.data) ? res.data : [];
+      posts.push(...batch);
+      if (!res?.pagination?.hasMore || !res?.pagination?.nextCursor || batch.length === 0) break;
+      cursor = res.pagination.nextCursor;
+    }
+  }
+  return { overview: null, posts };
 }
 
 export function summarizeAnalytics(posts, { days = null, now = new Date() } = {}) {
@@ -128,7 +279,7 @@ export function summarizeAnalytics(posts, { days = null, now = new Date() } = {}
 
   for (const p of filtered) {
     const plat = p?.platform || p?.platforms?.[0]?.platform || "unknown";
-    const an = p?.analytics || {};
+    const an = p?.metrics || p?.analytics || {};
     if (!byPlatform[plat]) {
       byPlatform[plat] = {
         posts: 0,
@@ -161,12 +312,13 @@ export function summarizeAnalytics(posts, { days = null, now = new Date() } = {}
   }
 
   const topPosts = [...filtered]
-    .sort((a, b) => (b?.analytics?.views || 0) - (a?.analytics?.views || 0))
+    .sort((a, b) => ((b?.metrics?.views ?? b?.analytics?.views) || 0) - ((a?.metrics?.views ?? a?.analytics?.views) || 0))
     .slice(0, 10)
     .map((p) => {
-      const an = p?.analytics || {};
+      const an = p?.metrics || p?.analytics || {};
+      const avgWatchMs = an.averageWatchTime ?? an.igReelsAvgWatchTime ?? null;
       return {
-        id: p._id || p.id || null,
+        id: p.id || p.postId || p.externalPostId || null,
         publishedAt: (p.publishedAt || "").slice(0, 10),
         platform: p.platform || p.platforms?.[0]?.platform || "unknown",
         views: an.views || 0,
@@ -175,8 +327,8 @@ export function summarizeAnalytics(posts, { days = null, now = new Date() } = {}
         comments: an.comments || 0,
         shares: an.shares || 0,
         saves: an.saves || 0,
-        avgWatchSec: an.igReelsAvgWatchTime ? Number((an.igReelsAvgWatchTime / 1000).toFixed(1)) : null,
-        caption: String(p.content || "").replace(/\s+/g, " ").trim(),
+        avgWatchSec: typeof avgWatchMs === "number" && avgWatchMs > 0 ? Number((avgWatchMs / 1000).toFixed(1)) : null,
+        caption: String(p.post?.content ?? p.content ?? "").replace(/\s+/g, " ").trim(),
       };
     });
 
@@ -184,10 +336,11 @@ export function summarizeAnalytics(posts, { days = null, now = new Date() } = {}
 }
 
 /**
- * Stage A (unattended draft staging) per Zernio OpenAPI v1.20261205:
+ * Stage A (unattended draft staging) per Zernio OpenAPI v2 (`POST /v2/posts`):
  * Always emits `isDraft: true` ONLY — never combines `isDraft` with
- * `requiresApproval` (invalid per Zernio OpenAPI), and refuses `publishNow`,
- * `scheduledFor`, `queuedFromProfile`, `queueId`, `dryRun`, and Drive URLs.
+ * `requiresApproval` (invalid per Zernio OpenAPI), refuses `publishNow`,
+ * `scheduledFor`, `queuedFromProfile`, `queueId`, `dryRun`, unknown fields
+ * (including v1's `platformSpecificData` — use `platformOptions`), and Drive URLs.
  */
 export function buildSafeDraftPostPayload(input) {
   if (!input || typeof input !== "object") {
@@ -211,6 +364,11 @@ export function buildSafeDraftPostPayload(input) {
       throw new Error(`INVALID_COMBINATION: Stage A draft payload forbids "${key}".`);
     }
   }
+  for (const key of Object.keys(input)) {
+    if (!STAGE_A_ALLOWED_INPUT_KEYS.has(key) && !STAGE_A_FORBIDDEN_KEYS.includes(key)) {
+      throw new Error(`UNKNOWN_FIELD: "${key}" is refused by Zernio API v2.`);
+    }
+  }
 
   const content = String(input.content || "").trim();
   if (!content) {
@@ -227,11 +385,21 @@ export function buildSafeDraftPostPayload(input) {
     if (target.scheduledFor !== undefined) {
       throw new Error("SCHEDULE_NEEDS_ALEC_YES: Per-platform scheduledFor is forbidden in Stage A drafts.");
     }
+    if (target.platformSpecificData !== undefined) {
+      throw new Error('UNKNOWN_FIELD: Zernio v2 refuses "platformSpecificData"; use "platformOptions".');
+    }
+    for (const key of Object.keys(target)) {
+      if (!STAGE_A_ALLOWED_PLATFORM_KEYS.has(key)) {
+        throw new Error(`UNKNOWN_FIELD: platforms[] key "${key}" is refused by Zernio API v2.`);
+      }
+    }
     const platform = normalizeZernioPlatform(target.platform);
     const out = { platform, accountId: String(target.accountId).trim() };
-    if (target.platformSpecificData && typeof target.platformSpecificData === "object") {
-      out.platformSpecificData = { ...target.platformSpecificData };
+    if (target.platformOptions && typeof target.platformOptions === "object") {
+      out.platformOptions = { ...target.platformOptions };
     }
+    if (target.customContent !== undefined) out.customContent = target.customContent;
+    if (target.customMedia !== undefined) out.customMedia = target.customMedia;
     return out;
   });
 
@@ -275,7 +443,8 @@ export function buildSafeDraftPostPayload(input) {
 
 /**
  * Stage B (hold a draft for approval with a scheduled time, only after Alec's
- * explicit yes): PUT /v1/posts/{postId}.
+ * explicit yes): `PATCH /v2/posts/{postId}`. In v2, `isDraft: false` is required
+ * to transition a draft into `pending_approval`.
  */
 export function buildHoldForApprovalUpdate(input, { now = new Date() } = {}) {
   if (!input || typeof input !== "object") {
@@ -296,26 +465,52 @@ export function buildHoldForApprovalUpdate(input, { now = new Date() } = {}) {
     throw new Error("SCHEDULE_TOO_SOON: scheduledFor must be at least 10 minutes in the future.");
   }
   return {
+    isDraft: false,
     scheduledFor: rawTime,
     timezone: String(input.timezone || DEFAULT_TIMEZONE).trim(),
     requiresApproval: true,
   };
 }
 
-/** Stage C (approve or reject a held post): POST /v1/posts/{postId}/review. */
-export function buildReviewDecisionPayload({ decision, alecYes } = {}) {
+/** Stage C (approve or reject a held post): `POST /v2/posts/{postId}/reviews`. */
+export function buildReviewDecisionPayload({ decision, alecYes, comment } = {}) {
   if (!String(alecYes || "").trim()) {
     throw new Error("SCHEDULE_NEEDS_ALEC_YES: Alec's explicit approval reference (alecYes) is required.");
   }
   if (decision !== "approve" && decision !== "reject") {
     throw new Error(`INVALID_COMBINATION: review decision must be "approve" or "reject", got "${decision}".`);
   }
-  return { decision };
+  const payload = { decision };
+  if (typeof comment === "string" && comment.trim()) payload.comment = comment.trim();
+  return payload;
 }
 
+/** Stage A write via `POST /v2/posts` (`client.v2.posts.createPost`). */
 export async function createSafeDraftPost(client, input) {
   const body = buildSafeDraftPostPayload(input);
-  const headers = body.externalId ? { "Idempotency-Key": buildIdempotencyKey(body.externalId, body) } : undefined;
-  const res = await client.posts.createPost({ body, ...(headers ? { headers } : {}) });
-  return res?.data ?? res;
+  const idempotencyKey = body.externalId ? buildIdempotencyKey(body.externalId, body) : undefined;
+  return withV2Retry(() =>
+    client.v2.posts.createPost({ body, ...(idempotencyKey ? { idempotencyKey } : {}) }),
+  );
+}
+
+/** Stage B write via `PATCH /v2/posts/{postId}` (`client.v2.posts.updatePost`). */
+export async function holdPostForApproval(client, postId, input, opts = {}) {
+  const body = buildHoldForApprovalUpdate(input, opts);
+  return withV2Retry(() => client.v2.posts.updatePost({ path: { postId }, body }));
+}
+
+/**
+ * Stage C write via `POST /v2/posts/{postId}/reviews` (`client.v2.posts.createPostReview`).
+ * If approving a post whose `scheduledFor` has passed starts an async publish job (202),
+ * polls `GET /v2/jobs/job_post_{postId}` via `client.v2.waitForJob` until it finishes.
+ */
+export async function reviewHeldPost(client, postId, input, { waitForJob = true, timeoutMs = 120_000 } = {}) {
+  const body = buildReviewDecisionPayload(input);
+  const post = await withV2Retry(() => client.v2.posts.createPostReview({ path: { postId }, body }));
+  if (waitForJob && post?.status === "publishing" && post?.id && client.v2?.waitForJob) {
+    const job = await client.v2.waitForJob(`job_post_${post.id}`, { timeoutMs });
+    return { post, job };
+  }
+  return { post, job: null };
 }

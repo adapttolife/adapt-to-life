@@ -1,13 +1,18 @@
 #!/usr/bin/env node
-// scripts/social.mjs: live social accounts and post analytics via Zernio
-// (@zernio/node). Reads ZERNIO_API_KEY from env, or falls back to 1Password
-// ("Zernio API Keys" in the Engineering vault). Read-only: never posts.
+// scripts/social.mjs: live social accounts and post analytics via Zernio API v2
+// (@zernio/node `client.v2`). Reads ZERNIO_API_KEY from env, or falls back to
+// 1Password ("Zernio API Keys" in the Engineering vault). Read-only: never posts.
 //
-//   npm run social                  connected accounts + all synced posts
+//   npm run social                  connected accounts + synced posts (up to 365 days)
 //   npm run social -- --days 30     limit analytics to the last 30 days
 //   npm run social -- --accounts    connected accounts only
 //   npm run social -- --json        machine-readable JSON output
-import { createZernioClient, fetchAllAnalyticsPosts, summarizeAnalytics } from "./lib/zernio.mjs";
+import {
+  createZernioClient,
+  fetchAllAnalyticsPosts,
+  listConnectedAccounts,
+  summarizeAnalytics,
+} from "./lib/zernio.mjs";
 
 const args = process.argv.slice(2);
 const asJson = args.includes("--json");
@@ -20,17 +25,7 @@ if (daysIdx >= 0 && (!Number.isFinite(days) || days <= 0)) {
 }
 
 const client = createZernioClient();
-const accRes = await client.accounts.listAccounts();
-const accData = accRes?.data ?? accRes ?? {};
-const accounts = (accData.accounts || []).map((a) => ({
-  id: a._id || a.id,
-  platform: a.platform,
-  username: a.username || "",
-  displayName: a.displayName || "",
-  followers: a.followersCount ?? null,
-  active: Boolean(a.isActive),
-  url: a.profileUrl || "",
-}));
+const accounts = await listConnectedAccounts(client, { includeFollowers: true });
 
 if (accountsOnly) {
   if (asJson) {
@@ -40,14 +35,17 @@ if (accountsOnly) {
     for (const a of accounts) {
       const f = a.followers === null ? "-" : String(a.followers);
       console.log(
-        `${a.platform.padEnd(10)}  @${a.username.padEnd(20)}  ${f.padStart(6)} followers  ${a.id}  ${a.active ? "active" : "inactive"}`,
+        `${a.platform.padEnd(10)}  @${a.username.padEnd(20)}  ${f.padStart(6)} followers  ${a.id}  ${a.active ? "active" : a.status}`,
       );
     }
   }
   process.exit(0);
 }
 
-const { overview, posts } = await fetchAllAnalyticsPosts(client);
+const { overview, posts } = await fetchAllAnalyticsPosts(client, {
+  accountIds: accounts.map((a) => a.id),
+  days,
+});
 const summary = summarizeAnalytics(posts, { days });
 
 if (asJson) {
@@ -55,7 +53,7 @@ if (asJson) {
   process.exit(0);
 }
 
-console.log(`Zernio social overview (${days ? `last ${days} days` : "all synced posts"})\n`);
+console.log(`Zernio social overview (${days ? `last ${days} days` : "synced posts (up to 365 days)"})\n`);
 console.log(`Connected accounts (${accounts.length}):`);
 for (const a of accounts) {
   const f = a.followers === null ? "-" : String(a.followers);

@@ -28,11 +28,11 @@
 <link rel="preconnect" href="https://givebutter.com" crossorigin>
 <link rel="preload" as="image" href="/videos/wall/practice.webp" fetchpriority="high">
 <script async fetchpriority="high" src="https://widgets.givebutter.com/latest.umd.cjs?acct=7FsgcjXFnW6fabQn"></script>
-<link rel="preload" href="/css/site.css?v=441b72c0" as="style">
+<link rel="preload" href="/css/site.css?v=a5cf324a" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=441b72c0">
+<link rel="stylesheet" href="/css/site.css?v=a5cf324a">
 <link rel="stylesheet" href="/css/page-header.css?v=58d2788e">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-4-wide.4c52877e.webp');--pg-band-tall:url('/images/hero/panels/pg-band-4-tall.f6e94afc.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
 <link rel="stylesheet" href="/css/roll-band.css?v=1ef355f0">
@@ -175,7 +175,7 @@
   .gm-go{ grid-column:2; grid-row:1 / span 2; align-self:center; white-space:nowrap; }
   .gm-card{ position:relative; isolation:isolate; overflow:hidden; border-radius:16px; background:var(--night); color:var(--cream); padding:clamp(1.6rem,3vw,2.3rem); box-shadow:0 30px 70px -34px rgba(0,0,0,0.6); }
   .gm-card::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255,92,57,0.16) 0%, transparent 70%); }
-  .gm-card-k{ display:block; font-family:var(--font-label); font-size:0.72rem; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); }
+  .gm-card-k{ display:block; font-family:var(--font-label); font-size:var(--fs-label); font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
   .gm-card-t{ margin-top:0.55rem; font-size:clamp(1.4rem,2.1vw,1.7rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); }
   .gm-card .give-facts{ margin:1.3rem 0 0; max-width:none; }
   .gm-card .give-fact{ padding:0.85rem 0; border-bottom-color:var(--hairline-dark); }
@@ -190,7 +190,8 @@
   .give-facts{ list-style:none; padding:0; margin:clamp(1.6rem,3vw,2.2rem) 0 0; max-width:var(--reading); margin-inline:auto; }
   .give-fact{ display:flex; flex-wrap:wrap; gap:0.3rem 1.2rem; padding:0.95rem 0; border-bottom:1px solid var(--hairline); }
   .give-fact:first-child{ border-top:1px solid var(--hairline); }
-  .give-fact-k{ flex:0 0 11rem; font-family:var(--font-label); font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); padding-top:0.28rem; }
+  .give-fact:last-child{ border-bottom:0; padding-bottom:0; }
+  .give-fact-k{ flex:0 0 11rem; font-family:var(--font-label); font-size:var(--fs-label); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); padding-top:0.28rem; }
   .give-fact-v{ flex:1 1 14rem; color:var(--ink); }
   .impact-any{ margin-top:1.6rem; color:var(--ink-soft); text-align:center; }
   /* Impact Studio: sliding Monthly / One time switch, focused list on the left
@@ -226,7 +227,7 @@
   .gift-groups .gift-list li:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
   .gift-groups .gift-list li + li{ border-top:1px solid rgba(59,59,70,0.09); }
   /* How often, under every amount, as on /numbers. */
-  .gift-groups .gift-list b small{ display:block; margin-top:0.35rem; font-family:var(--font-label); font-style:normal; font-size:0.64rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .gift-groups .gift-list b small{ display:block; margin-top:0.35rem; font-family:var(--font-label); font-style:normal; font-size:var(--fs-label); font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
   @keyframes studio-rows{ from{ opacity:0; transform:translateY(8px); } }
   .is-tabbed .gift-group li{ animation:studio-rows 0.28s cubic-bezier(0.16,1,0.3,1) backwards; }
   .is-tabbed .gift-group li:nth-child(2){ animation-delay:30ms; }
@@ -1037,7 +1038,7 @@ fill="currentColor" stroke="none">
 <script src="/js/clips.js?v=3a4e158a" defer></script>
 <script src="/js/campaigns.js?v=ab568367"></script>
 <script>window.ATLCampaigns.module();</script>
-<script src="/js/subscribe.js?v=7efaf550" defer></script>
-<script src="/js/turnstile-lazy.js?v=b44abebb" defer></script>
+<script src="/js/subscribe.js?v=9bba84b4" defer></script>
+<script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>
 </html>

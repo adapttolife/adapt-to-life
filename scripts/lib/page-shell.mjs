@@ -16,10 +16,9 @@ export function pageShell(root) {
     header: pick(/<header class="nav[\s\S]*?<\/header>/),
     footer: pick(/<footer class="footer">[\s\S]*?<\/footer>/),
     navJs: shell.slice(shell.indexOf("</footer>")).match(/<script>[\s\S]*?<\/script>/)[0],
-    head: pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/).replace(
-      /<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/,
-      "",
-    ),
+    head: pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/)
+      .replace(/<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/, "")
+      .replace(/<style>[\s\S]*?<\/style>\n?/g, ""),
     tail: pick(/<script src="\/js\/subscribe\.js[^>]*><\/script>\s*<script src="\/js\/turnstile-lazy\.js[^>]*><\/script>/),
   };
 }

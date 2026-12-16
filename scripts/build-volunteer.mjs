@@ -183,8 +183,8 @@ ${roles.map(card).join("\n")}
 
   const terms = SHARED.terms
     .map(
-      ([t, m, d]) =>
-        `        <div class="term reveal">\n          <span class="ix-tile sm" aria-hidden="true">${icon(m, "duotone")}</span>\n          <h3>${esc(t)}</h3>\n          <p>${esc(d)}</p>\n        </div>`,
+      ([t, , d]) =>
+        `        <div class="term reveal">\n          <h3>${esc(t)}</h3>\n          <p>${esc(d)}</p>\n        </div>`,
     )
     .join("\n");
 
@@ -205,7 +205,6 @@ ${roles.map(card).join("\n")}
 
   <section class="hero dark ${PAGE_HEADER_CLASS} ${TIER_CLASS("volunteer.html")}">
     <div class="wrap">
-      <span class="eyebrow orange reveal">${icon("community", "regular", "ico-in")}Volunteer</span>
       <h1 class="serif display reveal">Your place on <em class="italic" style="color:var(--orange)">this team</em>.</h1>
       <p class="lead sub reveal">Bring a skill, an introduction, or a few hours a month. There is useful work to do here.</p>
       <div class="actions reveal">
@@ -225,7 +224,7 @@ ${roles.map(card).join("\n")}
       .vol-amb h2{ color:var(--cream); margin-top:0.7rem; }
       .vol-amb p{ color:var(--cream-mute); margin-top:0.9rem; max-width:44ch; }
       .vol-amb .textlink{ margin-top:1.3rem; color:var(--orange); }
-      .vol-amb figure{ margin:0; border-radius:18px; overflow:hidden; aspect-ratio:4/3; box-shadow:0 0 0 1px rgba(249,247,242,0.08), 0 30px 70px -30px rgba(0,0,0,0.9); }
+      .vol-amb figure{ margin:0; border-radius:var(--r-lg); overflow:hidden; aspect-ratio:4/3; box-shadow:0 0 0 1px rgba(249,247,242,0.08), 0 30px 70px -30px rgba(0,0,0,0.9); }
       .vol-amb img{ width:100%; height:100%; object-fit:cover; object-position:45% 35%; }
     </style>
     <div class="wrap vol-amb-grid">
@@ -431,7 +430,7 @@ function rolePage(r) {
 
   <section class="hero dark jd-hero">
     <div class="wrap">
-      <a class="jd-back reveal" href="/volunteer">&larr; All volunteer roles</a>
+      <nav class="bp-crumb bp-crumb--dark reveal" aria-label="Breadcrumb"><ol><li><a href="/volunteer">Volunteer</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${esc(r.name)}</span></li></ol></nav>
       <span class="eyebrow orange reveal">${icon(lane.icon, "regular", "ico-in")}${lane.name}</span>
       <h1 class="serif jd-title reveal">${esc(r.name)}</h1>
       <p class="lead sub reveal">${esc(r.card)}</p>

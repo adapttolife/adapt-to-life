@@ -128,6 +128,13 @@
   --sand: #efe8dc; /* the page colour, for small tinted accents that sit on
                                a --paper surface (nav panel hover, callouts) */
   --hairline: #e7e1d5; /* warm hairline, used sparingly */
+  --rule: rgba(59, 59, 70, 0.14);
+  --rule-strong: rgba(59, 59, 70, 0.24);
+  --fs-label: 0.75rem; /* 12px legibility floor */
+  --fs-meta: 0.78rem;
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-on-dark: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-media: 0 20px 44px -28px rgba(15, 14, 13, 0.65);
 
   /* text on dark */
   --cream: #f9f7f2; /* text on dark = the same off-white, not #fff */
@@ -255,13 +262,21 @@ h3 {
   color: var(--ink);
   text-wrap: balance;
 }
+h2,
+h3 {
+  line-height: 1.1;
+}
 /* the accent voice: still italic, but it has to hold its weight next to
    an ExtraBold line or it reads as a mistake rather than as emphasis */
 .italic {
   font-style: italic;
   font-weight: 800;
 }
-p {
+p,
+blockquote,
+figcaption,
+li,
+.lead {
   text-wrap: pretty;
 }
 
@@ -300,9 +315,9 @@ p {
 /* eyebrow + tick */
 .eyebrow {
   font-family: var(--font-label);
-  font-size: 0.74rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
   display: inline-block;
@@ -323,7 +338,6 @@ p {
 .tick.orange {
   background: var(--orange);
   width: 34px;
-  box-shadow: 0 0 12px -2px var(--orange-glow);
 }
 .tick.gold {
   background: var(--gold);
@@ -351,8 +365,8 @@ p {
   border: 1px solid var(--orange-ink);
   box-shadow:
     inset 0 1px rgba(249, 247, 242, 0.18),
-    0 1px 2px rgba(185, 57, 30, 0.24),
-    0 10px 26px -12px rgba(185, 57, 30, 0.5);
+    0 1px 2px rgba(15, 14, 13, 0.16),
+    0 8px 20px -12px rgba(15, 14, 13, 0.38);
   transition:
     background-color 0.18s var(--ease),
     transform 0.18s var(--ease),
@@ -361,6 +375,15 @@ p {
     box-shadow 0.18s var(--ease);
   cursor: pointer;
   white-space: nowrap;
+}
+:is(.dark, .on-dark) .btn {
+  box-shadow:
+    inset 0 1px rgba(249, 247, 242, 0.18),
+    var(--shadow-on-dark);
+}
+:is(.dark, .on-dark) .btn:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
 }
 .btn:hover {
   background: var(--orange-press);
@@ -523,14 +546,14 @@ p .textlink:not(:has(.arrow)):hover {
   color: var(--cream);
   padding: 0.55rem 1.15rem;
   border-radius: 999px;
-  box-shadow: 0 6px 18px -8px var(--orange-glow);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
   transition:
     background 0.18s ease,
     box-shadow 0.18s ease;
 }
 .nav-cta:hover {
   background: var(--orange-press);
-  box-shadow: 0 9px 22px -10px rgba(255, 92, 57, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
 }
 .menu-btn {
   display: none;
@@ -656,15 +679,13 @@ section {
 }
 /* The signature tick and every accent on night are Laura's orange. */
 :is(.dark, .on-dark) .tick.orange {
-  background: #ff5c39;
-  box-shadow: 0 0 12px -2px rgba(255, 92, 57, 0.5);
+  background: var(--orange);
 }
 /* Headline emphasis. Pages set it inline (color:var(--orange)). On night that
-   is Laura's orange (5.9:1); on the light page the bright orange measures
-   2.5:1, under the 3:1 floor even for large type, so there it takes the
-   display orange (3.2:1), the same hue a shade deeper. */
+   is Laura's orange (5.9:1); on the light page we match Court-Side Editorial
+   v2 with --orange-ink (4.7:1 AA across all sizes). */
 em.italic[style*="--orange"] {
-  color: var(--orange-display) !important;
+  color: var(--orange-ink) !important;
 }
 :is(.dark, .on-dark) em.italic[style*="--orange"] {
   color: var(--orange) !important;
@@ -753,8 +774,8 @@ em.italic[style*="--orange"] {
 }
 .prog .tag {
   font-family: var(--font-label);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -780,8 +801,8 @@ em.italic[style*="--orange"] {
 }
 .elig-head {
   font-family: var(--font-label);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 700;
   color: var(--orange-ink);
@@ -893,8 +914,8 @@ em.italic[style*="--orange"] {
 .dark .qrole {
   display: block;
   font-family: var(--font-label);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 0.3rem;
@@ -950,7 +971,6 @@ em.italic[style*="--orange"] {
   height: 100%;
   background: var(--orange);
   border-radius: 999px;
-  box-shadow: 0 0 24px -2px rgba(255, 92, 57, 0.7);
 }
 .metrics {
   display: grid;
@@ -969,8 +989,8 @@ em.italic[style*="--orange"] {
 }
 .metrics .l {
   font-family: var(--font-label);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cream-faint);
   margin-top: 0.55rem;
@@ -1097,7 +1117,7 @@ em.italic[style*="--orange"] {
   --info-dot: #2a78d6;
   --tag-tint: 8%;
   --tag-neutral-bg: rgba(59, 59, 70, 0.07);
-  --tag-neutral-ink: #6a675e;
+  --tag-neutral-ink: var(--ink-soft);
   --win-ink: #6b4f00;
   --win-tint: 18%;
 }
@@ -1124,7 +1144,7 @@ em.italic[style*="--orange"] {
   --info-dot: #2a78d6;
   --tag-tint: 8%;
   --tag-neutral-bg: rgba(59, 59, 70, 0.07);
-  --tag-neutral-ink: #6a675e;
+  --tag-neutral-ink: var(--ink-soft);
   --win-ink: #6b4f00;
   --win-tint: 18%;
 }
@@ -1132,13 +1152,13 @@ em.italic[style*="--orange"] {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.3em 0.72em;
+  padding: 0.28em 0.7em;
   border-radius: 999px;
   font-family: var(--font-label);
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   font-style: normal;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1360,9 +1380,17 @@ em.italic[style*="--orange"] {
   color: var(--ink);
 }
 .more-blog-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--orange-ink);
+}
+.more-blog-head a:focus-visible {
+  outline: 2px solid var(--orange-ink);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 .more-blog-list {
   list-style: none;
@@ -1378,10 +1406,14 @@ em.italic[style*="--orange"] {
   grid-template-rows: auto 1fr;
   align-items: start;
   column-gap: 1rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid rgba(59, 59, 70, 0.14);
+  padding: 1.15rem 0;
   color: var(--ink);
   text-decoration: none;
+}
+@media (max-width: 599px) {
+  .more-blog-list a {
+    border-bottom: 1px solid rgba(59, 59, 70, 0.14);
+  }
 }
 .more-blog-list img {
   grid-area: img;
@@ -1391,20 +1423,26 @@ em.italic[style*="--orange"] {
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: var(--r-md);
+  border: 1px solid rgba(59, 59, 70, 0.14);
   background: var(--hairline);
 }
 .more-blog-s {
   grid-area: s;
-  font-size: 0.86rem;
-  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange-ink);
 }
 .more-blog-t {
   grid-area: t;
-  margin-top: 0.2rem;
+  margin-top: 0.3rem;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.12rem;
-  line-height: 1.22;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .more-blog-list a:hover .more-blog-t {
   color: var(--orange-ink);
@@ -1414,11 +1452,11 @@ em.italic[style*="--orange"] {
   outline-offset: 4px;
   border-radius: var(--r-md);
 }
-@media (min-width: 760px) {
+@media (min-width: 600px) {
   .more-blog-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
     padding-top: 1.5rem;
   }
   .more-blog-list a {
@@ -1429,10 +1467,15 @@ em.italic[style*="--orange"] {
       "t";
     grid-template-rows: auto auto 1fr;
     padding: 0;
-    border-bottom: 0;
   }
   .more-blog-s {
     margin-top: 0.75rem;
+  }
+}
+@media (min-width: 860px) {
+  .more-blog-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem;
   }
 }
 
@@ -1786,9 +1829,9 @@ em.italic[style*="--orange"] {
   display: block;
   padding: 1.1rem 0 0.45rem;
   font-family: var(--font-label);
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1840,12 +1883,19 @@ em.italic[style*="--orange"] {
     display: block;
     max-height: 0;
     overflow: hidden;
+    visibility: hidden;
     background: var(--canvas);
-    transition: max-height 0.28s ease;
+    transition:
+      max-height 0.28s ease,
+      visibility 0s linear 0.28s;
   }
   .nav.open .mobile-menu {
     max-height: 760px;
+    visibility: visible;
     border-bottom: 1px solid var(--hairline);
+    transition:
+      max-height 0.28s ease,
+      visibility 0s linear 0s;
   }
   .mobile-menu .mwrap {
     display: flex;
@@ -2405,7 +2455,6 @@ a.info-v {
   left: 0;
   right: 100%;
   background: var(--orange);
-  box-shadow: 0 0 20px -1px rgba(255, 92, 57, 0.7);
   border-radius: 3px;
   animation: drawline 1.5s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
@@ -2556,8 +2605,8 @@ a.win-band:focus-visible {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-label);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--orange);
 }
@@ -2597,8 +2646,8 @@ a.win-band:focus-visible {
   display: block;
   margin-top: 0.45rem;
   font-family: var(--font-label);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--orange);
 }
@@ -3007,7 +3056,7 @@ a.win-band:focus-visible {
 .jump b {
   font-family: var(--font-label);
   font-weight: 800;
-  font-size: 0.74rem;
+  font-size: var(--fs-label);
   color: var(--orange-ink);
 }
 .lane-anchor {
@@ -3025,20 +3074,22 @@ a.win-band:focus-visible {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.term .ix-tile {
-  margin-bottom: 0.9rem;
+.term {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule);
 }
 .term h3 {
   font-family: var(--font-display);
   font-size: 1.22rem;
-  font-weight: 500;
+  font-weight: 700;
+  line-height: 1.16;
   color: var(--ink);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
 }
 .term p {
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.58;
   color: var(--ink-soft);
 }
 
@@ -3084,8 +3135,8 @@ a.win-band:focus-visible {
 }
 .jd-chip {
   font-family: var(--font-label);
-  font-size: 0.68rem;
-  letter-spacing: 0.07em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cream);
   background: rgba(247, 244, 238, 0.1);
@@ -3234,8 +3285,8 @@ a.win-band:focus-visible {
 .gl-k {
   display: block;
   font-family: var(--font-label);
-  font-size: 0.65rem;
-  letter-spacing: 0.09em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -3432,14 +3483,14 @@ a.win-band:focus-visible {
   border-radius: 14px;
   background: #3b3b46;
   text-align: center;
-  box-shadow: 0 12px 26px -16px rgba(255, 92, 57, 0.55);
+  box-shadow: 0 12px 26px -16px rgba(15, 14, 13, 0.45);
 }
 .evc-mon {
   display: block;
   font-family: var(--font-label);
   font-weight: 800;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--orange);
 }
@@ -3456,7 +3507,7 @@ a.win-band:focus-visible {
 .evc-sub {
   display: block;
   margin-top: 0.32rem;
-  font-size: 0.68rem;
+  font-size: var(--fs-label);
   font-weight: 600;
   color: var(--cream-mute);
 }
@@ -3470,8 +3521,8 @@ a.win-band:focus-visible {
 .evc-tag {
   font-family: var(--font-label);
   font-weight: 800;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--orange-ink);
 }
@@ -3483,8 +3534,8 @@ a.win-band:focus-visible {
   gap: 0.35em;
   font-family: var(--font-label);
   font-weight: 800;
-  font-size: 0.66rem;
-  letter-spacing: 0.07em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--info-ink);
   background: color-mix(in srgb, var(--info) var(--tag-tint), transparent);
@@ -3599,7 +3650,10 @@ a.win-band:focus-visible {
 .evc-btn.is-primary {
   background: var(--orange-ink);
   color: var(--cream);
-  box-shadow: 0 8px 22px -10px var(--orange-glow);
+  box-shadow:
+    inset 0 1px rgba(249, 247, 242, 0.18),
+    0 1px 2px rgba(15, 14, 13, 0.16),
+    0 8px 20px -12px rgba(15, 14, 13, 0.38);
 }
 .evc-btn.is-primary:hover {
   background: var(--orange-press);
@@ -3821,7 +3875,7 @@ a.win-band:focus-visible {
   --muted: #6a675e;
   --hair: rgba(59, 59, 70, 0.13);
   --raised: var(--paper);
-  --em: var(--orange-display);
+  --em: var(--orange-ink);
   --data: var(--cream);
   --gift: #008300;
   --kind: #3987e5;
@@ -4071,7 +4125,7 @@ a.win-band:focus-visible {
     transparent 100%
   );
   transform: translateX(-100%);
-  animation: cmBarSheen 3.6s var(--ease) 1.2s infinite;
+  animation: cmBarSheen 3.6s var(--ease) 1.2s 2;
 }
 @keyframes cmBarSheen {
   0% {
@@ -4597,4 +4651,163 @@ a.win-band:focus-visible {
   filter: drop-shadow(0 0 0.6px rgba(249, 247, 242, 0.95))
     drop-shadow(0 0 2px rgba(249, 247, 242, 0.9))
     drop-shadow(0 0 9px rgba(249, 247, 242, 0.55));
+}
+
+/* ---- Court-Side Editorial v2 shared baseline ----------------------------- */
+/* Universal keyboard focus rings with zero-specificity :where() so explicit
+   component rules win while nav, footer, and inline links always clear AA. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+:where(.dark, .on-dark, .nav.over-dark, .footer)
+  :where(a, button, summary, [tabindex]):focus-visible {
+  outline-color: var(--orange);
+}
+.nav-cta:focus-visible,
+.nav.over-dark .menu-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+.nav.open .mobile-menu a:focus-visible {
+  outline-color: var(--orange-ink);
+}
+
+/* Shared editorial article prose (event stories, donor/sponsor guides). */
+.es-story {
+  max-width: var(--reading);
+}
+.es-story h2 {
+  margin-top: 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.625rem, 2vw + 1.05rem, 2.05rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.es-story h2:first-child {
+  margin-top: 0;
+}
+.es-story p,
+.es-list {
+  margin-top: 1.25rem;
+  font-size: clamp(1.05rem, 0.45vw + 0.94rem, 1.14rem);
+  line-height: 1.66;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.es-story h2 + p {
+  margin-top: 0.85rem;
+}
+.es-list {
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.es-story a {
+  color: var(--orange-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(185, 57, 30, 0.42);
+  transition:
+    text-decoration-color 0.16s ease,
+    color 0.16s ease;
+}
+.es-story a:hover {
+  color: var(--orange-press);
+  text-decoration-color: var(--orange-press);
+}
+.es-q {
+  margin: 1.95rem 0;
+  padding: 0.4rem 0 0.4rem 1.45rem;
+  border-left: 3px solid var(--orange-display);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.18rem, 1.3vw + 0.88rem, 1.4rem);
+  line-height: 1.48;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.es-q cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Shared sentence-case semantic breadcrumb (light + dark hero variants). */
+.bp-crumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.bp-crumb li {
+  display: inline-flex;
+  align-items: center;
+}
+.bp-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.bp-crumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bp-crumb li:last-child a,
+.bp-crumb li:last-child span[aria-current="page"] {
+  color: var(--orange-ink);
+}
+.bp-crumb-sep {
+  margin: 0 0.5rem;
+  color: var(--muted);
+  opacity: 0.6;
+}
+.bp-crumb--dark ol,
+:is(.dark, .on-dark) .bp-crumb ol {
+  color: var(--cream-mute);
+}
+.bp-crumb--dark a:hover,
+:is(.dark, .on-dark) .bp-crumb a:hover {
+  color: var(--cream);
+}
+.bp-crumb--dark li:last-child a,
+.bp-crumb--dark li:last-child span[aria-current="page"],
+:is(.dark, .on-dark) .bp-crumb li:last-child a,
+:is(.dark, .on-dark) .bp-crumb li:last-child span[aria-current="page"] {
+  color: var(--orange);
+}
+.bp-crumb--dark .bp-crumb-sep,
+:is(.dark, .on-dark) .bp-crumb .bp-crumb-sep {
+  color: var(--cream-mute);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -104,7 +104,7 @@
 }
 .ath-meta li {
   font-family: var(--font-label);
-  font-size: 0.72rem;
+  font-size: var(--fs-label, 0.75rem);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -129,7 +129,7 @@
 }
 .ask .ask-l {
   font-family: var(--font-label);
-  font-size: 0.64rem;
+  font-size: var(--fs-label, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -218,7 +218,7 @@
 }
 .kit-l {
   font-family: var(--font-label);
-  font-size: 0.66rem;
+  font-size: var(--fs-label, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -296,7 +296,7 @@
 }
 .seat-n {
   font-family: var(--font-label);
-  font-size: 0.66rem;
+  font-size: var(--fs-label, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;

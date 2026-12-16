@@ -206,11 +206,11 @@
    generic business of contacting a charity. */
 .sheet-eyebrow {
   font-family: var(--font-label);
-  font-size: 0.68rem;
+  font-size: var(--fs-label, 0.75rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-ink);
 }
 .sheet-title {
   font-family: var(--font-display);

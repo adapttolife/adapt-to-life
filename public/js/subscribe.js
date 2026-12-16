@@ -11,16 +11,30 @@
     function setStatus(msg, ok) {
       if (!statusEl) return;
       statusEl.textContent = msg;
-      statusEl.style.color = ok ? "#7CCF8F" : "#ff9b8a";
+      statusEl.classList.toggle("is-ok", Boolean(ok && msg));
+      statusEl.classList.toggle("is-err", Boolean(!ok && msg));
+      if (!f.classList.contains("bp-sub")) {
+        statusEl.style.color = ok ? "#7CCF8F" : "#ff9b8a";
+      }
+    }
+    if (emEl) {
+      emEl.addEventListener("input", function () {
+        if (emEl.getAttribute("aria-invalid") === "true") emEl.removeAttribute("aria-invalid");
+      });
     }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (hp && hp.value) return; // honeypot
       var em = emEl ? emEl.value.trim() : "";
       if (!em) {
+        if (emEl) {
+          emEl.setAttribute("aria-invalid", "true");
+          emEl.focus();
+        }
         setStatus("Please enter your email.", false);
         return;
       }
+      if (emEl) emEl.removeAttribute("aria-invalid");
       var tokenEl = f.querySelector('[name="cf-turnstile-response"]');
       var token = tokenEl ? tokenEl.value : "";
       if (btn) btn.disabled = true;

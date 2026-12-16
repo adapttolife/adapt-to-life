@@ -84,31 +84,108 @@ export const AUTHORS = {
 const PHOTO = {
   // Juan mid-swing in color with Brian in an Adapt To Life shirt behind him
   // (matches the upgraded /juan page and /links crew rail).
-  juan: { src: "public/images/crew/juan-action.webp", x: 0, y: 155, w: 720, h: 480 },
+  juan: {
+    src: "public/images/crew/juan-action.webp",
+    x: 0,
+    y: 155,
+    w: 720,
+    h: 480,
+    alt: "Juan Ortiz swinging through a forehand in his sport wheelchair on an indoor pickleball court with Brian Liss behind him",
+  },
   // Karen's profile photo, as on /karen and /about. Alec, Nov 12 2026: "For
   // Karen, use her profile image" (it replaced a water-skiing crop).
-  karen: { src: "public/images/karen.jpg", x: 0, y: 0, w: 900, h: 600 },
+  karen: {
+    src: "public/images/karen.jpg",
+    x: 0,
+    y: 0,
+    w: 900,
+    h: 600,
+    alt: "Portrait of Karen Atkinson, Adapt To Life board member, ambassador, and cofounder of Adaptive Sports Near Me",
+  },
   // Tim's own photo, as on /tim and the fund page. It shows another
   // organization's jersey; Alec kept it on Nov 5 ("the rule covers words we
   // write, not this historical photo of the fund's namesake"). Full frame.
-  tim: { src: "public/images/tim.webp", x: 11, y: 0, w: 1057, h: 705 },
+  tim: {
+    src: "public/images/tim.webp",
+    x: 11,
+    y: 0,
+    w: 1057,
+    h: 705,
+    alt: "Tim Gruensfelder competing on court in his sport wheelchair",
+  },
   // Ryan reaching low for the ball, in black and white (Brick House shoot).
   // Alec, Nov 12 2026, replacing the 720px reel frame of the crew at the
   // Lodge: "Can we pick a better picture?", then sent this frame as the one.
   // (Amanda mid-swing, assets/photos/court-swing.jpg full frame, was the
   // other choice: she took bronze there and it is the event's share card.)
-  smash: { src: "public/images/athletes/ryan-reach.webp", x: 0, y: 162, w: 960, h: 640 },
+  smash: {
+    src: "public/images/athletes/ryan-reach.webp",
+    x: 0,
+    y: 162,
+    w: 960,
+    h: 640,
+    alt: "Wheelchair pickleball athlete reaching low for a shot during indoor tournament play",
+  },
   // A player mid-swing, ball in the air (ACE shoot), in place of the 720px
   // reel frame from court 29. Alec, Nov 12 2026: "Let's update the APP
   // image". The ACE shoot's group photos are out: one shows a Great Lakes
   // Games shirt (see the no-GLASA rule).
-  app: { src: "public/images/athletes/wheelie-4.webp", x: 0, y: 0, w: 1500, h: 1000 },
-  chair: { src: "public/images/athletes/juan-chair.webp", x: 0, y: 139, w: 1600, h: 1067 },
-  sponsor: { src: "assets/photos/cap-profile.jpg", x: 0, y: 0, w: 3900, h: 2600 },
-  matching: { src: "assets/photos/paddle-portrait.jpg", x: 0, y: 0, w: 3900, h: 2600 },
-  numbers: { src: "assets/photos/pickleball-court.jpg", x: 0, y: 145, w: 3467, h: 2311 },
-  rcos: { src: "public/images/asnm-directory.f2c97ef83f.webp", x: 26, y: 0, w: 1388, h: 925 },
-  roadmap: { src: "public/images/athletes/wheelie-58.webp", x: 0, y: 0, w: 1500, h: 1000 },
+  app: {
+    src: "public/images/athletes/wheelie-4.webp",
+    x: 0,
+    y: 0,
+    w: 1500,
+    h: 1000,
+    alt: "Wheelchair pickleball player mid-swing on an indoor court with the ball in the air",
+  },
+  chair: {
+    src: "public/images/athletes/juan-chair.webp",
+    x: 0,
+    y: 139,
+    w: 1600,
+    h: 1067,
+    alt: "Close-up of a lightweight aluminum sport wheelchair on an indoor pickleball court",
+  },
+  sponsor: {
+    src: "assets/photos/cap-profile.jpg",
+    x: 0,
+    y: 0,
+    w: 3900,
+    h: 2600,
+    alt: "Wheelchair pickleball athlete lining up a return during an indoor practice session",
+  },
+  matching: {
+    src: "assets/photos/paddle-portrait.jpg",
+    x: 0,
+    y: 0,
+    w: 3900,
+    h: 2600,
+    alt: "Wheelchair pickleball player holding a paddle courtside during an indoor session",
+  },
+  numbers: {
+    src: "assets/photos/pickleball-court.jpg",
+    x: 0,
+    y: 145,
+    w: 3467,
+    h: 2311,
+    alt: "Athletes gathered together on an indoor pickleball court with paddles in hand",
+  },
+  rcos: {
+    src: "public/images/asnm-directory.f2c97ef83f.webp",
+    x: 26,
+    y: 0,
+    w: 1388,
+    h: 925,
+    alt: "Adaptive Sports Near Me free directory showing search by city and sport across 2,231 programs",
+  },
+  roadmap: {
+    src: "public/images/athletes/wheelie-58.webp",
+    x: 0,
+    y: 0,
+    w: 1500,
+    h: 1000,
+    alt: "Wheelchair pickleball players tapping paddles at the net after a match",
+  },
 };
 
 // Pages that already exist. `label` replaces the date for evergreen pages.

@@ -35,15 +35,13 @@ const pick = (re) => {
 const HEADER = pick(/<header class="nav[\s\S]*?<\/header>/);
 const FOOTER = pick(/<footer class="footer">[\s\S]*?<\/footer>/);
 const NAV_JS = shell.slice(shell.indexOf("</footer>")).match(/<script>[\s\S]*?<\/script>/)[0];
-const HEAD = pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/).replace(
-  /<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/,
-  "",
-);
+const HEAD = pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/)
+  .replace(/<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/, "")
+  .replace(/<style>[\s\S]*?<\/style>\s*/, "");
 const TAIL = pick(/<script src="\/js\/subscribe\.js[^>]*><\/script>\s*<script src="\/js\/turnstile-lazy\.js[^>]*><\/script>/);
 
 const ARROW = `<span class="arrow">${icon("arrow", "bold")}</span>`;
 const EXT = `<span class="arrow">${icon("external", "bold")}</span>`;
-const BACK = icon("back", "bold");
 const esc = (s) => String(s).replace(/&(?![a-z]+;|#\d+;)/g, "&amp;").replace(/"/g, "&quot;");
 const text = (s) =>
   String(s)
@@ -59,8 +57,8 @@ function when(d) {
   const a = (d.starts_at || d.opens).split("-").map(Number);
   const b = (d.ends_at || d.closes || d.starts_at || d.opens).split("-").map(Number);
   if (a.join() === b.join()) return `${MONTHS[a[1] - 1]} ${a[2]}, ${a[0]}`;
-  if (a[0] === b[0] && a[1] === b[1]) return `${MONTHS[a[1] - 1]} ${a[2]}&ndash;${b[2]}, ${a[0]}`;
-  return `${MONTHS[a[1] - 1]} ${a[2]}&ndash;${MONTHS[b[1] - 1]} ${b[2]}, ${b[0]}`;
+  if (a[0] === b[0] && a[1] === b[1]) return `${MONTHS[a[1] - 1]} ${a[2]} to ${b[2]}, ${a[0]}`;
+  return `${MONTHS[a[1] - 1]} ${a[2]} to ${MONTHS[b[1] - 1]} ${b[2]}, ${b[0]}`;
 }
 const where = (d) => [d.city, d.state].filter(Boolean).join(", ");
 const mapUrl = (d) =>
@@ -72,10 +70,10 @@ const STYLE = `<style>
      same hero, then a facts card, the story as an article, and the links. */
   .ev-hero{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(4.5rem,11vh,7rem) 0 clamp(3rem,7vh,4.5rem); }
   .ev-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 85% 30%, rgba(255,92,57,0.20) 0%, transparent 70%); }
-  .es-back{ display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream-mute); text-decoration:none; }
-  .es-back:hover{ color:var(--orange); }
-  .es-back svg{ width:1em; height:1em; }
-  .ev-kicker{ margin-top:1.6rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem 0.9rem; font-family:var(--font-label); font-weight:800; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); }
+  .ev-kicker{ margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem 0.65rem; font-family:var(--font-label); font-weight:600; font-size:var(--fs-meta); letter-spacing:0.055em; text-transform:uppercase; color:var(--cream-mute); }
+  .ev-kicker span{ display:inline-flex; align-items:center; white-space:nowrap; }
+  .ev-kicker span:first-child{ color:var(--orange); font-weight:700; }
+  .ev-kicker span + span::before{ content:"|"; margin-right:0.65rem; color:rgba(249,247,242,0.34); }
   /* Clips in the hero (prototype, Nov 13 2026): the story's own medal moments, fanned like /bread-and-butter. */
   .ev-hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
   @media (max-width:880px){ .ev-hero-grid{ grid-template-columns:1fr; } }
@@ -93,24 +91,16 @@ const STYLE = `<style>
   .es-tags{ margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:0.5rem; }
   .es-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,20rem); gap:clamp(2rem,5vw,4rem); align-items:start; }
   @media (max-width:880px){ .es-grid{ grid-template-columns:1fr; } .es-facts{ order:-1; } }
-  .es-facts{ position:sticky; top:6rem; background:var(--paper); border:1px solid var(--hairline); border-radius:18px; padding:clamp(1.2rem,2.4vw,1.6rem); }
+  .es-facts{ position:sticky; top:6rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); padding:clamp(1.2rem,2.4vw,1.6rem); }
   @media (max-width:880px){ .es-facts{ position:static; } }
   .es-facts dl{ margin:0; display:grid; gap:0.9rem; }
-  .es-facts dt{ font-family:var(--font-label); font-size:0.66rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+  .es-facts dt{ font-family:var(--font-label); font-size:var(--fs-label); font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
   .es-facts dd{ margin:0.25rem 0 0; font-size:0.95rem; color:var(--ink); }
   .es-facts a{ color:var(--orange-ink); font-weight:700; }
-  .es-story{ max-width:var(--reading); }
-  .es-story h2{ margin-top:2.2rem; }
-  .es-story h2:first-child{ margin-top:0; }
-  .es-story p{ margin-top:1rem; font-size:1.06rem; line-height:1.65; color:var(--ink-soft); }
-  .es-story a{ color:var(--orange-ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
   .es-photo{ margin:1.6rem 0 0; max-width:22rem; }
-  .es-photo img{ width:100%; height:auto; display:block; border-radius:16px; box-shadow:0 24px 50px -28px rgba(0,0,0,0.55); }
+  .es-photo img{ width:100%; height:auto; display:block; border-radius:var(--r-md); border:1px solid var(--rule); box-shadow:var(--shadow-media); }
   .es-photo figcaption{ margin-top:0.6rem; font-size:0.88rem; color:var(--muted); }
   .es-photo figcaption a{ font-weight:600; }
-  .es-q{ margin:1.5rem 0 0; padding-left:1.2rem; border-left:3px solid var(--orange); font-size:1.15rem; font-weight:600; line-height:1.5; color:var(--ink); }
-  .es-q cite{ display:block; margin-top:0.6rem; font-style:normal; font-family:var(--font-label); font-size:0.72rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
-  .es-list{ margin:1rem 0 0; padding-left:1.2rem; display:grid; gap:0.4rem; color:var(--ink-soft); font-size:1.04rem; }
   .es-people{ list-style:none; padding:0; margin:clamp(2rem,4vw,3rem) 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:clamp(0.8rem,2vw,1.4rem); }
   .es-person{ text-align:center; }
   .es-person img{ width:auto; height:clamp(150px,18vw,210px); object-fit:contain; filter:drop-shadow(0 18px 24px rgba(0,0,0,0.5)); }
@@ -119,13 +109,15 @@ const STYLE = `<style>
   .es-gallery{ list-style:none; padding:0; margin:clamp(1.8rem,3vw,2.4rem) 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.7rem,1.6vw,1.1rem); }
   @media (max-width:900px){ .es-gallery{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .es-gallery figure{ margin:0; }
-  .es-gallery img{ width:100%; height:auto; display:block; border-radius:14px; box-shadow:0 20px 40px -24px rgba(0,0,0,0.7); }
+  .es-gallery img{ width:100%; height:auto; display:block; border-radius:var(--r-md); box-shadow:0 20px 40px -24px rgba(0,0,0,0.7); }
   .es-gallery figcaption{ margin-top:0.55rem; font-size:0.86rem; color:var(--cream-mute); }
   .es-links{ list-style:none; padding:0; margin:clamp(1.8rem,3vw,2.4rem) 0 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:clamp(0.8rem,2vw,1.2rem); }
   .es-links > li{ display:flex; }
-  .es-link{ width:100%; display:flex; flex-direction:column; padding:1.1rem 1.2rem; background:var(--paper); border:1px solid var(--hairline); border-radius:16px; color:inherit; text-decoration:none; transition:transform .3s ease, border-color .3s ease; }
-  .es-link:hover{ transform:translateY(-3px); border-color:rgba(255,92,57,0.45); }
-  .es-link b{ font-weight:800; display:flex; align-items:center; gap:0.35rem; }
+  .es-link{ width:100%; display:flex; flex-direction:column; padding:1.1rem 1.2rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); color:inherit; text-decoration:none; transition:border-color .2s ease; }
+  .es-link:hover{ border-color:var(--orange-ink); }
+  .es-link:hover b{ color:var(--orange-ink); }
+  .es-link:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .es-link b{ font-weight:800; display:flex; align-items:center; gap:0.35rem; transition:color .2s ease; }
   .es-link b .arrow svg{ width:0.85em; height:0.85em; color:var(--orange-ink); }
   .es-link span{ margin-top:0.35rem; font-size:0.9rem; color:var(--ink-soft); }
 </style>`;
@@ -270,7 +262,7 @@ ${HEADER}
   <section class="ev-hero dark">
     <div class="wrap${s.clips ? " ev-hero-grid" : ""}">
       <div>
-      <a class="es-back" href="/events">${BACK} All events</a>
+      <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${esc(d.name)}</span></li></ol></nav>
       <p class="ev-kicker"><span>${label}</span><span>${when(d)}</span><span>${esc(where(d))}</span></p>
       <h1 class="serif display">${s.h1}</h1>
       <p class="lead sub">${s.lead}</p>

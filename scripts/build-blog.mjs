@@ -8,13 +8,14 @@
 // titles and dates come from data/event-stories.mjs and data/guides.mjs where
 // those own them, so the blog never disagrees with the page it links to.
 //
-// The look (Alec, Nov 12 2026: "more like a Substack/medium blog ... I want a
-// clean ux that make it easy to read. I like Anthropic's blog too"): one
-// reading column on the site's beige, a publication header with an email
-// sign-up, tabs instead of section blocks, one feed newest first, a real photo
-// the same shape on every entry (never icons), one quiet meta line. A post is
-// a Medium-style page: big title, the subtitle, a byline with Share, the cover
-// photo, "In short", then the story in large type.
+// The look (Court-Side Editorial v2, Dec 2026): informed by Empower Pickleball's
+// typography/hierarchy via extract-taste and refined through Impeccable critique
+// & audit on Adapt To Life's locked beige (#EFE8DC), off-white (#F9F7F2), and
+// Night & Orange palette. Hub uses a 1080px 2-column desktop masthead + split
+// featured lead + 3-column magazine grid (2-col tablet, crisp rows on phone);
+// posts use a 720px reading column with bold airy headlines, wrap-safe byline
+// + inline Share, italicized editorial lead, clean bordered "In short",
+// left-ruled blockquotes, reading-progress bar, and dual athlete/donor doors.
 //
 // Posts are signed by a person, with their face (Alec, Nov 12 2026: "Should
 // the author be me? A person? Use my profile picture more? Give more
@@ -51,9 +52,27 @@ const EXT = `<span class="arrow">${icon("external", "bold")}</span>`;
 const FEED = "/blog/feed.xml";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_FULL = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 const day = (iso) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
+};
+const dayFull = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTHS_FULL[m - 1]} ${d}, ${y}`;
 };
 // RFC 822 for RSS, at noon Chicago time so the day never slips.
 const rfc822 = (iso) => new Date(`${iso}T18:00:00Z`).toUTCString().replace("GMT", "+0000");
@@ -154,156 +173,258 @@ async function entries() {
 
 // ---- shared pieces ---------------------------------------------------------
 const STYLE = `<style>
-  /* The blog (scripts/build-blog.mjs): a reading page, after Substack, Medium
-     and Anthropic's blog. One column on the site's beige, a photo the same
-     shape on every entry, one quiet meta line, nothing else competing. */
-  .bp{ --rule:rgba(59,59,70,0.14); }
-  .bp-col{ width:100%; max-width:760px; margin-inline:auto; padding-inline:var(--gutter); }
-  .bp-col--read{ max-width:700px; }
+  /* The blog (scripts/build-blog.mjs): Court-Side Editorial v2.
+     Locked Night & Orange + Laura's beige/off-white palette, Sofia Sans,
+     1080px hub grid, 720px reading column, wrap-safe metadata, accessible states,
+     and balanced phone / iPad / desktop adaptation. */
+  .bp{ --rule:rgba(59,59,70,0.14); --rule-strong:rgba(59,59,70,0.24); }
+  .bp-sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .bp a:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; border-radius:3px; }
+  .bp-col{ width:100%; max-width:1080px; margin-inline:auto; padding-inline:clamp(1.25rem,4.5vw,2.5rem); }
+  .bp-col--read{ max-width:var(--reading); padding-inline:clamp(1.4rem,5.5vw,2.5rem); }
 
-  /* The hub's header: who we are, the line, and the sign-up. */
-  .bp-head{ padding-block:clamp(2.6rem,7vw,4.6rem) clamp(1.8rem,4vw,2.4rem); }
-  .bp-kicker{ font-weight:700; font-size:0.95rem; color:var(--muted); }
-  .bp-h1{ margin-top:0.55rem; font-family:var(--font-display); font-weight:800; font-size:clamp(2.35rem,6.2vw,3.7rem); line-height:1.02; letter-spacing:-0.025em; color:var(--ink); max-width:15ch; }
-  .bp-h1 em, .bp-post-t em{ font-style:italic; color:var(--orange-display); }
-  .bp-lede{ margin-top:1rem; font-size:clamp(1.08rem,2.2vw,1.22rem); line-height:1.55; color:var(--ink-soft); max-width:46ch; }
-  .bp-sub{ margin-top:1.4rem; max-width:30rem; }
-  .bp-sub-row{ display:flex; gap:0.5rem; }
-  .bp-sub input[type=email]{ flex:1; min-width:0; min-height:48px; padding:0 1rem; border-radius:var(--r-lg); border:1px solid rgba(59,59,70,0.24); background:var(--paper); color:var(--ink); font:inherit; font-size:1rem; }
+  /* Reading progress bar on post pages (GPU-composited, hidden on reduced motion). */
+  .bp-progress{ position:fixed; top:0; left:0; width:100%; height:2px; background:var(--orange); transform:scaleX(0); transform-origin:left center; z-index:90; pointer-events:none; }
+
+  /* Hub masthead: tight editorial header + elevated subscribe card on desktop. */
+  .bp-head{ padding-top:clamp(2.1rem,5vw,3.4rem); padding-bottom:clamp(1.6rem,3.5vw,2.2rem); display:grid; gap:1.5rem; align-items:end; }
+  @media (min-width:860px){ .bp-head{ grid-template-columns:minmax(0,1.25fr) minmax(0,0.92fr); gap:2.5rem; } }
+  .bp-h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(2.25rem,4.8vw + 0.7rem,3.35rem); line-height:1.08; letter-spacing:-0.024em; color:var(--ink); max-width:16ch; text-wrap:balance; }
+  .bp-h1 em, .bp-post-t em{ font-style:italic; color:var(--orange-ink); }
+  .bp-lede{ margin-top:0.85rem; font-size:clamp(1.04rem,1.4vw + 0.85rem,1.18rem); line-height:1.56; color:var(--ink-soft); max-width:48ch; text-wrap:pretty; }
+  .bp-head-sub{ padding:1.15rem 1.25rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); }
+  .bp-sub{ margin-top:0; max-width:none; }
+  .bp-sub-label{ display:block; margin-bottom:0.55rem; font-size:0.88rem; font-weight:700; color:var(--ink); line-height:1.35; }
+  .bp-sub-row{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .bp-sub input[type=email]{ flex:1 1 13rem; min-width:0; min-height:46px; padding:0 0.95rem; border-radius:var(--r-md); border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); font:inherit; font-size:1rem; transition:border-color .16s ease; }
+  .bp-head-sub .bp-sub input[type=email]{ background:var(--canvas); }
   .bp-sub input[type=email]::placeholder{ color:var(--muted); }
-  .bp-sub input[type=email]:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
-  .bp-sub .btn{ flex:none; }
-  .bp-sub .foot-sub-msg{ margin-top:0.6rem; min-height:1.2em; font-size:0.92rem; color:var(--ink) !important; }
-  .bp-rss{ margin-top:0.7rem; font-size:0.88rem; color:var(--muted); }
-  .bp-rss a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
-
-  /* Tabs: one row of words, an underline on the one you're in. */
-  .bp-tabs{ border-bottom:1px solid var(--rule); }
-  .bp-tabs-row{ display:flex; gap:1.5rem; overflow-x:auto; scrollbar-width:none; }
-  .bp-tabs-row::-webkit-scrollbar{ display:none; }
-  /* On a phone the last tab runs off the edge: fade it so it reads as more. */
-  @media (max-width:560px){
-    .bp-tabs-row{ padding-right:2.5rem; -webkit-mask-image:linear-gradient(to right, black calc(100% - 2.5rem), transparent); mask-image:linear-gradient(to right, black calc(100% - 2.5rem), transparent); }
+  .bp-sub input[type=email]:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; border-color:var(--orange-ink); }
+  .bp-sub input[type=email][aria-invalid="true"]{ border-color:var(--err); }
+  .bp-sub .btn{ flex:none; min-height:46px; justify-content:center; }
+  @media (max-width:480px){
+    .bp-sub-row{ flex-direction:column; }
+    .bp-sub input[type=email]{ flex:0 0 auto; width:100%; height:46px; }
+    .bp-sub .btn{ width:100%; }
   }
-  .bp-tab{ flex:none; display:inline-flex; align-items:center; min-height:46px; margin-bottom:-1px; border-bottom:2px solid transparent; font-weight:700; font-size:0.98rem; color:var(--muted); text-decoration:none; white-space:nowrap; }
-  .bp-tab:hover{ color:var(--ink); }
-  .bp-tab[aria-current="true"]{ color:var(--ink); border-bottom-color:var(--ink); }
-  .bp-tab:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
-  .bp-blurb{ padding-top:1.2rem; color:var(--muted); font-size:0.98rem; }
+  .bp-author-sub .bp-sub-row{ flex-direction:column; }
+  .bp-author-sub .bp-sub input[type=email]{ flex:0 0 auto; width:100%; height:46px; }
+  .bp-author-sub .bp-sub .btn{ width:100%; }
+  @media (min-width:540px){
+    .bp-author-sub .bp-sub-row{ flex-direction:row; }
+    .bp-author-sub .bp-sub input[type=email]{ flex:1 1 13rem; width:auto; }
+    .bp-author-sub .bp-sub .btn{ width:auto; }
+  }
+  .bp-sub .foot-sub-msg{ margin-top:0.55rem; min-height:1.25em; font-size:0.9rem; font-weight:600; color:var(--ink); }
+  .bp-sub .foot-sub-msg.is-ok{ color:var(--ok); }
+  .bp-sub .foot-sub-msg.is-err{ color:var(--err); }
+  .bp-rss{ margin-top:0.55rem; font-size:0.86rem; color:var(--muted); }
+  .bp-rss a{ display:inline-flex; align-items:center; min-height:44px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  .bp-rss a:hover{ color:var(--ink); }
 
-  /* The newest post leads; the rest follow, newest first. */
-  .bp-lead{ position:relative; display:grid; gap:1.1rem; padding:clamp(1.6rem,4vw,2.4rem) 0; border-bottom:1px solid var(--rule); }
-  @media (min-width:860px){ .bp-lead{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:2rem; align-items:center; } }
-  .bp-lead-t{ margin-top:0.45rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.65rem,3.8vw,2.25rem); line-height:1.08; letter-spacing:-0.02em; color:var(--ink); }
-  .bp-lead .bp-d{ font-size:1.06rem; -webkit-line-clamp:4; }
-  .bp-ph{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-md); background:var(--hairline); }
-  .bp-lead .bp-ph{ border-radius:var(--r-lg); }
+  /* Tabs: clean editorial section filter row. */
+  .bp-tabs-row{ display:flex; gap:1.35rem; overflow-x:auto; overscroll-behavior-x:contain; scroll-padding-inline:1rem; scrollbar-width:none; border-bottom:1px solid var(--rule); }
+  .bp-tabs-row::-webkit-scrollbar{ display:none; }
+  @media (max-width:560px){
+    .bp-tabs-row{ gap:1.1rem; padding-right:2rem; -webkit-mask-image:linear-gradient(to right, black calc(100% - 2rem), transparent); mask-image:linear-gradient(to right, black calc(100% - 2rem), transparent); }
+    .bp-tabs-row.at-end{ -webkit-mask-image:none; mask-image:none; }
+  }
+  .bp-tab{ flex:none; display:inline-flex; align-items:center; min-height:46px; padding-bottom:2px; font-weight:700; font-size:0.95rem; letter-spacing:0.005em; color:var(--muted); text-decoration:none; white-space:nowrap; box-shadow:inset 0 -2px 0 transparent; transition:color .16s ease, box-shadow .16s ease; }
+  .bp-tab:hover{ color:var(--ink); }
+  .bp-tab[aria-current="true"]{ color:var(--ink); box-shadow:inset 0 -2px 0 var(--orange-ink); }
+  .bp-tab:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:-2px; border-radius:3px; }
+  .bp-blurb{ padding-top:1rem; color:var(--muted); font-size:0.96rem; line-height:1.5; }
+
+  /* Wrap-safe editorial metadata: crisp orange section label + muted date & read time,
+     zero stray leading or trailing pipes when wrapping on narrow screens. */
+  .bp-meta{ margin-top:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:0.65rem; row-gap:0.15rem; font-size:0.78rem; line-height:1.4; max-width:100%; }
+  .bp-meta-sec{ font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--orange-ink); }
+  .bp-meta-info{ font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--muted); }
+
+  /* Clipped rounded photo frame with subtle hover lift. */
+  .bp-ph-wrap{ display:block; overflow:hidden; border-radius:var(--r-md); border:1px solid var(--rule); background:var(--hairline); }
+  .bp-ph{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--hairline); }
+  .bp-item .bp-ph, .bp-lead .bp-ph{ transition:transform .32s var(--ease); }
+  .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:scale(1.025); }
+
+  /* Featured lead story on the hub. */
+  .bp-lead{ position:relative; display:grid; gap:1.25rem; padding-top:clamp(1.6rem,3.5vw,2.25rem); padding-bottom:clamp(1.8rem,4vw,2.5rem); border-bottom:1px solid var(--rule); }
+  .bp-lead > *{ min-width:0; }
+  @media (min-width:860px){ .bp-lead{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:2.4rem; align-items:center; } }
+  .bp-lead .bp-ph-wrap{ border-radius:var(--r-lg); }
+  .bp-lead-t{ margin-top:0.55rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.72rem,3vw + 0.85rem,2.38rem); line-height:1.1; letter-spacing:-0.022em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
+  .bp-lead .bp-d{ margin-top:0.7rem; font-size:1.04rem; line-height:1.58; -webkit-line-clamp:4; }
+
+  /* Editorial post list: crisp rows on phone (<600px), 2-col tablet (iPad portrait),
+     3-col magazine grid on desktop (>=920px). Mobile row dividers scoped strictly to phone. */
   .bp-list{ list-style:none; margin:0; padding:0; }
-  .bp-item{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) 112px; gap:1rem; align-items:start; padding:1.35rem 0; border-bottom:1px solid var(--rule); }
-  @media (min-width:700px){ .bp-item{ grid-template-columns:minmax(0,1fr) 200px; gap:1.8rem; padding:1.7rem 0; } }
+  .bp-item{ position:relative; display:grid; align-items:start; }
+  .bp-item .bp-card-body{ grid-area:body; min-width:0; }
+  .bp-item .bp-ph-wrap{ grid-area:img; }
+  @media (max-width:599px){
+    .bp-item{ grid-template-columns:minmax(0,1fr) 116px; grid-template-areas:"body img"; gap:0.85rem 1rem; padding-top:1.35rem; padding-bottom:1.35rem; border-bottom:1px solid var(--rule); }
+  }
   .bp-item[hidden], .bp-feed[data-filter="all"] .bp-item.is-lead, .bp-feed:not([data-filter="all"]) .bp-lead{ display:none; }
-  .bp-t{ font-family:var(--font-display); font-weight:800; font-size:1.18rem; line-height:1.22; letter-spacing:-0.01em; color:var(--ink); }
-  @media (min-width:700px){ .bp-t{ font-size:1.32rem; } }
+  .bp-t{ margin-top:0.35rem; font-family:var(--font-display); font-weight:700; font-size:1.16rem; line-height:1.2; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
   .bp-t a, .bp-lead-t a{ color:inherit; text-decoration:none; }
   .bp-t a::after, .bp-lead-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
   .bp-t a:focus-visible, .bp-lead-t a:focus-visible{ outline:none; }
   .bp-t a:focus-visible::after, .bp-lead-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
   .bp-item:hover .bp-t, .bp-lead:hover .bp-lead-t{ color:var(--orange-ink); }
-  .bp-d{ margin-top:0.4rem; font-size:0.98rem; line-height:1.5; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .bp-meta{ margin-top:0.55rem; font-size:0.86rem; color:var(--muted); }
-  .bp-lead .bp-meta:first-child{ margin-top:0; }
-  .bp-meta span{ white-space:nowrap; }
-  .bp-meta span + span::before{ content:"\\00b7"; margin:0 0.45em; }
+  .bp-d{ margin-top:0.42rem; font-size:0.96rem; line-height:1.52; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  @media (min-width:600px){
+    .bp-feed .bp-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.1rem 1.75rem; padding-top:2.1rem; }
+    .bp-feed .bp-item{ grid-template-columns:1fr; grid-template-areas:"img" "body"; gap:0.9rem; align-content:start; }
+    .bp-feed .bp-t{ font-size:1.26rem; line-height:1.2; }
+    .bp-feed .bp-d{ font-size:0.96rem; line-height:1.54; }
+  }
+  @media (min-width:920px){
+    .bp-feed .bp-list{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 2rem; }
+  }
 
-  .bp-doors{ padding-block:clamp(2.2rem,5vw,3rem) clamp(3rem,7vw,4.5rem); display:grid; gap:1.6rem; }
-  @media (min-width:700px){ .bp-doors{ grid-template-columns:1fr 1fr; gap:2.4rem; } }
-  .bp-doors h2{ font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:var(--ink); }
-  .bp-doors p{ margin-top:0.35rem; font-size:0.98rem; line-height:1.55; color:var(--ink-soft); }
-  .bp-doors a{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.6rem; min-height:44px; font-weight:700; color:var(--orange-ink); }
+  .bp-doors{ margin-top:clamp(1.6rem,4vw,2.6rem); padding-top:clamp(2.2rem,5vw,3.2rem); padding-bottom:clamp(2.8rem,6.5vw,4.2rem); border-top:1px solid var(--rule); display:grid; gap:1.8rem; }
+  @media (min-width:700px){ .bp-doors{ grid-template-columns:1fr 1fr; gap:2.6rem; } }
+  .bp-doors h2{ font-family:var(--font-display); font-weight:800; font-size:1.2rem; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; }
+  .bp-doors p{ margin-top:0.4rem; font-size:0.98rem; line-height:1.58; color:var(--ink-soft); }
+  .bp-doors a{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.55rem; min-height:44px; font-weight:700; color:var(--orange-ink); }
   .bp-doors a .arrow svg{ width:0.85em; height:0.85em; }
 
-  /* A post. */
-  .bp-post-head{ padding-top:clamp(2.4rem,6vw,4rem); }
-  .bp-crumb{ font-weight:700; font-size:0.95rem; color:var(--muted); }
-  .bp-crumb a{ color:inherit; text-decoration:none; }
+  /* A post: Court-Side Editorial reading standard.
+     Semantic breadcrumb -> Bold airy headline -> Inline avatar + wrap-safe byline + Share ->
+     Italicized editorial lead -> Framed cover photo -> Clean bordered In Short -> Prose. */
+  .bp-post-head{ padding-top:clamp(1.4rem,4vw,2.8rem); }
+  .bp-crumb ol{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; font-size:0.88rem; font-weight:600; color:var(--muted); }
+  .bp-crumb li{ display:inline-flex; align-items:center; }
+  .bp-crumb a{ display:inline-flex; align-items:center; min-height:44px; color:inherit; text-decoration:none; }
   .bp-crumb a:hover{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-  .bp-crumb a + a::before{ content:"/"; margin:0 0.5em; color:var(--muted); display:inline-block; }
-  .bp-crumb a:last-child{ color:var(--orange-ink); }
-  .bp-post-t{ margin-top:0.7rem; font-family:var(--font-display); font-weight:800; font-size:clamp(2.35rem,6.6vw,3.5rem); line-height:1.03; letter-spacing:-0.025em; color:var(--ink); }
-  .bp-post-sub{ margin-top:0.9rem; font-size:clamp(1.14rem,2.4vw,1.3rem); line-height:1.5; color:var(--muted); }
-  .bp-byline{ margin-top:1.5rem; padding:0.9rem 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); display:flex; align-items:center; gap:0.8rem; }
-  .bp-avatar{ width:44px; height:44px; border-radius:50%; flex:none; object-fit:cover; background:var(--hairline); box-shadow:0 0 0 1px var(--rule); }
-  .bp-by{ display:block; font-weight:700; font-size:0.98rem; color:var(--ink); text-decoration:none; }
-  a.bp-by:hover{ text-decoration:underline; text-underline-offset:3px; }
-  .bp-byline .bp-meta{ margin-top:0.1rem; }
-  .bp-share{ margin-left:auto; display:inline-flex; align-items:center; gap:0.45rem; min-height:44px; padding:0 1rem; border-radius:999px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font:inherit; font-weight:700; font-size:0.92rem; cursor:pointer; }
-  .bp-share .ix-svg{ width:16px; height:16px; }
-  .bp-share:hover{ border-color:var(--orange-ink); color:var(--orange-ink); }
+  .bp-crumb li:last-child a{ color:var(--orange-ink); }
+  .bp-crumb-sep{ margin:0 0.5rem; color:var(--muted); opacity:0.6; }
+  .bp-post-t{ margin-top:0.35rem; font-family:var(--font-display); font-weight:700; font-size:clamp(2.25rem,4.4vw + 0.9rem,3.125rem); line-height:1.12; letter-spacing:-0.022em; color:var(--ink); text-wrap:balance; }
+
+  /* Byline + inline Share button (clean two-line lockup on narrow phones, single row on tablet/desktop). */
+  .bp-byline{ margin-top:1.15rem; padding-top:0.9rem; padding-bottom:0.9rem; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem 0.9rem; }
+  .bp-avatar{ width:38px; height:38px; border-radius:50%; flex:none; object-fit:cover; background:var(--hairline); box-shadow:0 0 0 1px var(--rule); }
+  .bp-byline-body{ flex:1 1 11rem; min-width:0; }
+  .bp-by{ display:inline-block; font-size:0.95rem; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.25; }
+  a.bp-by:hover{ color:var(--orange-ink); text-decoration:underline; text-underline-offset:3px; }
+  .bp-byline-meta{ margin-top:0.15rem; font-size:0.78rem; font-weight:600; letter-spacing:0.045em; text-transform:uppercase; color:var(--muted); line-height:1.35; }
+  .bp-nowrap{ white-space:nowrap; }
+
+  /* Tactile Share button with full rest / hover / active / copied states. */
+  .bp-share{ margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:0.45rem; min-height:44px; padding:0 0.95rem; border-radius:var(--r-sm); border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); font:inherit; font-weight:600; font-size:0.88rem; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,0.08); transition:border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease; }
+  .bp-share .ix-svg{ width:15px; height:15px; }
+  .bp-share:hover{ border-color:var(--orange-ink); color:var(--orange-ink); box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+  .bp-share:active{ transform:translateY(1px); box-shadow:none; }
+  .bp-share.is-copied{ border-color:var(--ok); color:var(--ok); }
   .bp-share:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
-  .bp-cover{ margin:1.8rem 0 0; }
-  .bp-cover .bp-ph{ border-radius:var(--r-lg); }
-  .bp-short{ margin-top:2rem; padding:1.1rem 1.3rem 1.2rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
-  .bp-short h2{ font-family:var(--font-display); font-weight:800; font-size:1rem; color:var(--ink); }
-  .bp-short ul{ margin:0.6rem 0 0; padding-left:1.15rem; display:grid; gap:0.5rem; font-size:1rem; line-height:1.55; color:var(--ink-soft); }
-  .bp-body h2{ margin-top:2.5rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.42rem,3vw,1.66rem); line-height:1.18; letter-spacing:-0.015em; color:var(--ink); }
-  .bp-body p{ margin-top:1.1rem; font-size:1.125rem; line-height:1.75; color:var(--ink-soft); }
-  .bp-body ul{ margin:1.1rem 0 0; padding-left:1.25rem; display:grid; gap:0.7rem; font-size:1.125rem; line-height:1.7; color:var(--ink-soft); }
-  @media (min-width:700px){ .bp-body p, .bp-body ul{ font-size:1.1875rem; } }
-  .bp-body b{ color:var(--ink); }
-  .bp-body a{ color:var(--orange-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-  .bp-body blockquote{ margin:1.7rem 0 0.4rem; padding:1.45rem 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
-  .bp-body blockquote p{ margin:0; font-family:var(--font-display); font-weight:700; font-size:clamp(1.32rem,3.1vw,1.66rem); line-height:1.34; letter-spacing:-0.018em; color:var(--ink); }
-  .bp-body blockquote cite{ display:block; margin-top:0.8rem; font-style:normal; font-size:0.92rem; font-weight:700; color:var(--muted); }
-  .bp-body .bp-stats{ list-style:none; padding:0; margin:1.4rem 0 0.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem,1fr)); gap:0.85rem; }
-  .bp-stats li{ display:flex; flex-direction:column; gap:0.35rem; padding:1.25rem 1.35rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
-  .bp-stats b{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.1rem,5vw,2.7rem); line-height:1; letter-spacing:-0.03em; color:var(--orange-ink); font-variant-numeric:tabular-nums; }
-  .bp-stats span{ font-size:0.98rem; line-height:1.42; color:var(--ink-soft); }
-  .bp-diptych{ margin-top:1.7rem; display:grid; grid-template-columns:1fr; gap:1rem; }
+
+  /* Italicized editorial deck / opening lead paragraph. */
+  .bp-post-lead{ margin-top:1.55rem; font-style:italic; font-weight:400; font-size:clamp(1.0625rem,0.55vw + 0.94rem,1.1875rem); line-height:1.58; color:var(--ink); text-wrap:pretty; }
+
+  .bp-cover{ margin:1.5rem 0 0; }
+  .bp-cover .bp-ph-wrap{ border-radius:var(--r-md); }
+
+  /* Clean uniform-bordered summary card (no AI side-tab stripe). */
+  .bp-short{ margin-top:1.85rem; padding:1.2rem 1.4rem 1.3rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); }
+  .bp-short h2{ padding-bottom:0.6rem; border-bottom:1px solid var(--rule); font-family:var(--font-label); font-weight:800; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange-ink); }
+  .bp-short ul{ margin:0.8rem 0 0; padding-left:1.15rem; display:grid; gap:0.55rem; font-size:1rem; line-height:1.58; color:var(--ink-soft); }
+
+  /* Body prose: crisp ink, generous paragraph spacing, punchy display H2s,
+     clean left-ruled pull quotes, high-contrast brand links. */
+  .bp-body{ margin-top:1.75rem; }
+  .bp-body h2{ margin-top:2.5rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.625rem,2vw + 1.05rem,2.05rem); line-height:1.14; letter-spacing:-0.02em; color:var(--ink); text-wrap:balance; }
+  .bp-body h2:first-child{ margin-top:0; }
+  .bp-body h3{ margin-top:1.85rem; font-family:var(--font-display); font-weight:700; font-size:clamp(1.22rem,1.2vw + 0.92rem,1.42rem); line-height:1.22; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; }
+  .bp-body p{ margin-top:1.25rem; font-size:clamp(1.05rem,0.45vw + 0.94rem,1.14rem); line-height:1.66; color:var(--ink); text-wrap:pretty; }
+  .bp-body h2 + p, .bp-body h3 + p{ margin-top:0.85rem; }
+  .bp-body ul, .bp-body ol{ margin:1.25rem 0 0; padding-left:1.3rem; display:grid; gap:0.65rem; font-size:clamp(1.05rem,0.45vw + 0.94rem,1.14rem); line-height:1.64; color:var(--ink); }
+  .bp-body b, .bp-body strong{ color:var(--ink); font-weight:700; }
+  .bp-body a{ color:var(--orange-ink); font-weight:500; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-color:rgba(185,57,30,0.42); transition:text-decoration-color .16s ease, color .16s ease; }
+  .bp-body a:hover{ color:var(--orange-press); text-decoration-color:var(--orange-press); }
+  .bp-body blockquote{ margin:1.95rem 0; padding:0.4rem 0 0.4rem 1.45rem; border-left:3px solid var(--orange-display); }
+  .bp-body blockquote p{ margin:0; font-family:var(--font-body); font-weight:500; font-size:clamp(1.18rem,1.3vw + 0.88rem,1.4rem); line-height:1.48; letter-spacing:-0.012em; color:var(--ink); text-wrap:pretty; }
+  .bp-body blockquote cite{ display:block; margin-top:0.75rem; font-style:normal; font-size:0.8rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); }
+  .bp-body .bp-stats{ list-style:none; padding:0; margin:1.45rem 0 0.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(9.5rem,1fr)); gap:0.9rem; }
+  .bp-stats li{ display:flex; flex-direction:column; gap:0.35rem; padding:1.25rem 1.35rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); }
+  .bp-stats b{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.1rem,4.5vw,2.65rem); line-height:1; letter-spacing:-0.03em; color:var(--orange-ink); font-variant-numeric:tabular-nums; }
+  .bp-stats span{ font-size:0.96rem; line-height:1.45; color:var(--ink-soft); }
+  .bp-diptych{ margin-top:1.9rem; display:grid; grid-template-columns:1fr; gap:1rem; }
   @media (min-width:560px){ .bp-diptych{ grid-template-columns:1fr 1fr; } }
-  .bp-clip{ aspect-ratio:4/5; background-color:var(--night-raised); background-position:center 48%; }
+  .bp-clip{ aspect-ratio:4/5; background-color:var(--night-raised); background-position:center 48%; border-radius:var(--r-md); }
   .bp-clip video{ object-position:center 48%; }
-  .bp-frame{ position:relative; margin:0; overflow:hidden; border-radius:16px; aspect-ratio:4/5; background-color:var(--night-raised); box-shadow:0 24px 50px -32px rgba(15,14,13,0.7); }
+  .bp-frame{ position:relative; margin:0; overflow:hidden; border-radius:var(--r-md); aspect-ratio:4/5; background-color:var(--night-raised); box-shadow:0 20px 44px -28px rgba(15,14,13,0.65); }
   .bp-frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center 22%; }
   .bp-body .clip-cap b{ color:var(--cream); }
   .bp-body .clip-cap span{ color:var(--cream-mute); }
-  .bp-cta{ margin-top:2.4rem; padding:clamp(1.5rem,4vw,2.1rem); background:var(--night); color:var(--cream); border-radius:var(--r-xl); }
-  .bp-cta-k{ font-weight:700; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange); }
-  .bp-cta h2{ margin-top:0.45rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,3.4vw,1.8rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); }
-  .bp-cta p{ margin-top:0.65rem; font-size:1.02rem; line-height:1.58; color:var(--cream-mute); max-width:44ch; }
+
+  /* End-of-article share strip. */
+  .bp-end-share{ margin-top:2.2rem; padding-top:1.35rem; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem 1.25rem; }
+  .bp-end-share-k{ font-family:var(--font-label); font-size:0.82rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink); }
+  .bp-end-share .bp-share{ margin-left:0; }
+
+  /* Dark donor CTA with neutral shadow (no colored dark glow) and high-contrast focus ring. */
+  .bp-cta{ margin-top:2.2rem; padding:clamp(1.55rem,4vw,2.15rem); background:var(--night); color:var(--cream); border-radius:var(--r-xl); }
+  .bp-cta-k{ font-weight:700; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
+  .bp-cta h2{ margin-top:0.45rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.48rem,3vw,1.85rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); text-wrap:balance; }
+  .bp-cta p{ margin-top:0.65rem; font-size:1.02rem; line-height:1.58; color:var(--cream-mute); max-width:44ch; text-wrap:pretty; }
   .bp-cta-row{ margin-top:1.25rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem 1.35rem; }
+  .bp-cta .btn{ box-shadow:0 2px 6px rgba(0,0,0,0.32); }
+  .bp-cta .btn:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
   .bp-cta-sec{ display:inline-flex; align-items:center; gap:0.35rem; min-height:44px; font-weight:700; font-size:0.96rem; color:var(--cream); text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(249,247,242,0.38); }
   .bp-cta-sec:hover{ color:var(--orange); text-decoration-color:var(--orange); }
-  .bp-cta-sec:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; border-radius:4px; }
-  .bp-sources{ margin-top:2.6rem; padding-top:1.4rem; border-top:1px solid var(--rule); }
-  .bp-sources h2{ font-family:var(--font-display); font-weight:800; font-size:1.05rem; color:var(--ink); }
-  .bp-sources ul{ list-style:none; padding:0; margin:0.8rem 0 0; display:grid; gap:0.8rem; }
-  .bp-sources a{ display:inline-flex; align-items:center; gap:0.35rem; font-weight:700; color:var(--orange-ink); }
+  .bp-cta-sec:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; border-radius:var(--r-sm); }
+
+  /* Quiet athlete pathway on story posts so players and donors both have a clear next step. */
+  .bp-athlete-door{ margin-top:1rem; padding:1rem 1.3rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); font-size:0.96rem; line-height:1.55; color:var(--ink-soft); }
+  .bp-athlete-door strong{ color:var(--ink); font-weight:700; }
+  .bp-athlete-door a{ color:var(--orange-ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+
+  .bp-sources{ margin-top:2.2rem; padding-top:1.35rem; border-top:1px solid var(--rule); }
+  .bp-sources h2{ font-family:var(--font-label); font-weight:800; font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .bp-sources ul{ list-style:none; padding:0; margin:0.65rem 0 0; display:grid; gap:0.35rem; }
+  .bp-sources a{ display:inline-flex; align-items:center; gap:0.35rem; min-height:44px; font-weight:700; color:var(--orange-ink); }
   .bp-sources a .arrow svg{ width:0.8em; height:0.8em; }
-  .bp-sources span{ display:block; margin-top:0.1rem; font-size:0.94rem; color:var(--muted); }
-  .bp-note{ margin-top:1rem; font-size:0.9rem; line-height:1.5; color:var(--muted); }
-  .bp-fix{ margin-top:1.6rem; font-size:0.94rem; color:var(--muted); }
-  .bp-fix a{ font-weight:700; color:var(--orange-ink); }
-  /* "Written by": the writer's face, who they are, then the email sign-up. */
-  .bp-author{ margin-top:clamp(2.6rem,6vw,3.4rem); padding:clamp(1.4rem,3vw,1.9rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .bp-sources span{ display:block; margin-top:-0.35rem; padding-bottom:0.35rem; font-size:0.92rem; color:var(--muted); }
+  .bp-note{ margin-top:0.85rem; font-size:0.9rem; line-height:1.5; color:var(--muted); }
+  .bp-fix{ margin-top:1.1rem; font-size:0.92rem; color:var(--muted); }
+  .bp-fix a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; color:var(--orange-ink); text-decoration:underline; text-underline-offset:3px; }
+
+  /* Author card: elevated off-white surface with uppercase WRITTEN BY label. */
+  .bp-author{ margin-top:clamp(2rem,5vw,2.8rem); padding:clamp(1.4rem,3.2vw,1.9rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
   .bp-author-top{ display:flex; align-items:center; gap:1rem; }
-  .bp-author-ph{ width:72px; height:72px; border-radius:50%; flex:none; object-fit:cover; background:var(--hairline); box-shadow:0 0 0 1px var(--rule); }
-  .bp-author-k{ font-size:0.86rem; font-weight:700; color:var(--muted); }
-  .bp-author-n{ margin-top:0.1rem; font-family:var(--font-display); font-weight:800; font-size:1.3rem; line-height:1.15; color:var(--ink); }
+  .bp-author-ph{ width:68px; height:68px; border-radius:50%; flex:none; object-fit:cover; background:var(--hairline); box-shadow:0 0 0 1px var(--rule); }
+  .bp-author-k{ font-family:var(--font-label); font-size:0.78rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+  .bp-author-n{ margin-top:0.15rem; font-family:var(--font-display); font-weight:800; font-size:1.3rem; line-height:1.15; color:var(--ink); }
   .bp-author-n a{ color:inherit; text-decoration:none; }
-  .bp-author-n a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .bp-author-n a:hover{ color:var(--orange-ink); text-decoration:underline; text-underline-offset:3px; }
   .bp-author-r{ margin-top:0.15rem; font-size:0.92rem; line-height:1.35; color:var(--ink-soft); }
-  .bp-author-bio{ margin-top:1rem; font-size:1rem; line-height:1.6; color:var(--ink-soft); }
+  .bp-author-bio{ margin-top:0.95rem; font-size:1rem; line-height:1.6; color:var(--ink-soft); text-wrap:pretty; }
   .bp-author-links{ margin-top:0.7rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.2rem; }
   .bp-author-links a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:0.95rem; color:var(--orange-ink); }
-  .bp-author-sub{ margin-top:1.3rem; padding-top:1.2rem; border-top:1px solid var(--rule); }
+  .bp-author-sub{ margin-top:1.25rem; padding-top:1.15rem; border-top:1px solid var(--rule); }
   .bp-author-sub h3{ font-family:var(--font-display); font-weight:800; font-size:1.08rem; color:var(--ink); }
-  .bp-author-sub .bp-sub{ margin-top:0.8rem; max-width:none; }
-  .bp-more{ padding-block:clamp(2.6rem,6vw,3.4rem) clamp(3rem,7vw,4.5rem); }
-  .bp-more-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.4rem 1rem; padding-bottom:0.5rem; border-bottom:1px solid var(--rule); }
-  .bp-more-head h2{ font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--ink); }
-  .bp-more-head a{ font-weight:700; font-size:0.95rem; color:var(--orange-ink); }
-  .bp-more .bp-t{ font-size:1.12rem; }
-  @media (min-width:700px){ .bp-more .bp-t{ font-size:1.22rem; } }
+  .bp-author-sub .bp-sub{ margin-top:0.75rem; max-width:none; }
+
+  /* Keep reading: aligned phone / 2-col tablet / 3-col desktop rail. */
+  .bp-more{ padding-top:clamp(2.2rem,5vw,3.2rem); padding-bottom:clamp(2.8rem,6.5vw,4.2rem); }
+  .bp-more-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem 1rem; padding-bottom:0.45rem; border-bottom:1px solid var(--rule); }
+  .bp-more-head h2{ font-family:var(--font-display); font-weight:800; font-size:1.35rem; letter-spacing:-0.015em; color:var(--ink); }
+  .bp-more-head a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:0.95rem; color:var(--orange-ink); }
+  @media (min-width:600px){
+    .bp-more .bp-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.75rem; padding-top:1.65rem; }
+    .bp-more .bp-item{ grid-template-columns:1fr; grid-template-areas:"img" "body"; gap:0.8rem; align-content:start; }
+    .bp-more .bp-t{ font-size:1.14rem; line-height:1.22; }
+    .bp-more .bp-d{ font-size:0.92rem; -webkit-line-clamp:2; }
+  }
+  @media (min-width:860px){
+    .bp-more .bp-list{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.65rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bp-progress{ display:none; }
+    .bp-tab, .bp-lead-t, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email], .bp-item .bp-ph, .bp-lead .bp-ph{ transition:none; }
+    .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:none; }
+  }
 </style>`;
 
 function head({ title, desc, url, og, ogAlt, type, published, ld }) {
@@ -340,36 +461,35 @@ ${shell.tail}
 </html>
 `;
 
-// One quiet line: the section, then the date (or what the person is to us),
-// then the reading time.
+// Wrap-safe editorial metadata: section tag + date (or role label) & reading time.
 const meta = (e) =>
-  `<p class="bp-meta"><span>${SECTIONS[e.section].name}</span><span>${e.showDate ? `<time datetime="${e.published}">${day(e.published)}</time>` : e.label}</span><span>${e.mins} min read</span></p>`;
+  `<p class="bp-meta"><span class="bp-meta-sec">${SECTIONS[e.section].name}</span><span class="bp-meta-info">${e.showDate ? `<time datetime="${e.published}">${day(e.published)}</time>` : e.label} &middot; ${e.mins} min read</span></p>`;
 
 const thumb = (e) =>
-  `<img class="bp-ph" src="${e.photo[480]}" alt="" width="480" height="320" loading="lazy" decoding="async">`;
+  `<span class="bp-ph-wrap"><img class="bp-ph" src="${e.photo[480]}" alt="" width="480" height="320" loading="lazy" decoding="async"></span>`;
 
 const cover = (e, { eager = false, sizes }) => {
   const ws = COVER.filter((w) => e.photo[w]);
-  return `<img class="bp-ph" src="${e.photo[800] || e.photo[480]}" srcset="${ws.map((w) => `${e.photo[w]} ${w}w`).join(", ")}" sizes="${sizes}" alt="${esc(e.photo.alt)}" width="1200" height="800"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  return `<span class="bp-ph-wrap"><img class="bp-ph" src="${e.photo[800] || e.photo[480]}" srcset="${ws.map((w) => `${e.photo[w]} ${w}w`).join(", ")}" sizes="${sizes}" alt="${esc(e.photo.alt)}" width="1200" height="800"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></span>`;
 };
 
 const item = (e, { h = "h2", lead = false } = {}) => `          <li class="bp-item${lead ? " is-lead" : ""}" data-section="${e.section}">
-            <div>
+            <div class="bp-card-body">
+              ${meta(e)}
               <${h} class="bp-t"><a href="${e.href}">${e.title}</a></${h}>
               <p class="bp-d">${e.dek}</p>
-              ${meta(e)}
             </div>
             ${thumb(e)}
           </li>`;
 
-const signup = (source, id) => `<form class="js-subscribe bp-sub" data-source="${source}" novalidate>
-        <div class="bp-sub-row">
-          <input id="${id}" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+const signup = (source, id, { label = "", intentOnly = false } = {}) => `<form class="js-subscribe bp-sub" data-source="${source}" novalidate>
+        ${label ? `<label class="bp-sub-label" for="${id}">${label}</label>\n        ` : ""}<div class="bp-sub-row">
+          <input id="${id}" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="${id}Msg" required>
           <button class="btn" type="submit">Subscribe</button>
         </div>
         <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
-        <p class="foot-sub-msg" role="status" aria-live="polite"></p>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"${intentOnly ? " data-ts-intent-only" : ""}></div>
+        <p id="${id}Msg" class="foot-sub-msg" role="status" aria-live="polite"></p>
       </form>`;
 
 // ---- the hub ---------------------------------------------------------------
@@ -426,27 +546,52 @@ function hub(all) {
     var feed = document.querySelector(".bp-feed");
     if (!feed) return;
     var BLURB = ${JSON.stringify(blurbs)};
+    var row = document.querySelector(".bp-tabs-row");
     var tabs = [].slice.call(document.querySelectorAll(".bp-tab"));
     var items = [].slice.call(feed.querySelectorAll(".bp-item"));
     var blurb = document.querySelector(".bp-blurb");
-    function show(k){
+    var status = document.querySelector(".bp-filter-status");
+    function syncEnd(){
+      if (!row) return;
+      row.classList.toggle("at-end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
+    }
+    if (row) {
+      row.addEventListener("scroll", syncEnd, { passive: true });
+      window.addEventListener("resize", syncEnd, { passive: true });
+      syncEnd();
+    }
+    function show(k, announce){
       if (!BLURB[k]) k = "all";
       feed.setAttribute("data-filter", k);
-      tabs.forEach(function(t){ t.setAttribute("aria-current", t.getAttribute("data-tab") === k ? "true" : "false"); });
-      items.forEach(function(i){ i.hidden = k !== "all" && i.getAttribute("data-section") !== k; });
+      var visible = 0;
+      tabs.forEach(function(t){
+        var on = t.getAttribute("data-tab") === k;
+        t.setAttribute("aria-current", on ? "true" : "false");
+        if (on && announce && t.scrollIntoView) t.scrollIntoView({ inline: "nearest", block: "nearest" });
+      });
+      items.forEach(function(i){
+        var hide = k !== "all" && i.getAttribute("data-section") !== k;
+        i.hidden = hide;
+        if (!hide) visible++;
+      });
       blurb.textContent = k === "all" ? "" : BLURB[k];
       blurb.hidden = k === "all";
+      if (status && announce) {
+        status.textContent = k === "all"
+          ? "Showing all " + visible + " posts."
+          : "Showing " + visible + " posts in " + (tabs.find(function(t){ return t.getAttribute("data-tab") === k; }) || { textContent: k }).textContent + ".";
+      }
     }
     tabs.forEach(function(t){
       t.addEventListener("click", function(e){
         e.preventDefault();
         var k = t.getAttribute("data-tab");
-        show(k);
+        show(k, true);
         history.replaceState(null, "", k === "all" ? location.pathname : "#" + k);
       });
     });
-    window.addEventListener("hashchange", function(){ show(location.hash.slice(1) || "all"); });
-    show(location.hash.slice(1) || "all");
+    window.addEventListener("hashchange", function(){ show(location.hash.slice(1) || "all", true); });
+    show(location.hash.slice(1) || "all", false);
   })();
 </script>`;
   return (
@@ -457,29 +602,32 @@ function hub(all) {
      run npm run blog. -->
 <div class="bp">
   <header class="bp-col bp-head">
-    <p class="bp-kicker">The Adapt To Life blog</p>
-    <h1 class="bp-h1">Building adaptive sports, <em>in public.</em></h1>
-    <p class="bp-lede">Stories from our community, and what we learn funding athletes on court, on the road and behind the scenes.</p>
-    ${signup("blog", "bpEm")}
+    <div>
+      <h1 class="bp-h1">Building adaptive sports, <em>in public.</em></h1>
+      <p class="bp-lede">Stories from the athletes we support, tournament recaps, and the real numbers behind getting players on court.</p>
+    </div>
+    <div class="bp-head-sub">
+      ${signup("blog", "bpEm", { label: "Get new stories by email", intentOnly: true })}
+      <p class="bp-rss">Or follow with <a href="${FEED}">RSS</a>.</p>
+    </div>
   </header>
 
   <nav class="bp-col" aria-label="Blog sections">
-    <div class="bp-tabs">
-      <div class="bp-tabs-row">
-        <a class="bp-tab" href="/blog" data-tab="all" aria-current="true">All</a>
+    <div class="bp-tabs-row">
+      <a class="bp-tab" href="/blog" data-tab="all" aria-current="true">All</a>
 ${Object.entries(SECTIONS)
-  .map(([k, s]) => `        <a class="bp-tab" href="#${k}" data-tab="${k}" aria-current="false">${s.name}</a>`)
+  .map(([k, s]) => `      <a class="bp-tab" href="#${k}" data-tab="${k}" aria-current="false">${s.name}</a>`)
   .join("\n")}
-      </div>
     </div>
-    <p class="bp-blurb" aria-live="polite" hidden></p>
+    <p class="bp-blurb" hidden></p>
+    <p class="bp-sr bp-filter-status" role="status" aria-live="polite"></p>
   </nav>
 
   <section class="bp-col bp-feed" data-filter="all" aria-label="Posts">
 ${
   lead
     ? `    <article class="bp-lead" data-section="${lead.section}">
-      ${cover(lead, { eager: true, sizes: "(min-width: 860px) 390px, 100vw" })}
+      ${cover(lead, { eager: true, sizes: "(min-width: 1080px) 533px, (min-width: 860px) 52vw, 100vw" })}
       <div>
         ${meta(lead)}
         <h2 class="bp-lead-t"><a href="${lead.href}">${lead.title}</a></h2>
@@ -576,40 +724,84 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
     : "";
   const hasClip = p.body.includes("data-clip");
   const clipsTag = hasClip ? versionHtml('<script src="/js/clips.js" defer></script>\n') : "";
-  // Share: the phone's share sheet, or copy the link. Shared links carry
-  // utm_source=share so a gift from one can be traced back to the post.
+  // Share + reading progress: native share sheet or copy with fallback & live status.
   const script = `${clipsTag}<script>
   (function(){
-    var b = document.querySelector(".bp-share");
-    if (!b) return;
-    var label = b.querySelector("span");
-    function copy(link){
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(link).then(function(){
-        label.textContent = "Link copied";
-        setTimeout(function(){ label.textContent = "Share"; }, 2000);
-      }).catch(function(){});
-    }
-    b.addEventListener("click", function(){
-      var link = location.origin + location.pathname + "?utm_source=share&utm_medium=web&utm_campaign=blog-${e.slug}";
-      var data = { title: document.title.replace(/ \\| Adapt To Life$/, ""), url: link };
-      if (navigator.share) {
-        navigator.share(data).catch(function(err){
-          if (!err || err.name !== "AbortError") copy(link);
-        });
-        return;
+    var bar = document.querySelector(".bp-progress");
+    var article = document.querySelector("article.bp-col--read");
+    if (bar && article && (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      var ticking = false;
+      function paint(){
+        ticking = false;
+        var rect = article.getBoundingClientRect();
+        var total = Math.max(1, article.offsetHeight - window.innerHeight);
+        var p = Math.min(1, Math.max(0, -rect.top / total));
+        bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
       }
-      copy(link);
+      function onScroll(){
+        if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      paint();
+    }
+    var status = document.querySelector(".bp-share-status");
+    var buttons = [].slice.call(document.querySelectorAll(".bp-share"));
+    if (!buttons.length) return;
+    buttons.forEach(function(b){
+      var label = b.querySelector("span");
+      function markCopied(){
+        b.classList.add("is-copied");
+        label.textContent = "Link copied";
+        if (status) status.textContent = "Post link copied to clipboard.";
+        setTimeout(function(){
+          b.classList.remove("is-copied");
+          label.textContent = "Share";
+        }, 2200);
+      }
+      function fallbackCopy(link){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = link;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) { markCopied(); return; }
+        } catch (_) {}
+        if (status) status.textContent = "Copy the link from your browser address bar.";
+      }
+      function copy(link){
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(markCopied).catch(function(){ fallbackCopy(link); });
+          return;
+        }
+        fallbackCopy(link);
+      }
+      b.addEventListener("click", function(){
+        var link = location.origin + location.pathname + "?utm_source=share&utm_medium=web&utm_campaign=blog-${e.slug}";
+        var data = { title: document.title.replace(/ \\| Adapt To Life$/, ""), url: link };
+        if (navigator.share) {
+          navigator.share(data).catch(function(err){
+            if (!err || err.name !== "AbortError") copy(link);
+          });
+          return;
+        }
+        copy(link);
+      });
     });
   })();
 </script>`;
   const ctaBlock = p.cta
-    ? `    <aside class="bp-cta" aria-labelledby="bpCtaHead">
+    ? `    <aside class="bp-cta on-dark" aria-labelledby="bpCtaHead">
       <p class="bp-cta-k">${p.cta.kicker}</p>
       <h2 id="bpCtaHead">${p.cta.heading}</h2>
       <p>${p.cta.copy}</p>
       <div class="bp-cta-row">
-        <a class="btn" href="${p.cta.href}" data-gb-warm>Donate</a>${
+        <a class="btn" href="${p.cta.href}">Donate</a>${
           p.cta.secondaryHref
             ? `\n        <a class="bp-cta-sec" href="${p.cta.secondaryHref}">${p.cta.secondaryLabel} ${ARROW}</a>`
             : ""
@@ -618,6 +810,10 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
     </aside>
 `
     : "";
+  const athleteDoor =
+    p.section === "stories"
+      ? `    <p class="bp-athlete-door"><strong>Looking to get on court or need equipment support?</strong> Find a program on <a href="/adaptive-sports-near-me">Adaptive Sports Near Me</a> or <a href="/apply">apply to the Hustle &amp; Heart Fund</a>.</p>\n`
+      : "";
   return (
     head({ title, desc, url, og, ogAlt: p.og.alt, type: "article", published: p.published, ld }) +
     `
@@ -625,21 +821,28 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
 <!-- Generated by scripts/build-blog.mjs from data/blog.mjs. Edit that, then
      run npm run blog. -->
 <div class="bp">
+  <div class="bp-progress" aria-hidden="true"></div>
+  <span class="bp-sr bp-share-status" role="status" aria-live="polite"></span>
   <article class="bp-col bp-col--read">
     <header class="bp-post-head">
-      <p class="bp-crumb"><a href="/blog">Blog</a><a href="/blog#${p.section}">${SECTIONS[p.section].name}</a></p>
+      <nav class="bp-crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/blog">Blog</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li>
+          <li><a href="/blog#${p.section}">${SECTIONS[p.section].name}</a></li>
+        </ol>
+      </nav>
       <h1 class="bp-post-t">${p.h1}</h1>
-      <p class="bp-post-sub">${p.lead}</p>
       <div class="bp-byline">
-        <img class="bp-avatar" src="${a.avatar}" alt="" width="44" height="44">
-        <div>
+        <img class="bp-avatar" src="${a.avatar}" alt="" width="38" height="38" decoding="async">
+        <div class="bp-byline-body">
           <a class="bp-by" href="${a.url}">${a.name}</a>
-          <p class="bp-meta"><span><time datetime="${p.published}">${day(p.published)}</time></span><span>${e.mins} min read</span></p>
+          <p class="bp-byline-meta"><time datetime="${p.published}">${dayFull(p.published)}</time> &middot; <span class="bp-nowrap">${e.mins} min read</span></p>
         </div>
         <button class="bp-share" type="button">${icon("share")} <span>Share</span></button>
       </div>
     </header>
-    <figure class="bp-cover">${cover(e, { eager: true, sizes: "(min-width: 760px) 652px, 100vw" })}</figure>
+    <p class="bp-post-lead">${p.lead}</p>
+    <figure class="bp-cover">${cover(e, { eager: true, sizes: "(min-width: 760px) 640px, 100vw" })}</figure>
     <aside class="bp-short" aria-label="In short">
       <h2>In short</h2>
       <ul>
@@ -649,10 +852,14 @@ ${p.keyPoints.map((k) => `        <li>${k}</li>`).join("\n")}
     <div class="bp-body">
 ${p.body.trim().replace("{{stats}}", stats)}
     </div>
-${ctaBlock}${
+    <div class="bp-end-share">
+      <p class="bp-end-share-k">Share this story</p>
+      <button class="bp-share" type="button">${icon("share")} <span>Share</span></button>
+    </div>
+${ctaBlock}${athleteDoor}${
   p.sources?.length
-    ? `    <section class="bp-sources">
-      <h2>Sources</h2>
+    ? `    <section class="bp-sources" aria-labelledby="bpSourcesHead">
+      <h2 id="bpSourcesHead">Sources</h2>
       <ul>
 ${p.sources
   .map(([n, note, h]) =>
@@ -668,7 +875,7 @@ ${p.sources
 }    <p class="bp-fix">Spot a mistake? <a href="/contact?rsn=correction&amp;page=${e.href}">Tell us</a>.</p>
     <section class="bp-author" id="author" aria-labelledby="authorName">
       <div class="bp-author-top">
-        <img class="bp-author-ph" src="${a.avatar}" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <img class="bp-author-ph" src="${a.avatar}" alt="" width="68" height="68" loading="lazy" decoding="async">
         <div>
           <p class="bp-author-k">Written by</p>
           <h2 class="bp-author-n" id="authorName"><a href="${a.url}">${a.name}</a></h2>
@@ -688,9 +895,9 @@ ${p.sources
     </section>
   </article>
 
-  <section class="bp-col bp-col--read bp-more">
+  <section class="bp-col bp-more" aria-labelledby="bpMoreHead">
     <div class="bp-more-head">
-      <h2>Keep reading</h2>
+      <h2 id="bpMoreHead">Keep reading</h2>
       <a href="/blog">All posts</a>
     </div>
     <ul class="bp-list">

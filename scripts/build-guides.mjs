@@ -27,36 +27,29 @@ const STYLE = `<style>
      numbers up top and a FAQ at the end. */
   .gd-hero{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(4.5rem,11vh,7rem) 0 clamp(3rem,7vh,4.5rem); }
   .gd-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 85% 30%, rgba(255,92,57,0.20) 0%, transparent 70%); }
-  .gd-kicker{ display:flex; align-items:center; gap:0.9rem; font-family:var(--font-label); font-weight:800; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); }
-  .gd-kicker .ico-in{ width:1.5em; height:1.5em; margin:0; color:var(--orange); }
   .gd-hero .display{ margin-top:1.1rem; max-width:16ch; font-size:clamp(2.6rem,5.6vw,4.8rem); line-height:0.98; }
   .gd-hero .sub{ margin-top:1.2rem; max-width:54ch; color:var(--cream-mute); }
   .gd-stats{ list-style:none; padding:0; margin:clamp(2rem,4vw,2.8rem) 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.8rem,2vw,1.4rem); }
   @media (max-width:760px){ .gd-stats{ grid-template-columns:1fr; } }
-  .gd-stats li{ padding:1.1rem 1.2rem; border:1px solid rgba(247,244,238,0.14); border-radius:16px; }
+  .gd-stats li{ padding:1.1rem 1.2rem; border:1px solid rgba(247,244,238,0.14); border-radius:var(--r-lg); }
   .gd-stats b{ display:block; font-family:var(--font-display); font-weight:900; font-size:clamp(1.7rem,3vw,2.3rem); line-height:1; color:var(--orange); letter-spacing:-0.02em; }
   .gd-stat-ic{ display:block; width:1.6rem; height:1.6rem; margin-bottom:0.6rem; color:var(--cream-mute); }
   .gd-stats span{ display:block; margin-top:0.45rem; color:var(--cream-mute); font-size:0.95rem; }
   .gd-hero .actions{ margin-top:1.8rem; display:flex; flex-wrap:wrap; gap:0.8rem; }
   .gd-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,18rem); gap:clamp(2rem,5vw,4rem); align-items:start; }
   @media (max-width:880px){ .gd-grid{ grid-template-columns:1fr; } }
-  .es-story{ max-width:var(--reading); }
-  .es-story h2{ margin-top:2.2rem; }
-  .es-story h2:first-child{ margin-top:0; }
-  .es-story p{ margin-top:1rem; font-size:1.06rem; line-height:1.65; color:var(--ink-soft); }
-  .es-story a{ color:var(--orange-ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
-  .es-list{ margin:1rem 0 0; padding-left:1.2rem; display:grid; gap:0.5rem; color:var(--ink-soft); font-size:1.04rem; line-height:1.55; }
-  .gd-side{ position:sticky; top:6rem; background:var(--paper); border:1px solid var(--hairline); border-radius:18px; padding:clamp(1.2rem,2.4vw,1.6rem); }
+  .gd-side{ position:sticky; top:6rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); padding:clamp(1.2rem,2.4vw,1.6rem); }
   @media (max-width:880px){ .gd-side{ position:static; } }
-  .gd-side h2{ font-family:var(--font-label); font-size:0.68rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
-  .gd-side ul{ list-style:none; padding:0; margin:0.8rem 0 0; display:grid; gap:0.7rem; }
-  .gd-side a{ color:var(--orange-ink); font-weight:700; text-decoration:none; }
-  .gd-side a:hover{ text-decoration:underline; }
+  .gd-side h2{ font-family:var(--font-label); font-size:var(--fs-label); font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+  .gd-side ul{ list-style:none; padding:0; margin:0.5rem 0 0; display:grid; gap:0.15rem; }
+  .gd-side a{ display:inline-flex; align-items:center; min-height:44px; color:var(--orange-ink); font-weight:600; text-decoration:none; }
+  .gd-side a:hover{ text-decoration:underline; text-underline-offset:3px; }
   .gd-faq{ margin-top:clamp(2rem,3.4vw,2.8rem); max-width:var(--reading); }
-  .gd-faq details{ border-bottom:1px solid var(--hairline); padding:1.05rem 0; }
-  .gd-faq details:first-child{ border-top:1px solid var(--hairline); }
-  .gd-faq summary{ cursor:pointer; font-weight:700; }
-  .gd-faq details p{ margin-top:0.6rem; color:var(--ink-soft); }
+  .gd-faq details{ border-bottom:1px solid var(--rule); padding:0.35rem 0; }
+  .gd-faq details:first-child{ border-top:1px solid var(--rule); }
+  .gd-faq summary{ display:flex; align-items:center; min-height:44px; padding:0.5rem 0; cursor:pointer; font-weight:700; color:var(--ink); }
+  .gd-faq summary:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; border-radius:4px; }
+  .gd-faq details p{ margin:0.2rem 0 0.85rem; font-size:clamp(1rem,0.35vw + 0.92rem,1.08rem); line-height:1.64; color:var(--ink); text-wrap:pretty; }
 </style>`;
 
 function page(slug, g) {
@@ -100,7 +93,8 @@ function page(slug, g) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
-          { "@type": "ListItem", position: 2, name: text(g.title), item: url },
+          { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog" },
+          { "@type": "ListItem", position: 3, name: text(g.title), item: url },
         ],
       },
     ],
@@ -133,7 +127,7 @@ ${shell.header}
      then run npm run guides. -->
   <section class="gd-hero dark">
     <div class="wrap">
-      <p class="gd-kicker">${icon(g.eyebrowIcon, "regular", "ico-in")}${g.eyebrow}</p>
+      <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/blog">Blog</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${g.eyebrow}</span></li></ol></nav>
       <h1 class="serif display">${g.h1}</h1>
       <p class="lead sub">${g.lead}</p>
       <ul class="gd-stats">

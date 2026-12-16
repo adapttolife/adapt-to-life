@@ -36,11 +36,12 @@ const BODY = `<!-- karen:start -->
     <div class="wrap">
       <div class="h2col">
         <div class="h2col-text">
-          <span class="eyebrow orange reveal">${icon("role", "regular", "ico-in")}Board Member &middot; Ambassador</span>
+          <nav class="bp-crumb bp-crumb--dark reveal" aria-label="Breadcrumb"><ol><li><a href="/ambassadors">Ambassadors</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">Karen Atkinson</span></li></ol></nav>
           <h1 class="serif display reveal">Karen Atkinson</h1>
           <hr class="tick orange reveal">
           <p class="lead sub reveal">Retired Army captain. 24 years in the Army Reserve, from hospital administrator to JAG officer. Since a 2014 car accident and a spinal cord injury, she has golfed standing up, skied, sailed and learned to dive, and she brings other veterans along. She cofounded Adaptive Sports Near Me, our free directory, so the next person can find a program sooner.</p>
           <ul class="kr-chips reveal">
+            <li>Board Member &amp; Ambassador, Adapt To Life</li>
             <li>Cofounder, Adaptive Sports Near Me</li>
             <li>Move United Warfighter Ambassador</li>
             <li>First Chair, Stand Up and Play Foundation</li>
@@ -190,48 +191,49 @@ ${PRESS.map(
 const STYLE = `<style id="karen-style">
   /* Karen's page (scripts/build-karen.mjs). */
   .kr-chips{ list-style:none; padding:0; margin:1.4rem 0 0; display:flex; flex-wrap:wrap; gap:0.5rem; }
-  .kr-chips li{ font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--cream); padding:0.5rem 0.8rem; border-radius:999px; box-shadow:inset 0 0 0 1.5px rgba(247,244,238,0.28); }
+  .kr-chips li{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--cream); padding:0.5rem 0.8rem; border-radius:999px; box-shadow:inset 0 0 0 1.5px rgba(247,244,238,0.28); }
   .kr-acts{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:1.8rem; }
-  .kr-bigq{ margin:0; font-family:var(--font-display); font-weight:900; font-size:clamp(1.9rem,4.2vw,3.2rem); line-height:1.08; letter-spacing:-0.02em; color:var(--ink); }
-  .kr-bigq cite, .kr-quotes cite{ display:block; margin-top:1.1rem; font-style:normal; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange-ink); }
+  .kr-bigq{ margin:0; font-family:var(--font-display); font-weight:900; font-size:clamp(1.9rem,4.2vw,3.2rem); line-height:1.12; letter-spacing:-0.02em; color:var(--ink); }
+  .kr-bigq cite, .kr-quotes cite{ display:block; margin-top:1.1rem; font-style:normal; font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--orange-ink); }
   .kr-ph-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(0.8rem,2vw,1.4rem); align-items:start; }
   @media (max-width:760px){ .kr-ph-grid{ grid-template-columns:1fr; } }
   .kr-ph-grid figure{ margin:0; }
-  .kr-ph-grid img{ width:100%; height:auto; display:block; border-radius:18px; box-shadow:0 30px 60px -30px rgba(0,0,0,0.7); }
+  .kr-ph-grid img{ width:100%; height:auto; display:block; border-radius:var(--r-md); box-shadow:0 30px 60px -30px rgba(0,0,0,0.7); }
   .kr-ph-grid figcaption{ margin-top:0.6rem; font-size:0.86rem; color:var(--cream-mute); }
   .kr-ph-grid figcaption a{ color:var(--cream); font-weight:700; }
   .kr-steps{ list-style:none; padding:0; margin:clamp(1.8rem,3.5vw,2.6rem) 0 0; max-width:54rem; display:grid; gap:0; }
   .kr-step{ display:grid; grid-template-columns:11rem minmax(0,1fr); gap:0 clamp(1rem,3vw,2.4rem); padding:clamp(1.2rem,2.4vw,1.7rem) 0; border-top:1px solid var(--hairline); }
   .kr-step:last-child{ border-bottom:1px solid var(--hairline); }
   @media (max-width:700px){ .kr-step{ grid-template-columns:1fr; } }
-  .kr-era{ padding-top:0.35rem; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange-ink); }
-  .kr-step h3{ font-family:var(--font-display); font-weight:900; font-size:clamp(1.35rem,2.2vw,1.7rem); line-height:1.05; letter-spacing:-0.02em; }
-  .kr-step p{ margin-top:0.6rem; color:var(--ink-soft); line-height:1.6; font-size:1.04rem; }
-  .kr-step a{ color:var(--orange-ink); font-weight:700; }
+  .kr-era{ padding-top:0.35rem; font-family:var(--font-label); font-weight:800; font-size:var(--fs-meta); letter-spacing:0.08em; text-transform:uppercase; color:var(--orange-ink); }
+  .kr-step h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.35rem,2.2vw,1.7rem); line-height:1.14; letter-spacing:-0.02em; }
+  .kr-step p{ margin-top:0.6rem; color:var(--ink); line-height:1.66; font-size:1.05rem; text-wrap:pretty; }
+  .kr-step a{ color:var(--orange-ink); font-weight:600; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-color:rgba(185,57,30,0.42); }
   .kr-quotes{ list-style:none; padding:0; margin:1.4rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.2rem,3vw,2.4rem); }
   @media (max-width:760px){ .kr-quotes{ grid-template-columns:1fr; } }
   .kr-quotes{ margin-top:clamp(1.6rem,3vw,2.2rem); }
   .kr-quotes li{ padding-left:1.1rem; border-left:3px solid var(--orange); }
-  .kr-src{ display:inline-flex; align-items:center; gap:0.3rem; margin-top:0.8rem; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange); text-decoration:none; }
+  .kr-src{ display:inline-flex; align-items:center; gap:0.3rem; margin-top:0.8rem; font-family:var(--font-label); font-weight:800; font-size:var(--fs-meta); letter-spacing:0.08em; text-transform:uppercase; color:var(--orange); text-decoration:none; }
   .kr-src:hover{ color:var(--cream); }
   .kr-src .arrow svg{ width:0.9em; height:0.9em; }
-  .kr-quotes blockquote{ margin:0; font-size:clamp(1.15rem,1.9vw,1.4rem); font-weight:600; line-height:1.45; color:var(--cream); }
+  .kr-quotes blockquote{ margin:0; font-size:clamp(1.15rem,1.9vw,1.4rem); font-weight:500; line-height:1.48; color:var(--cream); }
   .kr-quotes cite{ color:var(--orange); }
   .kr-radio-list{ list-style:none; padding:0; margin:clamp(1.6rem,3vw,2.2rem) 0 0; max-width:54rem; display:grid; gap:0; }
   .kr-radio-list li{ display:grid; grid-template-columns:4.5rem minmax(0,1fr); gap:1rem; padding:1.1rem 0; border-top:1px solid var(--hairline); }
   .kr-radio-list li:last-child{ border-bottom:1px solid var(--hairline); }
   .kr-time{ padding-top:0.25rem; font-family:var(--font-label); font-weight:800; font-size:0.8rem; letter-spacing:0.08em; color:var(--orange-ink); }
-  .kr-radio-list blockquote{ margin:0; font-size:clamp(1.08rem,1.7vw,1.28rem); font-weight:600; line-height:1.5; color:var(--ink); }
+  .kr-radio-list blockquote{ margin:0; font-size:clamp(1.08rem,1.7vw,1.28rem); font-weight:500; line-height:1.52; color:var(--ink); }
   .kr-roles, .kr-press{ list-style:none; padding:0; margin:clamp(1.6rem,3vw,2.2rem) 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.9rem,2vw,1.3rem); }
   @media (max-width:760px){ .kr-roles, .kr-press{ grid-template-columns:1fr; } }
   .kr-roles > li, .kr-press > li{ display:flex; flex-direction:column; }
-  .kr-role, .kr-card{ flex:1; display:flex; flex-direction:column; padding:clamp(1.2rem,2.4vw,1.6rem); background:var(--paper); border:1px solid var(--hairline); border-radius:18px; color:inherit; text-decoration:none; transition:transform .3s ease, border-color .3s ease; }
-  .kr-role:hover, .kr-card:hover{ transform:translateY(-4px); border-color:rgba(255,92,57,0.45); }
-  .kr-role-r, .kr-card-src{ font-family:var(--font-label); font-size:0.68rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+  .kr-role, .kr-card{ flex:1; display:flex; flex-direction:column; padding:clamp(1.2rem,2.4vw,1.6rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); color:inherit; text-decoration:none; transition:border-color .2s ease; }
+  .kr-role:hover, .kr-card:hover{ border-color:var(--orange-ink); }
+  .kr-role:hover b, .kr-card:hover .kr-card-t{ color:var(--orange-ink); }
+  .kr-role-r, .kr-card-src{ font-family:var(--font-label); font-size:var(--fs-label); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
   .kr-card-src b{ color:var(--orange-ink); margin-right:0.3rem; }
-  .kr-role b, .kr-card-t{ margin-top:0.5rem; font-family:var(--font-display); font-weight:800; font-size:1.2rem; line-height:1.25; }
+  .kr-role b, .kr-card-t{ margin-top:0.5rem; font-family:var(--font-display); font-weight:800; font-size:1.2rem; line-height:1.25; transition:color .2s ease; }
   .kr-role-d, .kr-card-n{ margin-top:0.5rem; color:var(--ink-soft); font-size:0.95rem; line-height:1.5; }
-  .kr-role-go, .kr-card-go{ margin-top:auto; padding-top:0.9rem; font-family:var(--font-label); font-size:0.66rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange-ink); display:inline-flex; gap:0.3rem; align-items:center; }
+  .kr-role-go, .kr-card-go{ margin-top:auto; padding-top:0.9rem; font-family:var(--font-label); font-size:var(--fs-meta); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--orange-ink); display:inline-flex; gap:0.3rem; align-items:center; }
   .kr-role-go .arrow svg, .kr-card-go .arrow svg{ width:0.9em; height:0.9em; }
   .kr-also{ margin-top:0.5rem; padding-left:0.4rem; font-size:0.86rem; color:var(--muted); }
   .kr-also a{ color:var(--orange-ink); font-weight:700; }
@@ -272,7 +274,7 @@ const ld = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
-        { "@type": "ListItem", position: 2, name: "About", item: SITE + "/about" },
+        { "@type": "ListItem", position: 2, name: "Ambassadors", item: SITE + "/ambassadors" },
         { "@type": "ListItem", position: 3, name: "Karen Atkinson", item: URL },
       ],
     },

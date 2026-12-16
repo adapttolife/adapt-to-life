@@ -48,11 +48,17 @@
 
   // 1. Load as the widget approaches the viewport. On a long page the footer
   //    form is far below the fold, so most visits never pay for Turnstile.
-  if ("IntersectionObserver" in window) {
+  //    Widgets marked data-ts-intent-only (such as an above-the-fold blog
+  //    masthead subscribe box) wait for focus/pointer/submit intent instead.
+  var observed = [];
+  for (var i = 0; i < widgets.length; i++) {
+    if (!widgets[i].hasAttribute("data-ts-intent-only")) observed.push(widgets[i]);
+  }
+  if (observed.length && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(
       function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
             load();
             io.disconnect();
             return;
@@ -61,8 +67,8 @@
       },
       { rootMargin: "800px 0px" },
     );
-    for (var i = 0; i < widgets.length; i++) io.observe(widgets[i]);
-  } else {
+    for (var k = 0; k < observed.length; k++) io.observe(observed[k]);
+  } else if (observed.length) {
     load();
   }
 

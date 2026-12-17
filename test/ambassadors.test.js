@@ -51,7 +51,7 @@ test("Ambassadors is the first thing on the volunteer board", () => {
   const amb = v.indexOf('href="/ambassadors">Meet our ambassadors');
   assert.ok(amb > 0, "volunteer links to /ambassadors");
   assert.ok(
-    amb < v.indexOf("Before you scroll"),
+    amb < v.indexOf('id="lane-fund"'),
     "the ambassador band comes before the role board",
   );
 });

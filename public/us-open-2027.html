@@ -123,36 +123,48 @@
     .uo-steps li:last-child{ border-bottom:1px solid rgba(249,247,242,0.2); }
   }
 
-  /* Key dates: heading and calendar on the left, the dates on the right as
-     chip rows (the date chip stays beside its label even at 390). */
-  .uo-dates-grid{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); grid-template-areas:"head lists" "cal lists"; grid-template-rows:auto 1fr; gap:0 clamp(2rem,6vw,5.5rem); align-items:start; }
-  .uo-dates-head{ grid-area:head; }
-  .uo-dates-lists{ grid-area:lists; }
-  .uo-cal{ grid-area:cal; margin-top:clamp(1.8rem,3.4vw,2.4rem); }
-  /* Jump targets clear the 71px sticky nav. */
+  /* Key dates: the player's road as four stops on one line (a rail on
+     phones). The next stop lights up from the date; spectators sit quieter. */
   #dates, .uo-cal{ scroll-margin-top:5.5rem; }
-  .uo-list-h{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; letter-spacing:-0.01em; color:var(--ink); margin:0 0 0.8rem; }
-  .uo-list-h:not(:first-child){ margin-top:clamp(1.8rem,3.2vw,2.4rem); }
-  .uo-dates{ list-style:none; margin:0; padding:0; display:grid; gap:0.5rem; }
-  .uo-dates li{ display:grid; grid-template-columns:9.8rem 1fr; gap:0.5rem; }
-  .uo-when, .uo-what{ border-radius:var(--r-lg); padding:0.95rem 1.05rem; }
-  .uo-when{ display:flex; align-items:center; background:var(--paper); box-shadow:inset 0 0 0 1px var(--rule); font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.05rem,1.6vw,1.2rem); line-height:1.1; letter-spacing:-0.02em; color:var(--ink); }
-  .uo-what{ background:var(--paper); box-shadow:inset 0 0 0 1px var(--rule); }
-  .uo-what b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.08rem; line-height:1.25; color:var(--ink); }
-  .uo-note{ display:block; margin-top:0.2rem; font-size:0.95rem; line-height:1.45; color:var(--muted); }
-  .uo-dates li.lit .uo-when{ background:var(--orange-ink); box-shadow:none; color:var(--cream); }
-  .uo-dates--quiet .uo-when, .uo-dates--quiet .uo-what{ background:transparent; }
-  .uo-dates--quiet .uo-what b{ font-weight:700; font-size:1rem; }
-  .uo-cal h3{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; color:var(--ink); }
+  .uo-track{ --rail:clamp(1.9rem,3vw,2.4rem); --gap:clamp(1.2rem,2.6vw,2.4rem); list-style:none; margin:clamp(2.2rem,4.5vw,3.4rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 var(--gap); }
+  /* One rail segment from each stop to the next; it goes dark once that stop has passed. */
+  .uo-stop:not(:last-child)::before{ content:""; position:absolute; top:calc(var(--rail) / 2 - 1px); left:var(--rail); width:calc(100% + var(--gap) - var(--rail)); height:2px; background:var(--rule-strong); }
+  .uo-stop.is-past::before{ background:var(--ink); }
+  .uo-stop{ position:relative; padding-top:calc(var(--rail) + 1rem); }
+  .uo-dot{ position:absolute; left:0; top:0; width:var(--rail); height:var(--rail); border-radius:50%; background:var(--canvas); box-shadow:inset 0 0 0 2px var(--rule-strong); }
+  .uo-dot::after{ content:""; position:absolute; inset:30%; border-radius:50%; background:var(--rule-strong); }
+  .uo-stop.is-past .uo-dot{ background:var(--ink); box-shadow:none; }
+  .uo-stop.is-past .uo-dot::after{ background:var(--canvas); }
+  .uo-stop.is-next .uo-dot{ background:var(--orange-ink); box-shadow:0 0 0 6px rgba(185,57,30,0.16); }
+  .uo-stop.is-next .uo-dot::after{ background:var(--cream); }
+  .uo-stop--finish .uo-dot{ background:var(--night); box-shadow:none; }
+  .uo-stop--finish .uo-dot::after{ background:var(--orange); }
+  .uo-stop-d{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1; letter-spacing:-0.03em; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .uo-stop.is-next .uo-stop-d, .uo-stop--finish .uo-stop-d{ color:var(--orange-ink); }
+  .uo-stop h3{ margin-top:0.7rem; font-family:var(--font-display); font-weight:800; font-size:1.15rem; line-height:1.25; color:var(--ink); }
+  .uo-stop-p{ margin-top:0.35rem; font-size:0.97rem; line-height:1.5; color:var(--muted); max-width:17rem; }
+  .uo-after{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.6rem,4vw,4rem); margin-top:clamp(2.4rem,4.6vw,3.6rem); padding-top:clamp(1.8rem,3.4vw,2.4rem); border-top:1px solid var(--rule); }
+  .uo-after h3{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; color:var(--ink); }
   .uo-cal-row{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem; }
   .uo-cal-row .btn svg{ width:18px; height:18px; flex:none; }
-  @media (max-width:900px){
-    .uo-dates-grid{ grid-template-columns:1fr; grid-template-areas:"head" "lists" "cal"; }
-    .uo-dates-lists{ margin-top:clamp(1.8rem,5vw,2.4rem); }
+  .uo-watch dl{ margin:0.7rem 0 0; }
+  .uo-watch dl > div{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.2rem 1rem; padding:0.75rem 0; border-bottom:1px solid var(--rule); }
+  .uo-watch dt{ font-weight:600; color:var(--ink); }
+  .uo-watch dd{ margin:0; font-family:var(--font-display); font-weight:800; color:var(--ink); text-align:right; }
+  .uo-watch dd span{ display:block; font-family:var(--font-body, inherit); font-weight:400; font-size:var(--fs-meta, 0.85rem); color:var(--muted); }
+  @media (max-width:860px){
+    .uo-track{ grid-template-columns:1fr; --gap:clamp(1.6rem,5vw,2rem); gap:var(--gap) 0; }
+    .uo-stop:not(:last-child)::before{ top:var(--rail); left:calc(var(--rail) / 2 - 1px); width:2px; height:calc(100% + var(--gap) - var(--rail)); }
+    .uo-stop{ padding-top:0; padding-left:calc(var(--rail) + 1.1rem); min-height:var(--rail); }
+    .uo-stop-p{ max-width:none; }
+    .uo-after{ grid-template-columns:1fr; }
   }
-  @media (max-width:420px){
-    .uo-dates li{ grid-template-columns:6.6rem 1fr; }
-    .uo-when, .uo-what{ padding:0.85rem 0.8rem; }
+  @media (max-width:480px){
+    .uo-cal-row{ flex-wrap:nowrap; gap:0.5rem; }
+    .uo-cal-row .btn{ flex:1 1 0; justify-content:center; padding-inline:0.6rem; gap:0.4rem; }
+    .uo-watch dl > div{ flex-direction:column; align-items:flex-start; }
+    .uo-watch dd{ text-align:left; }
+    .uo-watch dd span{ display:inline; margin-left:0.6rem; }
   }
   .ace-motion [data-m="stagger"] > *{ opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay:calc(var(--d,0) * 70ms); }
   .ace-motion [data-m="stagger"].in > *{ opacity:1; transform:none; }
@@ -400,34 +412,56 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- 4. KEY DATES: the whole 2027 calendar, then add the opening to yours -->
+  <!-- 4. KEY DATES: the player's road as four stops, then the calendar, then spectators -->
   <section class="band tint" id="dates">
-    <div class="wrap uo-dates-grid">
-      <div class="ace-head uo-dates-head">
+    <div class="wrap">
+      <div class="ace-head uo-road-head">
         <hr class="tick orange">
-        <h2 class="serif statement">Mark <em class="italic" style="color:var(--orange)">January 13.</em></h2>
+        <h2 class="serif statement">Four dates <em class="italic" style="color:var(--orange)">to Naples.</em></h2>
       </div>
-      <div class="uo-dates-lists">
-        <h3 class="uo-list-h">For players</h3>
-        <ol class="uo-dates" data-m="stagger">
-          <li class="lit"><span class="uo-when">Jan 13 to 20</span><span class="uo-what"><b>Player Lottery</b><span class="uo-note">Free to enter. Opens January 13 at 10 a.m. ET.</span></span></li>
-          <li><span class="uo-when">Jan 27</span><span class="uo-what"><b>Player Lottery notifications sent</b></span></li>
-          <li class="lit"><span class="uo-when">Apr 16 to 24</span><span class="uo-what"><b>2027 US Open Championships</b><span class="uo-note">Naples, Florida.</span></span></li>
-        </ol>
-        <h3 class="uo-list-h">For spectators</h3>
-        <ol class="uo-dates uo-dates--quiet">
-          <li><span class="uo-when">Jan 24 to 28</span><span class="uo-what"><b>Premium Seating Lottery</b></span></li>
-          <li><span class="uo-when">Jan 29</span><span class="uo-what"><b>Premium Seating notifications sent</b></span></li>
-          <li><span class="uo-when">Jan 31 to Feb 4</span><span class="uo-what"><b>General Admission Ticket Lottery</b></span></li>
-          <li><span class="uo-when">Feb 5</span><span class="uo-what"><b>General Admission notifications sent</b></span></li>
-        </ol>
-      </div>
-      <div class="uo-cal" id="calendar">
-        <h3>Add the opening to your calendar</h3>
-        <div class="uo-cal-row">
+
+      <ol class="uo-track" id="uoTrack" data-m="stagger">
+        <li class="uo-stop is-next" data-until="2027-01-13T15:00:00Z" aria-current="step">
+          <span class="uo-dot" aria-hidden="true"></span>
+          <p class="uo-stop-d">Jan 13</p>
+          <h3>The lottery opens.</h3>
+          <p class="uo-stop-p">10 a.m. ET. Free to enter at usopenpickleball.com.</p>
+        </li>
+        <li class="uo-stop" data-until="2027-01-21T05:00:00Z">
+          <span class="uo-dot" aria-hidden="true"></span>
+          <p class="uo-stop-d">Jan 20</p>
+          <h3>Last day to enter.</h3>
+          <p class="uo-stop-p">The lottery stays open one week.</p>
+        </li>
+        <li class="uo-stop" data-until="2027-01-28T05:00:00Z">
+          <span class="uo-dot" aria-hidden="true"></span>
+          <p class="uo-stop-d">Jan 27</p>
+          <h3>Names come up.</h3>
+          <p class="uo-stop-p">Player Lottery notifications are sent.</p>
+        </li>
+        <li class="uo-stop uo-stop--finish" data-until="2027-04-25T04:00:00Z">
+          <span class="uo-dot" aria-hidden="true"></span>
+          <p class="uo-stop-d">Apr 16 to 24</p>
+          <h3>Naples.</h3>
+          <p class="uo-stop-p">The 2027 US Open Championships, Naples, Florida.</p>
+        </li>
+      </ol>
+
+      <div class="uo-after">
+        <div class="uo-cal" id="calendar">
+          <h3>Put January 13 on your calendar.</h3>
+          <div class="uo-cal-row">
           <a class="btn ghost" href="https://addcal.io/e/g3vcf6lojhj9" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="apple"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</a>
           <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=US%20Open%20Pickleball%20Player%20Lottery%20Opens&amp;dates=20270113T150000Z/20270113T160000Z&amp;details=The%20free%202027%20US%20Open%20Player%20Lottery%20opens%20today%20at%2010%20a.m.%20ET%20and%20stays%20open%20through%20January%2020.%20Enter%20at%20https%3A//www.usopenpickleball.com/%0A%0ATournament%3A%20April%2016%E2%80%9324%2C%202027%2C%20Naples%2C%20Florida.&amp;location=usopenpickleball.com" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="googlecalendar"><path fill="currentColor" d="M18.316 5.684H24v12.632h-5.684zM5.684 24h12.632v-5.684H5.684zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684zm-7.207 6.25v-.065q.407-.216.687-.617c.28-.401.279-.595.279-.982q0-.568-.3-1.025a2.05 2.05 0 0 0-.832-.714a2.7 2.7 0 0 0-1.197-.257q-.9 0-1.481.467q-.579.467-.793 1.078l1.085.452q.13-.374.413-.633q.284-.258.767-.257q.495 0 .816.264a.86.86 0 0 1 .322.703q0 .495-.36.778t-.886.284h-.567v1.085h.633q.611 0 1.02.327q.407.327.407.843q0 .505-.387.832c-.387.327-.565.327-.924.327q-.527 0-.897-.311q-.372-.312-.521-.881l-1.096.452q.268.923.977 1.401q.707.479 1.538.477a2.84 2.84 0 0 0 1.293-.291q.574-.29.902-.794q.327-.505.327-1.149q0-.643-.344-1.105a2.07 2.07 0 0 0-.881-.689m2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0m-3.289 23.5l4.684-4.684h-4.684zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0z"/></svg>Google</a>
           <a class="btn ghost" href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=US%20Open%20Pickleball%20Player%20Lottery%20Opens&amp;startdt=2027-01-13T15%3A00%3A00Z&amp;enddt=2027-01-13T16%3A00%3A00Z&amp;location=usopenpickleball.com" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="outlook"><path fill="currentColor" d="M7.88 12.04q0 .45-.11.87q-.1.41-.33.74q-.22.33-.58.52q-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55q-.22-.33-.33-.75q-.1-.42-.1-.86t.1-.87t.34-.76q.22-.34.59-.54q.36-.2.87-.2t.86.2q.35.21.57.55t.31.77q.1.43.1.88M24 12v9.38q0 .46-.33.8q-.33.32-.8.32H7.13q-.46 0-.8-.33q-.32-.33-.32-.8V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.5V2.55q0-.44.3-.75q.3-.3.75-.3h12.9q.44 0 .75.3q.3.3.3.75v8.3l1.24.72h.01q.1.07.18.18q.07.12.07.25m-6-8.25v3h3v-3zm0 4.5v3h3v-3zm0 4.5v1.83l3.05-1.83zm-5.25-9v3h3.75v-3zm0 4.5v3h3.75v-3zm0 4.5v2.03l2.41 1.5l1.34-.8v-2.73zM9 3.75V6h2l.13.01l.12.04v-2.3zM5.98 15.98q.9 0 1.6-.3q.7-.32 1.19-.86q.48-.55.73-1.28q.25-.74.25-1.61q0-.83-.25-1.55q-.24-.71-.71-1.24t-1.15-.83t-1.55-.3q-.92 0-1.64.3q-.71.3-1.2.85q-.5.54-.75 1.3q-.25.74-.25 1.63q0 .85.26 1.56q.26.72.74 1.23q.48.52 1.17.81q.69.3 1.56.3zM7.5 21h12.39L12 16.08V17q0 .41-.3.7q-.29.3-.7.3H7.5zm15-.13v-7.24l-5.9 3.54Z"/></svg>Outlook</a>
+          </div>
+        </div>
+        <div class="uo-watch">
+          <h3>Coming to watch?</h3>
+          <dl>
+            <div><dt>Premium Seating Lottery</dt><dd>Jan 24 to 28<span>Notifications Jan 29</span></dd></div>
+            <div><dt>General Admission Ticket Lottery</dt><dd>Jan 31 to Feb 4<span>Notifications Feb 5</span></dd></div>
+          </dl>
         </div>
       </div>
     </div>
@@ -612,6 +646,18 @@ fill="currentColor" stroke="none">
 </script>
 
 <script>
+  /* Key dates: past stops go dark, the next one lights up (the markup
+     already marks Jan 13 as next, for no-JS and before the lottery opens). */
+  (function(){
+    var t=document.getElementById('uoTrack'); if(!t) return;
+    var now=Date.now(), found=false;
+    Array.prototype.forEach.call(t.querySelectorAll('.uo-stop'), function(li){
+      var u=Date.parse(li.getAttribute('data-until'));
+      li.classList.remove('is-next','is-past'); li.removeAttribute('aria-current');
+      if(now>=u){ li.classList.add('is-past'); }
+      else if(!found){ li.classList.add('is-next'); li.setAttribute('aria-current','step'); found=true; }
+    });
+  })();
   /* Scroll-in for [data-m]. Inert unless the head script set html.ace-motion. */
   (function(){
     if(!document.documentElement.classList.contains('ace-motion')) return;

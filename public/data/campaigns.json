@@ -34,7 +34,7 @@
           "stops": [
             { "drive": "app-vlasic-classic-2026", "line": "The first wheelchair division on the APP Tour. Juan asked for it, and five full teams played." },
             { "drive": "monster-smash-2026", "line": "Six medals at The Pickle Lodge: two gold, two silver and two bronze, won by Juan, Bob, Robby, Ken and Amanda." },
-            { "name": "The US Open", "place": "Naples, FL", "when": "Spring 2027", "page": "/us-open-2027", "finish": true, "note": "The last stop", "line": "The last stop, for athletes whose names come up in the lottery." }
+            { "name": "The US Open", "place": "Naples, FL", "when": "Apr 16 to 24, 2027", "page": "/us-open-2027", "finish": true, "note": "The last stop", "line": "The last stop, for athletes whose names come up in the lottery." }
           ],
           "math": [
             { "label": "Tournament trips", "qty": 21, "of": "trips", "unit": 1000, "about": true, "calc": "about 21 trips", "note": "A trip is one athlete at one tournament: entry fees, travel and an accessible room. The road's budget is for the stops ahead." }

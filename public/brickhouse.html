@@ -39,7 +39,7 @@
      last brick. Gold is text only on night; on blue, every word is cream. */
   .bh-hero, .bh-why, .bh-reelband, .bh-end{ --bh-blue:#3965B1; --bh-gold:#D2A62A; }
 
-  /* Small tracked eyebrow behind a short gold rule: Brick House's own label. */
+  /* Brick House label: a quiet sentence-case line, like the other partner pages. */
   .bh-eyebrow{ display:flex; align-items:center; margin:0; font-weight:500; font-size:1.02rem; letter-spacing:0; color:var(--cream-mute); }
 
   /* 1. Hero: the court, moving. */
@@ -146,7 +146,6 @@
 
   /* 3. The crew at home: a strip of frames from their court, then the medals. */
   .bh-on{ background:var(--canvas); color:var(--night); overflow-x:clip; }
-  .bh-on .bh-eyebrow{ color:var(--muted); }
   .bh-on-head{ max-width:40ch; }
   .bh-on-head .display{ margin-top:0.9rem; max-width:12ch; color:var(--night); font-size:clamp(2.8rem,10vw,5.2rem); line-height:0.95; }
   .bh-on-head .prose{ margin-top:1.1rem; max-width:40ch; color:var(--ink-soft); }
@@ -184,7 +183,7 @@
   .bh-reelband{ position:relative; overflow-x:clip; color:var(--cream); padding-bottom:var(--pad); background-color:var(--bh-blue);
     background-image:radial-gradient(circle at 85% 22%, transparent 0 38%, rgba(249,247,242,0.07) 38% 38.6%, transparent 38.6% 52%, rgba(249,247,242,0.07) 52% 52.6%, transparent 52.6%); }
   .bh-reel-grid{ display:grid; gap:clamp(1.6rem,4vw,2.4rem); padding-top:var(--pad); }
-  .bh-reelband .bh-eyebrow{ color:var(--cream-mute); }
+  .bh-reelband .bh-eyebrow{ color:var(--cream); }
   .bh-poster{ position:relative; display:block; justify-self:center; width:min(78vw, 320px); aspect-ratio:3/4; border-radius:6px; overflow:hidden; background:var(--night); box-shadow:0 0 0 1px rgba(249,247,242,0.22), 0 40px 80px -30px rgba(15,14,13,0.75); }
   .bh-poster img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease); }
   .bh-poster::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(23,21,19,0.45), rgba(23,21,19,0) 40%); }
@@ -209,7 +208,6 @@
      ours. Running bond: the second course starts and ends on half bricks. */
   .bh-end{ overflow-x:clip; }
   .bh-close{ text-align:center; }
-  .bh-close .bh-eyebrow{ justify-content:center; margin-top:clamp(1.8rem,4vw,2.6rem); }
   .bh-close .display{ max-width:13ch; margin:0.9rem auto 0; }
   .bh-close .prose{ max-width:40ch; margin:1.2rem auto 0; color:var(--cream-mute); }
   .bh-close .actions{ display:flex; justify-content:center; margin-top:2rem; }

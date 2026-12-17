@@ -427,9 +427,11 @@ li,
     color 0.15s ease,
     border-color 0.15s ease;
 }
+/* Hover on the light page stays AA: --orange-ink (4.7:1 on the beige). The
+   bright --orange-hot (2.2:1 there) is for night only, set further down. */
 .textlink:hover {
-  color: var(--orange-hot);
-  border-bottom-color: var(--orange-hot);
+  color: var(--orange-ink);
+  border-bottom-color: var(--orange-ink);
 }
 p .textlink:not(:has(.arrow)) {
   display: inline;
@@ -446,6 +448,9 @@ p .textlink:not(:has(.arrow)) {
   text-decoration-color: var(--orange);
 }
 p .textlink:not(:has(.arrow)):hover {
+  text-decoration-color: var(--orange-ink);
+}
+:is(.dark, .on-dark) p .textlink:not(:has(.arrow)):hover {
   text-decoration-color: var(--orange-hot);
 }
 .arrow {

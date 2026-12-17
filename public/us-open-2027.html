@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=a5cf324a">
+<link rel="stylesheet" href="/css/site.css?v=4f66bd67">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <style>
@@ -63,6 +63,7 @@
   .uo-status-t{ display:block; color:var(--cream-mute); line-height:1.4; }
   .uo-status-t b{ display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(1.2rem,2vw,1.5rem); line-height:1.15; letter-spacing:-0.015em; color:var(--cream); text-wrap:balance; }
   .uo-status-t span{ display:block; margin-top:0.25rem; }
+  .uo-status-t .uo-sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
 
   @media (max-width:900px){
     .ace-hero{ display:block; min-height:0; padding:0 0 clamp(2.6rem,7vh,3.5rem); }
@@ -128,6 +129,8 @@
   .uo-dates-head{ grid-area:head; }
   .uo-dates-lists{ grid-area:lists; }
   .uo-cal{ grid-area:cal; margin-top:clamp(1.8rem,3.4vw,2.4rem); }
+  /* Jump targets clear the 71px sticky nav. */
+  #dates, .uo-cal{ scroll-margin-top:5.5rem; }
   .uo-list-h{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; letter-spacing:-0.01em; color:var(--ink); margin:0 0 0.8rem; }
   .uo-list-h:not(:first-child){ margin-top:clamp(1.8rem,3.2vw,2.4rem); }
   .uo-dates{ list-style:none; margin:0; padding:0; display:grid; gap:0.5rem; }
@@ -321,26 +324,39 @@ fill="currentColor" stroke="none">
         <h1 class="serif display">2027 US Open <em class="italic" style="color:var(--orange)">Player Lottery.</em></h1>
         <p class="uo-status" id="uoStatus">
           <span class="uo-chip" aria-hidden="true"><span class="uo-chip-n">Jan 13</span><span class="uo-chip-u">10 a.m. ET</span></span>
-          <span class="uo-status-t"><b>Your road to Naples starts January 13.</b><span>The lottery opens at 10 a.m. ET.</span></span>
+          <span class="uo-status-t"><span class="uo-sr"></span><b>Your road to Naples starts January 13.</b><span class="uo-sub">The lottery opens at 10 a.m. ET.</span></span>
         </p>
         <script>
-          /* Where the week stands, before first paint. Opens Jan 13 10 a.m. ET
-             (15:00 UTC); open through January 20 (ET). Facts as on the page. */
+          /* Where the week stands, set before first paint and kept true while
+             the tab stays open: it re-checks at the next change (each hour
+             before opening, at close) and when the tab comes back. Opens
+             Jan 13 10 a.m. ET (15:00 UTC); open through January 20 (ET).
+             The chip is hidden from screen readers; .uo-sr says the same. */
           (function(){
             var el=document.getElementById('uoStatus'); if(!el) return;
-            var now=Date.now(), opens=Date.UTC(2027,0,13,15), closes=Date.UTC(2027,0,21,5);
-            var n=el.querySelector('.uo-chip-n'), u=el.querySelector('.uo-chip-u'), b=el.querySelector('.uo-status-t b'), s=el.querySelector('.uo-status-t span');
-            if(now<opens){
-              var h=Math.ceil((opens-now)/36e5), d=Math.ceil(h/24);
-              if(h>48){ n.textContent=d; u.textContent='days to go'; }
-              else { n.textContent=h; u.textContent=h===1?'hour to go':'hours to go'; }
-            } else if(now<closes){
-              n.textContent='Open'; u.textContent='to Jan 20';
-              b.textContent='The Player Lottery is open.'; s.textContent='Enter by January 20 at usopenpickleball.com.';
-            } else {
-              n.textContent='Jan 27'; u.textContent='notices';
-              b.textContent='The 2027 Player Lottery has closed.'; s.textContent='Player Lottery notifications are sent January 27.';
+            var opens=Date.UTC(2027,0,13,15), closes=Date.UTC(2027,0,21,5), H=36e5, timer;
+            var n=el.querySelector('.uo-chip-n'), u=el.querySelector('.uo-chip-u'), sr=el.querySelector('.uo-sr'), b=el.querySelector('.uo-status-t b'), s=el.querySelector('.uo-sub');
+            function set(num, unit, spoken, bold, sub){ n.textContent=num; u.textContent=unit; sr.textContent=spoken; if(bold){ b.textContent=bold; s.textContent=sub; } }
+            function update(){
+              clearTimeout(timer);
+              var now=Date.now(), next;
+              if(now<opens){
+                var left=opens-now, h=Math.ceil(left/H), d=Math.round(left/(24*H));
+                if(h>48) set(d, 'days to go', d+' days until the lottery opens.');
+                else set(h, h===1?'hour to go':'hours to go', h+(h===1?' hour':' hours')+' until the lottery opens.');
+                next=(left%H)||H;
+              } else if(now<closes){
+                set('Open', 'to Jan 20', 'Open now.', 'The Player Lottery is open.', 'Enter by January 20 at usopenpickleball.com.');
+                next=closes-now;
+              } else {
+                set('Jan 27', 'notices', 'Closed.', 'The 2027 Player Lottery has closed.', 'Player Lottery notifications are sent January 27.');
+                return;
+              }
+              timer=setTimeout(update, Math.min(next, H)+250);
             }
+            update();
+            addEventListener('pageshow', update);
+            document.addEventListener('visibilitychange', function(){ if(!document.hidden) update(); });
           })();
         </script>
         <p class="lead sub">Wheelchair athletes, juniors, champions, masters, pros and athletes from around the globe: everyone gets a shot. The lottery is free to enter and open for one week only.</p>

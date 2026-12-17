@@ -1530,7 +1530,7 @@ em.italic[style*="--orange"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.2rem clamp(1.6rem, 3.4vw, 3.2rem);
+  gap: 1.2rem clamp(1.4rem, 2.8vw, 2.6rem);
 }
 .brand-logos a {
   display: flex;

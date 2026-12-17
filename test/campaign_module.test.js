@@ -258,7 +258,10 @@ test("the math lives on /numbers, and every module links to it", () => {
       `<span>Every week, the road, and the rest toward the Classic</span><b>${usd(wbd.goal)}</b>`,
     ),
   );
-  assert.ok(nb.includes(`>${usd(wbd.goal)}, <em`), "the heading states the goal");
+  assert.ok(
+    nb.includes(`>${usd(wbd.goal)}, line by line.`),
+    "the heading states the goal",
+  );
   assert.ok(
     list.includes("The US Open picks players by lottery, so nothing is guaranteed."),
   );

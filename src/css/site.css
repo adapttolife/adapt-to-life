@@ -1484,6 +1484,19 @@ em.italic[style*="--orange"] {
   }
 }
 
+/* A quiet line under a heading for a fact the heading needs (a date, a
+   place, a count). Replaces the tracked caps label that used to sit above
+   section headings (Dec 17 2026 "reads as AI" round). */
+.hd-meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+:is(.dark, .on-dark) .hd-meta {
+  color: var(--cream-mute);
+}
+
 /* ---- brand band (Dec 17 2026) ---------------------------------------------
    The events our athletes compete in and the clubs and partners we work with,
    in their own official logos, each linking to their own site. Sits on every
@@ -4117,10 +4130,8 @@ a.win-band:focus-visible {
   line-height: 0.94;
   letter-spacing: -0.045em;
 }
-.cm .cm-h em {
+.cm .cm-h .cm-h-2 {
   display: block;
-  font-style: italic;
-  color: var(--em);
 }
 .cm-lede {
   margin: 1rem 0 0;

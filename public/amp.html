@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=d6faa1f0">
+<link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <style>
@@ -45,8 +45,7 @@
       linear-gradient(90deg, rgba(23,21,19,0.6) 0%, rgba(59,59,70,0.3) 40%, transparent 60%),
       linear-gradient(0deg, rgba(23,21,19,0.85) 0%, transparent 28%); }
   .ace-hero-copy{ max-width:34rem; }
-  .ace-kicker{ display:flex; align-items:center; gap:0.9rem; font-family:var(--font-label); font-weight:800; font-size:0.9rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--orange); }
-  .ace-kicker::before{ content:""; width:2.2rem; height:2px; background:var(--orange); box-shadow:0 0 12px var(--orange-glow); }
+  .ace-kicker{ font-family:var(--font-body, inherit); font-weight:500; font-size:1.02rem; letter-spacing:0; text-transform:none; color:var(--cream-mute); }
   .ace-duo{ display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.6rem); margin-top:clamp(1.4rem,2.6vw,2rem); }
   .bh-atl{ height:clamp(70px,7vw,92px); width:auto; color:var(--cream); filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5)); }
   .ace-logo{ height:clamp(40px,4vw,52px); width:auto; filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5)); }
@@ -97,8 +96,6 @@
   @keyframes ace-drift{ from{ transform:scale(1.04); } to{ transform:scale(1.12); } }
   @keyframes ace-pulse{ 0%,100%{ box-shadow:0 0 0 0 rgb(var(--accent-rgb) / 0.55), 0 0 18px 2px var(--orange-glow); } 50%{ box-shadow:0 0 0 10px rgb(var(--accent-rgb) / 0), 0 0 18px 2px var(--orange-glow); } }
   @media (prefers-reduced-motion: no-preference){
-    .ace-kicker{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
-    .ace-kicker::before{ transform-origin:left; animation:ace-line .6s cubic-bezier(.6,.05,.3,1) .1s both; }
     .ace-duo .bh-atl{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .15s both; }
     .ace-duo .ace-logo{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .95s both; }
     .ace-hero .display{ animation:ace-lift .9s cubic-bezier(.2,.7,.2,1) .1s both; }
@@ -286,7 +283,7 @@
 
   /* Close: the last word over one more photograph, held low and dark. */
   .ace-final{ position:relative; isolation:isolate; overflow:hidden; }
-  .ace-final::before{ content:""; position:absolute; inset:0; z-index:-2; background:url('/images/ace/paddle-raise.webp') 62% 35%/cover no-repeat; filter:grayscale(1) brightness(0.45); }
+  .ace-final::before{ content:""; position:absolute; inset:0; z-index:-2; background:url('/images/karen-waterskiing.jpg') 50% 55%/cover no-repeat; filter:grayscale(1) brightness(0.45); }
   .ace-final::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 60% 70% at 50% 50%, rgba(23,21,19,0.55) 0%, rgba(23,21,19,0.92) 100%); }
   /* Close */
   .ace-close{ text-align:center; }
@@ -294,8 +291,8 @@
   .ace-close .display{ max-width:14ch; margin:0.9rem auto 0; }
   .ace-close .prose{ max-width:46ch; margin:1.3rem auto 0; color:var(--cream-mute); }
   .ace-actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; justify-content:center; margin-top:2.2rem; }
-  .ace-sign{ margin-top:clamp(2.5rem,5vw,3.5rem); font-family:var(--font-display); font-weight:800; font-style:italic; font-size:clamp(1.5rem,3vw,2.2rem); letter-spacing:-0.02em; color:#ff5c39; }
-  .ace-sign .textlink{ font-size:inherit; letter-spacing:inherit; border-bottom-color:currentColor; } /* the whole sign-off is large type, so orange reads on slate */
+  .ace-sign{ margin-top:clamp(2rem,4vw,2.8rem); font-size:1.02rem; color:var(--cream-mute); }
+  .ace-sign .textlink{ border-bottom-color:currentColor; }
 </style>
 <script type="application/ld+json">
 {
@@ -518,9 +515,7 @@ fill="currentColor" stroke="none">
   <section class="band tint" id="together">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="connections" data-style="regular"><path fill="currentColor" d="m254.3 107.91l-25.52-51.06a16 16 0 0 0-21.47-7.15l-24.87 12.43l-52.39-13.86a8.14 8.14 0 0 0-4.1 0L73.56 62.13L48.69 49.7a16 16 0 0 0-21.47 7.15L1.7 107.9a16 16 0 0 0 7.15 21.47l27 13.51l55.49 39.63a8.1 8.1 0 0 0 2.71 1.25l64 16a8 8 0 0 0 7.6-2.1l55.07-55.08l26.42-13.21a16 16 0 0 0 7.15-21.46Zm-54.89 33.37L165 113.72a8 8 0 0 0-10.68.61C136.51 132.27 116.66 130 104 122l43.24-42h31.81l27.21 54.41ZM41.53 64L62 74.22l-25.57 51.05L16 115.06Zm116 119.13l-58.11-14.52l-49.2-35.14l28-56L128 64.28l9.8 2.59l-45 43.68l-.08.09a16 16 0 0 0 2.72 24.81c20.56 13.13 45.37 11 64.91-5L188 152.66Zm62-57.87l-25.52-51L214.47 64L240 115.06Zm-87.75 92.67a8 8 0 0 1-7.75 6.06a8 8 0 0 1-1.95-.24l-41.67-10.42a7.9 7.9 0 0 1-2.71-1.25l-26.35-18.82a8 8 0 0 1 9.3-13l25.11 17.94L126 208.24a8 8 0 0 1 5.82 9.7Z"/></svg>Two nonprofits, one goal</span>
-        <h2 class="serif statement">More ways into <em class="italic" style="color:var(--orange)">adaptive sports.</em></h2>
+        <h2 class="serif statement">More ways into adaptive sports.</h2>
         <p class="prose">AMP and Adapt To Life want the same thing: more people finding adaptive sports, on the water, on the snow and on the court.</p>
       </div>
       <div class="ace-win" data-m="stagger">
@@ -545,9 +540,7 @@ fill="currentColor" stroke="none">
   <section class="band dark ace-wish">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="regular"><path fill="currentColor" d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></svg>About AMP</span>
-        <h2 class="serif statement">On the water <em class="italic" style="color:var(--orange)">and the snow.</em></h2>
+        <h2 class="serif statement">On the water and the snow.</h2>
         <p class="prose">In their words, AMP &ldquo;removes barriers, opens doors, pushes boundaries and seeks endless access.&rdquo; Their programs:</p>
       </div>
       <div class="ace-start pk-two" data-m="stagger">
@@ -563,10 +556,8 @@ fill="currentColor" stroke="none">
   <section class="closing dark band-lg ace-final">
     <div class="wrap">
       <div class="ace-close" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="giving" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.34 24.34 0 0 0-18.61-4.77C230.5 117.33 240 98.48 240 80c0-26.47-21.29-48-47.46-48A47.58 47.58 0 0 0 156 48.75A47.58 47.58 0 0 0 119.46 32C93.29 32 72 53.53 72 80c0 11 3.24 21.69 10.06 33a31.87 31.87 0 0 0-14.75 8.4L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM119.46 48a31.15 31.15 0 0 1 29.14 19a8 8 0 0 0 14.8 0a31.15 31.15 0 0 1 29.14-19C209.59 48 224 62.65 224 80c0 19.51-15.79 41.58-45.66 63.9l-11.09 2.55A28 28 0 0 0 140 112h-39.32C92.05 100.36 88 90.12 88 80c0-17.35 14.41-32 31.46-32M16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9Z"/></svg>Be part of it</span>
-        <h2 class="serif display">Put your name <em class="italic" style="color:var(--orange)">on the court.</em></h2>
-        <p class="prose">Back the athletes and the people building more places to play. Sponsorships and gifts go to the Hustle &amp; Heart Fund.</p>
+        <h2 class="serif display">From the water to the court.</h2>
+        <p class="prose">AMP gets athletes on the water and the snow. On the court, sponsorships and gifts to the Hustle &amp; Heart Fund cover court time and tournament travel for Chicago Pickleball: Wheelie Big Dills.</p>
         <div class="ace-actions">
           <a href="/sponsorship#tiers" class="btn">Ways to sponsor</a>
           <a href="/donate" class="btn ghost">Donate</a>

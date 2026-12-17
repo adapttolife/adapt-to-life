@@ -87,10 +87,9 @@ const STYLE = `<style>
      same hero, then a facts card, the story as an article, and the links. */
   .ev-hero{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(4.5rem,11vh,7rem) 0 clamp(3rem,7vh,4.5rem); }
   .ev-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 85% 30%, rgba(255,92,57,0.20) 0%, transparent 70%); }
-  .ev-kicker{ margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem 0.65rem; font-family:var(--font-label); font-weight:600; font-size:var(--fs-meta); letter-spacing:0.055em; text-transform:uppercase; color:var(--cream-mute); }
-  .ev-kicker span{ display:inline-flex; align-items:center; white-space:nowrap; }
-  .ev-kicker span:first-child{ color:var(--orange); font-weight:700; }
-  .ev-kicker span + span::before{ content:"|"; margin-right:0.65rem; color:rgba(249,247,242,0.34); }
+.ev-kicker{ margin-top:0.9rem; font-size:1.02rem; line-height:1.6; color:var(--cream-mute); }
+  .ev-kicker span{ display:inline-block; white-space:nowrap; }
+  .ev-kicker span:not(:last-child)::after{ content:"·"; margin:0 0.5rem; color:rgba(249,247,242,0.42); }
   /* Clips in the hero (prototype, Nov 13 2026): the story's own medal moments, fanned like /bread-and-butter. */
   .ev-hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
   @media (max-width:880px){ .ev-hero-grid{ grid-template-columns:1fr; } }
@@ -290,8 +289,8 @@ ${HEADER}
     <div class="wrap${s.clips ? " ev-hero-grid" : ""}">
       <div>
       <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${esc(d.name)}</span></li></ol></nav>
-      <p class="ev-kicker"><span>${label}</span><span>${when(d)}</span><span>${esc(where(d))}</span></p>
       <h1 class="serif display">${s.h1}</h1>
+      <p class="ev-kicker"><span>${label}</span> <span>${when(d)}</span> <span>${esc(where(d))}</span></p>
       <p class="lead sub">${s.lead}</p>
       ${d.result ? `<div class="es-tags"><span class="tag tag--win">${d.result}</span></div>` : ""}
       </div>
@@ -321,7 +320,6 @@ ${
     ? `
   <section class="dark band">
     <div class="wrap">
-      <span class="eyebrow orange">${icon("participation", "regular", "ico-in")}Athletes we support</span>
       <h2 class="serif h2" style="margin-top:0.7rem; color:var(--cream);">${s.medals ? "Who brought them home." : "On court."}</h2>
       <ul class="es-people">
 ${people.join("\n")}
@@ -337,7 +335,6 @@ ${
     ? `
   <section class="dark band">
     <div class="wrap">
-      <span class="eyebrow orange">${icon("tournament", "regular", "ico-in")}The results</span>
       <h2 class="serif h2" style="margin-top:0.7rem; color:var(--cream);">The cards we posted.</h2>
       <ul class="es-gallery">
 ${s.gallery.items
@@ -355,7 +352,6 @@ ${s.gallery.items
 }
   <section class="band tint">
     <div class="wrap">
-      <span class="eyebrow">${icon("web", "regular", "ico-in")}Around the web</span>
       <h2 class="serif h2" style="margin-top:0.7rem;">The host, the listing, and more.</h2>
       <ul class="es-links">
 ${s.links
@@ -370,7 +366,6 @@ ${s.links
 
   <section class="closing dark band-lg">
     <div class="wrap center">
-      <span class="eyebrow orange">${icon("goal", "regular", "ico-in")}What&rsquo;s next</span>
       <h2 class="serif display">Help the next one happen.</h2>
       <p class="lead sub" style="max-width:46ch; margin-inline:auto;">Every gift goes to the <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a>. Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open.</p>
       <div class="actions" style="justify-content:center;">

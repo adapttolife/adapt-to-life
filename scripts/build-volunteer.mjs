@@ -165,8 +165,8 @@ function boardPage() {
       <header class="ix-head reveal">
         <span class="ix-tile">${icon(l.icon, "duotone")}</span>
         <div>
-          <span class="eyebrow orange">${l.name} <b>· ${roles.length} roles</b></span>
           <h2 class="serif h2" id="lane-${l.key}-h">${l.head}</h2>
+          <p class="hd-meta">${l.name} · ${roles.length} roles</p>
         </div>
         <p class="ix-blurb">${l.blurb}</p>
       </header>
@@ -232,8 +232,7 @@ ${roles.map(card).join("\n")}
     </style>
     <div class="wrap vol-amb-grid">
       <div class="reveal">
-        <span class="eyebrow orange">${icon("role", "regular", "ico-in")}Ambassadors</span>
-        <h2 class="serif h2">Bring the next athlete <em class="italic" style="color:var(--orange)">into the game.</em></h2>
+        <h2 class="serif h2">Bring the next athlete into the game.</h2>
         <p>Ambassadors are athletes, coaches, and connectors who grow adaptive sports where they live. Meet Juan Ortiz and Karen Atkinson.</p>
         <a class="textlink" href="/ambassadors">Meet our ambassadors <span class="arrow">&rarr;</span></a>
       </div>
@@ -244,7 +243,6 @@ ${roles.map(card).join("\n")}
   <section class="band tint">
     <div class="wrap">
       <div class="reveal sec-head">
-        <span class="eyebrow orange">${icon("scope", "regular", "ico-in")}Before you scroll</span>
         <h2 class="serif h2" style="margin-top:0.8rem;">What you would be joining.</h2>
       </div>
       <div class="terms">
@@ -262,7 +260,6 @@ ${lanes}
 
   <section class="band tint">
     <div class="wrap reading center">
-      <span class="eyebrow orange reveal">${icon("search", "regular", "ico-in")}Not on the list</span>
       <h2 class="serif h3 reveal" style="margin-top:0.7rem;">We wrote down what we know we need.</h2>
       <p class="prose reveal" style="margin-top:1rem;">Not the same as everything we need. Tell us below if you have something we did not think to ask for.</p>
     </div>
@@ -292,7 +289,6 @@ ${lanes}
   <section class="band band-lg to-form" id="signup">
     <div class="wrap">
       <div class="reveal sec-head">
-        <span class="eyebrow orange">${icon("reply", "regular", "ico-in")}Nothing fit</span>
         <h2 class="serif h2" style="margin-top:0.8rem;">Then tell us in your own words.</h2>
         <p class="lane-blurb">If a role above is you, open it and apply there. This form is for everything else.</p>
       </div>
@@ -434,10 +430,10 @@ function rolePage(r) {
   <section class="hero dark jd-hero">
     <div class="wrap">
       <nav class="bp-crumb bp-crumb--dark reveal" aria-label="Breadcrumb"><ol><li><a href="/volunteer">Volunteer</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${esc(r.name)}</span></li></ol></nav>
-      <span class="eyebrow orange reveal">${icon(lane.icon, "regular", "ico-in")}${lane.name}</span>
       <h1 class="serif jd-title reveal">${esc(r.name)}</h1>
       <p class="lead sub reveal">${esc(r.card)}</p>
       <div class="jd-chips reveal">
+        <span class="jd-chip">${esc(lane.name)}</span>
         <span class="jd-chip">${esc(r.time)}</span>
         <span class="jd-chip">${esc(r.where)}</span>
         <span class="jd-chip">Volunteer, unpaid</span>
@@ -480,7 +476,6 @@ ${sec("Not this", "          " + ul(r.isNot, "jd-no"))}
     <div class="wrap">
       <div class="jd-apply-grid">
         <div class="jd-apply-copy">
-          <span class="eyebrow orange reveal">${icon("apply", "regular", "ico-in")}Apply</span>
           <h2 class="serif h2 reveal" style="margin-top:0.7rem;">${esc(r.name)}.</h2>
           <p class="lead sub reveal">${esc(SHARED.apply)}</p>
         </div>

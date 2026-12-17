@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=d6faa1f0">
+<link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script type="application/ld+json">
 {
@@ -131,10 +131,9 @@
      same hero, then a facts card, the story as an article, and the links. */
   .ev-hero{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(4.5rem,11vh,7rem) 0 clamp(3rem,7vh,4.5rem); }
   .ev-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 85% 30%, rgba(255,92,57,0.20) 0%, transparent 70%); }
-  .ev-kicker{ margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem 0.65rem; font-family:var(--font-label); font-weight:600; font-size:var(--fs-meta); letter-spacing:0.055em; text-transform:uppercase; color:var(--cream-mute); }
-  .ev-kicker span{ display:inline-flex; align-items:center; white-space:nowrap; }
-  .ev-kicker span:first-child{ color:var(--orange); font-weight:700; }
-  .ev-kicker span + span::before{ content:"|"; margin-right:0.65rem; color:rgba(249,247,242,0.34); }
+.ev-kicker{ margin-top:0.9rem; font-size:1.02rem; line-height:1.6; color:var(--cream-mute); }
+  .ev-kicker span{ display:inline-block; white-space:nowrap; }
+  .ev-kicker span:not(:last-child)::after{ content:"·"; margin:0 0.5rem; color:rgba(249,247,242,0.42); }
   /* Clips in the hero (prototype, Nov 13 2026): the story's own medal moments, fanned like /bread-and-butter. */
   .ev-hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
   @media (max-width:880px){ .ev-hero-grid{ grid-template-columns:1fr; } }
@@ -273,8 +272,8 @@ fill="currentColor" stroke="none">
     <div class="wrap ev-hero-grid">
       <div>
       <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">APP Vlasic Classic Chicago</span></li></ol></nav>
-      <p class="ev-kicker"><span>Tournament</span><span>August 5 to 9, 2026</span><span>Highland Park, IL</span></p>
       <h1 class="serif display">The APP Tour&rsquo;s first <em class="italic" style="color:var(--orange)">wheelchair division.</em></h1>
+      <p class="ev-kicker"><span>Tournament</span> <span>August 5 to 9, 2026</span> <span>Highland Park, IL</span></p>
       <p class="lead sub">Juan Ortiz asked the APP Tour for a wheelchair bracket at its Chicago stop. The APP said yes, and five full teams played the first wheelchair division in APP history.</p>
       <div class="es-tags"><span class="tag tag--win">First APP wheelchair division</span></div>
       </div>
@@ -318,7 +317,6 @@ fill="currentColor" stroke="none">
 
   <section class="band tint">
     <div class="wrap">
-      <span class="eyebrow"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="web" data-style="regular"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.12 104.12 0 0 0 128 24m87.62 96h-39.83c-1.79-36.51-15.85-62.33-27.38-77.6a88.19 88.19 0 0 1 67.22 77.6ZM96.23 136h63.54c-2.31 41.61-22.23 67.11-31.77 77c-9.55-9.9-29.46-35.4-31.77-77m0-16c2.31-41.61 22.23-67.11 31.77-77c9.55 9.93 29.46 35.43 31.77 77Zm11.36-77.6C96.06 57.67 82 83.49 80.21 120H40.37a88.19 88.19 0 0 1 67.22-77.6M40.37 136h39.84c1.82 36.51 15.85 62.33 27.38 77.6A88.19 88.19 0 0 1 40.37 136m108 77.6c11.53-15.27 25.56-41.09 27.38-77.6h39.84a88.19 88.19 0 0 1-67.18 77.6Z"/></svg>Around the web</span>
       <h2 class="serif h2" style="margin-top:0.7rem;">The host, the listing, and more.</h2>
       <ul class="es-links">
         <li><a class="es-link" href="https://www.theapp.global/" target="_blank" rel="noopener"><b>APP Tour <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></b><span>The Association of Pickleball Players, the tour that hosted it.</span></a></li>
@@ -332,7 +330,6 @@ fill="currentColor" stroke="none">
 
   <section class="closing dark band-lg">
     <div class="wrap center">
-      <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="regular"><path fill="currentColor" d="m242.63 96.44l-184-64A8 8 0 0 0 48 40v176a8 8 0 0 0 16 0v-42.31l178.63-62.13a8 8 0 0 0 0-15.12M64 156.75V51.25L215.65 104Z"/></svg>What&rsquo;s next</span>
       <h2 class="serif display">Help the next one happen.</h2>
       <p class="lead sub" style="max-width:46ch; margin-inline:auto;">Every gift goes to the <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a>. Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open.</p>
       <div class="actions" style="justify-content:center;">

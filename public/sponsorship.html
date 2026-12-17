@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=d6faa1f0">
+<link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <link rel="stylesheet" href="/css/sponsor-sheet.css?v=78c60b02">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-2-wide.9ac73821.webp');--pg-band-tall:url('/images/hero/panels/pg-band-2-tall.f9278c2d.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}  .bh-road .bh-more .arrow{ display:inline-block; margin-top:0; max-width:none; color:inherit; }
 </style>
@@ -91,36 +91,37 @@
   /* The levels: a ladder on a dark band. Name first, the price as the accent,
      the flagship lit. Founding Partner is the summit, framed in brick. */
   .sp-levels{ position:relative; isolation:isolate; overflow:hidden; }
-  .sp-levels::before{ content:""; position:absolute; inset:0; z-index:-1; background:
-      radial-gradient(ellipse 50% 40% at 60% 38%, rgba(255,92,57,0.16) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 8% 90%, rgba(255,92,57,0.1) 0%, transparent 70%); }
   .sp-levels .sec-head .prose{ color:var(--cream-mute); max-width:52ch; margin-top:1rem; }
-  .tier-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.8rem,1.6vw,1.2rem); margin-top:clamp(2.4rem,4vw,3.2rem); align-items:end; }
-  @media (max-width:1000px){ .tier-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; } }
-  @media (max-width:560px){ .tier-grid{ grid-template-columns:1fr; } }
-  .tier{ display:flex; flex-direction:column; border-radius:18px; padding:1.6rem 1.4rem 1.4rem; background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.10); }
-  /* Each step up the ladder stands a little taller. */
-  @media (min-width:1001px){ .tier:nth-child(1){ min-height:488px; } .tier:nth-child(2){ min-height:516px; } .tier:nth-child(3){ min-height:544px; } .tier:nth-child(4){ min-height:572px; } }
-  .tier.is-popular{ background:linear-gradient(180deg, rgb(var(--accent-rgb) / 0.16), rgb(var(--accent-rgb) / 0.04)); box-shadow:inset 0 0 0 1.5px var(--orange), 0 24px 54px -26px rgba(0,0,0,0.7); }
-  .tier-flag{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--orange); min-height:1rem; }
-  .tier-name{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.6rem,2.2vw,1.9rem); letter-spacing:-0.02em; line-height:1; margin-top:0.6rem; color:var(--cream); }
-  .tier-price{ font-family:var(--font-display); font-weight:800; font-style:italic; font-size:clamp(1.3rem,1.8vw,1.5rem); letter-spacing:-0.01em; color:var(--orange); margin-top:0.45rem; }
-  .tier-price small{ font-size:0.9rem; font-style:normal; color:var(--cream-mute); font-family:var(--font-body); }
-  .tier-line{ font-size:0.95rem; color:var(--cream-mute); margin:0.7rem 0 0; padding-bottom:1.1rem; border-bottom:1px solid rgba(249,247,242,0.12); }
-  .tier-benefits{ list-style:none; padding:0; margin:1.1rem 0 1.4rem; display:flex; flex-direction:column; gap:0.55rem; flex:1; }
-  .tier-benefits li{ position:relative; padding-left:1.3rem; font-size:0.92rem; color:rgba(249,247,242,0.86); line-height:1.4; }
-  .tier-benefits li::before{ content:""; position:absolute; left:0; top:0.5em; width:7px; height:7px; border-radius:2px; background:var(--orange); }
-  .tier .btn{ width:100%; text-align:center; justify-content:center; }
-  .tier .btn.ghost{ color:var(--cream); box-shadow:inset 0 0 0 1.5px rgba(249,247,242,0.5); background:transparent; }
-  .founding{ position:relative; margin-top:clamp(1rem,2vw,1.4rem); border-radius:18px; padding:clamp(1.8rem,4vw,2.8rem); color:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.4rem,3vw,2.4rem); align-items:center; overflow:hidden; isolation:isolate;
-    background:#141416; box-shadow:inset 0 0 0 1.5px rgb(var(--accent-rgb) / 0.55), 0 30px 80px -30px rgba(0,0,0,0.9); }
-  .founding::before{ content:""; position:absolute; inset:0; z-index:-1; opacity:0.9; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg fill='none' stroke='%23FF5C39' stroke-opacity='0.13'%3E%3Cpath d='M0 .5h96M0 24.5h96M.5 0v24M48.5 0v24M24.5 24v24M72.5 24v24'/%3E%3C/g%3E%3C/svg%3E");
-    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 70%); mask-image:linear-gradient(90deg, transparent 0%, #000 70%); }
-  @media (max-width:760px){ .founding{ grid-template-columns:1fr; } .founding::before{ -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 90%); mask-image:linear-gradient(180deg, transparent 0%, #000 90%); } }
-  .founding .tier-name{ font-size:clamp(2rem,3.4vw,2.8rem); }
-  .founding .tier-price{ font-size:clamp(1.5rem,2.4vw,1.9rem); }
-  .founding .tier-line{ border-bottom:0; padding-bottom:0; }
-  .founding .tier-benefits{ margin:0; }
+  /* The ladder as a plain ledger: one ruled row per level, the price set flush right like a statement. */
+  .sp-units-label{ margin-top:clamp(2.4rem,4.5vw,3.2rem); font-family:var(--font-display); font-weight:800; font-size:clamp(1.25rem,2vw,1.5rem); letter-spacing:-0.01em; color:var(--cream); }
+  .sp-units, .tier-grid{ margin-top:0.9rem; border-bottom:1px solid rgba(249,247,242,0.16); }
+  .sp-unit, .tier{ display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr) 9.5rem minmax(12.5rem,auto); column-gap:clamp(1rem,2.4vw,2rem); align-items:baseline; padding:1.25rem 0; border-top:1px solid rgba(249,247,242,0.16); }
+  .sp-unit-name, .tier-name{ grid-column:1; grid-row:1 / span 2; font-family:var(--font-display); font-weight:800; font-size:clamp(1.15rem,1.7vw,1.3rem); letter-spacing:-0.01em; line-height:1.2; color:var(--cream); }
+  .sp-unit-line, .tier-line{ grid-column:2; grid-row:1; margin:0; color:rgba(249,247,242,0.86); line-height:1.5; }
+  .sp-unit-price, .tier-price{ grid-column:3; grid-row:1; justify-self:end; font-family:var(--font-display); font-weight:800; font-size:clamp(1.15rem,1.7vw,1.3rem); letter-spacing:-0.01em; font-variant-numeric:tabular-nums; color:var(--cream); white-space:nowrap; text-align:right; }
+  .sp-unit-price small, .tier-price small{ display:block; font-family:var(--font-body); font-weight:500; font-size:0.875rem; letter-spacing:0; color:var(--cream-mute); }
+  .sp-unit .btn, .tier .btn{ grid-column:4; grid-row:1 / span 2; align-self:center; justify-self:end; }
+  .sp-unit .btn.ghost, .tier .btn.ghost{ color:var(--cream); box-shadow:inset 0 0 0 1.5px rgba(249,247,242,0.5); background:transparent; }
+  .tier-benefits{ grid-column:2; grid-row:2; list-style:none; padding:0; margin:0.5rem 0 0; color:var(--cream-mute); font-size:0.95rem; line-height:1.5; }
+  .tier-benefits li + li{ margin-top:0.2rem; }
+  .founding{ margin-top:clamp(2.4rem,4.5vw,3.2rem); padding-top:1.5rem; border-top:2px solid rgba(249,247,242,0.5); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.2rem,3vw,2.4rem); color:var(--cream); }
+  .founding .tier-flag{ display:block; color:var(--cream-mute); font-size:0.95rem; }
+  .founding .tier-name{ font-size:clamp(1.5rem,2.6vw,2rem); }
+  .founding .tier-name, .founding .tier-price, .founding .tier-line{ grid-column:auto; grid-row:auto; justify-self:start; text-align:left; }
+  .founding .tier-price{ margin-top:0.35rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.6rem); color:var(--cream); }
+  .founding .tier-price small{ display:inline; }
+  .founding .tier-line{ margin-top:0.7rem; }
+  .founding .tier-benefits{ grid-column:2; grid-row:1; margin:0; align-self:end; }
+  @media (max-width:860px){ .founding .tier-benefits{ grid-column:1; grid-row:auto; } }
+  @media (max-width:860px){
+    .sp-unit, .tier{ grid-template-columns:minmax(0,1fr) auto; row-gap:0.45rem; }
+    .sp-unit-name, .tier-name{ grid-column:1; grid-row:1; }
+    .sp-unit-price, .tier-price{ grid-column:2; grid-row:1; }
+    .sp-unit-line, .tier-line{ grid-column:1 / -1; grid-row:2; }
+    .tier-benefits{ grid-column:1 / -1; grid-row:3; margin-top:0.1rem; }
+    .sp-unit .btn, .tier .btn{ grid-column:1 / -1; grid-row:4; justify-self:start; margin-top:0.5rem; }
+    .founding{ grid-template-columns:1fr; }
+  }
   .sp-fine{ margin-top:clamp(2rem,4vw,2.8rem); display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.2rem,3vw,2.4rem); color:var(--cream-mute); font-size:0.92rem; line-height:1.55; }
   @media (max-width:760px){ .sp-fine{ grid-template-columns:1fr; } }
   .sp-fine .textlink{ color:var(--orange); }
@@ -143,7 +144,6 @@
   .partner:hover .partner-photo img{ transform:scale(1.03); }
   .partner-body{ padding:clamp(1.6rem,3.5vw,2.8rem); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
   .partner-logo{ height:clamp(58px,6vw,78px); width:auto; }
-  .partner-kicker{ margin-top:1.4rem; font-family:var(--font-label); font-weight:800; font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); }
   .partner .h3{ margin-top:0.4rem; color:var(--cream); font-size:clamp(1.7rem,2.8vw,2.4rem); letter-spacing:-0.02em; line-height:1.05; }
   .partner-line{ margin-top:0.8rem; color:var(--cream-mute); max-width:38ch; }
   .partner-when{ margin-top:1.1rem; display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap; font-family:var(--font-label); font-weight:800; font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream); }
@@ -215,19 +215,9 @@
   .sp-clubs-foot{ margin-top:clamp(2rem,3.8vw,2.8rem); padding-top:clamp(1.6rem,3vw,2.2rem); border-top:1px solid rgba(249,247,242,0.12); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.2rem 2rem; }
   .sp-clubs-close{ margin:0; font-family:var(--font-display); font-weight:800; font-size:clamp(1.25rem,2vw,1.6rem); letter-spacing:-0.015em; color:var(--cream); }
   .sp-clubs-foot .actions{ margin:0; }
-  @media (max-width:700px){ .partner{ grid-template-columns:1fr; } .partner-photo{ min-height:0; aspect-ratio:16/9; } .partner-photo img{ object-position:var(--phone-crop, 50% 30%); } .partner-body{ padding:1.25rem 1.25rem 1.4rem; } .partner-logo{ height:48px; } .partner-logo.is-lockup{ height:auto; width:150px; } .partner-kicker{ margin-top:1rem; } .partner-more{ margin-top:1.1rem; } .partner-when{ flex-wrap:nowrap; gap:0.6rem; font-size:0.72rem; letter-spacing:0.1em; } .partner-when span{ gap:0.6rem; white-space:nowrap; } }
+  @media (max-width:700px){ .partner{ grid-template-columns:1fr; } .partner-photo{ min-height:0; aspect-ratio:16/9; } .partner-photo img{ object-position:var(--phone-crop, 50% 30%); } .partner-body{ padding:1.25rem 1.25rem 1.4rem; } .partner-logo{ height:48px; } .partner-logo.is-lockup{ height:auto; width:150px; } .partner-more{ margin-top:1.1rem; } .partner-when{ flex-wrap:nowrap; gap:0.6rem; font-size:0.72rem; letter-spacing:0.1em; } .partner-when span{ gap:0.6rem; white-space:nowrap; } }
   .bh-road .bh-price{ display:block; margin-top:0.6rem; font-style:normal; font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; color:var(--orange-ink); }
   /* One price list: the per-athlete options sit above the levels, same sheet, same fund. */
-  .sp-units-label{ margin-top:clamp(2rem,4vw,2.8rem); font-family:var(--font-label); font-weight:800; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
-  .sp-units{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(0.9rem,2vw,1.4rem); margin-top:1rem; }
-  .sp-unit{ display:flex; flex-direction:column; align-items:flex-start; padding:clamp(1.3rem,2.4vw,1.8rem); border-radius:18px; background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12); }
-  .sp-unit-name{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.15rem,1.8vw,1.35rem); letter-spacing:-0.01em; color:var(--cream); }
-  .sp-unit-price{ margin-top:0.4rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,3.4vw,2.6rem); letter-spacing:-0.03em; color:var(--orange); line-height:1; }
-  .sp-unit-price small{ font-size:max(0.45em, 0.875rem); font-weight:700; letter-spacing:0; color:var(--cream-mute); }
-  .sp-unit-line{ margin-top:0.7rem; color:var(--cream-mute); line-height:1.5; flex:1; }
-  .sp-unit .btn{ margin-top:1.1rem; }
-  .sp-units + .sp-units-label + .tier-grid{ margin-top:1rem; }
-  @media (max-width:860px){ .sp-units{ grid-template-columns:1fr; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Adapt To Life partners","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"NGO","name":"Chicago Adaptive Sports","url":"https://www.chicagoadaptivesports.com/"}},{"@type":"ListItem","position":2,"item":{"@type":"NGO","name":"AMP Adaptive Sports","url":"https://www.adaptivemobilityproviders.org/"}},{"@type":"ListItem","position":3,"item":{"@type":"SportsActivityLocation","name":"ACE Pickleball Club","url":"https://www.acepickleballclub.com/desplaines-il"}},{"@type":"ListItem","position":4,"item":{"@type":"SportsActivityLocation","name":"Brick House Pickleball","url":"https://brickhousepb.com/"}},{"@type":"ListItem","position":5,"item":{"@type":"SportsActivityLocation","name":"The Picklr","url":"https://thepicklr.com/location/mount-prospect/"}},{"@type":"ListItem","position":6,"item":{"@type":"CollegeOrUniversity","name":"Rensselaer Center for Open Source at Rensselaer Polytechnic Institute","url":"https://adapttolife.org/rcos"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://adapttolife.org/"},{"@type":"ListItem","position":2,"name":"Partners","item":"https://adapttolife.org/sponsorship"}]}</script>
@@ -246,7 +236,6 @@
   .tech-partner-wrap .eyebrow{ margin-bottom:0.9rem; }
   .tech-partner{ position:relative; isolation:isolate; overflow:hidden; border-radius:22px; background:var(--night); color:var(--cream); box-shadow:0 30px 70px -34px rgba(0,0,0,0.6); }
   .tech-partner::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 50% 90% at 92% 20%, rgba(255,92,57,0.16) 0%, transparent 70%); }
-  .tech-partner .partner-kicker{ margin-top:0; }
   .tech-partner .h3{ margin-top:0.4rem; color:var(--cream); font-size:clamp(1.7rem,2.8vw,2.4rem); letter-spacing:-0.02em; line-height:1.05; }
   .tech-partner .partner-line{ max-width:58ch; }
   .sp-credibility{ margin:1rem auto 0; max-width:56ch; }
@@ -260,8 +249,6 @@
   .sp-details::after{ content:""; position:absolute; inset:0; z-index:-1;
     background:radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255,92,57,0.16) 0%, transparent 70%); }
   @media (max-width:820px){ .sp-details{ grid-template-columns:1fr; } }
-  .sp-details-k{ display:block; font-family:var(--font-label); font-size:var(--fs-label); font-weight:800;
-    letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
   .sp-details-t{ margin-top:0.55rem; font-size:clamp(1.4rem,2.1vw,1.75rem); line-height:1.12;
     letter-spacing:-0.02em; color:var(--cream); }
   .sp-facts{ list-style:none; margin:0; padding:0; }
@@ -421,7 +408,6 @@ fill="currentColor" stroke="none">
     <div class="bb-hero-glow" aria-hidden="true"></div>
     <div class="wrap bb-hero-inner">
       <div class="bb-hero-copy">
-        <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="connections" data-style="regular"><path fill="currentColor" d="m254.3 107.91l-25.52-51.06a16 16 0 0 0-21.47-7.15l-24.87 12.43l-52.39-13.86a8.14 8.14 0 0 0-4.1 0L73.56 62.13L48.69 49.7a16 16 0 0 0-21.47 7.15L1.7 107.9a16 16 0 0 0 7.15 21.47l27 13.51l55.49 39.63a8.1 8.1 0 0 0 2.71 1.25l64 16a8 8 0 0 0 7.6-2.1l55.07-55.08l26.42-13.21a16 16 0 0 0 7.15-21.46Zm-54.89 33.37L165 113.72a8 8 0 0 0-10.68.61C136.51 132.27 116.66 130 104 122l43.24-42h31.81l27.21 54.41ZM41.53 64L62 74.22l-25.57 51.05L16 115.06Zm116 119.13l-58.11-14.52l-49.2-35.14l28-56L128 64.28l9.8 2.59l-45 43.68l-.08.09a16 16 0 0 0 2.72 24.81c20.56 13.13 45.37 11 64.91-5L188 152.66Zm62-57.87l-25.52-51L214.47 64L240 115.06Zm-87.75 92.67a8 8 0 0 1-7.75 6.06a8 8 0 0 1-1.95-.24l-41.67-10.42a7.9 7.9 0 0 1-2.71-1.25l-26.35-18.82a8 8 0 0 1 9.3-13l25.11 17.94L126 208.24a8 8 0 0 1 5.82 9.7Z"/></svg>Partner with Adapt To Life</span>
         <h1 class="serif display reveal">Grow adaptive sports <em class="italic bb-o">with us.</em></h1>
         <p class="lead sub reveal" style="color:var(--cream-mute);">Chicago Pickleball: Wheelie Big Dills is a crew of wheelchair pickleball players that Adapt To Life funds and supports. Partners help us fund athletes and the clubs, organizations and coaches building adaptive sports.</p>
         <div class="actions reveal">
@@ -448,7 +434,6 @@ fill="currentColor" stroke="none">
   <section class="band sk-reach" id="reach" aria-labelledby="luReachHead">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="stories" data-style="regular"><path fill="currentColor" d="m228.54 86.66l-176.06-54A16 16 0 0 0 32 48v144a16 16 0 0 0 16 16a16 16 0 0 0 4.52-.65L136 181.73V192a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16v-29.9l28.54-8.75A16.09 16.09 0 0 0 240 138v-36a16.09 16.09 0 0 0-11.46-15.34M136 165l-88 27V48l88 27Zm48 27h-32v-15.18l32-9.82Zm40-54h-.11L152 160.08V79.92l71.89 22h.11v36Z"/></svg>Your name, seen by new people</span>
         <h2 class="serif h2 reveal" id="luReachHead" style="margin-top:0.7rem;">Seen far beyond our own followers.</h2>
         <p class="prose reveal" style="margin:1rem auto 0; max-width:52ch;">At Monster Smash we made a spotlight for each athlete, with The Pickle Lodge&rsquo;s name beside ours.</p>
       </div>
@@ -463,7 +448,6 @@ fill="currentColor" stroke="none">
   <section class="band tint sk-family" id="family">
     <div class="wrap sk-family-inner">
       <div class="sk-family-copy">
-        <span class="eyebrow reveal" style="display:block;"><svg class="ico-in" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pickleball" data-style="regular"><path fill="currentColor" d="M9.377 16.721q-.846 0-1.64-.312T6.31 15.47l-3.608-3.62q-.348-.348-.525-.785T2 10.169t.177-.907t.525-.816l3.783-3.802q.348-.348.785-.525t.896-.177t.907.177t.816.545L13.47 8.27q.635.639.952 1.437q.318.798.318 1.65q0 .887-.351 1.761t-1.02 1.562l5.251 5.252q.146.146.156.347t-.156.366t-.354.165t-.353-.165l-5.253-5.252q-.686.67-1.548.998q-.862.33-1.736.33m9.754-7.953q-1.197 0-2.029-.845q-.833-.846-.833-2.043t.833-2.039T19.131 3t2.043.846t.845 2.042t-.845 2.039t-2.043.842"/></svg>A page we built</span>
         <h2 class="serif h2 reveal" style="margin-top:0.7rem;">Three Locos. Four medals.</h2>
         <p class="prose reveal" style="margin-top:1rem;">Juan Ortiz, Bob Swanson and Robby Wolf play the Bread &amp; Butter Loco, and they took their Locos to Monster Smash. So we built a page about it: the players, the medals, the paddle in their own photos, and Juan&rsquo;s code.</p>
         <div class="actions reveal" style="margin-top:1.4rem;"><a class="btn" href="/bread-and-butter">See the Bread &amp; Butter page <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></div>
@@ -483,8 +467,7 @@ fill="currentColor" stroke="none">
     <span id="wall"></span>
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="business" data-style="regular"><path fill="currentColor" d="M240 208h-16V96a16 16 0 0 0-16-16h-64V32a16 16 0 0 0-24.88-13.32L39.12 72A16 16 0 0 0 32 85.34V208H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16M208 96v112h-64V96ZM48 85.34L128 32v176H48ZM112 112v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m-32 0v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m0 56v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0m32 0v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0"/></svg>Our partners</span>
-        <h2 class="serif h2" style="margin-top:0.8rem;">With thanks to <em class="italic" style="color:var(--orange-ink)">our partners.</em></h2>
+        <h2 class="serif h2" style="margin-top:0.8rem;">With thanks to our partners.</h2>
       </div>
       <div class="partner-list">
         <article class="partner on-dark reveal">
@@ -493,7 +476,6 @@ fill="currentColor" stroke="none">
           </a>
           <div class="partner-body">
             <img class="partner-logo" src="/images/partners/cas-mark.png" alt="Chicago Adaptive Sports" width="240" height="193">
-            <p class="partner-kicker">Our partner nonprofit</p>
             <h3 class="serif h3">Chicago Adaptive Sports</h3>
             <p class="partner-line">A Chicagoland nonprofit that envisions a Chicago where every athlete has an opportunity to play. Juan Ortiz, our first ambassador, serves on its board.</p>
             <p class="partner-when"><span>Partner nonprofit</span> Chicago, IL</p>
@@ -506,7 +488,6 @@ fill="currentColor" stroke="none">
           </a>
           <div class="partner-body">
             <img class="partner-logo" src="/images/partners/amp-logo-white.png" alt="AMP Adaptive Sports" width="340" height="159">
-            <p class="partner-kicker">Our partner nonprofit</p>
             <h3 class="serif h3">AMP Adaptive Sports</h3>
             <p class="partner-line">A Wisconsin nonprofit that gets athletes of all abilities on the water and the snow. Karen Atkinson, on our board, serves on its board too.</p>
             <p class="partner-when"><span>Partner nonprofit</span> Elkhorn, WI</p>
@@ -519,7 +500,6 @@ fill="currentColor" stroke="none">
           </a>
           <div class="partner-body">
             <img class="partner-logo is-word" src="/images/ace/ace-logo-white.png" alt="ACE Pickleball Club" width="760" height="105">
-            <p class="partner-kicker">Our partner club</p>
             <h3 class="serif h3">ACE Pickleball Club</h3>
             <p class="partner-line">Court time we fund in Des Plaines, free for every athlete, and memberships for athletes who train to compete.</p>
             <p class="partner-when"><span>Partner club</span> Des Plaines, IL</p>
@@ -532,7 +512,6 @@ fill="currentColor" stroke="none">
           </a>
           <div class="partner-body">
             <img class="logo-glow partner-logo" src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125">
-            <p class="partner-kicker">Our partner club</p>
             <h3 class="serif h3">Brick House Pickleball</h3>
             <p class="partner-line">An Open Court club in Lake Forest, open 24/7/365. Athletes we support play there every week, all four seasons.</p>
             <p class="partner-when"><span>Open Court club</span> Lake Forest, IL</p>
@@ -545,7 +524,6 @@ fill="currentColor" stroke="none">
           </a>
           <div class="partner-body">
             <img class="partner-logo is-lockup" src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236">
-            <p class="partner-kicker">Our partner club</p>
             <h3 class="serif h3">The Picklr</h3>
             <p class="partner-line">Open play with the crew in Mount Prospect, alongside the club&rsquo;s own players. Clinics, tournaments and fundraisers are on the table.</p>
             <p class="partner-when"><span>Partner club</span> Mount Prospect, IL</p>
@@ -554,10 +532,8 @@ fill="currentColor" stroke="none">
         </article>
       </div>
       <div class="tech-partner-wrap reveal">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="building" data-style="regular"><path fill="currentColor" d="m251.34 112l-67.46-67.92a96.1 96.1 0 0 0-135.77 0l-.09.09L34.25 58.4a8 8 0 0 0 11.49 11.13l13.73-14.18a80 80 0 0 1 18.71-13.9L124.68 88l-96 96a16 16 0 0 0 0 22.63l20.69 20.69a16 16 0 0 0 22.63 0l96-96l14.34 14.34L200 163.3a16 16 0 0 0 22.63 0l28.69-28.69a16 16 0 0 0 .02-22.61M60.68 216L40 195.31l68-68L128.68 148Zm101.66-101.68L140 136.67L119.31 116l22.35-22.35a8 8 0 0 0 0-11.32L94.32 35a80 80 0 0 1 78.23 20.41l44.22 44.51L188 128.66l-14.34-14.34a8 8 0 0 0-11.32 0m49 37.66l-12-12L228 111.25l12 12Z"/></svg>Technology partner</span>
         <article class="tech-partner on-dark">
           <div class="partner-body">
-            <p class="partner-kicker">Rensselaer Polytechnic Institute &middot; Troy, NY</p>
             <h3 class="serif h3">Rensselaer Center for Open Source</h3>
             <p class="partner-line">Students at Rensselaer Polytechnic Institute who build open source software. Since summer 2026 they have helped build Adaptive Sports Near Me, the free directory cofounded by Karen Atkinson and Alec Tranel.</p>
             <p class="partner-when"><span>University engineering partner</span> Troy, NY</p>
@@ -581,8 +557,7 @@ fill="currentColor" stroke="none">
   <section class="band dark sp-clubs" id="clubs" aria-labelledby="spClubsTitle">
     <div class="wrap">
       <div class="sp-clubs-head">
-        <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="courts" data-style="regular"><path fill="currentColor" d="M224 48H32a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V64a16 16 0 0 0-16-16m0 112h-8a32 32 0 0 1 0-64h8ZM32 96h8a32 32 0 0 1 0 64h-8Zm0 80h8a48 48 0 0 0 0-96h-8V64h88v128H32Zm192 16h-88V64h88v16h-8a48 48 0 0 0 0 96h8z"/></svg>How we partner</span>
-        <h2 id="spClubsTitle" class="serif h2 reveal" style="margin-top:0.8rem;">The <em class="italic" style="color:var(--orange)">Open Court</em> Model.</h2>
+        <h2 id="spClubsTitle" class="serif h2 reveal" style="margin-top:0.8rem;">The Open Court Model.</h2>
         <p class="prose sp-clubs-lead reveal">Every athlete deserves an open court: a place to train, compete and belong. We open them with clubs, YMCAs, schools and companies, and no host has to give its courts away to be part of it.</p>
       </div>
       <ol class="sp-formula reveal" aria-label="The Open Court Model">
@@ -628,12 +603,11 @@ fill="currentColor" stroke="none">
   <section class="band dark sp-levels" id="tiers">
     <div class="wrap">
       <div class="reveal sec-head">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="giving" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.34 24.34 0 0 0-18.61-4.77C230.5 117.33 240 98.48 240 80c0-26.47-21.29-48-47.46-48A47.58 47.58 0 0 0 156 48.75A47.58 47.58 0 0 0 119.46 32C93.29 32 72 53.53 72 80c0 11 3.24 21.69 10.06 33a31.87 31.87 0 0 0-14.75 8.4L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM119.46 48a31.15 31.15 0 0 1 29.14 19a8 8 0 0 0 14.8 0a31.15 31.15 0 0 1 29.14-19C209.59 48 224 62.65 224 80c0 19.51-15.79 41.58-45.66 63.9l-11.09 2.55A28 28 0 0 0 140 112h-39.32C92.05 100.36 88 90.12 88 80c0-17.35 14.41-32 31.46-32M16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9Z"/></svg>Ways to sponsor</span>
-        <h2 class="serif h2" style="margin-top:0.8rem;">Find your place <em class="italic" style="color:var(--orange)">on the team.</em></h2>
+        <h2 class="serif h2" style="margin-top:0.8rem;">Find your place on the team.</h2>
         <p class="prose">Start with the athletes, or pick a level, from one tournament trip to the whole year ahead. Each level includes the recognition of the levels before it.</p>
       </div>
 
-      <p class="sp-units-label reveal">Start with the athletes</p>
+      <h3 class="sp-units-label reveal">Start with the athletes</h3>
       <div class="sp-units">
         <div class="sp-unit reveal">
           <div class="sp-unit-name">Sponsor a night</div>
@@ -654,10 +628,9 @@ fill="currentColor" stroke="none">
           <a href="/contact?rsn=sponsor&amp;tier=Train%20to%20Compete" data-sponsor-tier="Train to Compete" data-sponsor-price="$15,480 a year" data-sponsor-line="A year of unlimited sessions for ten athletes, with your name on the program." class="btn ghost">Talk to us</a>
         </div>
       </div>
-      <p class="sp-units-label reveal">Partnership levels</p>
+      <h3 class="sp-units-label reveal">Partnership levels</h3>
       <div class="tier-grid">
         <div class="tier reveal">
-          <span class="tier-flag">&nbsp;</span>
           <div class="tier-name">Teammate</div>
           <div class="tier-price">$1,000</div>
           <p class="tier-line">About one tournament trip for one athlete: entry, travel and a room.</p>
@@ -668,7 +641,6 @@ fill="currentColor" stroke="none">
           <a href="/contact?rsn=sponsor&amp;tier=Teammate" data-sponsor-tier="Teammate" data-sponsor-price="$1,000" data-sponsor-line="About one tournament trip for one athlete: entry, travel and a room." data-sponsor-amount="1000" class="btn ghost">Become a Teammate</a>
         </div>
         <div class="tier reveal">
-          <span class="tier-flag">&nbsp;</span>
           <div class="tier-name">Coach</div>
           <div class="tier-price">$3,500</div>
           <p class="tier-line">About one athlete&rsquo;s US Open: entry, travel and a room.</p>
@@ -678,8 +650,7 @@ fill="currentColor" stroke="none">
           </ul>
           <a href="/contact?rsn=sponsor&amp;tier=Coach" data-sponsor-tier="Coach" data-sponsor-price="$3,500" data-sponsor-line="About one athlete&rsquo;s US Open: entry, travel and a room." data-sponsor-amount="3500" class="btn ghost">Become a Coach</a>
         </div>
-        <div class="tier reveal is-popular">
-          <span class="tier-flag">Our flagship</span>
+        <div class="tier reveal">
           <div class="tier-name">Captain</div>
           <div class="tier-price">$11,700<small>&nbsp;a year</small></div>
           <p class="tier-line">Your name on court time: 52 nights, up to 15 athletes a night.</p>
@@ -689,10 +660,9 @@ fill="currentColor" stroke="none">
             <li>A spotlight on your partnership across our social channels</li>
             <li>Your logo on the Wheelie Big Dills page</li>
           </ul>
-          <a href="/contact?rsn=sponsor&amp;tier=Captain" data-sponsor-tier="Captain" data-sponsor-price="$11,700 a year" data-sponsor-line="Your name on court time: 52 nights, up to 15 athletes a night." class="btn">Become a Captain</a>
+          <a href="/contact?rsn=sponsor&amp;tier=Captain" data-sponsor-tier="Captain" data-sponsor-price="$11,700 a year" data-sponsor-line="Your name on court time: 52 nights, up to 15 athletes a night." class="btn ghost">Become a Captain</a>
         </div>
         <div class="tier reveal">
-          <span class="tier-flag">&nbsp;</span>
           <div class="tier-name">Champion</div>
           <div class="tier-price">$21,000<small>&nbsp;a season</small></div>
           <p class="tier-line">Your name on The Road to the US Open: about 21 tournament trips.</p>
@@ -713,7 +683,7 @@ fill="currentColor" stroke="none">
           <div class="tier-name">Founding Partner</div>
           <div class="tier-price">$50,000<small>&nbsp;and up</small></div>
           <p class="tier-line">Your name on the whole year ahead: court time, Train to Compete and the road, with the rest toward the Chicago Classic.</p>
-          <a href="/contact?rsn=sponsor&amp;tier=Founding%20Partner" data-sponsor-tier="Founding Partner" data-sponsor-price="$50,000+" data-sponsor-line="Your name on the whole year ahead: court time, Train to Compete and the road, with the rest toward the Chicago Classic." class="btn" style="margin-top:1.4rem;">Talk to us</a>
+          <a href="/contact?rsn=sponsor&amp;tier=Founding%20Partner" data-sponsor-tier="Founding Partner" data-sponsor-price="$50,000+" data-sponsor-line="Your name on the whole year ahead: court time, Train to Compete and the road, with the rest toward the Chicago Classic." class="btn" style="margin-top:1.2rem;">Talk to us</a>
         </div>
         <ul class="tier-benefits">
           <li>Everything in Champion</li>
@@ -725,8 +695,8 @@ fill="currentColor" stroke="none">
 
       <aside class="sp-details on-dark reveal" id="sponsor-details" aria-labelledby="sponsorDetailsTitle">
         <div>
-          <span class="sp-details-k">For your finance team or tax advisor</span>
           <h3 class="sp-details-t" id="sponsorDetailsTitle">The details they will ask for.</h3>
+          <p class="hd-meta">For your finance team or tax advisor.</p>
           <p class="prose" style="margin-top:0.75rem; color:var(--cream-mute);">Sponsorships may be tax deductible to the extent allowed by law. We send documentation for every partnership.</p>
         </div>
         <ul class="sp-facts">
@@ -752,7 +722,7 @@ fill="currentColor" stroke="none">
   <section class="closing dark band-lg">
     <div class="wrap center">
       <hr class="tick orange reveal" style="margin:0 auto 1rem;">
-      <h2 class="serif display reveal" style="max-width:14ch; margin:0 auto;">Partner <em class="italic" style="color:var(--orange)">with us.</em></h2>
+      <h2 class="serif display reveal" style="max-width:14ch; margin:0 auto;">Partner with us.</h2>
       <p class="lead sub reveal" style="margin:1.3rem auto 0; max-width:40ch;">Tell us what you have in mind. We will shape the partnership together.</p>
       <div class="actions reveal" style="justify-content:center; margin-top:2rem;">
         <a href="/contact?rsn=sponsor" class="btn">Start a conversation</a>

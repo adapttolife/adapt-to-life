@@ -33,6 +33,22 @@ const pick = (re) => {
   return m[0];
 };
 const HEADER = pick(/<header class="nav[\s\S]*?<\/header>/);
+// Links in a story that are pages about the event itself: not the host's site
+// (the first link), not a social profile, group or reel, not a bare home page.
+function eventPages(s) {
+  return s.links
+    .slice(1)
+    .map((l) => l[2])
+    .filter((u) => !/instagram\.com|facebook\.com/.test(u))
+    .filter((u) => !/^\/(?:[a-z]{2})?\/?$/.test(new URL(u).pathname));
+}
+// The host's own social profiles, for the organizer's sameAs.
+function hostSocial(s) {
+  return s.links
+    .map((l) => l[2])
+    .filter((u) => /instagram\.com\/(?!reel)[^/]+\/?$/.test(u));
+}
+
 // The brand band rides with the footer, as on every hand-written page.
 const FOOTER = pick(/<aside class="brand-band"[\s\S]*?<\/aside>\n?<footer class="footer">[\s\S]*?<\/footer>/);
 const NAV_JS = shell.slice(shell.indexOf("</footer>")).match(/<script>[\s\S]*?<\/script>/)[0];
@@ -179,13 +195,23 @@ async function page(slug, s) {
         addressCountry: "US",
       },
     },
-    organizer: d.host ? { "@type": "Organization", name: d.host, url: s.links[0]?.[2] } : { "@id": SITE + "/#org" },
+    organizer: d.host
+      ? {
+          "@type": "Organization",
+          name: d.host,
+          url: s.links[0]?.[2],
+          ...(hostSocial(s).length ? { sameAs: hostSocial(s) } : {}),
+        }
+      : { "@id": SITE + "/#org" },
     ...(d.relationship === "we_compete"
       ? { performer: { "@type": "SportsTeam", name: "Chicago Pickleball: Wheelie Big Dills", url: SITE + "/pickleball" } }
       : {}),
     ...(d.type === "tournament" ? { sport: "Wheelchair pickleball" } : {}),
     ...(s.results ? { competitor: competitors(s.results, `${d.name} ${(d.starts_at || d.opens || "").slice(0, 4)}`.trim()) } : {}),
-    sameAs: s.links.map((l) => l[2]).filter((u) => !/instagram\.com\/reel|facebook\.com\/groups/.test(u)),
+    // sameAs names other pages about this same event (the recap, the
+    // registration listing), never the host's home page, its socials or a
+    // charity it benefited.
+    sameAs: eventPages(s),
   };
   const ld = {
     "@context": "https://schema.org",

@@ -34,96 +34,141 @@
   /* The 2027 US Open Player Lottery (Dec 17 2026). Built from the US Open's
      own announcement, for the crew and the athletes we support on the road to
      Naples. The US Open runs the lottery; this page only points the way, so
-     it carries none of their marks and every entry link goes to them. Same
-     pieces as /chicago-classic: dark photo hero, tick + eyebrow heads, cards,
-     a dated list, a dark close. */
+     it carries none of their marks and every entry link goes to them.
+     v2 (Dec 17): Court-Side Editorial v2 plus an Impeccable critique and audit.
+     Taste came from measured championship hubs (date chips beside their labels,
+     a live countdown as the hero's status), never their words, photos or fonts.
+     No labels above headings, one authored motion moment (the hero), the date
+     list as chip rows, hairline term rows instead of a stat strip. */
   .ace-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 940px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,9vh,6rem); background:var(--night); }
   .ace-hero-photo{ position:absolute; top:0; bottom:0; right:0; left:34%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 30%); mask-image:linear-gradient(90deg, transparent 0%, #000 30%); }
   .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:55% 20%; display:block; }
   .ace-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:
-      radial-gradient(ellipse 50% 60% at 18% 60%, rgba(255,92,57,0.2) 0%, transparent 70%),
-      linear-gradient(90deg, rgba(23,21,19,0.65) 0%, rgba(23,21,19,0.3) 42%, transparent 62%),
+      linear-gradient(90deg, rgba(23,21,19,0.7) 0%, rgba(23,21,19,0.32) 42%, transparent 62%),
       linear-gradient(0deg, rgba(23,21,19,0.85) 0%, transparent 28%); }
   .ace-hero-copy{ max-width:36rem; }
-  .ace-kicker{ display:flex; align-items:center; gap:0.9rem; font-family:var(--font-label); font-weight:800; font-size:0.9rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--orange); }
-  .ace-kicker::before{ content:""; width:2.2rem; height:2px; background:var(--orange); box-shadow:0 0 12px var(--orange-glow); }
-  .ace-hero .display{ max-width:12ch; margin-top:clamp(1.2rem,2.4vw,1.8rem); font-size:clamp(2.8rem,5.4vw,5rem); line-height:0.95; text-shadow:0 4px 40px rgba(0,0,0,0.5); }
-  .uo-start{ margin-top:1rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2.2vw,1.7rem); letter-spacing:-0.015em; color:var(--cream); }
+  .ace-hero .bp-crumb{ margin:0 0 0.6rem; }
+  .ace-hero .display{ max-width:12ch; font-size:clamp(2.8rem,5.4vw,5rem); line-height:0.95; text-wrap:balance; text-shadow:0 4px 40px rgba(0,0,0,0.5); }
   .ace-hero .sub{ max-width:40ch; margin-top:1.1rem; color:var(--cream-mute); }
   .ace-hero .actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:1.8rem; }
   .uo-who{ margin-top:1.4rem; max-width:44ch; font-size:0.92rem; color:var(--cream-faint); }
+
+  /* The status: one date chip that knows where the week stands. The markup
+     is the true pre-opening state; the script right after it swaps the chip
+     before first paint, so nothing moves (the chip has a fixed size). */
+  .uo-status{ display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:center; margin-top:clamp(1.3rem,2.6vw,1.8rem); max-width:32rem; }
+  .uo-chip{ display:grid; place-content:center; text-align:center; width:6.4rem; height:5.4rem; padding:0.5rem 0.45rem; border-radius:var(--r-lg); background:var(--orange); color:var(--night); box-shadow:var(--shadow-on-dark); }
+  .uo-chip-n{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:2.2rem; line-height:0.95; letter-spacing:-0.035em; font-variant-numeric:tabular-nums; }
+  .uo-chip-u{ margin-top:0.3rem; font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; }
+  .uo-status-t{ display:block; color:var(--cream-mute); line-height:1.4; }
+  .uo-status-t b{ display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(1.2rem,2vw,1.5rem); line-height:1.15; letter-spacing:-0.015em; color:var(--cream); text-wrap:balance; }
+  .uo-status-t span{ display:block; margin-top:0.25rem; }
+
   @media (max-width:900px){
     .ace-hero{ display:block; min-height:0; padding:0 0 clamp(2.6rem,7vh,3.5rem); }
-    .ace-hero-photo{ position:relative; inset:auto; left:auto; height:min(62svh, 560px); -webkit-mask-image:none; mask-image:none; }
+    .ace-hero-photo{ position:relative; inset:auto; left:auto; height:min(40svh, 400px); -webkit-mask-image:none; mask-image:none; }
     .ace-hero-photo img{ object-position:80% 30%; }
-    .ace-hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(23,21,19,0.55) 0%, transparent 22%, transparent 55%, var(--night) 100%); }
+    .ace-hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(23,21,19,0.55) 0%, transparent 24%, transparent 55%, var(--night) 100%); }
     .ace-hero::after{ display:none; }
-    .ace-hero .wrap{ margin-top:-3.5rem; position:relative; }
+    .ace-hero .wrap{ margin-top:-3rem; position:relative; }
   }
+  @media (min-width:600px) and (max-width:900px){
+    .ace-hero-photo{ height:min(52svh, 520px); }
+    .ace-hero-photo img{ object-position:60% 18%; }
+  }
+  @media (max-width:420px){
+    .uo-chip{ width:5.6rem; height:4.9rem; }
+    .uo-chip-n{ font-size:1.9rem; }
+  }
+  /* The one authored moment: the hero settles in, then the chip lands. */
   @keyframes ace-rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
   @keyframes ace-lift{ from{ transform:translateY(26px); } to{ transform:none; } }
+  @keyframes uo-land{ from{ opacity:0; transform:translateY(10px) scale(.92); } to{ opacity:1; transform:none; } }
   @media (prefers-reduced-motion: no-preference){
-    .ace-kicker{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
-    .ace-hero .display{ animation:ace-lift .9s cubic-bezier(.2,.7,.2,1) .1s both; }
-    .uo-start, .ace-hero .sub{ animation:ace-rise .8s cubic-bezier(.2,.7,.2,1) .4s both; }
+    .ace-hero .display{ animation:ace-lift .9s cubic-bezier(.2,.7,.2,1) .05s both; }
+    .ace-hero .sub, .uo-status-t{ animation:ace-rise .8s cubic-bezier(.2,.7,.2,1) .3s both; }
+    .uo-chip{ animation:uo-land .7s cubic-bezier(.16,1,.3,1) .45s both; }
     .ace-hero .actions{ animation:ace-rise .8s cubic-bezier(.2,.7,.2,1) .55s both; }
   }
-  .ace-motion [data-m="up"], .ace-motion [data-m="stagger"] > *{ opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--d,0) * 90ms); }
-  .ace-motion [data-m].in, .ace-motion [data-m="stagger"].in > *{ opacity:1; transform:none; }
 
   .ace-head{ max-width:44ch; }
-  .ace-head .tick{ margin:0 0 1rem; }
-  .ace-head .statement{ margin-top:0.7rem; }
+  .ace-head .tick{ margin:0 0 1.1rem; }
+  .ace-head .statement{ text-wrap:balance; }
   .ace-head .prose{ margin-top:1rem; }
   .dark .ace-head .statement{ color:var(--cream); }
   .dark .ace-head .prose{ color:var(--cream-mute); }
 
-  /* The three facts: free, every level, one week. */
-  .uo-facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2.5vw,2rem); margin:clamp(2rem,4vw,3rem) 0 0; }
-  .uo-facts > div{ border-top:3px solid var(--orange); padding-top:1rem; }
-  .uo-facts dt{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.02; letter-spacing:-0.03em; color:var(--orange-ink); }
-  .uo-facts dd{ margin:0.5rem 0 0; }
-  @media (max-width:700px){ .uo-facts{ grid-template-columns:1fr; } }
+  /* How it works: the head beside three hairline term rows. */
+  .uo-split{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(2rem,6vw,5.5rem); align-items:start; }
+  .uo-terms{ margin:0; border-top:1px solid var(--rule-strong); }
+  .uo-terms > div{ display:grid; grid-template-columns:minmax(7.5rem, 11rem) 1fr; gap:0.4rem 1.2rem; align-items:baseline; padding:1.15rem 0; border-bottom:1px solid var(--rule); }
+  .uo-terms dt{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.5rem,2.4vw,2rem); line-height:1.02; letter-spacing:-0.03em; color:var(--orange-ink); }
+  .uo-terms dd{ margin:0; font-size:1.08rem; line-height:1.5; color:var(--ink-soft); }
+  @media (max-width:860px){ .uo-split{ grid-template-columns:1fr; } }
+  @media (max-width:420px){
+    .uo-terms > div{ display:block; }
+    .uo-terms dt, .uo-terms dd{ display:inline; }
+    .uo-terms dt{ margin-right:0.3em; font-size:1.6rem; }
+  }
 
-  /* Get lottery-ready: three numbered steps on the dark band. */
-  .uo-ready{ position:relative; isolation:isolate; overflow:hidden; }
-  .uo-ready::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 45% at 80% 20%, rgba(255,92,57,0.18) 0%, transparent 70%); }
-  .uo-steps{ list-style:none; margin:clamp(2.2rem,4.5vw,3.5rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2vw,1.4rem); }
-  .uo-steps li{ padding:clamp(1.4rem,2.6vw,2rem); border-radius:20px; background:linear-gradient(160deg, rgb(var(--accent-rgb) / 0.12), rgb(var(--accent-rgb) / 0.03) 60%); box-shadow:inset 0 0 0 1px rgb(var(--accent-rgb) / 0.34); }
-  .uo-num{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:2.2rem; line-height:1; color:var(--orange); }
-  .uo-steps h3{ margin-top:0.7rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.25rem,2vw,1.55rem); line-height:1.15; letter-spacing:-0.02em; color:var(--cream); }
-  @media (max-width:900px){ .uo-steps{ grid-template-columns:1fr; } }
+  /* Get lottery-ready: an ordered list under one rule, numbers as the order. */
+  .uo-steps{ list-style:none; margin:clamp(2.2rem,4.5vw,3.4rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:0 clamp(1.4rem,3vw,2.6rem); border-top:1px solid rgba(249,247,242,0.2); }
+  .uo-steps li{ display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:start; padding-top:clamp(1.3rem,2.4vw,1.8rem); }
+  .uo-num{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.6rem,4vw,3.4rem); line-height:0.85; letter-spacing:-0.04em; color:var(--orange); font-variant-numeric:tabular-nums; }
+  .uo-steps h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.2rem,1.9vw,1.45rem); line-height:1.2; letter-spacing:-0.018em; color:var(--cream); text-wrap:balance; }
+  @media (max-width:900px){
+    .uo-steps{ grid-template-columns:1fr; border-top:0; }
+    .uo-steps li{ padding:1.15rem 0; border-top:1px solid rgba(249,247,242,0.2); align-items:center; }
+    .uo-steps li:last-child{ border-bottom:1px solid rgba(249,247,242,0.2); }
+  }
 
-  /* Key dates: one plain list, the two that matter most lit. */
-  .uo-dates{ list-style:none; margin:clamp(1.8rem,3.6vw,2.6rem) 0 0; padding:0; max-width:900px; }
-  .uo-dates li{ display:grid; grid-template-columns:11rem 1fr; gap:1rem; align-items:baseline; padding:1.05rem 0; border-top:1px solid rgba(59,59,70,0.12); }
-  .uo-dates li:last-child{ border-bottom:1px solid rgba(59,59,70,0.12); }
-  .uo-when{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.15rem,2vw,1.4rem); letter-spacing:-0.02em; }
-  .uo-dates li.lit .uo-when{ color:var(--orange-ink); }
-  .uo-dates b{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; }
-  .uo-dates span.uo-note{ display:block; margin-top:0.2rem; color:var(--muted); }
-  @media (max-width:560px){ .uo-dates li{ grid-template-columns:1fr; gap:0.2rem; } }
-  .uo-cal{ margin-top:clamp(2rem,4vw,2.8rem); }
-  .uo-cal h3{ font-family:var(--font-label); font-weight:800; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange-ink); }
-  .uo-cal-row{ display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:0.9rem; }
+  /* Key dates: heading and calendar on the left, the dates on the right as
+     chip rows (the date chip stays beside its label even at 390). */
+  .uo-dates-grid{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); grid-template-areas:"head lists" "cal lists"; grid-template-rows:auto 1fr; gap:0 clamp(2rem,6vw,5.5rem); align-items:start; }
+  .uo-dates-head{ grid-area:head; }
+  .uo-dates-lists{ grid-area:lists; }
+  .uo-cal{ grid-area:cal; margin-top:clamp(1.8rem,3.4vw,2.4rem); }
+  .uo-list-h{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; letter-spacing:-0.01em; color:var(--ink); margin:0 0 0.8rem; }
+  .uo-list-h:not(:first-child){ margin-top:clamp(1.8rem,3.2vw,2.4rem); }
+  .uo-dates{ list-style:none; margin:0; padding:0; display:grid; gap:0.5rem; }
+  .uo-dates li{ display:grid; grid-template-columns:9.8rem 1fr; gap:0.5rem; }
+  .uo-when, .uo-what{ border-radius:var(--r-lg); padding:0.95rem 1.05rem; }
+  .uo-when{ display:flex; align-items:center; background:var(--paper); box-shadow:inset 0 0 0 1px var(--rule); font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.05rem,1.6vw,1.2rem); line-height:1.1; letter-spacing:-0.02em; color:var(--ink); }
+  .uo-what{ background:var(--paper); box-shadow:inset 0 0 0 1px var(--rule); }
+  .uo-what b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.08rem; line-height:1.25; color:var(--ink); }
+  .uo-note{ display:block; margin-top:0.2rem; font-size:0.95rem; line-height:1.45; color:var(--muted); }
+  .uo-dates li.lit .uo-when{ background:var(--orange-ink); box-shadow:none; color:var(--cream); }
+  .uo-dates--quiet .uo-when, .uo-dates--quiet .uo-what{ background:transparent; }
+  .uo-dates--quiet .uo-what b{ font-weight:700; font-size:1rem; }
+  .uo-cal h3{ font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; color:var(--ink); }
+  .uo-cal-row{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem; }
   .uo-cal-row .btn svg{ width:18px; height:18px; flex:none; }
+  @media (max-width:900px){
+    .uo-dates-grid{ grid-template-columns:1fr; grid-template-areas:"head" "lists" "cal"; }
+    .uo-dates-lists{ margin-top:clamp(1.8rem,5vw,2.4rem); }
+  }
+  @media (max-width:420px){
+    .uo-dates li{ grid-template-columns:6.6rem 1fr; }
+    .uo-when, .uo-what{ padding:0.85rem 0.8rem; }
+  }
+  .ace-motion [data-m="stagger"] > *{ opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay:calc(var(--d,0) * 70ms); }
+  .ace-motion [data-m="stagger"].in > *{ opacity:1; transform:none; }
 
   /* For the crew: the road ends here. */
   .uo-crew{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem); align-items:center; }
-  .uo-crew img{ width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:18px; box-shadow:var(--shadow-media); }
+  .uo-crew img{ width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-xl); box-shadow:var(--shadow-media); }
   .uo-crew .actions{ display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:1.6rem; }
   @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } }
 
   /* Close */
-  .ace-final{ position:relative; isolation:isolate; overflow:hidden; }
   .ace-close{ text-align:center; }
-  .ace-close .tick{ margin:0 auto 1rem; }
-  .ace-close .display{ max-width:16ch; margin:0.9rem auto 0; }
+  .ace-close .tick{ margin:0 auto 1.1rem; }
+  .ace-close .display{ max-width:16ch; margin:0 auto; text-wrap:balance; }
   .ace-close .prose{ max-width:48ch; margin:1.3rem auto 0; color:var(--cream-mute); }
   .ace-actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; justify-content:center; margin-top:2.2rem; }
   .uo-follow{ margin-top:2rem; color:var(--cream-mute); }
   .uo-follow a{ color:var(--cream); }
-  .uo-fine{ max-width:60ch; margin:2.2rem auto 0; font-size:0.88rem; color:var(--cream-faint); }
+  .uo-fine{ max-width:60ch; margin:2.2rem auto 0; padding-top:1.4rem; border-top:1px solid var(--hairline-dark); font-size:0.88rem; color:var(--cream-faint); }
 </style>
 <script type="application/ld+json">
 {
@@ -260,16 +305,44 @@ fill="currentColor" stroke="none">
 
 <main>
 
-  <!-- 1. HERO: the lottery, the date it opens, and where to enter -->
+  <!-- 1. HERO: the lottery, where the week stands, and where to enter -->
   <section class="ace-hero dark">
     <figure class="ace-hero-photo">
       <img src="/images/ace/ryan-forehand.webp" alt="Ryan Anthony reaches low for a forehand in his sport wheelchair on an indoor court" width="1400" height="1400" fetchpriority="high">
     </figure>
     <div class="wrap">
       <div class="ace-hero-copy">
-        <p class="ace-kicker">US Open &middot; Naples, Florida</p>
+        <nav class="bp-crumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li>
+            <li><span aria-current="page">2027 US Open Player Lottery</span></li>
+          </ol>
+        </nav>
         <h1 class="serif display">2027 US Open <em class="italic" style="color:var(--orange)">Player Lottery.</em></h1>
-        <p class="uo-start">Your road to Naples starts January 13.</p>
+        <p class="uo-status" id="uoStatus">
+          <span class="uo-chip" aria-hidden="true"><span class="uo-chip-n">Jan 13</span><span class="uo-chip-u">10 a.m. ET</span></span>
+          <span class="uo-status-t"><b>Your road to Naples starts January 13.</b><span>The lottery opens at 10 a.m. ET.</span></span>
+        </p>
+        <script>
+          /* Where the week stands, before first paint. Opens Jan 13 10 a.m. ET
+             (15:00 UTC); open through January 20 (ET). Facts as on the page. */
+          (function(){
+            var el=document.getElementById('uoStatus'); if(!el) return;
+            var now=Date.now(), opens=Date.UTC(2027,0,13,15), closes=Date.UTC(2027,0,21,5);
+            var n=el.querySelector('.uo-chip-n'), u=el.querySelector('.uo-chip-u'), b=el.querySelector('.uo-status-t b'), s=el.querySelector('.uo-status-t span');
+            if(now<opens){
+              var h=Math.ceil((opens-now)/36e5), d=Math.ceil(h/24);
+              if(h>48){ n.textContent=d; u.textContent='days to go'; }
+              else { n.textContent=h; u.textContent=h===1?'hour to go':'hours to go'; }
+            } else if(now<closes){
+              n.textContent='Open'; u.textContent='to Jan 20';
+              b.textContent='The Player Lottery is open.'; s.textContent='Enter by January 20 at usopenpickleball.com.';
+            } else {
+              n.textContent='Jan 27'; u.textContent='notices';
+              b.textContent='The 2027 Player Lottery has closed.'; s.textContent='Player Lottery notifications are sent January 27.';
+            }
+          })();
+        </script>
         <p class="lead sub">Wheelchair athletes, juniors, champions, masters, pros and athletes from around the globe: everyone gets a shot. The lottery is free to enter and open for one week only.</p>
         <div class="actions">
           <a href="https://www.usopenpickleball.com/" class="btn" target="_blank" rel="noopener">Enter at usopenpickleball.com</a>
@@ -282,14 +355,13 @@ fill="currentColor" stroke="none">
 
   <!-- 2. HOW IT WORKS: one way in for every player -->
   <section class="band tint">
-    <div class="wrap">
-      <div class="ace-head" data-m="stagger">
+    <div class="wrap uo-split">
+      <div class="ace-head">
         <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tournament" data-style="regular"><path fill="currentColor" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></svg>How it works</span>
         <h2 class="serif statement">One way in, <em class="italic" style="color:var(--orange)">for every player.</em></h2>
         <p class="prose">The US Open Pickleball Championships return to Naples, Florida, April 16 to 24, 2027. Every player who wants a spot in the draw enters the same way: through the Player Lottery.</p>
       </div>
-      <dl class="uo-facts" data-m="stagger">
+      <dl class="uo-terms">
         <div><dt>Free</dt><dd>to enter.</dd></div>
         <div><dt>Every level</dt><dd>is welcome.</dd></div>
         <div><dt>One week</dt><dd>January 13 to 20, 2027. It opens January 13 at 10 a.m. ET.</dd></div>
@@ -298,39 +370,43 @@ fill="currentColor" stroke="none">
   </section>
 
   <!-- 3. GET READY: the three things to do before it opens -->
-  <section class="band dark uo-ready">
+  <section class="band dark">
     <div class="wrap">
-      <div class="ace-head" data-m="stagger">
+      <div class="ace-head">
         <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="training" data-style="regular"><path fill="currentColor" d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></svg>Get ready now</span>
         <h2 class="serif statement">Three things to do <em class="italic" style="color:var(--orange)">before January 13.</em></h2>
       </div>
-      <ol class="uo-steps" data-m="stagger">
-        <li><p class="uo-num">1</p><h3>Create your free Pickleball Den account.</h3></li>
-        <li><p class="uo-num">2</p><h3>Check your DUPR rating.</h3></li>
-        <li><p class="uo-num">3</p><h3>Lock in your doubles partner, so you can enter together.</h3></li>
+      <ol class="uo-steps">
+        <li><span class="uo-num" aria-hidden="true">1</span><h3>Create your free Pickleball Den account.</h3></li>
+        <li><span class="uo-num" aria-hidden="true">2</span><h3>Check your DUPR rating.</h3></li>
+        <li><span class="uo-num" aria-hidden="true">3</span><h3>Lock in your doubles partner, so you can enter together.</h3></li>
       </ol>
     </div>
   </section>
 
   <!-- 4. KEY DATES: the whole 2027 calendar, then add the opening to yours -->
   <section class="band tint" id="dates">
-    <div class="wrap">
-      <div class="ace-head" data-m="stagger">
+    <div class="wrap uo-dates-grid">
+      <div class="ace-head uo-dates-head">
         <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="event" data-style="regular"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg>2027 key dates</span>
         <h2 class="serif statement">Mark <em class="italic" style="color:var(--orange)">January 13.</em></h2>
       </div>
-      <ul class="uo-dates" data-m="stagger">
-        <li class="lit"><span class="uo-when">Jan 13 to 20</span><span><b>Player Lottery</b><span class="uo-note">Free to enter. Opens January 13 at 10 a.m. ET.</span></span></li>
-        <li><span class="uo-when">Jan 27</span><span><b>Player Lottery notifications sent</b></span></li>
-        <li><span class="uo-when">Jan 24 to 28</span><span><b>Premium Seating Lottery</b></span></li>
-        <li><span class="uo-when">Jan 29</span><span><b>Premium Seating notifications sent</b></span></li>
-        <li><span class="uo-when">Jan 31 to Feb 4</span><span><b>General Admission Ticket Lottery</b></span></li>
-        <li><span class="uo-when">Feb 5</span><span><b>General Admission notifications sent</b></span></li>
-        <li class="lit"><span class="uo-when">Apr 16 to 24</span><span><b>2027 US Open Championships</b><span class="uo-note">Naples, Florida.</span></span></li>
-      </ul>
-      <div class="uo-cal" id="calendar" data-m="up">
+      <div class="uo-dates-lists">
+        <h3 class="uo-list-h">For players</h3>
+        <ol class="uo-dates" data-m="stagger">
+          <li class="lit"><span class="uo-when">Jan 13 to 20</span><span class="uo-what"><b>Player Lottery</b><span class="uo-note">Free to enter. Opens January 13 at 10 a.m. ET.</span></span></li>
+          <li><span class="uo-when">Jan 27</span><span class="uo-what"><b>Player Lottery notifications sent</b></span></li>
+          <li class="lit"><span class="uo-when">Apr 16 to 24</span><span class="uo-what"><b>2027 US Open Championships</b><span class="uo-note">Naples, Florida.</span></span></li>
+        </ol>
+        <h3 class="uo-list-h">For spectators</h3>
+        <ol class="uo-dates uo-dates--quiet">
+          <li><span class="uo-when">Jan 24 to 28</span><span class="uo-what"><b>Premium Seating Lottery</b></span></li>
+          <li><span class="uo-when">Jan 29</span><span class="uo-what"><b>Premium Seating notifications sent</b></span></li>
+          <li><span class="uo-when">Jan 31 to Feb 4</span><span class="uo-what"><b>General Admission Ticket Lottery</b></span></li>
+          <li><span class="uo-when">Feb 5</span><span class="uo-what"><b>General Admission notifications sent</b></span></li>
+        </ol>
+      </div>
+      <div class="uo-cal" id="calendar">
         <h3>Add the opening to your calendar</h3>
         <div class="uo-cal-row">
           <a class="btn ghost" href="https://addcal.io/e/g3vcf6lojhj9" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="apple"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</a>
@@ -344,27 +420,25 @@ fill="currentColor" stroke="none">
   <!-- 5. FOR THE CREW: the US Open is the last stop on the road -->
   <section class="band">
     <div class="wrap uo-crew">
-      <div class="ace-head" data-m="stagger">
+      <div class="ace-head">
         <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="travel" data-style="regular"><path fill="currentColor" d="m185.33 114.21l29.14-27.42l.17-.17a32 32 0 0 0-45.26-45.26c0 .06-.11.11-.17.17l-27.42 29.14l-83-30.2a8 8 0 0 0-8.39 1.86l-24 24a8 8 0 0 0 1.22 12.31l63.89 42.59L76.69 136H56a8 8 0 0 0-5.65 2.34l-24 24A8 8 0 0 0 29 175.42l36.82 14.73l14.7 36.75l.06.16a8 8 0 0 0 13.18 2.47l23.87-23.88A8 8 0 0 0 120 200v-20.69l14.76-14.76l42.59 63.89a8 8 0 0 0 12.31 1.22l24-24a8 8 0 0 0 1.86-8.39Zm-.07 97.23l-42.59-63.88a8 8 0 0 0-5.87-3.56h-.79a8 8 0 0 0-5.66 2.35l-24 24A8 8 0 0 0 104 176v20.69l-13.07 13.07L79.43 181a8 8 0 0 0-4.43-4.43l-28.74-11.5L59.32 152H80a8 8 0 0 0 5.66-2.34l24-24a8 8 0 0 0-1.22-12.32l-63.88-42.6l13.5-13.49l83.22 30.26a8 8 0 0 0 8.56-2l30.94-32.91a16 16 0 0 1 22.62 22.63l-32.87 30.93a8 8 0 0 0-2 8.56l30.26 83.22Z"/></svg>For the crew</span>
         <h2 class="serif statement">The last stop <em class="italic" style="color:var(--orange)">on the road.</em></h2>
         <p class="prose">For Chicago Pickleball: Wheelie Big Dills, the US Open in Naples is the last stop on <a class="textlink" href="/road" style="font:inherit;letter-spacing:inherit;">the road to the US Open</a>. The lottery picks the players, so nothing is guaranteed. Every athlete gets the same shot, and it starts with an entry.</p>
         <p class="prose">If you play with the Wheelie Big Dills, enter January 13 to 20. If your name comes up and getting there is the hard part, <a class="textlink" href="/apply" style="font:inherit;letter-spacing:inherit;">apply for support</a>.</p>
         <div class="actions">
-          <a href="/road" class="btn">See the road</a>
-          <a href="/donate" class="btn ghost">Donate</a>
+          <a href="/donate" class="btn">Donate</a>
+          <a href="/road" class="btn ghost">See the road</a>
         </div>
       </div>
-      <img src="/images/ace/court-roll.webp" alt="Wheelchair pickleball players on an indoor court" width="2000" height="1333" loading="lazy" decoding="async" data-m="up">
+      <img src="/images/ace/court-roll.webp" alt="Wheelchair pickleball players on an indoor court" width="2000" height="1333" loading="lazy" decoding="async">
     </div>
   </section>
 
   <!-- 6. CLOSE -->
-  <section class="closing dark band-lg ace-final">
+  <section class="closing dark band-lg">
     <div class="wrap">
-      <div class="ace-close" data-m="stagger">
+      <div class="ace-close">
         <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="place" data-style="regular"><path fill="currentColor" d="M128 64a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24m0-112a88.1 88.1 0 0 0-88 88c0 31.4 14.51 64.68 42 96.25a254.2 254.2 0 0 0 41.45 38.3a8 8 0 0 0 9.18 0a254.2 254.2 0 0 0 41.37-38.3c27.45-31.57 42-64.85 42-96.25a88.1 88.1 0 0 0-88-88m0 206c-16.53-13-72-60.75-72-118a72 72 0 0 1 144 0c0 57.23-55.47 105-72 118"/></svg>Naples, Florida</span>
         <h2 class="serif display">See you in Naples, <em class="italic" style="color:var(--orange)">April 16 to 24, 2027.</em></h2>
         <p class="prose">The Player Lottery is free and open January 13 to 20. Enter on the US Open&rsquo;s own site.</p>
         <div class="ace-actions">

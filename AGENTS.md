@@ -43,8 +43,11 @@ Every new adapttolife.org page (and any redesign) uses the three skills the blog
 4. **Impeccable** (Paul Bakaus, https://github.com/pbakaus/impeccable; the house copy is the
    `impeccable` skill in the agentos skills book): pick the mode (campaign and event pages are
    Persuade), read `reference/craft-floor.md` before editing, run critique and audit, then layout,
-   typeset, polish and harden. Run its detector (`impeccable detect --json public/<page>.html`,
-   plus rendered scans at 390 and 1440) before and after, and put the counts in the PR.
+   typeset, polish and harden. Run its detector before and after and put the counts in the PR:
+   the upstream CLI from npm, `npx impeccable detect --json public/<page>.html` for the file,
+   plus `npx impeccable detect --json <preview url> --viewport 390x844` (and `1440x900`) for the
+   rendered page. If its headless browser cannot start, point it at a running Chromium with
+   `--cdp <port>`.
 5. **Second look from another vendor** on the rendered pages and the diff (SHIPPING.md), read only.
 
 Show the old page and the new one side by side on the playground (variant a = current, later

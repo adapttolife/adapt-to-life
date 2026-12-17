@@ -24,6 +24,33 @@ document it points to for the job at hand.
   fundraising total shows its fallback (`/api/raised` 404s) and the Givebutter form does not load
   there. The checker skips both on a playground host; staging and production are checked in full.
 
+## Design standard for new pages
+
+Every new adapttolife.org page (and any redesign) uses the three skills the blog upgrade and
+`/us-open-2027` v2 used (Alec, Dec 17 2026), in this order:
+
+1. **Evidence first (REA).** morluto's reverse-engineering workflow (https://github.com/morluto/rea,
+   not installed here): measure a reference site's real DOM and computed CSS at phone 390 and
+   desktop 1440 before designing, and write down the values and what you could not capture. In
+   T3, measure with the `preview_*` tools (headless Chromium hits AppArmor on the agent box).
+2. **Taste canvas (extract-taste, then refine-taste).** ibelick's ui-skills, installed as the
+   agent skills `extract-taste` and `refine-taste`. Taste is input only: sizes, rhythm, hierarchy,
+   states. Never copy a source's words, photos, logos or fonts. Canvases live in the T3 scratch
+   folder (`taste/<slug>/`) and never enter this repo.
+3. **Build on the site's own system**: the Court-Side Editorial v2 tokens in `src/css/site.css`
+   (`--rule`, `--rule-strong`, `--fs-label` 12px floor, `--fs-meta`, neutral shadows, `.bp-crumb`,
+   focus rings) and Laura's locked palette (Night & Orange, beige page, off-white cards).
+4. **Impeccable** (Paul Bakaus, https://github.com/pbakaus/impeccable; the house copy is the
+   `impeccable` skill in the agentos skills book): pick the mode (campaign and event pages are
+   Persuade), read `reference/craft-floor.md` before editing, run critique and audit, then layout,
+   typeset, polish and harden. Run its detector (`impeccable detect --json public/<page>.html`,
+   plus rendered scans at 390 and 1440) before and after, and put the counts in the PR.
+5. **Second look from another vendor** on the rendered pages and the diff (SHIPPING.md), read only.
+
+Show the old page and the new one side by side on the playground (variant a = current, later
+letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots. Never commit
+`DESIGN.md`, `PRODUCT.md`, a taste canvas or a third-party skill folder.
+
 ## Before you hand it over
 
 - `npm test`, `node scripts/smart-quotes.mjs --list` and `npm run icons -- --check` all pass.

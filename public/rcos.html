@@ -54,9 +54,8 @@
   .ace-duo{ display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.6rem); margin-top:clamp(1.4rem,2.6vw,2rem); }
   .bh-atl{ height:clamp(70px,7vw,92px); width:auto; color:var(--cream); filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5)); }
   /* RCOS as type, not a seal: a clean text lockup we can always use. */
-  .rc-mark{ display:flex; flex-direction:column; gap:0.35rem; }
-  .rc-mark-name{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.6rem,4.4vw,3.6rem); line-height:0.85; letter-spacing:-0.02em; color:var(--cream); text-shadow:0 6px 24px rgba(0,0,0,0.5); }
-  .rc-mark-sub{ font-family:var(--font-label); font-weight:700; font-size:clamp(0.75rem,0.95vw,0.8rem); letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-mute); max-width:30ch; line-height:1.35; }
+  .rc-mark{ display:block; line-height:0; }
+  .rc-mark img{ display:block; height:clamp(62px,6.4vw,84px); width:auto; }
 
   /* The product, framed like a browser window, lifted off the night. */
   .rc-shot{ position:relative; margin:0; border-radius:18px; background:#211e1b; box-shadow:0 0 0 1px rgba(249,247,242,0.12), 0 40px 90px -36px rgba(0,0,0,0.65), 0 30px 60px -30px rgba(0,0,0,0.8); overflow:hidden; }
@@ -78,8 +77,7 @@
     .ace-duo{ gap:0.7rem; }
     .bh-atl{ height:52px; }
     .bh-x{ width:34px; }
-    .rc-mark-name{ font-size:2.3rem; }
-    .rc-mark-sub{ font-size:var(--fs-label); letter-spacing:0.08em; }
+    .rc-mark img{ height:50px; }
   }
 
   .bh-x{ --ball:#DFF23D; flex:none; width:clamp(40px,4vw,56px); height:auto; overflow:visible; filter:drop-shadow(0 0 8px rgba(223,242,61,0.22)); }
@@ -449,10 +447,7 @@ fill="currentColor" stroke="none">
               <path pathLength="1" d="M76 20 Q62 34.5 50 47"/>
             </g>
           </svg>
-          <div class="rc-mark" role="img" aria-label="RCOS, the Rensselaer Center for Open Source at Rensselaer Polytechnic Institute">
-            <span class="rc-mark-name" aria-hidden="true">RCOS</span>
-            <span class="rc-mark-sub" aria-hidden="true">Rensselaer Center for Open Source &middot; RPI</span>
-          </div>
+          <a class="rc-mark" href="https://rcos.io/" target="_blank" rel="noopener"><img src="/images/partners/rcos-lockup-white.webp" alt="RCOS, the Rensselaer Center for Open Source at Rensselaer Polytechnic Institute" width="720" height="279" fetchpriority="high" decoding="async"></a>
         </div>
         <h1 class="serif display">It started over <em class="italic" style="color:var(--orange)">lunch.</em></h1>
         <p class="lead sub">In April 2026, at the Move United Education Conference, Karen Atkinson sat down with two engineering students from Rensselaer Polytechnic Institute. By summer, students at the Rensselaer Center for Open Source were helping build Adaptive Sports Near Me.</p>

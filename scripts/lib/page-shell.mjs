@@ -14,7 +14,11 @@ export function pageShell(root) {
   };
   return {
     header: pick(/<header class="nav[\s\S]*?<\/header>/),
-    footer: pick(/<footer class="footer">[\s\S]*?<\/footer>/),
+    // The brand band rides with the footer (sync-site-footers.mjs carries it
+    // on hand-written pages); footerOnly is for pages with their own partner
+    // section, such as /links.
+    footer: pick(/<aside class="brand-band"[\s\S]*?<\/aside>\n?<footer class="footer">[\s\S]*?<\/footer>/),
+    footerOnly: pick(/<footer class="footer">[\s\S]*?<\/footer>/),
     navJs: shell.slice(shell.indexOf("</footer>")).match(/<script>[\s\S]*?<\/script>/)[0],
     head: pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/)
       .replace(/<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/, "")

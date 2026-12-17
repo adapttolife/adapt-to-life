@@ -16,6 +16,14 @@ if (!footerMatch) {
 }
 
 const footer = footerMatch[0];
+// The brand band (events our athletes compete in, clubs and partners) sits
+// just above the footer on every page that carries the footer.
+const BAND = /<aside class="brand-band"[\s\S]*?<\/aside>\n?/;
+const bandMatch = CANONICAL.match(BAND);
+if (!bandMatch) {
+  throw new Error("public/events.html is missing the canonical brand band");
+}
+const band = bandMatch[0].endsWith("\n") ? bandMatch[0] : `${bandMatch[0]}\n`;
 const skip = new Set(["admin"]);
 
 function htmlFiles(directory) {
@@ -61,6 +69,9 @@ for (const { path, relativePath } of htmlFiles(PUBLIC)) {
   } else {
     continue;
   }
+
+  updated = updated.replace(new RegExp(BAND.source, "g"), "");
+  updated = updated.replace(/<footer class="footer">/, `${band}<footer class="footer">`);
 
   if (updated !== html) {
     writeFileSync(path, updated);

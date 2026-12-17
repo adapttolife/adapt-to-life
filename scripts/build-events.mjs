@@ -93,8 +93,8 @@ function when(d) {
   const [ay, am, ad] = start(d).split("-").map(Number);
   const [by, bm, bd] = end(d).split("-").map(Number);
   if (start(d) === end(d)) return `${MONTHS[am - 1]} ${ad}, ${ay}`;
-  if (ay === by && am === bm) return `${MONTHS[am - 1]} ${ad}&ndash;${bd}, ${ay}`;
-  return `${MONTHS[am - 1]} ${ad}&ndash;${MONTHS[bm - 1]} ${bd}, ${by}`;
+  if (ay === by && am === bm) return `${MONTHS[am - 1]} ${ad} to ${bd}, ${ay}`;
+  return `${MONTHS[am - 1]} ${ad} to ${MONTHS[bm - 1]} ${bd}, ${by}`;
 }
 const label = (d) => (d.type === "fundraiser" ? "Fundraiser" : d.type === "tournament" ? "Tournament" : "Event");
 const place = (d) => [d.venue, [d.city, d.state].filter(Boolean).join(", ")].filter(Boolean).join(" &middot; ");

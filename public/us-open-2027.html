@@ -39,7 +39,7 @@
      a dated list, a dark close. */
   .ace-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 940px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,9vh,6rem); background:var(--night); }
   .ace-hero-photo{ position:absolute; top:0; bottom:0; right:0; left:34%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 30%); mask-image:linear-gradient(90deg, transparent 0%, #000 30%); }
-  .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:60% 30%; display:block; }
+  .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:55% 20%; display:block; }
   .ace-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:
       radial-gradient(ellipse 50% 60% at 18% 60%, rgba(255,92,57,0.2) 0%, transparent 70%),
       linear-gradient(90deg, rgba(23,21,19,0.65) 0%, rgba(23,21,19,0.3) 42%, transparent 62%),
@@ -55,7 +55,7 @@
   @media (max-width:900px){
     .ace-hero{ display:block; min-height:0; padding:0 0 clamp(2.6rem,7vh,3.5rem); }
     .ace-hero-photo{ position:relative; inset:auto; left:auto; height:min(62svh, 560px); -webkit-mask-image:none; mask-image:none; }
-    .ace-hero-photo img{ object-position:62% 25%; }
+    .ace-hero-photo img{ object-position:80% 30%; }
     .ace-hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(23,21,19,0.55) 0%, transparent 22%, transparent 55%, var(--night) 100%); }
     .ace-hero::after{ display:none; }
     .ace-hero .wrap{ margin-top:-3.5rem; position:relative; }
@@ -263,7 +263,7 @@ fill="currentColor" stroke="none">
   <!-- 1. HERO: the lottery, the date it opens, and where to enter -->
   <section class="ace-hero dark">
     <figure class="ace-hero-photo">
-      <img src="/images/ace/court-swing.webp" alt="A wheelchair pickleball player stretches for a forehand on an indoor court" width="1800" height="1200" fetchpriority="high">
+      <img src="/images/ace/ryan-forehand.webp" alt="Ryan Anthony reaches low for a forehand in his sport wheelchair on an indoor court" width="1400" height="1400" fetchpriority="high">
     </figure>
     <div class="wrap">
       <div class="ace-hero-copy">

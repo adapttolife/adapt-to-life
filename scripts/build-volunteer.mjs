@@ -46,8 +46,11 @@ const HEADER = donor.slice(
   donor.indexOf('<header class="nav'),
   donor.indexOf("</header>") + 9,
 );
+// The brand band rides with the footer when the donor page carries one.
 const FOOTER = donor.slice(
-  donor.indexOf('<footer class="footer">'),
+  donor.includes('<aside class="brand-band"')
+    ? donor.indexOf('<aside class="brand-band"')
+    : donor.indexOf('<footer class="footer">'),
   donor.indexOf("</footer>") + 9,
 );
 const afterFooter = donor.slice(donor.indexOf("</footer>") + 9);

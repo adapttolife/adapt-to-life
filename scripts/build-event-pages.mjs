@@ -33,7 +33,8 @@ const pick = (re) => {
   return m[0];
 };
 const HEADER = pick(/<header class="nav[\s\S]*?<\/header>/);
-const FOOTER = pick(/<footer class="footer">[\s\S]*?<\/footer>/);
+// The brand band rides with the footer, as on every hand-written page.
+const FOOTER = pick(/<aside class="brand-band"[\s\S]*?<\/aside>\n?<footer class="footer">[\s\S]*?<\/footer>/);
 const NAV_JS = shell.slice(shell.indexOf("</footer>")).match(/<script>[\s\S]*?<\/script>/)[0];
 const HEAD = pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/)
   .replace(/<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/, "")

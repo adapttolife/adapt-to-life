@@ -537,7 +537,7 @@ ${partners}
 </div>
 </main>
 
-${shell.footer}
+${shell.footerOnly}
 
 ${shell.navJs}
 <script>

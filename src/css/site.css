@@ -1484,6 +1484,100 @@ em.italic[style*="--orange"] {
   }
 }
 
+/* ---- brand band (Dec 17 2026) ---------------------------------------------
+   The events our athletes compete in and the clubs and partners we work with,
+   in their own official logos, each linking to their own site. Sits on every
+   page just above the footer (scripts/sync-site-footers.mjs carries it from
+   events.html). Logos stay as their owners made them: full color on the light
+   paper surface, no filters or recoloring. --lh sets each mark's height so a
+   tall badge and a long wordmark read at the same weight. */
+.brand-band {
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  padding: clamp(2.2rem, 4.5vw, 3.2rem) 0 clamp(1.8rem, 3.5vw, 2.4rem);
+  color: var(--ink);
+}
+.brand-band-inner {
+  display: grid;
+  gap: 0;
+}
+/* Each group is one row: its label on the left, its logos across the rest. */
+.brand-group {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1.5rem 0;
+}
+.brand-group + .brand-group {
+  border-top: 1px solid var(--rule);
+}
+.brand-group-h {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0;
+  text-wrap: balance;
+}
+.brand-logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem clamp(1.6rem, 3.4vw, 3.2rem);
+}
+.brand-logos a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-radius: 6px;
+  transition: opacity 0.15s ease;
+}
+.brand-logos a:hover {
+  opacity: 0.78;
+}
+.brand-logos a:focus-visible {
+  outline: 2px solid var(--orange-ink, #b9391e);
+  outline-offset: 6px;
+}
+.brand-logos img {
+  display: block;
+  height: var(--lh, 40px);
+  width: auto;
+  max-width: 180px;
+}
+.brand-band-note {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .brand-group {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .brand-logos {
+    gap: 0.9rem 1.4rem;
+  }
+  .brand-logos a {
+    min-height: 48px;
+  }
+  .brand-logos img {
+    height: calc(var(--lh, 40px) * 0.8);
+    max-width: 136px;
+  }
+}
+
 /* ---- footer (dark) ------------------------------------------------------- */
 .footer {
   color: var(--cream);

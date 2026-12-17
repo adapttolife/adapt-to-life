@@ -331,7 +331,7 @@ export const POSTS = {
       {{stats}}
       <p>Brian plays with the Wheelie Big Dills at Open Court clubs across the Chicago area, beside the clubs&rsquo; own members.</p>
       <h2>On the road</h2>
-      <p>The Road to the US Open is a season of tournament travel for the crew. Its last stop is the US Open in Naples in spring 2027, for athletes whose names come up in the lottery. <a href="/road">See the road</a>.</p>
+      <p>The Road to the US Open is a season of tournament travel for the crew. Its last stop is the <a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener">US Open</a> in Naples in spring 2027, for athletes whose names come up in the lottery. <a href="/road">See the road</a>.</p>
       <div class="bp-diptych">
         <figure class="clip bp-clip" data-clip>
           <video muted loop playsinline preload="none" width="540" height="960" poster="/videos/road/app-court.0625e898.webp" data-src="/videos/road/app-court.ccb1dddd.mp4" aria-hidden="true"></video>

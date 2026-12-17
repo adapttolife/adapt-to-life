@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=4f66bd67">
+<link rel="stylesheet" href="/css/site.css?v=d3e541fa">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <style>
@@ -51,7 +51,11 @@
   .ace-hero .display{ max-width:12ch; font-size:clamp(2.8rem,5.4vw,5rem); line-height:0.95; text-wrap:balance; text-shadow:0 4px 40px rgba(0,0,0,0.5); }
   .ace-hero .sub{ max-width:40ch; margin-top:1.1rem; color:var(--cream-mute); }
   .ace-hero .actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:1.8rem; }
-  .uo-who{ margin-top:1.4rem; max-width:44ch; font-size:0.92rem; color:var(--cream-faint); }
+  .uo-who{ display:flex; align-items:center; gap:1.1rem; margin-top:1.8rem; padding-top:1.3rem; border-top:1px solid var(--hairline-dark); max-width:34rem; font-size:0.92rem; line-height:1.5; color:var(--cream-faint); }
+  .uo-who-logo{ flex:none; display:block; line-height:0; border-radius:4px; }
+  .uo-who-logo img{ width:132px; height:auto; }
+  .uo-who-logo:focus-visible{ outline:2px solid var(--orange); outline-offset:4px; }
+  @media (max-width:480px){ .uo-who{ gap:0.9rem; } .uo-who-logo img{ width:104px; } }
 
   /* The status: one date chip that knows where the week stands. The markup
      is the true pre-opening state; the script right after it swaps the chip
@@ -202,10 +206,15 @@
       "publisher": {
         "@id": "https://adapttolife.org/#org"
       },
-      "about": {
-        "@type": "Thing",
-        "name": "2027 US Open Pickleball Championships Player Lottery"
-      }
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "2027 US Open Pickleball Championships Player Lottery"
+        },
+        {
+          "@id": "https://adapttolife.org/us-open-2027#event"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -228,6 +237,40 @@
           "name": "2027 US Open Player Lottery",
           "item": "https://adapttolife.org/us-open-2027"
         }
+      ]
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://adapttolife.org/us-open-2027#event",
+      "name": "2027 US Open Pickleball Championships",
+      "sport": "Pickleball",
+      "startDate": "2027-04-16",
+      "endDate": "2027-04-24",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Naples, Florida",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Naples",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.usopenpickleball.com/#org"
+      },
+      "url": "https://www.usopenpickleball.com/"
+    },
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://www.usopenpickleball.com/#org",
+      "name": "US Open Pickleball Championships",
+      "url": "https://www.usopenpickleball.com/",
+      "sameAs": [
+        "https://www.facebook.com/usopenpickleball",
+        "https://www.instagram.com/usopenpickleball"
       ]
     }
   ]
@@ -377,7 +420,7 @@ fill="currentColor" stroke="none">
           <a href="https://www.usopenpickleball.com/" class="btn" target="_blank" rel="noopener">Enter at usopenpickleball.com</a>
           <a href="#dates" class="btn ghost">See the key dates</a>
         </div>
-        <p class="uo-who">The US Open Pickleball Championships run the lottery. Adapt To Life is not the organizer; we&rsquo;re passing it on for the athletes we support.</p>
+        <p class="uo-who"><a class="uo-who-logo" href="https://www.usopenpickleball.com/" target="_blank" rel="noopener"><img src="/images/brands/us-open-pickleball-white.svg" alt="Franklin US Open Pickleball Championships" width="176" height="78"></a><span>The US Open Pickleball Championships run the lottery. Adapt To Life is not the organizer; we&rsquo;re passing it on for the athletes we support.</span></p>
       </div>
     </div>
   </section>
@@ -492,7 +535,7 @@ fill="currentColor" stroke="none">
       <div class="ace-close">
         <hr class="tick orange">
         <h2 class="serif display">See you in Naples, <em class="italic" style="color:var(--orange)">April 16 to 24, 2027.</em></h2>
-        <p class="prose">The Player Lottery is free and open January 13 to 20. Enter on the US Open&rsquo;s own site.</p>
+        <p class="prose">The Player Lottery is free and open January 13 to 20. Enter on the US Open&rsquo;s own site, and read their <a class="textlink" href="https://www.usopenpickleball.com/player-lottery-guide" target="_blank" rel="noopener">Player Lottery Guide</a> first.</p>
         <div class="ace-actions">
           <a href="https://www.usopenpickleball.com/" class="btn" target="_blank" rel="noopener">Enter at usopenpickleball.com</a>
           <a href="#calendar" class="btn ghost">Add it to your calendar</a>
@@ -506,6 +549,30 @@ fill="currentColor" stroke="none">
 </main>
 
 
+<aside class="brand-band" aria-labelledby="brandBandEvents">
+  <div class="wrap brand-band-inner">
+    <div class="brand-group brand-group--events">
+      <h2 class="brand-group-h" id="brandBandEvents">Where our athletes compete</h2>
+      <ul class="brand-logos">
+        <li><a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener" style="--lh:64px"><img src="/images/brands/us-open-pickleball.svg" alt="Franklin US Open Pickleball Championships" width="159" height="70" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.theapp.global/" target="_blank" rel="noopener" style="--lh:27px"><img src="/images/brands/app-tour.svg" alt="The APP Tour, Association of Pickleball Players" width="653" height="109" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://apatournaments.com/" target="_blank" rel="noopener" style="--lh:60px"><img src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <div class="brand-group brand-group--partners">
+      <h2 class="brand-group-h">Open Court clubs and partners</h2>
+      <ul class="brand-logos">
+        <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:54px"><img src="/images/brickhouse/brick-house-logo-orange-black.svg" alt="Brick House Pickleball" width="372" height="265" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.chicagoadaptivesports.com/" target="_blank" rel="noopener" style="--lh:50px"><img src="/images/brands/chicago-adaptive-sports.webp" alt="Chicago Adaptive Sports" width="520" height="196" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.adaptivemobilityproviders.org/" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <p class="brand-band-note">Each organizer runs its own events. Logos belong to their owners and link to their sites.</p>
+  </div>
+</aside>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

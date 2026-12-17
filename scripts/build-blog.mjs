@@ -949,6 +949,7 @@ const KEY_PAGES = [
   ["/hustle-and-heart", "Hustle & Heart Fund", "Our athlete deployment fund: equipment, training, and travel for adaptive athletes. It works through ambassadors, and any athlete can apply."],
   ["/pickleball", "Chicago Pickleball: Wheelie Big Dills", "The wheelchair pickleball crew Adapt To Life funds and supports."],
   ["/road", "The Road to the US Open", "A season of tournament travel for the crew, ending at the US Open, where players are picked by lottery."],
+  ["/us-open-2027", "2027 US Open Player Lottery", "How a wheelchair pickleball player enters the free 2027 US Open Player Lottery, with the dates. The US Open picks players by lottery, so nothing is guaranteed."],
   ["/numbers", "The numbers", "Our goal for the year ahead and what each part pays for."],
   ["/donate", "Donate", "Give to the Hustle & Heart Fund. Donations are tax deductible to the extent allowed by law."],
   ["/sponsorship", "Partners", "Our partner clubs and nonprofits, and how sponsorship works."],

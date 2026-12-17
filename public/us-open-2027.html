@@ -159,9 +159,9 @@
 
   /* For the crew: the road ends here. */
   .uo-crew{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem); align-items:center; }
-  .uo-crew img{ width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r-xl); box-shadow:var(--shadow-media); }
   .uo-crew .actions{ display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:1.6rem; }
-  @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } }
+  .uo-crew .uo-clip{ width:100%; max-width:340px; justify-self:center; }
+  @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } .uo-crew .uo-clip{ max-width:280px; justify-self:start; } }
 
   /* Close */
   .ace-close{ text-align:center; }
@@ -440,13 +440,14 @@ fill="currentColor" stroke="none">
         <hr class="tick orange">
         <h2 class="serif statement">The last stop <em class="italic" style="color:var(--orange)">on the road.</em></h2>
         <p class="prose">For Chicago Pickleball: Wheelie Big Dills, the US Open in Naples is the last stop on <a class="textlink" href="/road" style="font:inherit;letter-spacing:inherit;">the road to the US Open</a>. The lottery picks the players, so nothing is guaranteed. Every athlete gets the same shot, and it starts with an entry.</p>
+        <p class="prose">Entering costs nothing. Naples is another story: <a class="textlink" href="/road#us-open" style="font:inherit;letter-spacing:inherit;">see what the last stop takes</a>.</p>
         <p class="prose">If you play with the Wheelie Big Dills, enter January 13 to 20. If your name comes up and getting there is the hard part, <a class="textlink" href="/apply" style="font:inherit;letter-spacing:inherit;">apply for support</a>.</p>
         <div class="actions">
           <a href="/donate" class="btn">Donate</a>
           <a href="/road" class="btn ghost">See the road</a>
         </div>
       </div>
-      <img src="/images/ace/court-roll.webp" alt="Wheelchair pickleball players on an indoor court" width="2000" height="1333" loading="lazy" decoding="async">
+      <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-rally.550dc553.webp" data-src="/videos/road/naples-rally.904b2963.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court</b><span>US Open, Naples, Apr 2026</span></figcaption></figure>
     </div>
   </section>
 
@@ -624,6 +625,7 @@ fill="currentColor" stroke="none">
     document.querySelectorAll('[data-m]').forEach(function(el){ io.observe(el); });
   })();
 </script>
+<script src="/js/clips.js?v=3a4e158a" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>

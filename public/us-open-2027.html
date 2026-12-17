@@ -38,8 +38,8 @@
      v2 (Dec 17): Court-Side Editorial v2 plus an Impeccable critique and audit.
      Taste came from measured championship hubs (date chips beside their labels,
      a live countdown as the hero's status), never their words, photos or fonts.
-     No labels above headings, one authored motion moment (the hero), the date
-     list as chip rows, hairline term rows instead of a stat strip. */
+     No labels above headings, one authored motion moment (the hero), the key
+     dates as a four-stop road, hairline term rows instead of a stat strip. */
   .ace-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 940px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,9vh,6rem); background:var(--night); }
   .ace-hero-photo{ position:absolute; top:0; bottom:0; right:0; left:34%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 30%); mask-image:linear-gradient(90deg, transparent 0%, #000 30%); }
   .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:55% 20%; display:block; }
@@ -140,7 +140,7 @@
   .uo-stop--finish .uo-dot{ background:var(--night); box-shadow:none; }
   .uo-stop--finish .uo-dot::after{ background:var(--orange); }
   .uo-stop-d{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1; letter-spacing:-0.03em; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .uo-stop.is-next .uo-stop-d, .uo-stop--finish .uo-stop-d{ color:var(--orange-ink); }
+  .uo-stop.is-next .uo-stop-d, .uo-stop--finish:not(.is-past) .uo-stop-d{ color:var(--orange-ink); }
   .uo-stop h3{ margin-top:0.7rem; font-family:var(--font-display); font-weight:800; font-size:1.15rem; line-height:1.25; color:var(--ink); }
   .uo-stop-p{ margin-top:0.35rem; font-size:0.97rem; line-height:1.5; color:var(--muted); max-width:17rem; }
   .uo-after{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.6rem,4vw,4rem); margin-top:clamp(2.4rem,4.6vw,3.6rem); padding-top:clamp(1.8rem,3.4vw,2.4rem); border-top:1px solid var(--rule); }
@@ -148,7 +148,7 @@
   .uo-cal-row{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem; }
   .uo-cal-row .btn svg{ width:18px; height:18px; flex:none; }
   .uo-watch dl{ margin:0.7rem 0 0; }
-  .uo-watch dl > div{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.2rem 1rem; padding:0.75rem 0; border-bottom:1px solid var(--rule); }
+  .uo-watch dl > div{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:0.2rem 1rem; padding:0.75rem 0; border-bottom:1px solid var(--rule); }
   .uo-watch dt{ font-weight:600; color:var(--ink); }
   .uo-watch dd{ margin:0; font-family:var(--font-display); font-weight:800; color:var(--ink); text-align:right; }
   .uo-watch dd span{ display:block; font-family:var(--font-body, inherit); font-weight:400; font-size:var(--fs-meta, 0.85rem); color:var(--muted); }
@@ -162,10 +162,11 @@
   @media (max-width:480px){
     .uo-cal-row{ flex-wrap:nowrap; gap:0.5rem; }
     .uo-cal-row .btn{ flex:1 1 0; justify-content:center; padding-inline:0.6rem; gap:0.4rem; }
-    .uo-watch dl > div{ flex-direction:column; align-items:flex-start; }
+    .uo-watch dl > div{ grid-template-columns:1fr; }
     .uo-watch dd{ text-align:left; }
     .uo-watch dd span{ display:inline; margin-left:0.6rem; }
   }
+  @media (max-width:350px){ .uo-cal-row{ flex-wrap:wrap; } }
   .ace-motion [data-m="stagger"] > *{ opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay:calc(var(--d,0) * 70ms); }
   .ace-motion [data-m="stagger"].in > *{ opacity:1; transform:none; }
 
@@ -415,7 +416,7 @@ fill="currentColor" stroke="none">
   <!-- 4. KEY DATES: the player's road as four stops, then the calendar, then spectators -->
   <section class="band tint" id="dates">
     <div class="wrap">
-      <div class="ace-head uo-road-head">
+      <div class="ace-head">
         <hr class="tick orange">
         <h2 class="serif statement">Four dates <em class="italic" style="color:var(--orange)">to Naples.</em></h2>
       </div>
@@ -425,7 +426,7 @@ fill="currentColor" stroke="none">
           <span class="uo-dot" aria-hidden="true"></span>
           <p class="uo-stop-d">Jan 13</p>
           <h3>The lottery opens.</h3>
-          <p class="uo-stop-p">10 a.m. ET. Free to enter at usopenpickleball.com.</p>
+          <p class="uo-stop-p">10 a.m. ET. Free to enter at <a class="textlink" href="https://www.usopenpickleball.com/" target="_blank" rel="noopener">usopenpickleball.com</a>.</p>
         </li>
         <li class="uo-stop" data-until="2027-01-21T05:00:00Z">
           <span class="uo-dot" aria-hidden="true"></span>
@@ -650,13 +651,18 @@ fill="currentColor" stroke="none">
      already marks Jan 13 as next, for no-JS and before the lottery opens). */
   (function(){
     var t=document.getElementById('uoTrack'); if(!t) return;
-    var now=Date.now(), found=false;
-    Array.prototype.forEach.call(t.querySelectorAll('.uo-stop'), function(li){
-      var u=Date.parse(li.getAttribute('data-until'));
-      li.classList.remove('is-next','is-past'); li.removeAttribute('aria-current');
-      if(now>=u){ li.classList.add('is-past'); }
-      else if(!found){ li.classList.add('is-next'); li.setAttribute('aria-current','step'); found=true; }
-    });
+    function update(){
+      var now=Date.now(), found=false;
+      Array.prototype.forEach.call(t.querySelectorAll('.uo-stop'), function(li){
+        var u=Date.parse(li.getAttribute('data-until'));
+        li.classList.remove('is-next','is-past'); li.removeAttribute('aria-current');
+        if(now>=u){ li.classList.add('is-past'); }
+        else if(!found){ li.classList.add('is-next'); li.setAttribute('aria-current','step'); found=true; }
+      });
+    }
+    update();
+    addEventListener('pageshow', update);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) update(); });
   })();
   /* Scroll-in for [data-m]. Inert unless the head script set html.ace-motion. */
   (function(){

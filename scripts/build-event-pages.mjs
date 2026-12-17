@@ -290,7 +290,7 @@ ${HEADER}
       <div>
       <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${esc(d.name)}</span></li></ol></nav>
       <h1 class="serif display">${s.h1}</h1>
-      <p class="ev-kicker"><span>${label}</span><span>${when(d)}</span><span>${esc(where(d))}</span></p>
+      <p class="ev-kicker"><span>${label}</span> <span>${when(d)}</span> <span>${esc(where(d))}</span></p>
       <p class="lead sub">${s.lead}</p>
       ${d.result ? `<div class="es-tags"><span class="tag tag--win">${d.result}</span></div>` : ""}
       </div>

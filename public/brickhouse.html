@@ -40,8 +40,7 @@
   .bh-hero, .bh-why, .bh-reelband, .bh-end{ --bh-blue:#3965B1; --bh-gold:#D2A62A; }
 
   /* Small tracked eyebrow behind a short gold rule: Brick House's own label. */
-  .bh-eyebrow{ display:flex; align-items:center; gap:0.8rem; margin:0; font-family:var(--font-label); font-weight:800; font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--bh-gold); }
-  .bh-eyebrow::before{ content:""; flex:none; width:28px; height:2px; background:currentColor; }
+  .bh-eyebrow{ display:flex; align-items:center; margin:0; font-weight:500; font-size:1.02rem; letter-spacing:0; color:var(--cream-mute); }
 
   /* 1. Hero: the court, moving. */
   .bh-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 980px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,9vh,6rem); background:var(--night); }
@@ -147,7 +146,7 @@
 
   /* 3. The crew at home: a strip of frames from their court, then the medals. */
   .bh-on{ background:var(--canvas); color:var(--night); overflow-x:clip; }
-  .bh-on .bh-eyebrow{ color:var(--orange-ink); }
+  .bh-on .bh-eyebrow{ color:var(--muted); }
   .bh-on-head{ max-width:40ch; }
   .bh-on-head .display{ margin-top:0.9rem; max-width:12ch; color:var(--night); font-size:clamp(2.8rem,10vw,5.2rem); line-height:0.95; }
   .bh-on-head .prose{ margin-top:1.1rem; max-width:40ch; color:var(--ink-soft); }
@@ -185,8 +184,7 @@
   .bh-reelband{ position:relative; overflow-x:clip; color:var(--cream); padding-bottom:var(--pad); background-color:var(--bh-blue);
     background-image:radial-gradient(circle at 85% 22%, transparent 0 38%, rgba(249,247,242,0.07) 38% 38.6%, transparent 38.6% 52%, rgba(249,247,242,0.07) 52% 52.6%, transparent 52.6%); }
   .bh-reel-grid{ display:grid; gap:clamp(1.6rem,4vw,2.4rem); padding-top:var(--pad); }
-  .bh-reelband .bh-eyebrow{ color:var(--cream); }
-  .bh-reelband .bh-eyebrow::before{ background:var(--bh-gold); }
+  .bh-reelband .bh-eyebrow{ color:var(--cream-mute); }
   .bh-poster{ position:relative; display:block; justify-self:center; width:min(78vw, 320px); aspect-ratio:3/4; border-radius:6px; overflow:hidden; background:var(--night); box-shadow:0 0 0 1px rgba(249,247,242,0.22), 0 40px 80px -30px rgba(15,14,13,0.75); }
   .bh-poster img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease); }
   .bh-poster::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(23,21,19,0.45), rgba(23,21,19,0) 40%); }
@@ -552,7 +550,7 @@ fill="currentColor" stroke="none">
             <span class="bk ph h" style="--i:10; --img:url('/images/brickhouse/on-rally.webp'); --pos:45% 40%"></span>
           </div>
         </div>
-        <h2 class="serif display">Their courts. Our athletes. One community.</h2>
+        <h2 class="serif display">Their courts. The crew. One community.</h2>
         <p class="prose">Gifts go to the Hustle &amp; Heart Fund: equipment, training and travel for the athletes we support.</p>
         <div class="actions">
           <a href="/donate" class="btn">Donate</a>

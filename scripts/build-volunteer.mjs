@@ -433,6 +433,7 @@ function rolePage(r) {
       <h1 class="serif jd-title reveal">${esc(r.name)}</h1>
       <p class="lead sub reveal">${esc(r.card)}</p>
       <div class="jd-chips reveal">
+        <span class="jd-chip">${esc(lane.name)}</span>
         <span class="jd-chip">${esc(r.time)}</span>
         <span class="jd-chip">${esc(r.where)}</span>
         <span class="jd-chip">Volunteer, unpaid</span>

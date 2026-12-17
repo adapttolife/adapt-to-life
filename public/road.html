@@ -82,12 +82,12 @@
   .rd-skill em{ display:block; color:var(--orange-ink); }
 
   /* ---- what every trip takes (the same three costs, plus the budget) ----- */
-  .rd-cost{ list-style:none; padding:0; margin:clamp(2rem,4vw,2.8rem) 0 0; max-width:52rem; border-bottom:1px solid var(--rule); }
+  .rd-cost{ list-style:none; padding:0; margin:clamp(2rem,4vw,2.8rem) auto 0; max-width:52rem; }
   .rd-cost-item{ display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr); column-gap:clamp(1rem,3vw,2.4rem); align-items:baseline; padding:1.1rem 0; border-top:1px solid var(--rule); }
   .rd-cost-item h3{ margin:0; font-size:clamp(1.15rem,1.7vw,1.3rem); }
   .rd-cost-item .prose{ margin:0; font-size:1rem; }
   @media (max-width:640px){ .rd-cost-item{ grid-template-columns:1fr; row-gap:0.3rem; } }
-  .rd-math{ margin-top:clamp(2rem,3.4vw,2.8rem); max-width:var(--reading); margin-inline:auto; text-align:center; padding-top:clamp(1.6rem,2.6vw,2.2rem); border-top:1px solid var(--hairline); }
+  .rd-math{ margin-top:clamp(2rem,3.4vw,2.8rem); max-width:var(--reading); margin-inline:auto; text-align:center; padding-top:clamp(1.6rem,2.6vw,2.2rem); border-top:1px solid var(--rule); }
 
   /* ---- the last stop: what the US Open itself takes ----------------------- */
   #us-open{ scroll-margin-top:4.5rem; }

@@ -157,6 +157,7 @@
       gl.uniform1f(U.uFocus, +(el.dataset.focus || .5));
       gl.uniform1f(U.uMotes, +(el.dataset.motes || 0));
       gl.uniform3fv(U.uPaper, hex(el.dataset.paper || "#EFE8DC"));
+      if (!el.isConnected) return; /* the loader lifted before its painting arrived */
       var pos = (el.dataset.pos || ".5 .5").split(" ").map(Number);
       var it = {
         el: el, c: c, gl: gl, U: U, iw: src.naturalWidth, ih: src.naturalHeight, px: pos[0], py: pos[1],

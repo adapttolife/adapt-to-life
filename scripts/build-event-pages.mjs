@@ -33,7 +33,24 @@ const pick = (re) => {
   return m[0];
 };
 const HEADER = pick(/<header class="nav[\s\S]*?<\/header>/);
-const FOOTER = pick(/<footer class="footer">[\s\S]*?<\/footer>/);
+// Links in a story that are pages about the event itself: not the host's site
+// (the first link), not a social profile, group or reel, not a bare home page.
+function eventPages(s) {
+  return s.links
+    .slice(1)
+    .map((l) => l[2])
+    .filter((u) => !/instagram\.com|facebook\.com/.test(u))
+    .filter((u) => !/^\/(?:[a-z]{2})?\/?$/.test(new URL(u).pathname));
+}
+// The host's own social profiles, for the organizer's sameAs.
+function hostSocial(s) {
+  return s.links
+    .map((l) => l[2])
+    .filter((u) => /instagram\.com\/(?!reel)[^/]+\/?$/.test(u));
+}
+
+// The brand band rides with the footer, as on every hand-written page.
+const FOOTER = pick(/<aside class="brand-band"[\s\S]*?<\/aside>\n?<footer class="footer">[\s\S]*?<\/footer>/);
 const NAV_JS = shell.slice(shell.indexOf("</footer>")).match(/<script>[\s\S]*?<\/script>/)[0];
 const HEAD = pick(/<link rel="icon"[\s\S]*?<script src="\/js\/attribution\.js[^>]*><\/script>/)
   .replace(/<meta property="og:[\s\S]*?<meta name="twitter:image:alt"[^>]*>\n/, "")
@@ -70,10 +87,9 @@ const STYLE = `<style>
      same hero, then a facts card, the story as an article, and the links. */
   .ev-hero{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(4.5rem,11vh,7rem) 0 clamp(3rem,7vh,4.5rem); }
   .ev-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 85% 30%, rgba(255,92,57,0.20) 0%, transparent 70%); }
-  .ev-kicker{ margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem 0.65rem; font-family:var(--font-label); font-weight:600; font-size:var(--fs-meta); letter-spacing:0.055em; text-transform:uppercase; color:var(--cream-mute); }
-  .ev-kicker span{ display:inline-flex; align-items:center; white-space:nowrap; }
-  .ev-kicker span:first-child{ color:var(--orange); font-weight:700; }
-  .ev-kicker span + span::before{ content:"|"; margin-right:0.65rem; color:rgba(249,247,242,0.34); }
+.ev-kicker{ margin-top:0.9rem; font-size:1.02rem; line-height:1.6; color:var(--cream-mute); }
+  .ev-kicker span{ display:inline-block; white-space:nowrap; }
+  .ev-kicker span:not(:last-child)::after{ content:"·"; margin:0 0.5rem; color:rgba(249,247,242,0.42); }
   /* Clips in the hero (prototype, Nov 13 2026): the story's own medal moments, fanned like /bread-and-butter. */
   .ev-hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
   @media (max-width:880px){ .ev-hero-grid{ grid-template-columns:1fr; } }
@@ -117,6 +133,8 @@ const STYLE = `<style>
   .es-link:hover{ border-color:var(--orange-ink); }
   .es-link:hover b{ color:var(--orange-ink); }
   .es-link:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .es-link .es-link-logo{ display:flex; align-items:center; height:56px; margin:0 0 0.8rem; }
+  .es-link-logo img{ display:block; width:auto; height:auto; max-height:56px; max-width:210px; }
   .es-link b{ font-weight:800; display:flex; align-items:center; gap:0.35rem; transition:color .2s ease; }
   .es-link b .arrow svg{ width:0.85em; height:0.85em; color:var(--orange-ink); }
   .es-link span{ margin-top:0.35rem; font-size:0.9rem; color:var(--ink-soft); }
@@ -178,13 +196,23 @@ async function page(slug, s) {
         addressCountry: "US",
       },
     },
-    organizer: d.host ? { "@type": "Organization", name: d.host, url: s.links[0]?.[2] } : { "@id": SITE + "/#org" },
+    organizer: d.host
+      ? {
+          "@type": "Organization",
+          name: d.host,
+          url: s.links[0]?.[2],
+          ...(hostSocial(s).length ? { sameAs: hostSocial(s) } : {}),
+        }
+      : { "@id": SITE + "/#org" },
     ...(d.relationship === "we_compete"
       ? { performer: { "@type": "SportsTeam", name: "Chicago Pickleball: Wheelie Big Dills", url: SITE + "/pickleball" } }
       : {}),
     ...(d.type === "tournament" ? { sport: "Wheelchair pickleball" } : {}),
     ...(s.results ? { competitor: competitors(s.results, `${d.name} ${(d.starts_at || d.opens || "").slice(0, 4)}`.trim()) } : {}),
-    sameAs: s.links.map((l) => l[2]).filter((u) => !/instagram\.com\/reel|facebook\.com\/groups/.test(u)),
+    // sameAs names other pages about this same event (the recap, the
+    // registration listing), never the host's home page, its socials or a
+    // charity it benefited.
+    sameAs: eventPages(s),
   };
   const ld = {
     "@context": "https://schema.org",
@@ -263,8 +291,8 @@ ${HEADER}
     <div class="wrap${s.clips ? " ev-hero-grid" : ""}">
       <div>
       <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">${esc(d.name)}</span></li></ol></nav>
-      <p class="ev-kicker"><span>${label}</span><span>${when(d)}</span><span>${esc(where(d))}</span></p>
       <h1 class="serif display">${s.h1}</h1>
+      <p class="ev-kicker"><span>${label}</span> <span>${when(d)}</span> <span>${esc(where(d))}</span></p>
       <p class="lead sub">${s.lead}</p>
       ${d.result ? `<div class="es-tags"><span class="tag tag--win">${d.result}</span></div>` : ""}
       </div>
@@ -294,7 +322,6 @@ ${
     ? `
   <section class="dark band">
     <div class="wrap">
-      <span class="eyebrow orange">${icon("participation", "regular", "ico-in")}Athletes we support</span>
       <h2 class="serif h2" style="margin-top:0.7rem; color:var(--cream);">${s.medals ? "Who brought them home." : "On court."}</h2>
       <ul class="es-people">
 ${people.join("\n")}
@@ -310,7 +337,6 @@ ${
     ? `
   <section class="dark band">
     <div class="wrap">
-      <span class="eyebrow orange">${icon("tournament", "regular", "ico-in")}The results</span>
       <h2 class="serif h2" style="margin-top:0.7rem; color:var(--cream);">The cards we posted.</h2>
       <ul class="es-gallery">
 ${s.gallery.items
@@ -328,13 +354,12 @@ ${s.gallery.items
 }
   <section class="band tint">
     <div class="wrap">
-      <span class="eyebrow">${icon("web", "regular", "ico-in")}Around the web</span>
       <h2 class="serif h2" style="margin-top:0.7rem;">The host, the listing, and more.</h2>
       <ul class="es-links">
 ${s.links
   .map(
-    ([name, note, href]) =>
-      `        <li><a class="es-link" href="${esc(href)}" target="_blank" rel="noopener"><b>${name} ${EXT}</b><span>${note}</span></a></li>`,
+    ([name, note, href], i) =>
+      `        <li><a class="es-link" href="${esc(href)}" target="_blank" rel="noopener">${i === 0 && s.hostLogo ? `<span class="es-link-logo"><img src="${s.hostLogo.src}" alt="" width="${s.hostLogo.w}" height="${s.hostLogo.h}" loading="lazy" decoding="async"></span>` : ""}<b>${name} ${EXT}</b><span>${note}</span></a></li>`,
   )
   .join("\n")}
       </ul>
@@ -343,7 +368,6 @@ ${s.links
 
   <section class="closing dark band-lg">
     <div class="wrap center">
-      <span class="eyebrow orange">${icon("goal", "regular", "ico-in")}What&rsquo;s next</span>
       <h2 class="serif display">Help the next one happen.</h2>
       <p class="lead sub" style="max-width:46ch; margin-inline:auto;">Every gift goes to the <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a>. Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open.</p>
       <div class="actions" style="justify-content:center;">

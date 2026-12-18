@@ -156,7 +156,6 @@ ${g.related.map(([h, l]) => `          <li><a href="${h}">${l}</a></li>`).join("
 
   <section class="band tint">
     <div class="wrap">
-      <span class="eyebrow">${icon("questions", "regular", "ico-in")}Questions</span>
       <h2 class="serif h2" style="margin-top:0.7rem;">The short answers.</h2>
       <div class="gd-faq">
 ${g.faq.map(([q, a]) => `        <details><summary>${q}</summary><p>${a}</p></details>`).join("\n")}
@@ -166,7 +165,6 @@ ${g.faq.map(([q, a]) => `        <details><summary>${q}</summary><p>${a}</p></de
 
   <section class="closing dark band-lg">
     <div class="wrap center">
-      <span class="eyebrow orange">${icon("giving", "regular", "ico-in")}Help an athlete play</span>
       <h2 class="serif display">Every gift goes to the fund.</h2>
       <p class="lead sub" style="max-width:46ch; margin-inline:auto;">The <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a> pays for equipment, training and travel for the athletes we support.</p>
       <div class="actions" style="justify-content:center;">

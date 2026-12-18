@@ -178,9 +178,15 @@
   line-height: 1.5;
   color: var(--asnm-ink-2);
 }
+[class*="paint-"] .hd-meta {
+  color: var(--asnm-ink-2);
+}
 .paint-twilight .asnm-sub,
 .paint-deep .asnm-sub,
-.paint-midnight .asnm-sub {
+.paint-midnight .asnm-sub,
+.paint-twilight .hd-meta,
+.paint-deep .hd-meta,
+.paint-midnight .hd-meta {
   color: rgba(244, 238, 226, 0.84);
 }
 
@@ -2726,7 +2732,9 @@
   border-top: 1px solid rgba(22, 19, 15, 0.14);
 }
 .paint-afterglow .asnm-sub,
-.paint-firstlight .asnm-sub {
+.paint-firstlight .asnm-sub,
+.paint-afterglow .hd-meta,
+.paint-firstlight .hd-meta {
   color: var(--asnm-ink-2);
 }
 .paint-afterglow .asnm-face {

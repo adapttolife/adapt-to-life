@@ -55,6 +55,8 @@ export const STORIES = {
 
       <h2 class="serif h2">What it started</h2>
       <p>One bracket became a plan. Juan is now asking other tournament directors for wheelchair divisions, and the <a href="/chicago-classic">Chicago Classic</a>, a wheelchair pickleball tournament presented by Adapt To Life, is still to come: our goal is free registration, travel and hotels for every athlete. Gifts past the road to the US Open go toward it.</p>`,
+    // The host's own logo, shown on its link card (official file, light ground).
+    hostLogo: { src: "/images/brands/app-tour.svg", w: 653, h: 109 },
     links: [
       ["APP Tour", "The Association of Pickleball Players, the tour that hosted it.", "https://www.theapp.global/"],
       ["APP recap: 2026 Vlasic Classic Chicago", "Results and the week in full, from the APP.", "https://theapp.global/news/2026-chicago-recap"],
@@ -121,6 +123,7 @@ export const STORIES = {
 
       <h2 class="serif h2">The standard for Chicago</h2>
       <p>Monster Smash showed what a tournament can do for wheelchair athletes when the host covers the cost. That is the standard we want the <a href="/chicago-classic">Chicago Classic</a> to meet: free registration, travel and hotels for every athlete. Gifts past the road to the US Open go toward it.</p>`,
+    hostLogo: { src: "/images/partners/pickle-lodge.webp", w: 218, h: 124 },
     links: [
       ["The Pickle Lodge", "The host club at Lunken Landing, Cincinnati.", "https://thepicklelodge.com/"],
       ["Monster Smash 2026 listing", "The official tournament page, with brackets and results.", "https://pickleballtournaments.com/tournaments/monster-smash-2026"],

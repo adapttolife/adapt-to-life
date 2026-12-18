@@ -552,6 +552,17 @@ const CARDS = {
     page: "chicago-classic.html",
     headline: "The Chicago <em>Classic</em>.",
   },
+  // The 2027 US Open Player Lottery: the split treatment, a forehand on court.
+  // The US Open's own marks stay off it: they run the lottery, not us.
+  "us-open-2027": {
+    variant: "split",
+    photo: "court-swing",
+    size: 68,
+    measure: "9ch",
+    out: "public/images/og/us-open-2027-v1-lottery.jpg",
+    page: "us-open-2027.html",
+    headline: "2027 US Open <em>Player Lottery.</em>",
+  },
   // The crew's page: Juan serving, in the split treatment. v5 (2026-11-07)
   // because the crew's title became "Chicago Pickleball: Wheelie Big Dills",
   // and an old URL would keep serving the old name. v4 was drawn outside this

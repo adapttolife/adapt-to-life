@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=a5cf324a">
+<link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <style>
@@ -50,14 +50,12 @@
   .rc-hero .display{ max-width:12ch; margin-top:clamp(1.6rem,3vw,2.4rem); font-size:clamp(2.8rem,5.4vw,5rem); line-height:0.95; }
   .rc-hero .sub{ max-width:42ch; margin-top:1.3rem; color:var(--cream-mute); }
   .rc-hero .actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:1.8rem; }
-  .ace-kicker{ display:flex; align-items:center; gap:0.9rem; font-family:var(--font-label); font-weight:800; font-size:0.9rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
-  .ace-kicker::before{ content:""; width:2.2rem; height:2px; background:var(--orange); }
+  .ace-kicker{ font-family:var(--font-body, inherit); font-weight:500; font-size:1.02rem; letter-spacing:0; text-transform:none; color:var(--cream-mute); }
   .ace-duo{ display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.6rem); margin-top:clamp(1.4rem,2.6vw,2rem); }
   .bh-atl{ height:clamp(70px,7vw,92px); width:auto; color:var(--cream); filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5)); }
   /* RCOS as type, not a seal: a clean text lockup we can always use. */
-  .rc-mark{ display:flex; flex-direction:column; gap:0.35rem; }
-  .rc-mark-name{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.6rem,4.4vw,3.6rem); line-height:0.85; letter-spacing:-0.02em; color:var(--cream); text-shadow:0 6px 24px rgba(0,0,0,0.5); }
-  .rc-mark-sub{ font-family:var(--font-label); font-weight:700; font-size:clamp(0.75rem,0.95vw,0.8rem); letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-mute); max-width:30ch; line-height:1.35; }
+  .rc-mark{ display:block; line-height:0; }
+  .rc-mark img{ display:block; height:clamp(62px,6.4vw,84px); width:auto; }
 
   /* The product, framed like a browser window, lifted off the night. */
   .rc-shot{ position:relative; margin:0; border-radius:18px; background:#211e1b; box-shadow:0 0 0 1px rgba(249,247,242,0.12), 0 40px 90px -36px rgba(0,0,0,0.65), 0 30px 60px -30px rgba(0,0,0,0.8); overflow:hidden; }
@@ -79,8 +77,7 @@
     .ace-duo{ gap:0.7rem; }
     .bh-atl{ height:52px; }
     .bh-x{ width:34px; }
-    .rc-mark-name{ font-size:2.3rem; }
-    .rc-mark-sub{ font-size:var(--fs-label); letter-spacing:0.08em; }
+    .rc-mark img{ height:50px; }
   }
 
   .bh-x{ --ball:#DFF23D; flex:none; width:clamp(40px,4vw,56px); height:auto; overflow:visible; filter:drop-shadow(0 0 8px rgba(223,242,61,0.22)); }
@@ -103,8 +100,6 @@
   @keyframes ace-line{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
   @keyframes ace-pulse{ 0%,100%{ box-shadow:0 0 0 0 rgb(var(--accent-rgb) / 0.55); } 50%{ box-shadow:0 0 0 10px rgb(var(--accent-rgb) / 0); } }
   @media (prefers-reduced-motion: no-preference){
-    .ace-kicker{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
-    .ace-kicker::before{ transform-origin:left; animation:ace-line .6s cubic-bezier(.6,.05,.3,1) .1s both; }
     .ace-duo .bh-atl{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .15s both; }
     .ace-duo .rc-mark{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .95s both; }
     .rc-hero .display{ animation:ace-lift .9s cubic-bezier(.2,.7,.2,1) .1s both; }
@@ -452,10 +447,7 @@ fill="currentColor" stroke="none">
               <path pathLength="1" d="M76 20 Q62 34.5 50 47"/>
             </g>
           </svg>
-          <div class="rc-mark" role="img" aria-label="RCOS, the Rensselaer Center for Open Source at Rensselaer Polytechnic Institute">
-            <span class="rc-mark-name" aria-hidden="true">RCOS</span>
-            <span class="rc-mark-sub" aria-hidden="true">Rensselaer Center for Open Source &middot; RPI</span>
-          </div>
+          <a class="rc-mark" href="https://rcos.io/" target="_blank" rel="noopener"><img src="/images/partners/rcos-lockup-white.webp" alt="RCOS, the Rensselaer Center for Open Source at Rensselaer Polytechnic Institute" width="720" height="279" fetchpriority="high" decoding="async"></a>
         </div>
         <h1 class="serif display">It started over <em class="italic" style="color:var(--orange)">lunch.</em></h1>
         <p class="lead sub">In April 2026, at the Move United Education Conference, Karen Atkinson sat down with two engineering students from Rensselaer Polytechnic Institute. By summer, students at the Rensselaer Center for Open Source were helping build Adaptive Sports Near Me.</p>
@@ -479,9 +471,7 @@ fill="currentColor" stroke="none">
   <section class="band rc-origin" id="started">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="story" data-style="regular"><path fill="currentColor" d="M208 24H72a32 32 0 0 0-32 32v168a8 8 0 0 0 8 8h144a8 8 0 0 0 0-16H56a16 16 0 0 1 16-16h136a8 8 0 0 0 8-8V32a8 8 0 0 0-8-8m-88 16h48v72l-19.21-14.4a8 8 0 0 0-9.6 0L120 112Zm80 144H72a31.8 31.8 0 0 0-16 4.29V56a16 16 0 0 1 16-16h32v88a8 8 0 0 0 12.8 6.4L144 114l27.21 20.4A8 8 0 0 0 176 136a8 8 0 0 0 8-8V40h16Z"/></svg>01 &middot; Where we started</span>
-        <h2 class="serif statement">The programs exist. The athletes exist. <em class="italic" style="color:var(--orange-ink)">The connection did not.</em></h2>
+        <h2 class="serif statement">The programs exist. The athletes exist. The connection did not.</h2>
         <p class="prose">Too many people go home believing organized sport is over for them, not because they cannot play, but because nobody showed them where to begin.</p>
         <p class="prose">After her injury, Karen Atkinson spent six years finding her way into adaptive sports on her own. <a class="textlink" href="/karen" style="font:inherit;letter-spacing:inherit;">Meet Karen</a></p>
         <p class="prose">At Move United, she met two Rensselaer Polytechnic Institute students working with Project S.E.R.V.E., which pairs engineering students with veterans and emergency responders. They pointed her to Dr. Wesley Turner, Director of the Rensselaer Center for Open Source. He brought in Konstantin Kuzmin, the faculty advisor who ran the center that summer.</p>
@@ -490,7 +480,7 @@ fill="currentColor" stroke="none">
       <div class="rc-summer">
         <div data-m="stagger">
           <p class="rc-summer-tag">Summer 2026</p>
-          <h3>Two teams. Two halves. <em class="italic">They meet at the database.</em></h3>
+          <h3>Two teams. Two halves. They meet at the database.</h3>
           <p class="prose">The summer RCOS team wrote the data model: what a sport is, which fields a listing must carry, and how sports roll up into families. In the production database, the sports table uses the five fields from their data dictionary, with the names they chose.</p>
           <p class="prose">Separately, the public directory, the map and the automated collection lanes came online. The two halves were designed to be built apart and meet at the database, the way the summer team wrote it into their own proposal.</p>
         </div>
@@ -515,9 +505,7 @@ fill="currentColor" stroke="none">
   <section class="band dark rc-dark" id="now">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="building" data-style="regular"><path fill="currentColor" d="m251.34 112l-67.46-67.92a96.1 96.1 0 0 0-135.77 0l-.09.09L34.25 58.4a8 8 0 0 0 11.49 11.13l13.73-14.18a80 80 0 0 1 18.71-13.9L124.68 88l-96 96a16 16 0 0 0 0 22.63l20.69 20.69a16 16 0 0 0 22.63 0l96-96l14.34 14.34L200 163.3a16 16 0 0 0 22.63 0l28.69-28.69a16 16 0 0 0 .02-22.61M60.68 216L40 195.31l68-68L128.68 148Zm101.66-101.68L140 136.67L119.31 116l22.35-22.35a8 8 0 0 0 0-11.32L94.32 35a80 80 0 0 1 78.23 20.41l44.22 44.51L188 128.66l-14.34-14.34a8 8 0 0 0-11.32 0m49 37.66l-12-12L228 111.25l12 12Z"/></svg>02 &middot; Where we are now</span>
-        <h2 class="serif statement">He leads the student team. <em class="italic" style="color:var(--orange)">He keeps the directory running.</em></h2>
+        <h2 class="serif statement">He leads the student team. He keeps the directory running.</h2>
       </div>
       <div class="rc-faisal">
         <figure class="rc-faisal-photo" data-m="up">
@@ -543,9 +531,7 @@ fill="currentColor" stroke="none">
   <section class="band tint" id="roadmap">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="later" data-style="regular"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m44.42-143.16l-64 32a8.05 8.05 0 0 0-3.58 3.58l-32 64A8 8 0 0 0 80 184a8.1 8.1 0 0 0 3.58-.84l64-32a8.05 8.05 0 0 0 3.58-3.58l32-64a8 8 0 0 0-10.74-10.74M138 138l-40.11 20.11L118 118l40.15-20.07Z"/></svg>03 &middot; Where we are going</span>
-        <h2 class="serif statement">The directory is phase one. <em class="italic" style="color:var(--orange-ink)">The community needs a toolbox.</em></h2>
+        <h2 class="serif statement">The directory is phase one. The community needs a toolbox.</h2>
         <p class="rc-lead">The directory is live in beta. Still ahead, in Phases 02 to 04: the shared toolbox we are building with RCOS. Finding a program is the first obstacle, not the last one.</p>
       </div>
       <ol class="ace-story" data-m="up">
@@ -579,9 +565,7 @@ fill="currentColor" stroke="none">
   <section class="band dark rc-dark" id="why">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="connections" data-style="regular"><path fill="currentColor" d="m254.3 107.91l-25.52-51.06a16 16 0 0 0-21.47-7.15l-24.87 12.43l-52.39-13.86a8.14 8.14 0 0 0-4.1 0L73.56 62.13L48.69 49.7a16 16 0 0 0-21.47 7.15L1.7 107.9a16 16 0 0 0 7.15 21.47l27 13.51l55.49 39.63a8.1 8.1 0 0 0 2.71 1.25l64 16a8 8 0 0 0 7.6-2.1l55.07-55.08l26.42-13.21a16 16 0 0 0 7.15-21.46Zm-54.89 33.37L165 113.72a8 8 0 0 0-10.68.61C136.51 132.27 116.66 130 104 122l43.24-42h31.81l27.21 54.41ZM41.53 64L62 74.22l-25.57 51.05L16 115.06Zm116 119.13l-58.11-14.52l-49.2-35.14l28-56L128 64.28l9.8 2.59l-45 43.68l-.08.09a16 16 0 0 0 2.72 24.81c20.56 13.13 45.37 11 64.91-5L188 152.66Zm62-57.87l-25.52-51L214.47 64L240 115.06Zm-87.75 92.67a8 8 0 0 1-7.75 6.06a8 8 0 0 1-1.95-.24l-41.67-10.42a7.9 7.9 0 0 1-2.71-1.25l-26.35-18.82a8 8 0 0 1 9.3-13l25.11 17.94L126 208.24a8 8 0 0 1 5.82 9.7Z"/></svg>04 &middot; Why it works</span>
-        <h2 class="serif statement">Your code should not die in a <em class="italic" style="color:var(--orange)">classroom folder.</em></h2>
+        <h2 class="serif statement">Your code should not die in a classroom folder.</h2>
         <p class="prose">Too much good student work gets abandoned after the presentation. This work goes out into the world, where people use it.</p>
       </div>
       <div class="rc-repos" data-m="up">
@@ -600,9 +584,7 @@ fill="currentColor" stroke="none">
   <section class="closing dark band-lg rc-final">
     <div class="wrap">
       <div class="ace-close" data-m="stagger">
-        <hr class="tick orange">
-        <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="open" data-style="regular"><path fill="currentColor" d="M208 80H96V56a32 32 0 0 1 32-32c15.37 0 29.2 11 32.16 25.59a8 8 0 0 0 15.68-3.18C171.32 24.15 151.2 8 128 8a48.05 48.05 0 0 0-48 48v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16m0 128H48V96h160z"/></svg>Open source</span>
-        <h2 class="serif display">More places to play. <em class="italic" style="color:var(--orange)">Out in the open.</em></h2>
+        <h2 class="serif display">More places to play. Out in the open.</h2>
         <p class="prose">Search the directory the students help build, or meet the rest of the organizations we work alongside.</p>
         <div class="ace-actions">
           <a href="/adaptive-sports-near-me" class="btn">Explore Adaptive Sports Near Me</a>
@@ -633,6 +615,30 @@ fill="currentColor" stroke="none">
 </main>
 
 
+<aside class="brand-band" aria-label="Events and partners">
+  <div class="wrap brand-band-inner">
+    <div class="brand-group brand-group--events">
+      <h2 class="brand-group-h">Where the athletes we support compete</h2>
+      <ul class="brand-logos">
+        <li><a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener" style="--lh:64px"><img src="/images/brands/us-open-pickleball.svg" alt="Franklin US Open Pickleball Championships" width="159" height="70" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.theapp.global/" target="_blank" rel="noopener" style="--lh:27px"><img src="/images/brands/app-tour.svg" alt="The APP Tour, Association of Pickleball Players" width="653" height="109" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://apatournaments.com/" target="_blank" rel="noopener" style="--lh:60px"><img src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <div class="brand-group brand-group--partners">
+      <h2 class="brand-group-h">Open Court clubs and partners</h2>
+      <ul class="brand-logos">
+        <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.chicagoadaptivesports.com/" target="_blank" rel="noopener" style="--lh:44px"><img src="/images/brands/chicago-adaptive-sports.webp" alt="Chicago Adaptive Sports" width="520" height="196" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.adaptivemobilityproviders.org/" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+  </div>
+</aside>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

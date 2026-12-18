@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=a5cf324a">
+<link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script type="application/ld+json">
 {
@@ -61,7 +61,10 @@
       "organizer": {
         "@type": "Organization",
         "name": "The Pickle Lodge",
-        "url": "https://thepicklelodge.com/"
+        "url": "https://thepicklelodge.com/",
+        "sameAs": [
+          "https://www.instagram.com/thepicklelodge/"
+        ]
       },
       "performer": {
         "@type": "SportsTeam",
@@ -162,9 +165,7 @@
         }
       ],
       "sameAs": [
-        "https://thepicklelodge.com/",
-        "https://pickleballtournaments.com/tournaments/monster-smash-2026",
-        "https://www.instagram.com/thepicklelodge/"
+        "https://pickleballtournaments.com/tournaments/monster-smash-2026"
       ]
     },
     {
@@ -221,10 +222,9 @@
      same hero, then a facts card, the story as an article, and the links. */
   .ev-hero{ position:relative; isolation:isolate; overflow:hidden; padding:clamp(4.5rem,11vh,7rem) 0 clamp(3rem,7vh,4.5rem); }
   .ev-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 70% at 85% 30%, rgba(255,92,57,0.20) 0%, transparent 70%); }
-  .ev-kicker{ margin-top:0.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem 0.65rem; font-family:var(--font-label); font-weight:600; font-size:var(--fs-meta); letter-spacing:0.055em; text-transform:uppercase; color:var(--cream-mute); }
-  .ev-kicker span{ display:inline-flex; align-items:center; white-space:nowrap; }
-  .ev-kicker span:first-child{ color:var(--orange); font-weight:700; }
-  .ev-kicker span + span::before{ content:"|"; margin-right:0.65rem; color:rgba(249,247,242,0.34); }
+.ev-kicker{ margin-top:0.9rem; font-size:1.02rem; line-height:1.6; color:var(--cream-mute); }
+  .ev-kicker span{ display:inline-block; white-space:nowrap; }
+  .ev-kicker span:not(:last-child)::after{ content:"·"; margin:0 0.5rem; color:rgba(249,247,242,0.42); }
   /* Clips in the hero (prototype, Nov 13 2026): the story's own medal moments, fanned like /bread-and-butter. */
   .ev-hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
   @media (max-width:880px){ .ev-hero-grid{ grid-template-columns:1fr; } }
@@ -268,6 +268,8 @@
   .es-link:hover{ border-color:var(--orange-ink); }
   .es-link:hover b{ color:var(--orange-ink); }
   .es-link:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .es-link .es-link-logo{ display:flex; align-items:center; height:56px; margin:0 0 0.8rem; }
+  .es-link-logo img{ display:block; width:auto; height:auto; max-height:56px; max-width:210px; }
   .es-link b{ font-weight:800; display:flex; align-items:center; gap:0.35rem; transition:color .2s ease; }
   .es-link b .arrow svg{ width:0.85em; height:0.85em; color:var(--orange-ink); }
   .es-link span{ margin-top:0.35rem; font-size:0.9rem; color:var(--ink-soft); }
@@ -363,8 +365,8 @@ fill="currentColor" stroke="none">
     <div class="wrap ev-hero-grid">
       <div>
       <nav class="bp-crumb bp-crumb--dark" aria-label="Breadcrumb"><ol><li><a href="/events">Events</a><span class="bp-crumb-sep" aria-hidden="true">/</span></li><li><span aria-current="page">Monster Smash</span></li></ol></nav>
-      <p class="ev-kicker"><span>Tournament</span><span>October 23 to 25, 2026</span><span>Cincinnati, OH</span></p>
       <h1 class="serif display">Six medals at <em class="italic" style="color:var(--orange)">Monster Smash.</em></h1>
+      <p class="ev-kicker"><span>Tournament</span> <span>October 23 to 25, 2026</span> <span>Cincinnati, OH</span></p>
       <p class="lead sub">A Halloween tournament weekend at The Pickle Lodge in Cincinnati. The host made it free for wheelchair athletes, and the athletes we support came home with six medals.</p>
       <div class="es-tags"><span class="tag tag--win">6 medals</span></div>
       </div>
@@ -412,7 +414,6 @@ fill="currentColor" stroke="none">
 
   <section class="dark band">
     <div class="wrap">
-      <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tournament" data-style="regular"><path fill="currentColor" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></svg>The results</span>
       <h2 class="serif h2" style="margin-top:0.7rem; color:var(--cream);">The cards we posted.</h2>
       <ul class="es-gallery">
         <li><figure><img src="/images/events/monster-smash-2026/0-cover.webp" alt="Six athletes, six medals: 2 gold, 2 silver, 2 bronze. Monster Smash results card with The Pickle Lodge and Adapt To Life logos." width="720" height="900" loading="eager" decoding="async"><figcaption>Six athletes, six medals: 2 gold, 2 silver, 2 bronze</figcaption></figure></li>
@@ -430,10 +431,9 @@ fill="currentColor" stroke="none">
 
   <section class="band tint">
     <div class="wrap">
-      <span class="eyebrow"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="web" data-style="regular"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.12 104.12 0 0 0 128 24m87.62 96h-39.83c-1.79-36.51-15.85-62.33-27.38-77.6a88.19 88.19 0 0 1 67.22 77.6ZM96.23 136h63.54c-2.31 41.61-22.23 67.11-31.77 77c-9.55-9.9-29.46-35.4-31.77-77m0-16c2.31-41.61 22.23-67.11 31.77-77c9.55 9.93 29.46 35.43 31.77 77Zm11.36-77.6C96.06 57.67 82 83.49 80.21 120H40.37a88.19 88.19 0 0 1 67.22-77.6M40.37 136h39.84c1.82 36.51 15.85 62.33 27.38 77.6A88.19 88.19 0 0 1 40.37 136m108 77.6c11.53-15.27 25.56-41.09 27.38-77.6h39.84a88.19 88.19 0 0 1-67.18 77.6Z"/></svg>Around the web</span>
       <h2 class="serif h2" style="margin-top:0.7rem;">The host, the listing, and more.</h2>
       <ul class="es-links">
-        <li><a class="es-link" href="https://thepicklelodge.com/" target="_blank" rel="noopener"><b>The Pickle Lodge <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></b><span>The host club at Lunken Landing, Cincinnati.</span></a></li>
+        <li><a class="es-link" href="https://thepicklelodge.com/" target="_blank" rel="noopener"><span class="es-link-logo"><img src="/images/partners/pickle-lodge.webp" alt="" width="218" height="124" loading="lazy" decoding="async"></span><b>The Pickle Lodge <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></b><span>The host club at Lunken Landing, Cincinnati.</span></a></li>
         <li><a class="es-link" href="https://pickleballtournaments.com/tournaments/monster-smash-2026" target="_blank" rel="noopener"><b>Monster Smash 2026 listing <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></b><span>The official tournament page, with brackets and results.</span></a></li>
         <li><a class="es-link" href="https://www.instagram.com/thepicklelodge/" target="_blank" rel="noopener"><b>The Pickle Lodge on Instagram <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></b><span>@thepicklelodge</span></a></li>
         <li><a class="es-link" href="https://www.facebook.com/groups/441240107886329/" target="_blank" rel="noopener"><b>Monster Smash Facebook group <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></b><span>Players&rsquo; group for the tournament.</span></a></li>
@@ -444,7 +444,6 @@ fill="currentColor" stroke="none">
 
   <section class="closing dark band-lg">
     <div class="wrap center">
-      <span class="eyebrow orange"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="regular"><path fill="currentColor" d="m242.63 96.44l-184-64A8 8 0 0 0 48 40v176a8 8 0 0 0 16 0v-42.31l178.63-62.13a8 8 0 0 0 0-15.12M64 156.75V51.25L215.65 104Z"/></svg>What&rsquo;s next</span>
       <h2 class="serif display">Help the next one happen.</h2>
       <p class="lead sub" style="max-width:46ch; margin-inline:auto;">Every gift goes to the <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a>. Right now, your gift keeps Chicago Pickleball: Wheelie Big Dills on court every week, then on the road to the US Open.</p>
       <div class="actions" style="justify-content:center;">
@@ -473,6 +472,30 @@ fill="currentColor" stroke="none">
   <!-- /more-from-blog -->
 </main>
 
+<aside class="brand-band" aria-label="Events and partners">
+  <div class="wrap brand-band-inner">
+    <div class="brand-group brand-group--events">
+      <h2 class="brand-group-h">Where the athletes we support compete</h2>
+      <ul class="brand-logos">
+        <li><a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener" style="--lh:64px"><img src="/images/brands/us-open-pickleball.svg" alt="Franklin US Open Pickleball Championships" width="159" height="70" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.theapp.global/" target="_blank" rel="noopener" style="--lh:27px"><img src="/images/brands/app-tour.svg" alt="The APP Tour, Association of Pickleball Players" width="653" height="109" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://apatournaments.com/" target="_blank" rel="noopener" style="--lh:60px"><img src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <div class="brand-group brand-group--partners">
+      <h2 class="brand-group-h">Open Court clubs and partners</h2>
+      <ul class="brand-logos">
+        <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.chicagoadaptivesports.com/" target="_blank" rel="noopener" style="--lh:44px"><img src="/images/brands/chicago-adaptive-sports.webp" alt="Chicago Adaptive Sports" width="520" height="196" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.adaptivemobilityproviders.org/" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+  </div>
+</aside>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

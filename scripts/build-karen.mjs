@@ -77,7 +77,6 @@ ${PHOTOS.map(
 
   <section class="band">
     <div class="wrap">
-      <span class="eyebrow orange reveal">${icon("story", "regular", "ico-in")}Her story</span>
       <h2 class="serif statement reveal" style="margin-top:0.8rem;">Off the pavement.</h2>
       <ol class="kr-steps">
         <li class="kr-step reveal">
@@ -116,7 +115,6 @@ ${PHOTOS.map(
 
   <section class="dark band kr-tv">
     <div class="wrap">
-      <span class="eyebrow orange reveal">${icon("play", "regular", "ico-in")}On TV</span>
       <h2 class="serif h2 reveal" style="margin-top:0.8rem; color:var(--cream);">On camera, from Florida to the Blue Ridge.</h2>
       <ul class="kr-quotes">
 ${rest.map((q) => `        <li class="reveal"><blockquote>&ldquo;${q.q}&rdquo;</blockquote><a class="kr-src" href="${esc(q.url)}" target="_blank" rel="noopener">${q.by} ${EXT}</a></li>`).join("\n")}
@@ -126,7 +124,6 @@ ${rest.map((q) => `        <li class="reveal"><blockquote>&ldquo;${q.q}&rdquo;</
 
   <section class="band kr-radio">
     <div class="wrap">
-      <span class="eyebrow orange reveal">${icon("stories", "regular", "ico-in")}On the air</span>
       <h2 class="serif h2 reveal" style="margin-top:0.8rem;">With Ann Liguori on Sports Innerview.</h2>
       <p class="prose reveal" style="margin-top:0.8rem; max-width:60ch;">Karen sat down with Ann Liguori for <a class="textlink" href="${RADIO.url}" target="_blank" rel="noopener" style="font:inherit;letter-spacing:inherit;">a 27-minute interview</a> on WLIW 88.3 FM in September 2024.</p>
       <ol class="kr-radio-list">
@@ -138,11 +135,11 @@ ${[...RADIO.quotes].sort((a, b) => a.t.localeCompare(b.t)).map((r) => `        <
 
   <section class="band tint">
     <div class="wrap">
-      <span class="eyebrow orange reveal">${icon("community", "regular", "ico-in")}Where she serves</span>
       <h2 class="serif h2 reveal" style="margin-top:0.8rem;">Where Karen serves.</h2>
       <ul class="kr-roles">
 ${ROLES.map(
   (r) => `        <li class="reveal"><a class="kr-role" href="${esc(r.href)}"${link(r.href)}>
+          ${r.logo ? `<span class="kr-role-logo"><img src="${r.logo.src}" alt="" width="${r.logo.w}" height="${r.logo.h}" loading="lazy" decoding="async"></span>` : ""}
           <span class="kr-role-r">${r.r}</span>
           <b>${r.t}</b>
           <span class="kr-role-d">${r.d}</span>
@@ -155,7 +152,6 @@ ${ROLES.map(
 
   <section class="band" id="press">
     <div class="wrap">
-      <span class="eyebrow orange reveal">${icon("stories", "regular", "ico-in")}In the news and on air</span>
       <h2 class="serif h2 reveal" style="margin-top:0.8rem;">Karen in the news.</h2>
       <ul class="kr-press">
 ${PRESS.map(
@@ -176,7 +172,6 @@ ${PRESS.map(
 
   <section class="dark band-lg">
     <div class="wrap reading center">
-      <span class="eyebrow orange reveal">${icon("building", "regular", "ico-in")}What she&rsquo;s building</span>
       <h2 class="serif display reveal" style="margin-top:1rem;">Helping people find their sport.</h2>
       <p class="lead sub reveal" style="margin-top:1.2rem;">Karen cofounded Adaptive Sports Near Me, and she is an Adapt To Life ambassador. The free directory gives athletes, families, and referral partners somewhere to begin. It is in beta now, and Karen is signing up the testers.</p>
       <div class="actions reveal" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.9rem; margin-top:2.2rem;">
@@ -229,6 +224,8 @@ const STYLE = `<style id="karen-style">
   .kr-role, .kr-card{ flex:1; display:flex; flex-direction:column; padding:clamp(1.2rem,2.4vw,1.6rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); color:inherit; text-decoration:none; transition:border-color .2s ease; }
   .kr-role:hover, .kr-card:hover{ border-color:var(--orange-ink); }
   .kr-role:hover b, .kr-card:hover .kr-card-t{ color:var(--orange-ink); }
+  .kr-role-logo{ display:flex; align-items:center; height:48px; margin:0 0 1rem; }
+  .kr-role-logo img{ display:block; width:auto; height:auto; max-height:46px; max-width:min(100%, 190px); }
   .kr-role-r, .kr-card-src{ font-family:var(--font-label); font-size:var(--fs-label); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
   .kr-card-src b{ color:var(--orange-ink); margin-right:0.3rem; }
   .kr-role b, .kr-card-t{ margin-top:0.5rem; font-family:var(--font-display); font-weight:800; font-size:1.2rem; line-height:1.25; transition:color .2s ease; }

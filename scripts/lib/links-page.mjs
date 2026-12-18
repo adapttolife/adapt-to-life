@@ -521,7 +521,7 @@ ${storyRows}
         <li>The ball may bounce twice before a wheelchair player returns it, and the second bounce can land anywhere.</li>
         <li>Players stay seated when they hit, and serve with their rear wheels behind the baseline.</li>
       </ul>
-      <p><a href="https://usapickleball.org/play/wheelchair-pickleball/" target="_blank" rel="noopener">The full rules from USA Pickleball</a></p>
+      <p><a href="https://usapickleball.org/adaptive/" target="_blank" rel="noopener">The full rules from USA Pickleball</a></p>
     </details>
   </section>
 
@@ -537,7 +537,7 @@ ${partners}
 </div>
 </main>
 
-${shell.footer}
+${shell.footerOnly}
 
 ${shell.navJs}
 <script>

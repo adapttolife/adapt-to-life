@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=a5cf324a">
+<link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <style>
   /* Brick House partner page: "Open Court". Five rooms, one big line in each:
@@ -39,9 +39,8 @@
      last brick. Gold is text only on night; on blue, every word is cream. */
   .bh-hero, .bh-why, .bh-reelband, .bh-end{ --bh-blue:#3965B1; --bh-gold:#D2A62A; }
 
-  /* Small tracked eyebrow behind a short gold rule: Brick House's own label. */
-  .bh-eyebrow{ display:flex; align-items:center; gap:0.8rem; margin:0; font-family:var(--font-label); font-weight:800; font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--bh-gold); }
-  .bh-eyebrow::before{ content:""; flex:none; width:28px; height:2px; background:currentColor; }
+  /* Brick House label: a quiet sentence-case line, like the other partner pages. */
+  .bh-eyebrow{ display:flex; align-items:center; margin:0; font-weight:500; font-size:1.02rem; letter-spacing:0; color:var(--cream-mute); }
 
   /* 1. Hero: the court, moving. */
   .bh-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 980px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,9vh,6rem); background:var(--night); }
@@ -147,7 +146,6 @@
 
   /* 3. The crew at home: a strip of frames from their court, then the medals. */
   .bh-on{ background:var(--canvas); color:var(--night); overflow-x:clip; }
-  .bh-on .bh-eyebrow{ color:var(--orange-ink); }
   .bh-on-head{ max-width:40ch; }
   .bh-on-head .display{ margin-top:0.9rem; max-width:12ch; color:var(--night); font-size:clamp(2.8rem,10vw,5.2rem); line-height:0.95; }
   .bh-on-head .prose{ margin-top:1.1rem; max-width:40ch; color:var(--ink-soft); }
@@ -186,7 +184,6 @@
     background-image:radial-gradient(circle at 85% 22%, transparent 0 38%, rgba(249,247,242,0.07) 38% 38.6%, transparent 38.6% 52%, rgba(249,247,242,0.07) 52% 52.6%, transparent 52.6%); }
   .bh-reel-grid{ display:grid; gap:clamp(1.6rem,4vw,2.4rem); padding-top:var(--pad); }
   .bh-reelband .bh-eyebrow{ color:var(--cream); }
-  .bh-reelband .bh-eyebrow::before{ background:var(--bh-gold); }
   .bh-poster{ position:relative; display:block; justify-self:center; width:min(78vw, 320px); aspect-ratio:3/4; border-radius:6px; overflow:hidden; background:var(--night); box-shadow:0 0 0 1px rgba(249,247,242,0.22), 0 40px 80px -30px rgba(15,14,13,0.75); }
   .bh-poster img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease); }
   .bh-poster::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(23,21,19,0.45), rgba(23,21,19,0) 40%); }
@@ -211,7 +208,6 @@
      ours. Running bond: the second course starts and ends on half bricks. */
   .bh-end{ overflow-x:clip; }
   .bh-close{ text-align:center; }
-  .bh-close .bh-eyebrow{ justify-content:center; margin-top:clamp(1.8rem,4vw,2.6rem); }
   .bh-close .display{ max-width:13ch; margin:0.9rem auto 0; }
   .bh-close .prose{ max-width:40ch; margin:1.2rem auto 0; color:var(--cream-mute); }
   .bh-close .actions{ display:flex; justify-content:center; margin-top:2rem; }
@@ -469,8 +465,7 @@ fill="currentColor" stroke="none">
     </figure>
     <div class="wrap">
       <div class="bh-why-head">
-        <p class="bh-eyebrow">Brick House Pickleball</p>
-        <h2 class="bh-why-line">Any hour of any day. <em class="italic">The lights are on.</em></h2>
+        <h2 class="bh-why-line">Any hour of any day. The lights are on.</h2>
       </div>
       <div class="bh-stripe" aria-hidden="true">
         <span><i></i><i></i><i class="g"></i><i></i><i></i><i class="dk"></i><i class="dk"></i><i class="dk g"></i><i class="dk"></i><i></i></span>
@@ -489,8 +484,7 @@ fill="currentColor" stroke="none">
   <section class="band bh-on" id="crew">
     <div class="wrap">
       <div class="bh-on-head">
-        <p class="bh-eyebrow">Brick House and Adapt To Life</p>
-        <h2 class="serif display">Six medals. <em class="italic" style="color:var(--orange)">Trained here.</em></h2>
+        <h2 class="serif display">Six medals. Trained here.</h2>
         <p class="prose">Chicago Pickleball: Wheelie Big Dills trains at Brick House all four seasons.</p>
       </div>
       <ul class="bh-strip" aria-label="The crew on court at Brick House">
@@ -509,7 +503,7 @@ fill="currentColor" stroke="none">
           <p class="bh-tally-cap">Monster Smash, Cincinnati, October 2026.</p>
         </div>
         <div>
-          <p class="bh-next">Next: a season on the road to the US Open.</p>
+          <p class="bh-next">Next: a season on the road to the <a class="textlink" href="https://www.usopenpickleball.com/" target="_blank" rel="noopener">US Open</a>.</p>
           <a class="bh-more" href="/road">See the road <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
         </div>
       </div>
@@ -554,8 +548,7 @@ fill="currentColor" stroke="none">
             <span class="bk ph h" style="--i:10; --img:url('/images/brickhouse/on-rally.webp'); --pos:45% 40%"></span>
           </div>
         </div>
-        <p class="bh-eyebrow">Our partner club</p>
-        <h2 class="serif display">Their courts. Our athletes. <em class="italic" style="color:var(--orange)">One community.</em></h2>
+        <h2 class="serif display">Their courts. The crew. One community.</h2>
         <p class="prose">Gifts go to the Hustle &amp; Heart Fund: equipment, training and travel for the athletes we support.</p>
         <div class="actions">
           <a href="/donate" class="btn">Donate</a>
@@ -568,6 +561,30 @@ fill="currentColor" stroke="none">
 
 </main>
 
+<aside class="brand-band" aria-label="Events and partners">
+  <div class="wrap brand-band-inner">
+    <div class="brand-group brand-group--events">
+      <h2 class="brand-group-h">Where the athletes we support compete</h2>
+      <ul class="brand-logos">
+        <li><a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener" style="--lh:64px"><img src="/images/brands/us-open-pickleball.svg" alt="Franklin US Open Pickleball Championships" width="159" height="70" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.theapp.global/" target="_blank" rel="noopener" style="--lh:27px"><img src="/images/brands/app-tour.svg" alt="The APP Tour, Association of Pickleball Players" width="653" height="109" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://apatournaments.com/" target="_blank" rel="noopener" style="--lh:60px"><img src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <div class="brand-group brand-group--partners">
+      <h2 class="brand-group-h">Open Court clubs and partners</h2>
+      <ul class="brand-logos">
+        <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.chicagoadaptivesports.com/" target="_blank" rel="noopener" style="--lh:44px"><img src="/images/brands/chicago-adaptive-sports.webp" alt="Chicago Adaptive Sports" width="520" height="196" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.adaptivemobilityproviders.org/" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+  </div>
+</aside>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-top">

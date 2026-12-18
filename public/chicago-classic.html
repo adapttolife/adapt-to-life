@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=616e93b3">
+<link rel="stylesheet" href="/css/site.css?v=676028e6">
+<link rel="stylesheet" href="/css/paper-edge.css?v=7da4e3dc">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <script>if(navigator.connection&&navigator.connection.saveData)document.documentElement.classList.add("save-data");</script>
@@ -318,6 +319,7 @@
   .tear::after{ content:""; position:absolute; z-index:3; left:0; right:0; top:calc(-1 * var(--edge-h) + 2px); height:var(--edge-h); pointer-events:none;
     background-color:var(--tear, var(--canvas)); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light;
     -webkit-mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; }
+  .paper-edge + .tear::after{ display:none; } /* the hero's burned edge is this section's top edge */
   .tear.tear-night::after{ --tear:#171513; --tear-edge:var(--edge-b); }
   .ace-wish.tear{ overflow:visible; }
   /* The Classic mark: a type lockup until the real logo is drawn. */
@@ -522,6 +524,8 @@ fill="currentColor" stroke="none">
     </div>
     <span class="ace-cue" aria-hidden="true"></span>
   </section>
+  <!-- The hero's bottom edge is paper (src/css/paper-edge.css). -->
+  <div class="paper-edge pe-burn" aria-hidden="true"><div class="pe-strip"><i class="pe-fill"></i><i class="pe-art"></i><i class="pe-ember pe-ember-a"></i><i class="pe-ember pe-ember-b"></i><i class="pe-sparks"></i></div></div>
 
   <!-- 2. THE STANDARD: what Monster Smash showed is possible -->
   <section class="band tint cc-paper tear">
@@ -838,5 +842,6 @@ fill="currentColor" stroke="none">
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/living-paint.js?v=9defb1c5" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
+<script src="/js/paper-edge.js?v=bf62200f" defer></script>
 </body>
 </html>

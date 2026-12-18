@@ -29,7 +29,11 @@ const drives = data.drives.filter((d) => d.published !== false);
 const start = (d) => d.starts_at || d.opens;
 const end = (d) => d.ends_at || d.closes || start(d);
 const esc = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 function event(d) {
   const e = {
@@ -44,7 +48,12 @@ function event(d) {
   if (d.image) e.image = SITE + d.image;
   if (d.venue || d.city) {
     e.eventAttendanceMode = "https://schema.org/OfflineEventAttendanceMode";
-    const address = { "@type": "PostalAddress", addressLocality: d.city, addressRegion: d.state, addressCountry: "US" };
+    const address = {
+      "@type": "PostalAddress",
+      addressLocality: d.city,
+      addressRegion: d.state,
+      addressCountry: "US",
+    };
     if (d.address) {
       address.streetAddress = d.address.split(", ")[0];
       const zip = d.address.match(/\b(\d{5})\b/);
@@ -61,7 +70,11 @@ function event(d) {
   if (d.host && d.host_url) e.organizer.url = d.host_url;
   // Athletes we fund play these; Adapt To Life does not run them.
   if (d.relationship === "we_compete")
-    e.performer = { "@type": "SportsTeam", name: "Chicago Pickleball: Wheelie Big Dills", url: SITE + "/pickleball" };
+    e.performer = {
+      "@type": "SportsTeam",
+      name: "Chicago Pickleball: Wheelie Big Dills",
+      url: SITE + "/pickleball",
+    };
   if (d.type === "tournament") e.sport = "Wheelchair pickleball";
   return e;
 }
@@ -88,7 +101,20 @@ const ld = {
   ],
 };
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 function when(d) {
   const [ay, am, ad] = start(d).split("-").map(Number);
   const [by, bm, bd] = end(d).split("-").map(Number);
@@ -96,13 +122,23 @@ function when(d) {
   if (ay === by && am === bm) return `${MONTHS[am - 1]} ${ad} to ${bd}, ${ay}`;
   return `${MONTHS[am - 1]} ${ad} to ${MONTHS[bm - 1]} ${bd}, ${by}`;
 }
-const label = (d) => (d.type === "fundraiser" ? "Fundraiser" : d.type === "tournament" ? "Tournament" : "Event");
-const place = (d) => [d.venue, [d.city, d.state].filter(Boolean).join(", ")].filter(Boolean).join(" &middot; ");
+const label = (d) =>
+  d.type === "fundraiser"
+    ? "Fundraiser"
+    : d.type === "tournament"
+      ? "Tournament"
+      : "Event";
+const place = (d) =>
+  [d.venue, [d.city, d.state].filter(Boolean).join(", ")]
+    .filter(Boolean)
+    .join(" &middot; ");
 function row(d) {
   const res = [];
   if (d.result) res.push(`<span class="tag tag--win">${esc(d.result)}</span>`);
   if (typeof d.raised === "number" && d.raised > 0)
-    res.push(`<span class="tag tag--good">$${d.raised.toLocaleString("en-US")} raised</span>`);
+    res.push(
+      `<span class="tag tag--good">$${d.raised.toLocaleString("en-US")} raised</span>`,
+    );
   const name = d.page
     ? `<a href="${esc(d.page)}">${esc(d.name)}</a>`
     : d.cta_url
@@ -111,19 +147,101 @@ function row(d) {
   return `        <li class="ev-row"><p class="ev-when">${when(d)}</p><div><p class="ev-name">${name}</p>${
     res.length ? `<p class="ev-res">${res.join("")}</p>` : ""
   }<p class="ev-meta">${[label(d), place(d)].filter(Boolean).join(" &middot; ")}${
-    d.host && d.host_url ? ` &middot; Hosted by <a class="ev-host" href="${esc(d.host_url)}" rel="noopener" target="_blank">${esc(d.host)}</a>` : ""
+    d.host && d.host_url
+      ? ` &middot; Hosted by <a class="ev-host" href="${esc(d.host_url)}" rel="noopener" target="_blank">${esc(d.host)}</a>`
+      : ""
   }</p></div>${d.page ? `<a class="ev-go" href="${esc(d.page)}">${d.type === "fundraiser" ? "See the drive" : "Read the story"}</a>` : "<span></span>"}</li>`;
 }
-const rows = [...drives].sort((a, b) => start(b).localeCompare(start(a))).map(row).join("\n");
+const rows = [...drives]
+  .sort((a, b) => start(b).localeCompare(start(a)))
+  .map(row)
+  .join("\n");
+
+// The community board ("In the works"): things that are coming but have no
+// date yet, pinned to a cork board. Each object fits what it announces: the
+// Chicago Classic is a printed flyer, the US Open lottery an entry ticket, the
+// ACE night a post-it, plus one real crew photo print. Copy lives here; the
+// look lives in src/css/site.css (.pb). Assets: public/images/paper/board/,
+// sources in the T3 scratch folder atl-paper-universe.keep/board-v2.
+const IMG = "/images/paper/board";
+const tack = (color, x = 0) =>
+  `<i class="pb-tack pb-tack--${color}" style="--x:${x}px" aria-hidden="true"></i>`;
+const tape = (where) => `<i class="pb-tape pb-tape--${where}" aria-hidden="true"></i>`;
+const board = `      <div class="ev-works pb">
+        <div class="pb-cork">
+          <h3 class="pb-label"><span>In the works</span></h3>
+          <ul class="pb-items">
+            <li class="pb-item pb-ticket" style="--tilt:-0.8deg">
+              <div class="pb-paper">
+                <p class="pb-stub" aria-hidden="true"><span>Lottery</span><b>2027</b></p>
+                <div class="pb-copy">
+                  <h4 class="pb-title"><a href="/us-open-2027">2027 US Open Player Lottery</a></h4>
+                  <p class="pb-text">Free to enter, January 13 to 20. Run by the US Open; the tournament is April 16 to 24 in Naples.</p>
+                </div>
+              </div>
+              ${tape("tl")}${tape("tr")}
+            </li>
+            <li class="pb-item pb-flyer" style="--tilt:1deg">
+              <div class="pb-paper">
+                <p class="pb-kicker" aria-hidden="true">Tournament</p>
+                <div class="pb-photo">
+                  <img src="${IMG}/classic-flyer.7b10d53b.webp" width="720" height="540" alt="Juan Ortiz in his sport wheelchair, paddle up, on a dark indoor court" loading="lazy" decoding="async">
+                  <img class="pb-badge" src="/images/pickleball/wheelie-big-dills-badge.webp" width="320" height="319" alt="Chicago Pickleball: Wheelie Big Dills badge" loading="lazy" decoding="async">
+                </div>
+                <div class="pb-copy">
+                  <h4 class="pb-title"><a href="/chicago-classic">The Chicago Classic, Wheelchair Pickleball Tournament</a></h4>
+                  <p class="pb-text">Presented by Adapt To Life. Date and court to come.</p>
+                </div>
+                <p class="pb-tabs" aria-hidden="true">${"<span>/chicago-classic</span>".repeat(16)}</p>
+              </div>
+              ${tack("red", -4)}
+            </li>
+            <li class="pb-item pb-postit" style="--tilt:-2deg">
+              <div class="pb-paper">
+                <div class="pb-copy">
+                  <h4 class="pb-title"><a href="/ace#together">Try Adaptive Night at ACE</a></h4>
+                  <p class="pb-text">Club members play from sport chairs alongside the crew. Date to come.</p>
+                </div>
+              </div>
+              ${tack("night", 5)}
+            </li>
+            <li class="pb-item pb-print" style="--tilt:1.4deg">
+              <figure class="pb-paper">
+                <img src="${IMG}/crew-print.d398855a.webp" width="560" height="560" alt="Athletes in sport wheelchairs and Adapt To Life shirts bump fists between matches at Monster Smash" loading="lazy" decoding="async">
+                <figcaption>Monster Smash 2026</figcaption>
+              </figure>
+              ${tape("top")}
+            </li>
+          </ul>
+        </div>
+      </div>`;
 
 let html = readFileSync(FILE, "utf8");
+// Sofia Sans Condensed (the home page's display face) for the flyer headline.
+if (!html.includes("Sofia+Sans+Condensed"))
+  html = html.replace(
+    /family=Sofia\+Sans:ital,wght@0,400\.\.900;1,400\.\.900&display=swap/,
+    "family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap",
+  );
+// First run: wrap the hand-written block in markers; after that, put() owns it.
+if (!html.includes("<!-- events:board -->"))
+  html = html.replace(
+    /      <div class="ev-works[^"]*">[\s\S]*?<\/ul>\n      <\/div>\n/,
+    "<!-- events:board -->\n<!-- /events:board -->\n",
+  );
 const put = (name, body) => {
-  const re = new RegExp(`(<!-- events:${name} -->)[\\s\\S]*?(<!-- /events:${name} -->)`);
+  const re = new RegExp(
+    `(<!-- events:${name} -->)[\\s\\S]*?(<!-- /events:${name} -->)`,
+  );
   if (!re.test(html)) throw new Error(`events.html has no events:${name} markers`);
   html = html.replace(re, `$1\n${body}\n$2`);
 };
-put("ld", `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`);
+put(
+  "ld",
+  `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`,
+);
 put("list", rows);
+put("board", board);
 
 const current = readFileSync(FILE, "utf8");
 if (process.argv.includes("--check")) {

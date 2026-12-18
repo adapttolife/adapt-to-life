@@ -185,7 +185,7 @@ const board = `      <div class="ev-works pb">
               <div class="pb-paper">
                 <p class="pb-kicker" aria-hidden="true">Tournament</p>
                 <div class="pb-photo">
-                  <img src="${IMG}/classic-flyer.7b10d53b.webp" width="720" height="540" alt="Juan Ortiz in his sport wheelchair, paddle up, on a dark indoor court" loading="lazy" decoding="async">
+                  <img src="${IMG}/classic-flyer.ddd676a3.webp" width="960" height="720" alt="Juan Ortiz in his sport wheelchair, ball in hand, on a dark indoor court" loading="lazy" decoding="async">
                   <img class="pb-badge" src="/images/pickleball/wheelie-big-dills-badge.webp" width="320" height="319" alt="Chicago Pickleball: Wheelie Big Dills badge" loading="lazy" decoding="async">
                 </div>
                 <div class="pb-copy">

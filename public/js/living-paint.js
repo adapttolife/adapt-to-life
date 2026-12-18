@@ -27,7 +27,7 @@
    click skips it.
    ========================================================================== */
 (function () {
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMq = matchMedia("(prefers-reduced-motion: reduce)"), reduce = reduceMq.matches, stopped = false;
   var save = navigator.connection && navigator.connection.saveData;
   var loaderEl = document.querySelector("[data-paint-loader]");
   if (reduce || save || !("WebGL2RenderingContext" in window)) {
@@ -157,7 +157,7 @@
       gl.uniform1f(U.uFocus, +(el.dataset.focus || .5));
       gl.uniform1f(U.uMotes, +(el.dataset.motes || 0));
       gl.uniform3fv(U.uPaper, hex(el.dataset.paper || "#EFE8DC"));
-      if (!el.isConnected) { var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); return; } /* the loader lifted before its painting arrived: never draw a detached canvas */
+      if (!el.isConnected || stopped) { var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); return; } /* the loader lifted before its painting arrived: never draw a detached canvas */
       var pos = (el.dataset.pos || ".5 .5").split(" ").map(Number);
       var it = {
         el: el, c: c, gl: gl, U: U, iw: src.naturalWidth, ih: src.naturalHeight, px: pos[0], py: pos[1],
@@ -206,7 +206,23 @@
 
   if (fine) addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; kick(); }, { passive: true });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
-  function kick() { if (!raf && visible.size && !document.hidden) raf = requestAnimationFrame(frame); }
+  function kick() { if (!raf && !stopped && visible.size && !document.hidden) raf = requestAnimationFrame(frame); }
+
+  /* Reduce Motion switched on mid-visit: stop for good and leave each <img> as it is. */
+  function still() {
+    if (stopped || !reduceMq.matches) return; stopped = true;
+    cancelAnimationFrame(raf); raf = 0; near.disconnect(); watch.disconnect(); visible.clear();
+    items.splice(0).forEach(function (it) {
+      if (it.ro) it.ro.disconnect();
+      var lose = it.gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+      if (it.c.parentNode) it.c.parentNode.removeChild(it.c);
+      it.el.classList.remove("live", "pre");
+      if (it.reveal < 1 && it.onRevealed) { it.reveal = 1; it.onRevealed(); }
+    });
+    if (loaderEl && loaderEl.isConnected) loaderEl.remove();
+    document.documentElement.classList.remove("paint-in");
+  }
+  if (reduceMq.addEventListener) reduceMq.addEventListener("change", still);
 
   function frame(now) {
     raf = 0; var dt = Math.min(64, now - last); last = now; var t = (now - t0) / 1000;

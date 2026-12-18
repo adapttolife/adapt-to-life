@@ -29,9 +29,6 @@
 //
 //   node scripts/build-events.mjs          write the page and both feeds
 //   node scripts/build-events.mjs --check  fail if any of the three is stale
-//   CAL_LAYOUT=weeks node scripts/build-events.mjs   the other calendar layout
-//       (design round Dec 18 2026: "grid" is a month grid with a pager,
-//       "weeks" lists only the weeks that hold a date; delete the loser)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,7 +50,6 @@ const drives = data.drives.filter((d) => d.published !== false);
 // Dated things someone else runs that the site points to (the US Open lottery
 // and the US Open). They join the calendar, the feeds and the record.
 const dates = (data.dates || []).filter((d) => d.published !== false);
-const LAYOUT = process.env.CAL_LAYOUT === "weeks" ? "weeks" : "grid";
 
 const start = (d) => d.starts_at || d.opens;
 const end = (d) => d.ends_at || d.closes || start(d);
@@ -250,7 +246,7 @@ put(
 );
 put("list", rows);
 put("board", board);
-put("cal", calendarHtml(data, LAYOUT));
+put("cal", calendarHtml(data));
 put("feeds", feedLinks());
 
 const entries = calendarEntries(data);
@@ -260,14 +256,18 @@ const out = [
   [join(ROOT, "public/events.xml"), rssFeed(entries)],
 ];
 if (process.argv.includes("--check")) {
-  const stale = out.filter(([f, body]) => !existsSync(f) || readFileSync(f, "utf8") !== body);
+  const stale = out.filter(
+    ([f, body]) => !existsSync(f) || readFileSync(f, "utf8") !== body,
+  );
   if (stale.length) {
     for (const [f] of stale)
-      console.error(`${f.replace(ROOT + "/", "")} is stale: run node scripts/build-events.mjs`);
+      console.error(
+        `${f.replace(ROOT + "/", "")} is stale: run node scripts/build-events.mjs`,
+      );
     process.exit(1);
   }
   console.log("events.html, events.ics and events.xml are up to date");
 } else {
   for (const [f, body] of out) writeFileSync(f, body);
-  console.log(`events.html, events.ics, events.xml: ${entries.length} dated entries (${LAYOUT} layout)`);
+  console.log(`events.html, events.ics, events.xml: ${entries.length} dated entries`);
 }

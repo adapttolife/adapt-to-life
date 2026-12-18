@@ -24,7 +24,20 @@ export const CAL_DESC =
 // (RFC 7986), Outlook reads X-PUBLISHED-TTL; Google picks its own pace.
 const REFRESH = "PT12H";
 
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MON = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 const MONTH = [
   "January",
   "February",
@@ -39,7 +52,15 @@ const MONTH = [
   "November",
   "December",
 ];
-const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const DAY = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
 export const TYPES = {
   tournament: "Tournament",
@@ -144,7 +165,10 @@ export function icsFeed(entries) {
     `X-PUBLISHED-TTL:${REFRESH}`,
   ];
   for (const e of entries) {
-    const location = [e.venue, e.address || [e.city, e.state].filter(Boolean).join(", ")]
+    const location = [
+      e.venue,
+      e.address || [e.city, e.state].filter(Boolean).join(", "),
+    ]
       .filter(Boolean)
       .join(", ");
     const description = [
@@ -177,7 +201,8 @@ export function icsFeed(entries) {
 }
 
 // ---- /events.xml -----------------------------------------------------------
-const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const xml = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const rfc822 = (s) => utc(s).toUTCString().replace("00:00:00", "12:00:00");
 export function rssFeed(entries) {
   const newest = entries.reduce((m, e) => (e.stamp > m ? e.stamp : m), "0000-00-00");
@@ -242,7 +267,7 @@ function monthsBetween(first, last) {
   const [ly, lm] = parts(last + "-01");
   while (y < ly || (y === ly && m <= lm)) {
     out.push(`${y}-${String(m).padStart(2, "0")}`);
-    if (++m > 12) (m = 1), y++;
+    if (++m > 12) ((m = 1), y++);
   }
   return out;
 }
@@ -275,8 +300,8 @@ function dayCell(day, inMonth, entries, lane) {
   return `<td class="cal-d has-ev" data-date="${day}"><a class="cal-dl" href="#ev-${to.slug}"><span class="cal-n">${n}</span><span class="cal-sr">: ${html(said)}</span></a><span class="cal-bars" aria-hidden="true">${bars}</span></td>`;
 }
 
-// A month as a table. `weeksOnly` keeps just the weeks that hold a date.
-function monthTable(key, entries, lane, weeksOnly) {
+// A month as a table.
+function monthTable(key, entries, lane) {
   const first = utc(`${key}-01`);
   const rows = [];
   let cursor = addDays(`${key}-01`, -first.getUTCDay());
@@ -286,10 +311,6 @@ function monthTable(key, entries, lane, weeksOnly) {
     cursor = addDays(cursor, 7);
     const inMonth = (day) => monthKey(day) === key;
     const any = week.some(inMonth);
-    const marked = week.some(
-      (day) => inMonth(day) && entries.some((e) => e.start <= day && day <= e.end),
-    );
-    if (weeksOnly && !marked) continue;
     rows.push(
       `            <tr${any ? "" : ' class="cal-pad" aria-hidden="true"'}>${week.map((day) => dayCell(day, inMonth(day), entries, lane)).join("")}</tr>`,
     );
@@ -311,7 +332,9 @@ function dateBlock(e) {
   const [, am, ad] = parts(e.start);
   const [, bm, bd] = parts(e.end);
   const to =
-    e.start === e.end ? "" : `<span class="cal-to">to ${am === bm ? "" : MON[bm - 1] + " "}${bd}</span>`;
+    e.start === e.end
+      ? ""
+      : `<span class="cal-to">to ${am === bm ? "" : MON[bm - 1] + " "}${bd}</span>`;
   return `<p class="cal-when"><time datetime="${e.start}"><span class="cal-mo">${MON[am - 1]}</span> <b class="cal-day">${ad}</b></time> ${to}<span class="cal-sr">, ${e.start.slice(0, 4)}</span></p>`;
 }
 
@@ -323,13 +346,19 @@ const nameLink = (e) =>
       : html(e.name);
 const goLabel = (e) =>
   e.link_label ||
-  (e.type === "fundraiser" ? "See the drive" : e.type === "tournament" ? "Read the story" : "");
+  (e.type === "fundraiser"
+    ? "See the drive"
+    : e.type === "tournament"
+      ? "Read the story"
+      : "");
 
 export function agendaRow(e) {
   const res = [];
   if (e.result) res.push(`<span class="tag tag--win">${html(e.result)}</span>`);
   if (e.raised)
-    res.push(`<span class="tag tag--good">$${e.raised.toLocaleString("en-US")} raised</span>`);
+    res.push(
+      `<span class="tag tag--good">$${e.raised.toLocaleString("en-US")} raised</span>`,
+    );
   const meta = [
     `<i class="cal-key t-${e.type}" aria-hidden="true"></i>${TYPES[e.type]}`,
     html(place(e)),
@@ -354,9 +383,11 @@ function legend(entries) {
   return `          <ul class="cal-legend" aria-label="What the bars mean">${seen.map((t) => `<li><i class="cal-key t-${t}" aria-hidden="true"></i>${TYPES[t]}</li>`).join("")}</ul>`;
 }
 
-function monthBlock(key, entries, lane, layout, key_) {
+function monthBlock(key, entries, lane, key_) {
   const mine = entries.filter((e) => monthKey(e.start) === key);
-  const touching = entries.filter((e) => monthKey(e.start) <= key && key <= monthKey(e.end));
+  const touching = entries.filter(
+    (e) => monthKey(e.start) <= key && key <= monthKey(e.end),
+  );
   const list = mine.length
     ? `          <ol class="cal-list">\n${mine.map(agendaRow).join("\n")}\n          </ol>`
     : touching.length
@@ -366,7 +397,7 @@ function monthBlock(key, entries, lane, layout, key_) {
         <h3 class="cal-mh" id="cal-h-${key}" tabindex="-1">${monthName(key)}</h3>
         <div class="cal-cols">
           <div class="cal-gridwrap">
-${monthTable(key, touching, lane, layout === "weeks")}${key_ ? "\n" + key_ : ""}
+${monthTable(key, touching, lane)}${key_ ? "\n" + key_ : ""}
           </div>
           <div class="cal-side">
 ${list}
@@ -418,29 +449,24 @@ ${items
       </section>`;
 }
 
-// The whole calendar block. layout "grid": every month from the first date to
-// the last, one on screen at a time once the script runs (a pager). layout
-// "weeks": only the months that hold a date, each showing just its marked
-// weeks, all on one scroll.
-export function calendarHtml(data, layout = "grid") {
+// The whole calendar block: every month from the first date to the last, one
+// on screen at a time once the script runs (a pager). Without JavaScript every
+// month that holds a date is listed in order.
+export function calendarHtml(data) {
   const entries = calendarEntries(data);
   const lane = lanes(entries);
   const first = monthKey(entries[0].start);
-  const last = monthKey(entries.reduce((m, e) => (e.end > m ? e.end : m), entries[0].end));
+  const last = monthKey(
+    entries.reduce((m, e) => (e.end > m ? e.end : m), entries[0].end),
+  );
   const all = monthsBetween(first, last);
-  const held = all.filter((k) => entries.some((e) => monthKey(e.start) <= k && k <= monthKey(e.end)));
-  const months = layout === "weeks" ? held : all;
-  const pager =
-    layout === "grid"
-      ? `      <p class="cal-pager">
+  const months = all;
+  const pager = `      <p class="cal-pager">
         <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">${icon("back", "bold", "cal-ico")}</button>
         <button type="button" class="cal-nav" id="calNext" aria-label="Next month">${icon("arrow", "bold", "cal-ico")}</button>
       </p>
-      <p class="cal-sr" id="calSay" role="status" aria-live="polite"></p>`
-      : `      <nav class="cal-jump" aria-label="Months on the calendar">
-        <ul>${held.map((k) => `<li><a href="#cal-${k}" data-month="${k}">${MON[+k.slice(5) - 1]} ${k.slice(0, 4)}</a></li>`).join("")}</ul>
-      </nav>`;
-  return `    <div class="cal" id="cal" data-layout="${layout}">
+      <p class="cal-sr" id="calSay" role="status" aria-live="polite"></p>`;
+  return `    <div class="cal" id="cal" data-layout="grid">
       <div class="cal-head">
         <h2 class="serif cal-title" id="calTitle">Calendar</h2>
         <a class="cal-sublink" href="#calSub">${icon("event", "bold", "cal-ico")}Add to your calendar</a>
@@ -453,9 +479,8 @@ export function calendarHtml(data, layout = "grid") {
       <div class="cal-body">
 ${pager}
       <ol class="cal-months">
-${months.map((k) => monthBlock(k, entries, lane, layout, layout === "grid" ? legend(entries) : "")).join("\n")}
+${months.map((k) => monthBlock(k, entries, lane, legend(entries))).join("\n")}
       </ol>
-      <p class="cal-pastnote" id="calPastNote" hidden>Earlier dates are in <a href="#evPastSection">the record below</a>.</p>
       </div>
       <div class="cal-foot">
 ${subscribe()}

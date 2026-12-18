@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
+<script>if(navigator.connection&&navigator.connection.saveData)document.documentElement.classList.add("save-data");</script>
 <style>
   /* The Chicago Classic. Built on the ACE partner page pieces (dark hero with
      the two marks, tick + eyebrow, dark cards, closing). Date and court are
@@ -42,6 +43,7 @@
   .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:55% 35%; display:block; animation:ace-push 22s ease-in-out infinite alternate; transform-origin:70% 40%; }
   @keyframes ace-push{ from{ transform:scale(1.02); } to{ transform:scale(1.08); } }
   @media (prefers-reduced-motion: reduce){ .ace-hero-photo img{ animation:none; } }
+  .save-data .ace-hero-photo img{ animation:none; }
   .ace-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:
       radial-gradient(ellipse 50% 60% at 18% 60%, rgba(255,92,57,0.2) 0%, transparent 70%),
       linear-gradient(90deg, rgba(23,21,19,0.6) 0%, rgba(59,59,70,0.3) 40%, transparent 60%),

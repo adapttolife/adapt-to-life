@@ -5052,6 +5052,7 @@ a.win-band:focus-visible {
 .pb-copy {
   position: relative;
   transform: rotate(calc(-1 * var(--tilt)));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .pb-title {
   margin: 0;
@@ -5088,6 +5089,13 @@ a.win-band:focus-visible {
 .pb-item:hover .pb-paper,
 .pb-item:focus-within .pb-paper {
   box-shadow: var(--lift);
+}
+/* the paper straightens, so the words drop their counter turn with it (Neon) */
+.pb-item:hover .pb-copy,
+.pb-item:focus-within .pb-copy,
+.pb-item:hover figcaption,
+.pb-item:focus-within figcaption {
+  transform: none;
 }
 .pb-item:has(:focus-visible) {
   /* night, not orange: orange disappears on the cork (Grok, PR 540) */
@@ -5378,6 +5386,7 @@ a.win-band:focus-visible {
   text-transform: uppercase;
   color: var(--ink-soft);
   transform: rotate(calc(-1 * var(--tilt)));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* phone: a stacked board that still reads as pinned objects */
@@ -5501,6 +5510,14 @@ a.win-band:focus-visible {
   }
   .pb-item:hover {
     transform: rotate(var(--tilt));
+  }
+  .pb-copy,
+  .pb-item figcaption {
+    transition: none;
+  }
+  .pb-item:hover:not(:focus-within) .pb-copy,
+  .pb-item:hover:not(:focus-within) figcaption {
+    transform: rotate(calc(-1 * var(--tilt)));
   }
 }
 @media (forced-colors: active) {

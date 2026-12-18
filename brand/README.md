@@ -4,6 +4,8 @@ This folder is the map of Adapt To Life's design assets: logos, icons and symbol
 
 Read this before you pick a logo for anything. On 2026-09-29 an agent put the retired swoosh mark on a signed grant letter because it took `atl-logo.svg`, the most official-sounding name in the repo, at face value. That file existed in two places, `brand/` and `public/images/`, with nothing saying it was retired. The `brand/` copy now lives in `obsolete/`, and `test/brand_door.test.js` fails if a file in this folder is not listed below.
 
+How the website looks and why (the layers, the paper edges, the objects, the palette guard, and a dated history of how the brand grew) is in [`docs/BRAND-UNIVERSE.md`](../docs/BRAND-UNIVERSE.md).
+
 The design source of truth is Alec's Drive: *Adapt To Life Brand Standards, Canonical Working Reference* (Google Doc) and the Laura Lian Creative Partners identity set dated 2026-09-02. `identity/` is a copy of that set. If the two ever disagree, Drive wins; re-copy it here.
 
 ## Print, documents, letterhead, anything a person holds

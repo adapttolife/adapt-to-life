@@ -4921,3 +4921,113 @@ a.win-band:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Paper surfaces for dispatches, community notices, and archive photographs. */
+.bp .paper-sheet {
+  position: relative;
+  padding: clamp(22px, 4vw, 58px);
+  background: #f9f7f2 url(/images/paper/newsprint.webp);
+  border-top: 4px double var(--ink);
+  box-shadow: 0 6px 15px #31251a19;
+}
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    var(--rule-strong) 50%,
+    #efe8dc 53%
+  );
+}
+.paper-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 7px;
+  background: #f9f7f2;
+  mask: url(/images/asnm-paint/deckle-bottom.svg) repeat-x top / 240px 7px;
+}
+.ev-works.paper-board {
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--orange) url(/images/paper/cork.webp) repeat;
+  box-shadow: inset 0 2px 8px #33221370;
+}
+.paper-board h3.eyebrow {
+  display: inline-flex;
+  background: var(--ink);
+  padding: 6px 12px;
+  color: #f9f7f2;
+}
+.paper-board .ev-works-list a {
+  position: relative;
+  padding-top: 32px;
+  background: color-mix(in srgb, var(--paper) 72%, gold);
+  color: var(--ink);
+  border-radius: 1px;
+  transform: rotate(-0.6deg);
+  box-shadow: 1px 4px 6px #31201455;
+}
+.paper-board li:nth-child(even) a {
+  background: color-mix(in srgb, var(--paper) 73%, var(--orange));
+  transform: rotate(0.8deg);
+}
+.paper-board .ev-works-list span {
+  color: var(--ink);
+}
+.paper-board .ev-works-list b {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.paper-board li a::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--paper),
+    var(--orange) 58%,
+    var(--ink)
+  );
+  box-shadow: 1px 3px 3px #38221477;
+}
+figure.paper-print {
+  position: relative;
+  margin: 16px auto;
+  padding: 10px 10px 14px;
+  align-self: start;
+  max-width: 560px;
+  background: #f9f7f2;
+  box-shadow: 1px 4px 12px #20180f35;
+}
+figure.paper-print::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: 34%;
+  width: 30%;
+  height: 21px;
+  transform: rotate(-4deg);
+  background: #dbcba9ce;
+}
+figure.paper-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  filter: sepia(0.12) saturate(0.88);
+}
+figure.paper-print figcaption {
+  margin: 9px 3px 0;
+  font: 600 0.875rem/1.4 var(--font-display);
+  color: var(--ink);
+}

@@ -117,6 +117,7 @@ function row(d) {
 const rows = [...drives].sort((a, b) => start(b).localeCompare(start(a))).map(row).join("\n");
 
 let html = readFileSync(FILE, "utf8");
+html = html.replace(/class="ev-works(?: paper-board)?"/, 'class="ev-works paper-board"');
 const put = (name, body) => {
   const re = new RegExp(`(<!-- events:${name} -->)[\\s\\S]*?(<!-- /events:${name} -->)`);
   if (!re.test(html)) throw new Error(`events.html has no events:${name} markers`);

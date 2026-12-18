@@ -68,6 +68,7 @@ const BODY = `<!-- karen:start -->
   <section class="dark band kr-photos">
     <div class="wrap">
       <div class="kr-ph-grid">
+        <figure class="paper-print"><img src="/images/karen-waterskiing.jpg" width="1600" height="1067" loading="lazy" alt="Karen Atkinson water skiing"><figcaption>Karen Atkinson water skiing</figcaption></figure>
 ${PHOTOS.map(
   (p, i) => `        <figure class="reveal"><img src="${p.src}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="${i ? "lazy" : "eager"}" decoding="async"><figcaption>${p.cap} Photo: <a href="${esc(p.credit[1])}" target="_blank" rel="noopener">${p.credit[0]}</a></figcaption></figure>`,
 ).join("\n")}

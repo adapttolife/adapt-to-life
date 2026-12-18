@@ -21,9 +21,10 @@
 // the hub is the front page of "The Adaptive Record", one sheet of newsprint
 // with a nameplate, an edition line, a section index, the lead, stories in
 // ruled columns and a rail with the subscribe coupon, the briefs and the two
-// doors. Posts sit on the same sheet under a nameplate strip. Photos are
-// printed on newsprint at build time (scripts/lib/halftone.mjs); the look
-// lives in src/css/paper-news.css, loaded on these pages only.
+// doors. Posts sit on the same sheet under a nameplate strip. Photos stay
+// exactly as taken, in full colour (Alec, Dec 18 2026: the pictures are too
+// powerful to obscure); the look lives in src/css/paper-news.css, loaded on
+// these pages only.
 //
 // Posts are signed by a person, with their face (Alec, Nov 12 2026: "Should
 // the author be me? A person? Use my profile picture more? Give more
@@ -50,7 +51,6 @@ import { pageShell, metaBlock, esc, text } from "./lib/page-shell.mjs";
 import { versionHtml } from "./version-assets.mjs";
 import { STORIES } from "../data/event-stories.mjs";
 import { resultLine } from "./lib/results.mjs";
-import { halftone, PRINT_V } from "./lib/halftone.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://adapttolife.org";
@@ -132,27 +132,6 @@ async function photoOf(key, spec, widths) {
   }
   return { ...out, alt: spec.alt || "" };
 }
-// The same crop printed on newsprint (scripts/lib/halftone.mjs): what the
-// blog's own pages show. The colour photo stays for share cards, structured
-// data and the "More from the blog" rows on other pages. `lines` is the dot
-// screen across the image, so every width in a srcset prints the same dot.
-async function printOf(key, spec, widths, lines) {
-  const { src, x, y, w, h } = spec;
-  const out = {};
-  for (const width of widths.filter((wd, i) => i === 0 || wd <= w * 1.15)) {
-    const tag = createHash("sha256").update(JSON.stringify({ src, x, y, w, h, width, lines, v: PRINT_V, q: 80 })).digest("hex").slice(0, 8);
-    const name = `${key}-${width}.print.${tag}.webp`;
-    wanted.add(name);
-    out[width] = `/images/blog/${name}`;
-    if (existsSync(join(IMG_DIR, name))) continue;
-    if (check) throw new Error(`${key}: ${name} is missing; run npm run blog`);
-    mkdirSync(IMG_DIR, { recursive: true });
-    const crop = await sharp(join(ROOT, src)).extract({ left: x, top: y, width: w, height: h }).toBuffer();
-    await (await halftone(crop, width, lines)).webp({ quality: 80 }).toFile(join(IMG_DIR, name));
-    console.log(`public/images/blog/${name}`);
-  }
-  return { ...out, alt: spec.alt || "" };
-}
 // A person's face: a square region, cut once to a 160px avatar (sharp at 2x
 // for the 72px "Written by" box, and reused for the smaller bylines).
 async function avatarOf(key, spec) {
@@ -185,8 +164,6 @@ const authorOf = (slug, p) => {
 };
 
 const COVER = [480, 800, 1200];
-const THUMB_LINES = 96; // a thumbnail's dot screen, lines across the photo
-const COVER_LINES = 150; // a cover's: finer, since it prints larger
 const largest = (ph) => ph[1200] || ph[800] || ph[480];
 
 // ---- entries: everything the hub lists, newest first ----------------------
@@ -197,13 +174,15 @@ async function entries() {
   for (const e of out) {
     e.mins = minutes(e.post ? e.post.body : pageMain(e.href));
     e.photo = await photoOf(e.key, e.spec, e.post ? COVER : [480]);
-    e.print = await printOf(e.key, e.spec, [480], THUMB_LINES);
-    if (e.post) e.printCover = await printOf(e.key, e.spec, COVER, COVER_LINES);
+    // Photos show as they are, in full colour (Alec, Dec 18 2026: "I'd much
+    // rather just go back to the original images... and not obscure" them).
+    e.print = await photoOf(e.key, e.spec, [480]);
+    if (e.post) e.printCover = await photoOf(e.key, e.spec, COVER);
   }
   // The newest entry leads the hub on a cover, post or page.
   if (out[0] && !out[0].post) {
     out[0].photo = await photoOf(out[0].key, out[0].spec, COVER);
-    out[0].printCover = await printOf(out[0].key, out[0].spec, COVER, COVER_LINES);
+    out[0].printCover = out[0].photo;
   }
   return out;
 }
@@ -483,7 +462,7 @@ ${shell.tail}
 const meta = (e) =>
   `<p class="bp-meta"><span class="bp-meta-sec">${SECTIONS[e.section].name}</span><span class="bp-meta-info">${e.showDate ? `<time datetime="${e.published}">${day(e.published)}</time>` : e.label} &middot; ${e.mins} min read</span></p>`;
 
-// Photos on the blog's own pages are the newsprint prints (printOf).
+// Photos on the blog's own pages: the original crops, in colour.
 const thumb = (e) =>
   `<span class="bp-ph-wrap"><img class="bp-ph" src="${e.print[480]}" alt="" width="480" height="320" loading="lazy" decoding="async"></span>`;
 

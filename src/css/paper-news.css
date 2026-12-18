@@ -297,7 +297,7 @@
   color: var(--muted);
 }
 
-/* Printed photos: a thin keyline, no rounding, multiplied into the paper. */
+/* Photos: a thin keyline, no rounding, shown exactly as taken (full colour). */
 .np-fig {
   margin: 0;
 }
@@ -309,7 +309,6 @@
 }
 .bp-news .bp-ph {
   background: transparent;
-  mix-blend-mode: multiply;
 }
 .np-sechead {
   padding-top: 0.45rem;

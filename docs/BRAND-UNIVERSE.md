@@ -17,27 +17,35 @@ of clay. Most of the site is still clean: straight edges, plain boxes, quiet typ
 paint are moments, and they work because the sections around them are calm. The goal is depth and
 soul, so the site reads as made by people who love this sport and never as a template.
 
-## The three layers
+## The four layers and the restraint budget
 
-| Layer | What it is | Where it goes |
-|---|---|---|
-| 1. Real photos and video | Athletes, courts, tournaments, as they were shot | The hero of every page, and anywhere a person is the point |
-| 2. Paper and print objects | Torn edges, newsprint, the cork board, post-its, tickets, flyers, taped photo prints | A page's one special object: the blog, the events board, an old photo |
-| 3. Oil, clay and fire | Living paintings, the clay plaque, the burned edge with its embers | Accents on secondary pages, behind or below the real people |
+| Layer | What it is | Cap per page | Never |
+|---|---|---|---|
+| 1. Real photos and video | Proof. Athletes, courts, tournaments, as they were shot | No cap | Filtered, or replaced by a drawing of that person |
+| 2. Paper and print objects | Torn edges, newsprint, the cork board, post-its, tickets, flyers, taped photo prints | One per page | Stacked with another texture family |
+| 3. Oil paintings | Unframed atmospheric scenes of a place or future we cannot photograph yet | One painted band | In a hero, framed, or one per list item |
+| 4. Plaques and sport emblems | **Plaque:** one framed impasto keepsake object that stands for the page's whole idea (medal, jar, road map, court, chair). **Sport emblems:** monochrome vector marks in `public/images/asnm-emblems/` used either at small list scale or as oversized low-opacity (`~10–12%`) background watermarks behind editorial copy | **Plaque: one, hard cap.** Emblems: no cap | **Plaque:** a named person, a list, a grid, a hero, beside a form, or twice on a page. **Emblems:** multi-color, boxed in cards/shadows, high-opacity behind text, or mixed inline with Phosphor UI icons |
 
 Rules that hold the layers together:
 
-- A hero is a real person or real video. A painting never takes the first banner.
+- A hero is a real person or real video. A painting or plaque never takes the first banner.
 - The home page hero's content does not change: the mosaic, a headline and the mission line. No
   facts, stats, badges or buttons on it. Only its bottom edge is paper.
 - Paintings use real colors (green and blue courts, white lines, a yellow ball), loose brushwork
   and faces of a few strokes, so nobody in a painting is a portrait of a real person.
 - Never label paintings or site artwork as "made with AI" (or add AI creation notes or captions).
   The art stands on its own; `test/no_ai_labels.test.js` enforces it across `public/`.
+- **When a page earns a plaque:** one keepsake object on a campaign or destination page whose whole
+  idea is a thing (medal, jar, road, court, chair) when no real photo of it exists and the page has
+  no paper object. Zero plaques on the home page, bios, lists, directories, forms, the blog (the
+  newspaper is its object), or `/events` (the board is its object). Order of preference: a real
+  photo of the thing, then a paper object, then a plaque.
+- **Painting plus plaque on one page:** allowed as "one scene, one object" only when they sit in
+  separate sections and never share a screen (as on `/us-open-2027`).
 - Anything a person types into, pays through or reads a number from stays clean: forms, the
   donation card, sponsor tiers, tables, the nav and the footer.
 - One special object per page is usually enough. Do not stack more than three texture families
-  in one screen, and never put clay and fire together.
+  in one screen, and never put a plaque and fire together.
 
 ## The three section edges
 
@@ -68,8 +76,8 @@ moments where it works really well." So:
 | Taped photo prints | `/about`, `/karen` | Old family photos (the water ski pictures) as prints with an off-white border, a slight tilt and a strip of tape |
 | Living paintings | `/chicago-classic`, `/us-open-2027` | Oil paintings behind supporting sections. The still paints first; where motion is allowed a gentle depth effect, raking light and dust come in, and the painting brushes on the first time it is seen |
 | The paint-in loader | `/chicago-classic` | Once per visit a painting paints itself in, then lifts away. Any key, tap or click skips it |
-| The clay plaque | `/adaptive-sports-near-me` | A sculpted court plaque at the close of the page. The first clay object |
-| The clay lab | Playground only | In progress: more clay accents (paddles, a court, a club, a medal). Nothing from it is on the site yet |
+| Plaques | `/adaptive-sports-near-me`, `/chicago-classic`, `/donate`, `/us-open-2027` | Framed thick-impasto keepsake objects (court, gold medal, pickleball jar, Chicago-to-Naples road map). Hard cap of one per page, never a person or a multi-plaque grid |
+| Sport emblems | `/adaptive-sports-near-me`, `/karen` | Monochrome vector sport marks derived from the Adapt To Life swoosh (`public/images/asnm-emblems/`), used at type scale to name sports in timelines and directory rows |
 | Partner and event logos | Site wide band, partner pages | Official logos of the organizations the site names, each linked to its owner |
 
 ## The photo rule
@@ -169,7 +177,8 @@ These decide what a layout may contain, so they belong here as well as in `CONTE
 | The community board | The "Community board" block in `src/css/site.css`, built by `scripts/build-events.mjs` (`npm run events`), art in `public/images/paper/board/` |
 | Taped photo prints | `figure.paper-print` in `src/css/site.css`; used in `public/about.html` and `scripts/build-karen.mjs` |
 | Living paintings and the loader | `public/js/living-paint.js`, paintings and depth maps in `public/images/paint/` |
-| Clay plaque, impasto and plain tears | `src/css/asnm-paint.css`, art in `public/images/asnm-paint/` |
+| Plaques and impasto | `public/images/clay/`, `src/css/asnm-paint.css`, `public/images/asnm-paint/` |
+| Sport emblems | `public/images/asnm-emblems/*.svg` |
 | Video loops | `public/js/clips.js` |
 | Icons and symbols | `data/icons.mjs`, `npm run icons` |
 | Logos | `brand/identity/` and `brand/atl-logo-2026*.svg` (see `brand/README.md`) |
@@ -210,4 +219,4 @@ pull request that took `staging` to `main`.
 | Dec 17 2026 | Official partner and event logos site wide. Small labels above headings removed, one accent headline per page | PRs #533, #534, #536 |
 | Dec 17 2026 | The painted layer: living oil paintings behind real people and real video on `/chicago-classic` and `/us-open-2027`, and the paint-in loader | PR #538, release #539 |
 | Dec 17 2026 | The paper universe: the torn home edge, burned edges on secondary heroes, the community board, The Adaptive Record, taped photo prints. Blog photos go back to full color the same night | PR #540, release #541 |
-| Dec 18 2026 | The clay lab opens on the playground: more clay accents, not yet on the site | in progress |
+| Dec 18 2026 | First impasto plaques ship live (gold medal on `/chicago-classic`, pickleball jar on `/donate`, road map on `/us-open-2027`). AI creation labels removed sitewide; restraint rule locked at max one plaque per page and ASNM sport emblems for multi-sport timelines | PRs #556 to #561 |

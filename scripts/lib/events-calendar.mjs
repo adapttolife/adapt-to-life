@@ -344,7 +344,7 @@ const nameLink = (e) =>
     : e.cta_url
       ? `<a href="${html(e.cta_url)}" rel="noopener" target="_blank">${html(e.name)}</a>`
       : html(e.name);
-const goLabel = (e) =>
+export const goLabel = (e) =>
   e.link_label ||
   (e.type === "fundraiser"
     ? "See the drive"

@@ -26,6 +26,23 @@ const DESC =
 const isExt = (u) => /^https?:/.test(u);
 const link = (u) => (isExt(u) ? ` target="_blank" rel="noopener"` : "");
 
+// Oversized low-opacity ASNM sport emblems sitting behind the timeline copy
+// (the three water marks align along their shared wave baseline; single-sport
+// steps anchor one large mark to the right).
+const EMBLEMS = {
+  water: ["sailing", "scuba", "waterskiing"],
+  golf: ["golf"],
+  snow: ["skiing"],
+};
+const bgEmblems = (key) => {
+  const list = EMBLEMS[key] || [];
+  if (!list.length) return "";
+  const icons = list
+    .map((s) => `<i class="kr-wm" style="--em:url('/images/asnm-emblems/${s}.svg')"></i>`)
+    .join("");
+  return `\n          <span class="kr-wm-wrap kr-wm--${list.length}" aria-hidden="true">${icons}</span>`;
+};
+
 const big = QUOTES.find((q) => q.big);
 const rest = QUOTES.filter((q) => !q.big);
 
@@ -90,17 +107,17 @@ ${PHOTOS.map(
           <div><h3>The accident</h3>
           <p>After she retired, a driver swerved into her lane. Her car hit gravel on the shoulder and rolled. The crash left her with a spinal cord injury, and today she uses a wheelchair. Because she was hurt after she retired, no veteran community came to find her. She spent six years finding her way on her own. Winters in Iowa got harder, so she moved to Florida, and found the water.</p></div>
         </li>
-        <li class="kr-step reveal">
+        <li class="kr-step has-wm reveal">${bgEmblems("water")}
           <span class="kr-era">The water</span>
           <div><h3>Sailing, diving, skiing</h3>
           <p>In Florida she found <a href="https://warriorsailing.org/" target="_blank" rel="noopener">Warrior Sailing</a>. In 2022 she trained as an adaptive scuba diver with the <a href="https://divepirates.org/karen-atkinson/" target="_blank" rel="noopener">Dive Pirates Foundation</a>, with her son Tanner as her dive buddy. She has water skied with <a href="/amp">AMP Adaptive Sports</a>.</p></div>
         </li>
-        <li class="kr-step reveal">
+        <li class="kr-step has-wm reveal">${bgEmblems("golf")}
           <span class="kr-era">Standing up</span>
           <div><h3>Golf, in a VertaCat</h3>
           <p>A VertaCat from the <a href="https://standupandplayfoundation.org/" target="_blank" rel="noopener">Stand Up and Play Foundation</a> lifts her into a standing position to take a full swing. She went from receiving one to sitting first on the foundation&rsquo;s board, and she is helping build its chapter in the Tampa Bay area.</p></div>
         </li>
-        <li class="kr-step reveal">
+        <li class="kr-step has-wm reveal">${bgEmblems("snow")}
           <span class="kr-era">The snow</span>
           <div><h3>Bringing veterans along</h3>
           <p>As a Move United Warfighter Ambassador she skis at camps and clinics built for veterans: The Hartford Ski Spectacular in Breckenridge, Wounded Warriors Weekend with <a href="https://www.wintergreenadaptivesports.org/" target="_blank" rel="noopener">Wintergreen Adaptive Sports</a> in Virginia, and Veterans No Boundaries with <a href="https://maineadaptive.org/" target="_blank" rel="noopener">Maine Adaptive</a> at Sunday River. She also started <a href="https://www.facebook.com/groups/993458888598514" target="_blank" rel="noopener">Vet Going</a>, a Facebook group where veterans share adventure therapy they can try.</p></div>
@@ -202,6 +219,22 @@ const STYLE = `<style id="karen-style">
   .kr-step:last-child{ border-bottom:1px solid var(--hairline); }
   @media (max-width:700px){ .kr-step{ grid-template-columns:1fr; } }
   .kr-era{ padding-top:0.35rem; font-family:var(--font-label); font-weight:800; font-size:var(--fs-meta); letter-spacing:0.08em; text-transform:uppercase; color:var(--orange-ink); }
+  .kr-step.has-wm{ position:relative; overflow:hidden; }
+  .kr-step.has-wm > :not(.kr-wm-wrap){ position:relative; z-index:1; }
+  .kr-wm-wrap{ position:absolute; inset:0; z-index:0; pointer-events:none; display:flex; align-items:center; justify-content:flex-end; color:var(--ink); opacity:0.115; }
+  .kr-wm{ display:block; flex:none; background:currentColor; -webkit-mask:var(--em) center / contain no-repeat; mask:var(--em) center / contain no-repeat; }
+  .kr-wm--1{ align-items:center; padding:0.4rem clamp(0.2rem,1.5vw,0.8rem); }
+  .kr-wm--1 .kr-wm{ width:clamp(144px,17vw,176px); height:clamp(144px,17vw,176px); }
+  .kr-wm--3{ align-items:flex-end; justify-content:flex-end; gap:clamp(0.4rem,2.4vw,1.8rem); padding:0.4rem clamp(0.2rem,1.2vw,0.6rem) 0.55rem 0; }
+  .kr-wm--3 .kr-wm{ width:clamp(104px,14.5vw,140px); height:clamp(104px,14.5vw,140px); }
+  @media (max-width:700px){
+    .kr-wm-wrap{ opacity:0.11; }
+    .kr-wm--1{ align-items:flex-end; justify-content:flex-end; padding:0.4rem 0 0.35rem; }
+    .kr-wm--1 .kr-wm{ width:168px; height:168px; }
+    .kr-wm--3{ justify-content:space-between; align-items:flex-end; gap:0.25rem; padding:0.4rem 0 0.45rem; }
+    .kr-wm--3 .kr-wm{ width:108px; height:108px; }
+  }
+  @media (forced-colors:active){ .kr-wm-wrap{ display:none; } }
   .kr-step h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.35rem,2.2vw,1.7rem); line-height:1.14; letter-spacing:-0.02em; }
   .kr-step p{ margin-top:0.6rem; color:var(--ink); line-height:1.66; font-size:1.05rem; text-wrap:pretty; }
   .kr-step a{ color:var(--orange-ink); font-weight:600; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-color:rgba(185,57,30,0.42); }

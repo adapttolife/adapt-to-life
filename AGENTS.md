@@ -111,6 +111,8 @@ letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots
   (matched byte-for-byte to Drive `Work/Adapt To Life/Marketing/Logos/FINAL Logo`). **NEVER use
   `public/images/atl-logo.svg`** — that file is the retired pre-2026 swoosh mark kept only at its
   old URL for cache compatibility (`test/site_logo.test.js`).
+- How the site looks and how it got here (real people first, then paper, oil and clay; the three
+  section edges; the photo rule; scoped colors; a dated timeline): `docs/BRAND-UNIVERSE.md`.
 - Content standard, claims and page roles: `docs/CONTENT.md`.
 - Money: `public/data/campaigns.json` (campaigns, goals, the road's stops), `src/fund.js` (how the
   bar fills), `docs/sponsor-letter.md` (named sponsorships).

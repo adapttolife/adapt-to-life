@@ -1,5 +1,5 @@
 {
-  "_comment": "Spec 115 — the campaign layer's single source. A CAMPAIGN is what we are raising for and who it reaches; it gets a page. A DRIVE is a dated way we raise it; it feeds exactly one campaign and is a row on that campaign's page until it earns its own page (as popcorn did). Adding a drive is appending one object here. Set published:false to keep a verified record on file without publishing it. Dates are ISO (YYYY-MM-DD) and read as LOCAL dates. raised stays null until a number is real.",
+  "_comment": "Spec 115 — the campaign layer's single source. A CAMPAIGN is what we are raising for and who it reaches; it gets a page. A DRIVE is a dated way we raise it; it feeds exactly one campaign and is a row on that campaign's page until it earns its own page (as popcorn did). Adding a drive is appending one object here. Set published:false to keep a verified record on file without publishing it. Dates are ISO (YYYY-MM-DD) and read as LOCAL dates. raised stays null until a number is real. DATES are dated things someone else runs that the site points to (the US Open lottery and the US Open): they go on the /events calendar and into its feeds (/events.ics, /events.xml) and nowhere else, so the home page, QR campaign-follow and the per-event files in /cal/ never see them. DATE_TO_COME is what is coming without a date; it is listed under the calendar and never placed on a day.",
   "campaigns": [
     {
       "slug": "wheelie-big-dills",
@@ -154,6 +154,75 @@
       "group_url": "https://www.facebook.com/groups/441240107886329/",
       "group_label": "Facebook group",
       "updated": "2026-10-02"
+    }
+  ],
+  "dates": [
+    {
+      "_note": "Every fact here is from public/us-open-2027.html (the US Open's own Player Lottery Guide and calendar invite, read Dec 17 2026): opens January 13 2027 at 10 a.m. ET, entries close at midnight ET on January 19, free to enter, run by the US Open. All day on the calendar; the times ride in time_note.",
+      "slug": "us-open-2027-lottery",
+      "name": "2027 US Open Player Lottery",
+      "type": "lottery",
+      "published": true,
+      "page": "/us-open-2027",
+      "link_label": "Dates and how to enter",
+      "starts_at": "2027-01-13",
+      "ends_at": "2027-01-19",
+      "time_note": "Opens January 13 at 10 a.m. ET. Entries close at midnight ET on January 19.",
+      "summary": "The Player Lottery is free to enter at usopenpickleball.com. The US Open Pickleball Championships run it and pick players by lottery, so a place is never guaranteed.",
+      "host": "US Open Pickleball Championships",
+      "host_article": "the",
+      "host_url": "https://www.usopenpickleball.com/",
+      "added": "2026-12-18"
+    },
+    {
+      "_note": "public/us-open-2027.html: 'Player Lottery notifications are sent January 27.'",
+      "slug": "us-open-2027-lottery-notifications",
+      "name": "US Open Player Lottery notifications",
+      "type": "lottery",
+      "published": true,
+      "page": "/us-open-2027",
+      "starts_at": "2027-01-27",
+      "summary": "The US Open sends its Player Lottery notifications on January 27.",
+      "host": "US Open Pickleball Championships",
+      "host_article": "the",
+      "host_url": "https://www.usopenpickleball.com/",
+      "added": "2026-12-18"
+    },
+    {
+      "_note": "public/us-open-2027.html and public/road.html: Naples, Florida, April 16 to 24, 2027. No relationship field on purpose: the US Open picks players by lottery, so nothing here says the crew plays it.",
+      "slug": "us-open-2027",
+      "name": "2027 US Open Pickleball Championships",
+      "type": "tournament",
+      "published": true,
+      "page": "/us-open-2027",
+      "link_label": "How players get in",
+      "starts_at": "2027-04-16",
+      "ends_at": "2027-04-24",
+      "city": "Naples",
+      "state": "FL",
+      "summary": "The last stop on the road to the US Open, for athletes whose names come up in the lottery.",
+      "host": "US Open Pickleball Championships",
+      "host_article": "the",
+      "host_url": "https://www.usopenpickleball.com/",
+      "added": "2026-12-18"
+    }
+  ],
+  "date_to_come": [
+    {
+      "_note": "public/chicago-classic.html: 'Presented by Adapt To Life. Date and court to come.'",
+      "slug": "chicago-classic",
+      "name": "The Chicago Classic, Wheelchair Pickleball Tournament",
+      "type": "tournament",
+      "page": "/chicago-classic",
+      "summary": "Presented by Adapt To Life. Date and court to come."
+    },
+    {
+      "_note": "public/ace.html#together and the /events board.",
+      "slug": "ace-adaptive-night",
+      "name": "Try Adaptive Night at ACE",
+      "type": "event",
+      "page": "/ace#together",
+      "summary": "Club members play from sport chairs alongside the crew. Date to come."
     }
   ]
 }

@@ -277,6 +277,36 @@
   /* the page's own headline shadow (.mw-copy .display): an edge against a busy
      photograph without dimming the photograph */
   .card.wall h1{ letter-spacing:-0.04em; text-shadow:0 1px 2px rgba(0,0,0,0.55), 0 2px 16px rgba(0,0,0,0.5); }
+
+  /* ---- event variant: official event mark + headline + date + ATL lockup ----
+     Opus + Neon (Dec 18 2026) for /us-open-2027: pure #171513 dark panel on the
+     left, full 630x630 monochrome square photo on the right with a crisp 56px
+     seam fade and zero color cast over the athlete. */
+  .card.event{ background:#171513; }
+  .card.event .photo{ left:auto; right:0; top:0; width:630px; height:630px; filter:none; }
+  .card.event .scrim{ left:570px; right:auto; top:0; width:64px; height:630px;
+    background:linear-gradient(90deg, #171513 0%, rgba(23,21,19,0.88) 22%, rgba(23,21,19,0) 100%); }
+  .card.event .atmos{ left:0; right:auto; width:570px;
+    background:radial-gradient(ellipse 360px 340px at 260px 380px, rgba(255,92,57,0.10) 0%, rgba(255,92,57,0) 72%);
+    -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 68%, transparent 99%);
+    mask-image:linear-gradient(90deg, #000 0%, #000 68%, transparent 99%); }
+  .card.event .grain{ left:0; right:auto; width:570px; opacity:0.035; mix-blend-mode:normal;
+    -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 68%, transparent 99%);
+    mask-image:linear-gradient(90deg, #000 0%, #000 68%, transparent 99%); }
+  .card.event .inner{ width:540px; padding:56px 0 56px 64px; justify-content:flex-start; align-items:flex-start; }
+  .card.event .lockup{ display:none; }
+  .event-logo{ display:none; width:300px; height:auto; }
+  .card.event .event-logo:not([hidden]){ display:block; }
+  .card.event .mid{ margin-top:40px; }
+  .card.event h1{ font-weight:900; line-height:0.94; letter-spacing:-0.025em; }
+  .event-meta{ display:none; margin-top:26px; align-items:center; gap:14px; font-weight:800; font-size:26px;
+    letter-spacing:0.05em; text-transform:uppercase; color:#F9F7F2; white-space:nowrap; }
+  .card.event .event-meta:not([hidden]){ display:flex; }
+  .event-dot{ width:7px; height:7px; border-radius:50%; background:var(--orange); flex:none; }
+  .card.event .foot{ margin-top:auto; gap:0; }
+  .card.event .rule, .card.event .domain{ display:none; }
+  .event-atl{ display:none; height:84px; width:auto; }
+  .card.event .event-atl:not([hidden]){ display:block; }
 </style>
 </head>
 <body>
@@ -294,12 +324,15 @@
       <span class="wordmark">Adapt To Life</span>
       <img class="primary" id="primary" alt="Adapt To Life">
     </div>
+    <img class="event-logo" id="eventLogo" alt="" hidden>
     <div class="mid">
       <h1 id="headline"></h1>
+      <p class="event-meta" id="eventMeta" hidden></p>
     </div>
     <div class="foot">
       <span class="rule"></span>
       <span class="domain" id="domain">adapttolife.org</span>
+      <img class="event-atl" id="eventAtl" alt="Adapt To Life" hidden>
     </div>
   </div>
 </div>

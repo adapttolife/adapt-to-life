@@ -476,7 +476,7 @@ const item = (e, { h = "h2", lead = false } = {}) => `          <li class="bp-it
             <div class="bp-card-body">
               ${meta(e)}
               <${h} class="bp-t"><a href="${e.href}">${e.title}</a></${h}>
-              <p class="bp-d">${e.dek}</p>
+              <p class="bp-d">${esc(e.dek)}</p>
             </div>
             ${thumb(e)}
           </li>`;
@@ -514,7 +514,7 @@ const story = (e, { h = "h2", photo = false } = {}) => `          <article class
             ${photo ? `<figure class="np-fig">${thumb(e)}</figure>` : ""}
             <p class="np-kicker">${SECTIONS[e.section].name}</p>
             <${h} class="np-hed"><a href="${e.href}">${e.title}</a></${h}>
-            <p class="np-dek">${e.dek}</p>
+            <p class="np-dek">${esc(e.dek)}</p>
             ${byline(e)}
           </article>`;
 
@@ -658,7 +658,7 @@ ${
     ? `        <article class="np-story np-lead" data-section="${lead.section}">
           <p class="np-kicker">${SECTIONS[lead.section].name}</p>
           <h2 class="np-hed"><a href="${lead.href}">${lead.title}</a></h2>
-          <p class="np-dek">${lead.dek}</p>
+          <p class="np-dek">${esc(lead.dek)}</p>
           <figure class="np-fig">${cover(lead, { eager: true, sizes: "(min-width: 1180px) 680px, (min-width: 980px) 62vw, calc(100vw - 4rem)" })}</figure>
           ${byline(lead)}
         </article>

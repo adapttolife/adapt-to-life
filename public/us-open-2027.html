@@ -181,6 +181,10 @@
   .uo-crew .actions{ display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:1.6rem; }
   .uo-crew .uo-clip{ width:100%; }
   @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } }
+  .uo-map{ margin:2.2rem 0 0; max-width:440px; }
+  .uo-map img{ display:block; width:100%; height:auto; filter:drop-shadow(0 14px 22px rgba(23,21,19,0.18)); }
+  .uo-map figcaption{ margin-top:0.55rem; text-align:center; font-size:var(--fs-meta); color:var(--ink-soft); }
+  @media (max-width:860px){ .uo-map{ margin-inline:auto; } }
 
   /* Close */
   .ace-close{ text-align:center; }
@@ -561,6 +565,10 @@ fill="currentColor" stroke="none">
           <a href="/donate" class="btn">Donate</a>
           <a href="/road" class="btn ghost">See the road</a>
         </div>
+        <figure class="uo-map">
+          <img src="/images/clay/road-map-1100.e1402e49.webp" srcset="/images/clay/road-map-640.b61d5797.webp 640w, /images/clay/road-map-1100.e1402e49.webp 1100w" sizes="(min-width: 860px) 440px, min(440px, 90vw)" width="1100" height="734" loading="lazy" decoding="async" alt="A painted map of the eastern United States: an orange road runs from Chicago on Lake Michigan down to Naples on the Gulf coast of Florida, with a small van on the way">
+          <figcaption>A painting made for us with AI.</figcaption>
+        </figure>
       </div>
       <div class="uo-reel">
         <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-rally.550dc553.webp" data-src="/videos/road/naples-rally.904b2963.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court</b><span>US Open, Naples, Apr 2026</span></figcaption></figure>

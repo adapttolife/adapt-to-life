@@ -236,6 +236,7 @@ const ART = new Set([
 // orange, and yellow... it naturally just allows us to expand our color
 // palette"). Sparks and glow there, never text, buttons or fills elsewhere.
 const FILE_ART = {
+  "site.css": new Set(["f3eee2", "e4dccb"]), // blog newsprint and its folded underside
   "paper-edge.css": new Set([
     "c2330f", // ember, deep
     "ff9a2e", // ember, hot

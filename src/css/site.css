@@ -4925,31 +4925,46 @@ a.win-band:focus-visible {
 /* Paper surfaces for dispatches, community notices, and archive photographs. */
 .bp .paper-sheet {
   position: relative;
-  padding: clamp(22px, 4vw, 58px);
-  background: #f9f7f2 url(/images/paper/newsprint.webp);
+  width: calc(100% - clamp(32px, 6vw, 64px));
+  margin-block: clamp(16px, 3vw, 32px);
+  padding: clamp(18px, 4vw, 58px);
+  --newsprint: #f3eee2;
+  background: var(--newsprint) url(/images/paper/newsprint.webp);
+  background-blend-mode: multiply;
   border-top: 4px double var(--ink);
-  box-shadow: 0 6px 15px #31251a19;
+  box-shadow:
+    0 1px 1px rgba(23, 21, 19, 0.1),
+    0 6px 14px -6px rgba(23, 21, 19, 0.22);
 }
 .paper-sheet::before {
   content: "";
   position: absolute;
   inset: 0 0 auto auto;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   background: linear-gradient(
     45deg,
-    transparent 45%,
-    var(--rule-strong) 50%,
-    #efe8dc 53%
+    transparent 44%,
+    rgba(23, 21, 19, 0.18) 49%,
+    #e4dccb 51%
   );
 }
-.paper-sheet::after {
-  content: "";
+.bp .bp-edge {
   position: absolute;
-  inset: 100% 0 auto;
-  height: 7px;
-  background: #f9f7f2;
-  mask: url(/images/asnm-paint/deckle-bottom.svg) repeat-x top / 240px 7px;
+  inset: auto 0 0;
+  --pe-h: 175px;
+}
+.bp .bp-head {
+  border-bottom: 1px solid var(--rule-strong);
+}
+.bp-dateline {
+  font-size: var(--fs-meta);
+}
+@media (min-width: 1080px) {
+  .bp-feed .bp-list > li {
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: 1rem;
+  }
 }
 /* Community board (/events "In the works"), board v2. A framed cork board with
    real objects on it: an entry ticket, a printed flyer, a post-it and a photo
@@ -5573,7 +5588,10 @@ figure.paper-print {
   align-self: start;
   max-width: 560px;
   background: #f9f7f2;
-  box-shadow: 1px 4px 12px #20180f35;
+  transform: rotate(-1deg);
+  box-shadow:
+    0 1px 1px rgba(23, 21, 19, 0.1),
+    0 6px 14px -6px rgba(23, 21, 19, 0.22);
 }
 figure.paper-print::before {
   content: "";
@@ -5584,7 +5602,28 @@ figure.paper-print::before {
   width: 30%;
   height: 21px;
   transform: rotate(-4deg);
-  background: #dbcba9ce;
+  background:
+    linear-gradient(
+      172deg,
+      transparent 28%,
+      rgba(249, 247, 242, 0.28) 47%,
+      transparent 56%
+    ),
+    #dbcba9ce;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 20%,
+    100% 40%,
+    98% 63%,
+    100% 84%,
+    99% 100%,
+    0 100%,
+    2% 78%,
+    0 57%,
+    2% 31%
+  );
+  box-shadow: inset 0 -2px 2px rgba(23, 21, 19, 0.18);
 }
 figure.paper-print img {
   display: block;
@@ -5592,10 +5631,4 @@ figure.paper-print img {
   height: auto;
   border-radius: 0;
   box-shadow: none;
-  filter: sepia(0.12) saturate(0.88);
-}
-figure.paper-print figcaption {
-  margin: 9px 3px 0;
-  font: 600 0.875rem/1.4 var(--font-display);
-  color: var(--ink);
 }

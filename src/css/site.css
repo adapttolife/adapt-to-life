@@ -5090,7 +5090,8 @@ a.win-band:focus-visible {
   box-shadow: var(--lift);
 }
 .pb-item:has(:focus-visible) {
-  outline: 2px solid var(--orange);
+  /* night, not orange: orange disappears on the cork (Grok, PR 540) */
+  outline: 2px solid var(--night);
   outline-offset: 6px;
 }
 .pb-title a:focus-visible {

@@ -194,6 +194,13 @@ const SYSTEM = {
   black: "#000000", // shadows only
 };
 const ART = new Set([
+  // The paper extension of DESIGN-SPEC section 3 (atl paper universe, Dec 18
+  // 2026), on the /events community board only: cork, its speckle and frame
+  // shade, the post-it and the photo print border.
+  "b88a5a", // --cork
+  "8f6238", // --cork-dark
+  "f7df7a", // --postit-yellow
+  "f4f0e6", // --print-border
   // ACE Pickleball Club's own brand colours, on /ace only (Alec, Nov 10 2026:
   // "use ACE's colour scheme and not just our colours... This is ACE and ATL").
   "3ec3f1", // ACE sky blue

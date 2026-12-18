@@ -139,6 +139,7 @@ ${[...RADIO.quotes].sort((a, b) => a.t.localeCompare(b.t)).map((r) => `        <
       <ul class="kr-roles">
 ${ROLES.map(
   (r) => `        <li class="reveal"><a class="kr-role" href="${esc(r.href)}"${link(r.href)}>
+          ${r.logo ? `<span class="kr-role-logo"><img src="${r.logo.src}" alt="" width="${r.logo.w}" height="${r.logo.h}" loading="lazy" decoding="async"></span>` : ""}
           <span class="kr-role-r">${r.r}</span>
           <b>${r.t}</b>
           <span class="kr-role-d">${r.d}</span>
@@ -223,6 +224,8 @@ const STYLE = `<style id="karen-style">
   .kr-role, .kr-card{ flex:1; display:flex; flex-direction:column; padding:clamp(1.2rem,2.4vw,1.6rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); color:inherit; text-decoration:none; transition:border-color .2s ease; }
   .kr-role:hover, .kr-card:hover{ border-color:var(--orange-ink); }
   .kr-role:hover b, .kr-card:hover .kr-card-t{ color:var(--orange-ink); }
+  .kr-role-logo{ display:flex; align-items:center; height:48px; margin:0 0 1rem; }
+  .kr-role-logo img{ display:block; width:auto; height:auto; max-height:46px; max-width:min(100%, 190px); }
   .kr-role-r, .kr-card-src{ font-family:var(--font-label); font-size:var(--fs-label); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
   .kr-card-src b{ color:var(--orange-ink); margin-right:0.3rem; }
   .kr-role b, .kr-card-t{ margin-top:0.5rem; font-family:var(--font-display); font-weight:800; font-size:1.2rem; line-height:1.25; transition:color .2s ease; }

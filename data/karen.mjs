@@ -29,7 +29,9 @@ export const QUOTES = [
   { q: "I felt like I had a new chance at life. I feel like I&rsquo;m still alive.", by: "WSET, February 2025", url: "https://wset.com/news/local/adaptive-skiing-event-transforms-lives-offering-veterans-a-chance-to-reclaim-their-joy-wintergreen-wounded-warriors-weekend-february-2025" },
 ];
 
-// Her roles, each linked to the organization's own page about it.
+// Her roles, each linked to the organization's own page about it, with the
+// organization's own logo (official files, on the off-white card).
+// The name is printed beside the logo, so the image itself is alt="".
 export const ROLES = [
   {
     t: "Stand Up and Play Foundation",
@@ -37,6 +39,7 @@ export const ROLES = [
     d: "A national, all-volunteer nonprofit that puts people who use wheelchairs back on the golf course, standing up, in a VertaCat. Karen received hers at the foundation&rsquo;s awards dinner, and she is helping build its new chapter in the Tampa Bay area.",
     href: "https://standupandplayfoundation.org/our-team/",
     label: "standupandplayfoundation.org",
+    logo: { src: "/images/partners/stand-up-and-play.webp", w: 410, h: 94, alt: "Stand Up and Play Foundation" },
   },
   {
     t: "Move United",
@@ -44,6 +47,7 @@ export const ROLES = [
     d: "Move United&rsquo;s Warfighter Ambassadors help veterans with disabilities find out how and where to play adaptive sports.",
     href: "https://moveunitedsport.org/sports/move-united-warfighters-ambassador-program/",
     label: "moveunitedsport.org",
+    logo: { src: "/images/partners/move-united-warfighters.webp", w: 600, h: 257, alt: "Move United Warfighters" },
   },
   {
     t: "AMP Adaptive Sports",
@@ -51,6 +55,7 @@ export const ROLES = [
     d: "Our partner nonprofit in Elkhorn, Wisconsin, getting athletes of all abilities on the water and the snow. Karen has water skied with AMP.",
     href: "/amp",
     label: "Our partnership with AMP",
+    logo: { src: "/images/partners/amp-logo.png", w: 340, h: 159, alt: "AMP Adaptive Sports" },
   },
   {
     t: "Adapt To Life",
@@ -58,6 +63,7 @@ export const ROLES = [
     d: "Karen cofounded Adaptive Sports Near Me, the free directory we&rsquo;re building, with Alec Tranel. She helps people find their sport through it and signs up its beta testers.",
     href: "/adaptive-sports-near-me",
     label: "Adaptive Sports Near Me",
+    logo: { src: "/images/brand/atl-primary.svg", w: 639, h: 216, alt: "Adapt To Life" },
   },
 ];
 

@@ -133,6 +133,8 @@ const STYLE = `<style>
   .es-link:hover{ border-color:var(--orange-ink); }
   .es-link:hover b{ color:var(--orange-ink); }
   .es-link:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+  .es-link .es-link-logo{ display:flex; align-items:center; height:56px; margin:0 0 0.8rem; }
+  .es-link-logo img{ display:block; width:auto; height:auto; max-height:56px; max-width:210px; }
   .es-link b{ font-weight:800; display:flex; align-items:center; gap:0.35rem; transition:color .2s ease; }
   .es-link b .arrow svg{ width:0.85em; height:0.85em; color:var(--orange-ink); }
   .es-link span{ margin-top:0.35rem; font-size:0.9rem; color:var(--ink-soft); }
@@ -356,8 +358,8 @@ ${s.gallery.items
       <ul class="es-links">
 ${s.links
   .map(
-    ([name, note, href]) =>
-      `        <li><a class="es-link" href="${esc(href)}" target="_blank" rel="noopener"><b>${name} ${EXT}</b><span>${note}</span></a></li>`,
+    ([name, note, href], i) =>
+      `        <li><a class="es-link" href="${esc(href)}" target="_blank" rel="noopener">${i === 0 && s.hostLogo ? `<span class="es-link-logo"><img src="${s.hostLogo.src}" alt="" width="${s.hostLogo.w}" height="${s.hostLogo.h}" loading="lazy" decoding="async"></span>` : ""}<b>${name} ${EXT}</b><span>${note}</span></a></li>`,
   )
   .join("\n")}
       </ul>

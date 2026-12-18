@@ -189,7 +189,6 @@ export function renderAsnmDemo(stats) {
   return `<section class="paint-band paint-noon asnm-demo" id="try" aria-labelledby="tryTitle">
     <div class="wrap asnm-wrap">
       <div class="asnm-sec-head">
-        <p class="asnm-eyebrow">Running in this page</p>
         <h2 id="tryTitle" class="asnm-h2">Try it right here.</h2>
         <p class="asnm-sub">Real examples and live state totals. Search a city or pick a sport.</p>
       </div>
@@ -400,7 +399,6 @@ export function renderAsnmStats(stats) {
   return `<section class="paint-band paint-golden" id="numbers" aria-labelledby="numbersTitle">
     <div class="wrap asnm-wrap">
       <div class="asnm-sec-head">
-        <p class="asnm-eyebrow">Counted at every build</p>
         <h2 id="numbersTitle" class="asnm-h2">In the directory now.</h2>
         <p class="asnm-sub">Updated from the directory on every build.</p>
       </div>

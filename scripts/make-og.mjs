@@ -180,6 +180,7 @@ const PHOTOS = {
   "asnm-phone": { compose: "asnmPhone", pos: "50% 50%" },
   "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
   "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
+  "ryan-forehand-graded": { compose: "ryanForehandGraded", pos: "50% 50%" },
 };
 
 const PANEL = { w: 1320, h: 1386 }; // a split card's photo panel, ~10% over 2x
@@ -255,6 +256,19 @@ const COMPOSERS = {
       "(", ...cropTo("assets/photos/karen-waterskiing.jpg", { cx: 0.52, cy: 0.5, w: 2500 }, slot), ")",
       "-geometry", `+0+${PANEL.h - slot.h}`, "-composite",
       "-quality", "92", out,
+    ]);
+  },
+  // /us-open-2027 (Dec 18 2026): Ryan Anthony's square monochrome hero photo,
+  // pure grayscale luminance grade only (deepens flat fence shadows without
+  // tinting the photo). 1400x1400 -> 630x630 at 2x DSF (0.90x, no upscaling).
+  ryanForehandGraded(out) {
+    im([
+      join(ROOT, "public/images/ace/ryan-forehand.webp"),
+      "-colorspace", "Gray",
+      "-level", "9%,98%,0.92",
+      "-sigmoidal-contrast", "2.5x52%",
+      "-colorspace", "sRGB",
+      out,
     ]);
   },
 };
@@ -552,16 +566,24 @@ const CARDS = {
     page: "chicago-classic.html",
     headline: "The Chicago <em>Classic</em>.",
   },
-  // The 2027 US Open Player Lottery: the split treatment, a forehand on court.
-  // The US Open's own marks stay off it: they run the lottery, not us.
+  // The 2027 US Open Player Lottery (v2, Dec 18 2026): Ryan Anthony's square
+  // hero photo on the right with the official US Open logo, bold 82px headline,
+  // dates, and Adapt To Life's primary lockup (no partner "X": they run the
+  // lottery, we share the guide).
   "us-open-2027": {
-    variant: "split",
-    photo: "court-swing",
-    size: 68,
-    measure: "9ch",
-    out: "public/images/og/us-open-2027-v1-lottery.jpg",
+    variant: "event",
+    photo: "ryan-forehand-graded",
+    eventLogo: {
+      file: "public/images/brands/us-open-pickleball-white.svg",
+      alt: "Franklin US Open Pickleball Championships",
+    },
+    logoSupplies: "US Open",
+    meta: ["Jan 13 to 19", "Free to enter"],
+    size: 82,
+    measure: "466px",
+    out: "public/images/og/us-open-2027-v2-ryan.jpg",
     page: "us-open-2027.html",
-    headline: "2027 US Open <em>Player Lottery.</em>",
+    headline: "2027 <em>Player Lottery.</em>",
   },
   // The crew's page: Juan serving, in the split treatment. v5 (2026-11-07)
   // because the crew's title became "Chicago Pickleball: Wheelie Big Dills",
@@ -843,11 +865,13 @@ const primaryReversed =
 
 function dataUri(rel) {
   const buf = readFileSync(join(ROOT, rel));
-  const mime = rel.endsWith(".webp")
-    ? "image/webp"
-    : rel.endsWith(".png")
-      ? "image/png"
-      : "image/jpeg";
+  const mime = rel.endsWith(".svg")
+    ? "image/svg+xml"
+    : rel.endsWith(".webp")
+      ? "image/webp"
+      : rel.endsWith(".png")
+        ? "image/png"
+        : "image/jpeg";
   return `data:${mime};base64,${buf.toString("base64")}`;
 }
 
@@ -923,7 +947,14 @@ for (const name of todo) {
       .replace(/<[^>]*>/g, "")
       .replace(/\s+/g, " ")
       .trim();
-    if (h1 !== line) {
+    // Explicit logo-supplied-words exception (Opus, Dec 18 2026): when an
+    // official event logo sits directly above the headline, avoid repeating
+    // the event's name in the headline, while still enforcing exact h1 match.
+    const expected =
+      card.eventLogo && card.logoSupplies
+        ? h1?.replace(card.logoSupplies, "").replace(/\s+/g, " ").trim()
+        : h1;
+    if (expected !== line) {
       failed = true;
       console.log(
         `FAIL ${name.padEnd(18)} headline does not match ${card.page} h1\n` +
@@ -934,11 +965,36 @@ for (const name of todo) {
   }
 
   await page.evaluate(
-    async ({ card, markSvg, photoUri, pos, zoom, logoUri, atlUri, wall }) => {
+    async ({ card, markSvg, photoUri, pos, zoom, logoUri, eventLogoUri, atlUri, wall }) => {
       const el = document.getElementById("card");
       el.className = `card${card.variant ? " " + card.variant : ""}`;
       document.getElementById("mark").innerHTML = markSvg;
       document.getElementById("headline").innerHTML = card.headline || "";
+      const evLogo = document.getElementById("eventLogo");
+      const evMeta = document.getElementById("eventMeta");
+      const evAtl = document.getElementById("eventAtl");
+      if (eventLogoUri) {
+        evLogo.src = eventLogoUri;
+        evLogo.alt = card.eventLogo.alt || "";
+        evLogo.hidden = false;
+        evAtl.src = atlUri;
+        evAtl.hidden = false;
+        await Promise.all([evLogo.decode(), evAtl.decode()]);
+      } else {
+        evLogo.hidden = true;
+        evLogo.removeAttribute("src");
+        evAtl.hidden = true;
+        evAtl.removeAttribute("src");
+      }
+      if (card.meta?.length) {
+        evMeta.innerHTML = card.meta
+          .map((t) => `<span>${t}</span>`)
+          .join('<span class="event-dot" aria-hidden="true"></span>');
+        evMeta.hidden = false;
+      } else {
+        evMeta.hidden = true;
+        evMeta.innerHTML = "";
+      }
       el.style.setProperty("--size", `${card.size}px`);
       el.style.setProperty("--measure", card.measure);
       for (const [prop, val] of [
@@ -1030,7 +1086,8 @@ for (const name of todo) {
       pos: card.pos || photo?.pos,
       zoom: card.zoom || photo?.zoom,
       logoUri: card.logos ? dataUri(card.logos.partner) : null,
-      atlUri: card.logos || card.wall ? primaryReversed : null,
+      eventLogoUri: card.eventLogo ? dataUri(card.eventLogo.file) : null,
+      atlUri: card.logos || card.wall || card.eventLogo ? primaryReversed : null,
       wall: card.wall ? resolveWall(card.wall) : null,
     },
   );
@@ -1059,7 +1116,7 @@ for (const name of todo) {
       const card = document.getElementById("card");
       const photo = document.getElementById("photo");
       const seam =
-        card.classList.contains("split") && !photo.hidden
+        (card.classList.contains("split") || card.classList.contains("event")) && !photo.hidden
           ? photo.getBoundingClientRect().left
           : null;
       let clear = null;

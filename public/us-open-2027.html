@@ -177,8 +177,8 @@
   /* For the crew: the road ends here. */
   .uo-crew{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem); align-items:center; }
   .uo-crew .actions{ display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:1.6rem; }
-  .uo-crew .uo-clip{ width:100%; max-width:340px; justify-self:center; }
-  @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } .uo-crew .uo-clip{ max-width:280px; justify-self:start; } }
+  .uo-crew .uo-clip{ width:100%; }
+  @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } }
 
   /* Close */
   .ace-close{ text-align:center; }
@@ -189,6 +189,33 @@
   .uo-follow{ margin-top:2rem; color:var(--cream-mute); }
   .uo-follow a{ color:var(--cream); }
   .uo-fine{ max-width:60ch; margin:2.2rem auto 0; padding-top:1.4rem; border-top:1px solid var(--hairline-dark); font-size:0.88rem; color:var(--cream-faint); }
+
+  /* ---- Dec 18 2026: the painted layer (Alec: real people and real video lead;
+     paintings and paper textures sit behind supporting sections only).
+     Impasto and torn paper on the middle bands, one living painting of Naples
+     under the dates (public/js/living-paint.js). */
+  :root{ --edge-h:clamp(26px,3.4vw,50px); --impasto:url("/images/asnm-paint/impasto-soft-v6.webp"); --edge-a:url("/images/asnm-paint/edge-a.svg"); --edge-b:url("/images/asnm-paint/edge-b.svg");
+    --deckle:url("/images/asnm-paint/deckle-top.svg") 0 0 / 100% 10px no-repeat, url("/images/asnm-paint/deckle-bottom.svg") 0 100% / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 18px) no-repeat; }
+  .uo-paper{ background-color:var(--canvas); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light; }
+  .uo-night{ background-image:linear-gradient(rgba(23,21,19,.58), rgba(23,21,19,.58)), var(--impasto); background-size:100% 100%, 640px; background-blend-mode:normal, soft-light; }
+  .uo-tear::after{ content:""; position:absolute; z-index:3; left:0; right:0; top:calc(-1 * var(--edge-h) + 2px); height:var(--edge-h); pointer-events:none;
+    background-color:var(--tear, var(--canvas)); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light;
+    -webkit-mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; }
+  .uo-tear.uo-night::after{ --tear:#171513; --tear-edge:var(--edge-b); }
+  .lp{ position:relative; overflow:hidden; background:var(--lp-bg, var(--night)); }
+  .lp > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lp > canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s ease; }
+  .lp.live > canvas{ opacity:1; }
+  .lp.live.pre > img{ visibility:hidden; }
+  .uo-print{ margin:clamp(2.4rem,5vw,3.6rem) 0 0; }
+  .uo-print .lp{ aspect-ratio:21/9; -webkit-mask:var(--deckle); mask:var(--deckle); --lp-bg:var(--canvas); }
+  .uo-print figcaption{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 1.5rem; margin-top:.9rem; font-size:.9rem; color:var(--muted); }
+  .uo-print figcaption b{ font-family:var(--font-display); font-weight:800; font-size:1.05rem; color:var(--ink); }
+  @media (max-width:760px){ .uo-print .lp{ aspect-ratio:16/10; } }
+  /* Two real clips from Naples, side by side */
+  .uo-reel{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(.7rem,1.6vw,1rem); width:100%; max-width:460px; justify-self:center; }
+  .uo-reel .uo-clip:nth-child(2){ margin-top:clamp(2rem,5vw,3.5rem); }
+  @media (max-width:860px){ .uo-reel{ max-width:440px; justify-self:start; } }
 </style>
 <script type="application/ld+json">
 {
@@ -386,11 +413,12 @@ fill="currentColor" stroke="none">
           /* Where the week stands, set before first paint and kept true while
              the tab stays open: it re-checks at the next change (each hour
              before opening, at close) and when the tab comes back. Opens
-             Jan 13 10 a.m. ET (15:00 UTC); open through January 20 (ET).
+             Jan 13 10 a.m. ET (15:00 UTC), the time on the US Open calendar invite; closes at
+             midnight ET on January 19 (05:00 UTC Jan 20), per their Player Lottery Guide.
              The chip is hidden from screen readers; .uo-sr says the same. */
           (function(){
             var el=document.getElementById('uoStatus'); if(!el) return;
-            var opens=Date.UTC(2027,0,13,15), closes=Date.UTC(2027,0,21,5), H=36e5, timer;
+            var opens=Date.UTC(2027,0,13,15), closes=Date.UTC(2027,0,20,5), H=36e5, timer;
             var n=el.querySelector('.uo-chip-n'), u=el.querySelector('.uo-chip-u'), sr=el.querySelector('.uo-sr'), b=el.querySelector('.uo-status-t b'), s=el.querySelector('.uo-sub');
             function set(num, unit, spoken, bold, sub){ n.textContent=num; u.textContent=unit; sr.textContent=spoken; if(bold){ b.textContent=bold; s.textContent=sub; } }
             function update(){
@@ -402,7 +430,7 @@ fill="currentColor" stroke="none">
                 else set(h, h===1?'hour to go':'hours to go', h+(h===1?' hour':' hours')+' until the lottery opens.');
                 next=(left%H)||H;
               } else if(now<closes){
-                set('Open', 'to Jan 20', 'Open now.', 'The Player Lottery is open.', 'Enter by January 20 at usopenpickleball.com.');
+                set('Open', 'to Jan 19', 'Open now.', 'The Player Lottery is open.', 'Enter by midnight ET on January 19 at usopenpickleball.com.');
                 next=closes-now;
               } else {
                 set('Jan 27', 'notices', 'Closed.', 'The 2027 Player Lottery has closed.', 'Player Lottery notifications are sent January 27.');
@@ -436,13 +464,13 @@ fill="currentColor" stroke="none">
       <dl class="uo-terms">
         <div><dt>Free</dt><dd>to enter.</dd></div>
         <div><dt>Every level</dt><dd>is welcome.</dd></div>
-        <div><dt>One week</dt><dd>January 13 to 20, 2027. It opens January 13 at 10 a.m. ET.</dd></div>
+        <div><dt>One week</dt><dd>January 13 to 20, 2027. It opens January 13 at 10 a.m. ET, and the US Open&rsquo;s guide says entries close at midnight ET on January 19.</dd></div>
       </dl>
     </div>
   </section>
 
   <!-- 3. GET READY: the three things to do before it opens -->
-  <section class="band dark">
+  <section class="band dark uo-night uo-tear">
     <div class="wrap">
       <div class="ace-head">
         <hr class="tick orange">
@@ -457,7 +485,7 @@ fill="currentColor" stroke="none">
   </section>
 
   <!-- 4. KEY DATES: the player's road as four stops, then the calendar, then spectators -->
-  <section class="band tint" id="dates">
+  <section class="band tint uo-paper uo-tear" id="dates">
     <div class="wrap">
       <div class="ace-head">
         <hr class="tick orange">
@@ -471,11 +499,11 @@ fill="currentColor" stroke="none">
           <h3>The lottery opens.</h3>
           <p class="uo-stop-p">10 a.m. ET. Free to enter at <a class="textlink" href="https://www.usopenpickleball.com/" target="_blank" rel="noopener">usopenpickleball.com</a>.</p>
         </li>
-        <li class="uo-stop" data-until="2027-01-21T05:00:00Z">
+        <li class="uo-stop" data-until="2027-01-20T05:00:00Z">
           <span class="uo-dot" aria-hidden="true"></span>
-          <p class="uo-stop-d">Jan 20</p>
-          <h3>Last day to enter.</h3>
-          <p class="uo-stop-p">The lottery stays open one week.</p>
+          <p class="uo-stop-d">Jan 19</p>
+          <h3>Enter by midnight ET.</h3>
+          <p class="uo-stop-p">The close in the US Open&rsquo;s Player Lottery Guide. Don&rsquo;t leave it to the last day.</p>
         </li>
         <li class="uo-stop" data-until="2027-01-28T05:00:00Z">
           <span class="uo-dot" aria-hidden="true"></span>
@@ -491,12 +519,17 @@ fill="currentColor" stroke="none">
         </li>
       </ol>
 
+      <figure class="uo-print">
+        <div class="lp" data-lp data-reveal-paint data-paper="#EFE8DC" data-pos=".6 .55" data-depth="/images/paint/usopen-naples-depth.webp" data-motes=".7"><img src="/images/paint/usopen-naples-960.webp" srcset="/images/paint/usopen-naples-960.webp 960w, /images/paint/usopen-naples-1920.webp 1920w" sizes="(max-width:1240px) 100vw, 1200px" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <figcaption><b>Naples in April.</b><span>A painting of where the road ends, made for us with AI from a written brief. The Naples clips further down are real.</span></figcaption>
+      </figure>
+
       <div class="uo-after">
         <div class="uo-cal" id="calendar">
           <h3>Put January 13 on your calendar.</h3>
           <div class="uo-cal-row">
           <a class="btn ghost" href="https://addcal.io/e/g3vcf6lojhj9" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="apple"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04c-2.04.027-3.91 1.183-4.961 3.014c-2.117 3.675-.546 9.103 1.519 12.09c1.013 1.454 2.208 3.09 3.792 3.039c1.52-.065 2.09-.987 3.935-.987c1.831 0 2.35.987 3.96.948c1.637-.026 2.676-1.48 3.676-2.948c1.156-1.688 1.636-3.325 1.662-3.415c-.039-.013-3.182-1.221-3.22-4.857c-.026-3.04 2.48-4.494 2.597-4.559c-1.429-2.09-3.623-2.324-4.39-2.376c-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83c-1.207.052-2.662.805-3.532 1.818c-.78.896-1.454 2.338-1.273 3.714c1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</a>
-          <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=US%20Open%20Pickleball%20Player%20Lottery%20Opens&amp;dates=20270113T150000Z/20270113T160000Z&amp;details=The%20free%202027%20US%20Open%20Player%20Lottery%20opens%20today%20at%2010%20a.m.%20ET%20and%20stays%20open%20through%20January%2020.%20Enter%20at%20https%3A//www.usopenpickleball.com/%0A%0ATournament%3A%20April%2016%E2%80%9324%2C%202027%2C%20Naples%2C%20Florida.&amp;location=usopenpickleball.com" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="googlecalendar"><path fill="currentColor" d="M18.316 5.684H24v12.632h-5.684zM5.684 24h12.632v-5.684H5.684zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684zm-7.207 6.25v-.065q.407-.216.687-.617c.28-.401.279-.595.279-.982q0-.568-.3-1.025a2.05 2.05 0 0 0-.832-.714a2.7 2.7 0 0 0-1.197-.257q-.9 0-1.481.467q-.579.467-.793 1.078l1.085.452q.13-.374.413-.633q.284-.258.767-.257q.495 0 .816.264a.86.86 0 0 1 .322.703q0 .495-.36.778t-.886.284h-.567v1.085h.633q.611 0 1.02.327q.407.327.407.843q0 .505-.387.832c-.387.327-.565.327-.924.327q-.527 0-.897-.311q-.372-.312-.521-.881l-1.096.452q.268.923.977 1.401q.707.479 1.538.477a2.84 2.84 0 0 0 1.293-.291q.574-.29.902-.794q.327-.505.327-1.149q0-.643-.344-1.105a2.07 2.07 0 0 0-.881-.689m2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0m-3.289 23.5l4.684-4.684h-4.684zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0z"/></svg>Google</a>
+          <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=US%20Open%20Pickleball%20Player%20Lottery%20Opens&amp;dates=20270113T150000Z/20270113T160000Z&amp;details=The%20free%202027%20US%20Open%20Player%20Lottery%20opens%20today%20at%2010%20a.m.%20ET.%20Entries%20close%20at%20midnight%20ET%20on%20January%2019.%20Enter%20at%20https%3A//www.usopenpickleball.com/%0A%0ATournament%3A%20April%2016%20to%2024%2C%202027%2C%20Naples%2C%20Florida.&amp;location=usopenpickleball.com" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="googlecalendar"><path fill="currentColor" d="M18.316 5.684H24v12.632h-5.684zM5.684 24h12.632v-5.684H5.684zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684zm-7.207 6.25v-.065q.407-.216.687-.617c.28-.401.279-.595.279-.982q0-.568-.3-1.025a2.05 2.05 0 0 0-.832-.714a2.7 2.7 0 0 0-1.197-.257q-.9 0-1.481.467q-.579.467-.793 1.078l1.085.452q.13-.374.413-.633q.284-.258.767-.257q.495 0 .816.264a.86.86 0 0 1 .322.703q0 .495-.36.778t-.886.284h-.567v1.085h.633q.611 0 1.02.327q.407.327.407.843q0 .505-.387.832c-.387.327-.565.327-.924.327q-.527 0-.897-.311q-.372-.312-.521-.881l-1.096.452q.268.923.977 1.401q.707.479 1.538.477a2.84 2.84 0 0 0 1.293-.291q.574-.29.902-.794q.327-.505.327-1.149q0-.643-.344-1.105a2.07 2.07 0 0 0-.881-.689m2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0m-3.289 23.5l4.684-4.684h-4.684zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0z"/></svg>Google</a>
           <a class="btn ghost" href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=US%20Open%20Pickleball%20Player%20Lottery%20Opens&amp;startdt=2027-01-13T15%3A00%3A00Z&amp;enddt=2027-01-13T16%3A00%3A00Z&amp;location=usopenpickleball.com" target="_blank" rel="noopener"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="outlook"><path fill="currentColor" d="M7.88 12.04q0 .45-.11.87q-.1.41-.33.74q-.22.33-.58.52q-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55q-.22-.33-.33-.75q-.1-.42-.1-.86t.1-.87t.34-.76q.22-.34.59-.54q.36-.2.87-.2t.86.2q.35.21.57.55t.31.77q.1.43.1.88M24 12v9.38q0 .46-.33.8q-.33.32-.8.32H7.13q-.46 0-.8-.33q-.32-.33-.32-.8V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.5V2.55q0-.44.3-.75q.3-.3.75-.3h12.9q.44 0 .75.3q.3.3.3.75v8.3l1.24.72h.01q.1.07.18.18q.07.12.07.25m-6-8.25v3h3v-3zm0 4.5v3h3v-3zm0 4.5v1.83l3.05-1.83zm-5.25-9v3h3.75v-3zm0 4.5v3h3.75v-3zm0 4.5v2.03l2.41 1.5l1.34-.8v-2.73zM9 3.75V6h2l.13.01l.12.04v-2.3zM5.98 15.98q.9 0 1.6-.3q.7-.32 1.19-.86q.48-.55.73-1.28q.25-.74.25-1.61q0-.83-.25-1.55q-.24-.71-.71-1.24t-1.15-.83t-1.55-.3q-.92 0-1.64.3q-.71.3-1.2.85q-.5.54-.75 1.3q-.25.74-.25 1.63q0 .85.26 1.56q.26.72.74 1.23q.48.52 1.17.81q.69.3 1.56.3zM7.5 21h12.39L12 16.08V17q0 .41-.3.7q-.29.3-.7.3H7.5zm15-.13v-7.24l-5.9 3.54Z"/></svg>Outlook</a>
           </div>
         </div>
@@ -519,13 +552,16 @@ fill="currentColor" stroke="none">
         <h2 class="serif statement">The last stop on the road.</h2>
         <p class="prose">For Chicago Pickleball: Wheelie Big Dills, the US Open in Naples is the last stop on <a class="textlink" href="/road" style="font:inherit;letter-spacing:inherit;">the road to the US Open</a>. The lottery picks the players, so nothing is guaranteed. Every athlete gets the same shot, and it starts with an entry.</p>
         <p class="prose">Entering costs nothing. Naples is another story: <a class="textlink" href="/road#us-open" style="font:inherit;letter-spacing:inherit;">see what the last stop takes</a>.</p>
-        <p class="prose">If you play with the Wheelie Big Dills, enter January 13 to 20. If your name comes up and getting there is the hard part, <a class="textlink" href="/apply" style="font:inherit;letter-spacing:inherit;">apply for support</a>.</p>
+        <p class="prose">If you play with the Wheelie Big Dills, enter between January 13 and midnight ET on January 19. If your name comes up and getting there is the hard part, <a class="textlink" href="/apply" style="font:inherit;letter-spacing:inherit;">apply for support</a>.</p>
         <div class="actions">
           <a href="/donate" class="btn">Donate</a>
           <a href="/road" class="btn ghost">See the road</a>
         </div>
       </div>
-      <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-rally.550dc553.webp" data-src="/videos/road/naples-rally.904b2963.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court</b><span>US Open, Naples, Apr 2026</span></figcaption></figure>
+      <div class="uo-reel">
+        <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-rally.550dc553.webp" data-src="/videos/road/naples-rally.904b2963.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court</b><span>US Open, Naples, Apr 2026</span></figcaption></figure>
+        <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-banner.82f5cfa7.webp" data-src="/videos/road/naples-banner.18c520d9.mp4" width="720" height="1280" aria-hidden="true"></video><figcaption class="clip-cap"><b>The US Open</b><span>Naples, Apr 2026</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -535,7 +571,7 @@ fill="currentColor" stroke="none">
       <div class="ace-close">
         <hr class="tick orange">
         <h2 class="serif display">See you in Naples, April 16 to 24, 2027.</h2>
-        <p class="prose">The Player Lottery is free and open January 13 to 20. Enter on the US Open&rsquo;s own site, and read their <a class="textlink" href="https://www.usopenpickleball.com/player-lottery-guide" target="_blank" rel="noopener">Player Lottery Guide</a> first.</p>
+        <p class="prose">The Player Lottery is free and open from January 13 until midnight ET on January 19. Enter on the US Open&rsquo;s own site, and read their <a class="textlink" href="https://www.usopenpickleball.com/player-lottery-guide" target="_blank" rel="noopener">Player Lottery Guide</a> first.</p>
         <div class="ace-actions">
           <a href="https://www.usopenpickleball.com/" class="btn" target="_blank" rel="noopener">Enter at usopenpickleball.com</a>
           <a href="#calendar" class="btn ghost">Add it to your calendar</a>
@@ -570,7 +606,7 @@ fill="currentColor" stroke="none">
         <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
       </ul>
     </div>
-    <p class="brand-band-note">The US Open, the APP Tour and APA run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
   </div>
 </aside>
 <footer class="footer">
@@ -745,6 +781,7 @@ fill="currentColor" stroke="none">
   })();
 </script>
 <script src="/js/clips.js?v=3a4e158a" defer></script>
+<script src="/js/living-paint.js?v=9defb1c5" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>

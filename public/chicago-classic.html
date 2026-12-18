@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#0f0e0d">
 <meta name="color-scheme" content="light only">
 <title>The Chicago Classic, Wheelchair Pickleball Tournament | Adapt To Life</title>
-<meta name="description" content="A wheelchair pickleball tournament for the Chicago area, presented by Adapt To Life. Date and court to come. Our goal: free registration, transportation and hotels for every athlete.">
+<meta name="description" content="The first annual Chicago Classic: a wheelchair pickleball tournament presented by Adapt To Life, with our partners The Picklr Mount Prospect and APA. Date and court to come. Our goal: free registration, transportation and hotels for athletes.">
 <link rel="canonical" href="https://adapttolife.org/chicago-classic">
 <link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Chicago Classic, Wheelchair Pickleball Tournament | Adapt To Life">
-<meta property="og:description" content="A wheelchair pickleball tournament for the Chicago area, presented by Adapt To Life. Date and court to come. Our goal: free registration, transportation and hotels for every athlete.">
+<meta property="og:description" content="The first annual Chicago Classic: a wheelchair pickleball tournament presented by Adapt To Life, with our partners The Picklr Mount Prospect and APA. Date and court to come. Our goal: free registration, transportation and hotels for athletes.">
 <meta property="og:image" content="https://adapttolife.org/images/og/chicago-classic-v1-date.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://adapttolife.org/chicago-classic">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Chicago Classic, Wheelchair Pickleball Tournament | Adapt To Life">
-<meta name="twitter:description" content="A wheelchair pickleball tournament for the Chicago area, presented by Adapt To Life. Date and court to come. Our goal: free registration, transportation and hotels for every athlete.">
+<meta name="twitter:description" content="The first annual Chicago Classic: a wheelchair pickleball tournament presented by Adapt To Life, with our partners The Picklr Mount Prospect and APA. Date and court to come. Our goal: free registration, transportation and hotels for athletes.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/chicago-classic-v1-date.jpg">
 <meta name="twitter:image:alt" content="The Chicago Classic. Adapt To Life. Juan Ortiz in his sport wheelchair, paddle up, on a dark indoor court.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/css/site.css?v=616e93b3">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
+<script>if(navigator.connection&&navigator.connection.saveData)document.documentElement.classList.add("save-data");</script>
 <style>
   /* The Chicago Classic. Built on the ACE partner page pieces (dark hero with
      the two marks, tick + eyebrow, dark cards, closing). Date and court are
@@ -42,6 +43,7 @@
   .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:55% 35%; display:block; animation:ace-push 22s ease-in-out infinite alternate; transform-origin:70% 40%; }
   @keyframes ace-push{ from{ transform:scale(1.02); } to{ transform:scale(1.08); } }
   @media (prefers-reduced-motion: reduce){ .ace-hero-photo img{ animation:none; } }
+  .save-data .ace-hero-photo img{ animation:none; }
   .ace-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:
       radial-gradient(ellipse 50% 60% at 18% 60%, rgba(255,92,57,0.2) 0%, transparent 70%),
       linear-gradient(90deg, rgba(23,21,19,0.6) 0%, rgba(59,59,70,0.3) 40%, transparent 60%),
@@ -191,6 +193,10 @@
   .cc-four{ grid-template-columns:repeat(2,1fr); }
   @media (max-width:900px){ .cc-four{ grid-template-columns:1fr; } }
   .cc-hero .ace-hero-photo img{ object-position:72% 40%; }
+  /* Dec 18 2026: the hero is the crew playing, clip to clip (our own 4K library). Juan's photo paints
+     first and stays for reduced motion and Save-Data; the loop fades in once it plays. */
+  .cc-hero-loop video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; opacity:0; transition:opacity .6s ease; }
+  .cc-hero-loop[data-clip-ready="1"] video{ opacity:1; }
   .cc-prices{ list-style:none; margin:clamp(1.8rem,3.6vw,2.6rem) 0 0; padding:0; display:grid; gap:0; max-width:900px; }
   .cc-prices li{ display:grid; grid-template-columns:9rem 8rem 1fr; gap:1rem; align-items:baseline; padding:1.1rem 0; border-top:1px solid rgba(59,59,70,0.12); }
   .cc-prices li:last-child{ border-bottom:1px solid rgba(59,59,70,0.12); }
@@ -300,6 +306,62 @@
   .ace-actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; justify-content:center; margin-top:2.2rem; }
   .ace-sign{ margin-top:clamp(2.5rem,5vw,3.5rem); font-family:var(--font-display); font-weight:800; font-style:italic; font-size:clamp(1.5rem,3vw,2.2rem); letter-spacing:-0.02em; color:#ff5c39; }
   .ace-sign .textlink{ font-size:inherit; letter-spacing:inherit; border-bottom-color:currentColor; } /* the whole sign-off is large type, so orange reads on slate */
+
+  /* ---- Dec 18 2026: the painted layer (Alec: real people and real video lead;
+     the oil paintings and the paper textures sit behind supporting sections).
+     Torn paper between bands, impasto on the light bands, living paintings on
+     the goals, and a paint-in loader once per visit (public/js/living-paint.js). */
+  :root{ --edge-h:clamp(26px,3.4vw,50px); --impasto:url("/images/asnm-paint/impasto-soft-v6.webp"); --edge-a:url("/images/asnm-paint/edge-a.svg"); --edge-b:url("/images/asnm-paint/edge-b.svg");
+    --deckle:url("/images/asnm-paint/deckle-top.svg") 0 0 / 100% 10px no-repeat, url("/images/asnm-paint/deckle-bottom.svg") 0 100% / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 18px) no-repeat; }
+  .cc-paper{ background-color:var(--canvas); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light; }
+  .cc-night{ background-image:linear-gradient(rgba(23,21,19,.58), rgba(23,21,19,.58)), var(--impasto), radial-gradient(ellipse 55% 45% at 80% 20%, rgba(255,92,57,0.16) 0%, transparent 70%); background-size:100% 100%, 640px, 100% 100%; background-blend-mode:normal, soft-light, normal; }
+  .tear::after{ content:""; position:absolute; z-index:3; left:0; right:0; top:calc(-1 * var(--edge-h) + 2px); height:var(--edge-h); pointer-events:none;
+    background-color:var(--tear, var(--canvas)); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light;
+    -webkit-mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; }
+  .tear.tear-night::after{ --tear:#171513; --tear-edge:var(--edge-b); }
+  .ace-wish.tear{ overflow:visible; }
+  /* The Classic mark: a type lockup until the real logo is drawn. */
+  .cc-mark{ display:inline-grid; justify-items:start; gap:.15rem; margin:0; color:var(--cream); }
+  .cc-mark-top, .cc-mark-sport{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:.24em; text-transform:uppercase; color:var(--cream-mute); }
+  .cc-mark-name{ font-family:var(--font-display); font-weight:900; font-size:clamp(1.5rem,2.4vw,2rem); line-height:1; letter-spacing:.06em; text-transform:uppercase; }
+  .cc-mark-name em{ font-style:italic; color:var(--orange); letter-spacing:.02em; }
+  .cc-mark-sport{ display:flex; align-items:center; gap:.6rem; }
+  .cc-mark-sport::before{ content:""; width:22px; height:8px; background:var(--orange); -webkit-mask:url("/images/asnm-paint/dab.svg") center / contain no-repeat; mask:url("/images/asnm-paint/dab.svg") center / contain no-repeat; }
+  .cc-hero .display{ margin-top:clamp(1.2rem,2.4vw,1.8rem); }
+  .cc-lock{ display:flex; align-items:center; gap:clamp(.8rem,1.6vw,1.2rem); }
+  .cc-badge{ width:clamp(84px,9vw,112px); height:auto; flex:none; filter:drop-shadow(0 8px 22px rgba(0,0,0,.5)); }
+  .cc-with{ display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.3rem; margin-top:1.5rem; }
+  .cc-with span{ font-size:.92rem; color:var(--cream-mute); }
+  .cc-with img{ height:clamp(38px,3.6vw,48px); width:auto; filter:drop-shadow(0 6px 20px rgba(0,0,0,.45)); }
+  .cc-with img.apa{ height:clamp(46px,4.4vw,58px); }
+  .cc-with a{ display:inline-flex; border-radius:4px; }
+  /* Living paintings */
+  .lp{ position:relative; overflow:hidden; background:var(--lp-bg, var(--night)); }
+  .lp > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lp > canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s ease; }
+  .lp.live > canvas{ opacity:1; }
+  .lp.live.pre > img{ visibility:hidden; }
+  /* The goals, each over its painting */
+  .cc-goals{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,3vw,2.4rem) clamp(1.2rem,2.4vw,2rem); margin-top:clamp(2.2rem,4.5vw,3.5rem); }
+  .cc-goal{ margin:0; }
+  .cc-goal .lp{ aspect-ratio:16/9; -webkit-mask:var(--deckle); mask:var(--deckle); }
+  .cc-goal-body{ padding:1.1rem .2rem 0; }
+  .cc-goal h3{ margin-top:.5rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.6rem); letter-spacing:-0.02em; color:var(--cream); }
+  .cc-goal p:last-child{ margin-top:.5rem; color:var(--cream-mute); line-height:1.5; max-width:44ch; }
+  .cc-art-note{ margin-top:clamp(1.8rem,3.4vw,2.6rem); max-width:70ch; font-size:.9rem; color:var(--cream-faint, rgba(249,247,242,.6)); }
+  @media (max-width:760px){ .cc-goals{ grid-template-columns:1fr; } }
+  /* The paint-in loader */
+  .pl-loader{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; background:var(--canvas); transition:transform .85s cubic-bezier(.7,0,.2,1); }
+  .pl-loader[hidden]{ display:none; }
+  .pl-loader .lp{ position:absolute; inset:0; --lp-bg:var(--canvas); }
+  .pl-loader .lp > img{ visibility:hidden; }
+  .pl-loader::after{ content:""; position:absolute; left:0; right:0; bottom:calc(-1 * var(--edge-h) + 2px); height:var(--edge-h); background-color:var(--canvas); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light; scale:1 -1; -webkit-mask:var(--edge-b) 0 100% / 1200px 100% repeat-x; mask:var(--edge-b) 0 100% / 1200px 100% repeat-x; }
+  .pl-loader .pl-slip{ position:relative; z-index:2; margin:0; padding:14px 22px 15px; background:var(--paper); color:var(--night); font-family:var(--font-display); font-weight:900; font-size:clamp(1.1rem,2.4vw,1.5rem); letter-spacing:.06em; text-transform:uppercase; -webkit-mask:var(--deckle); mask:var(--deckle); }
+  .pl-loader .pl-slip em{ font-style:italic; color:var(--orange-ink); }
+  .pl-loader.lift{ transform:translateY(calc(-100% - var(--edge-h))); pointer-events:none; }
+  .pl-loader .pl-skip{ position:absolute; z-index:3; right:clamp(1rem,3vw,2rem); bottom:clamp(1rem,3vw,2rem); min-height:44px; padding:.6rem 1.2rem; border:1px solid rgba(23,21,19,.35); border-radius:999px; background:rgba(249,247,242,.85); color:var(--night); font:700 .95rem/1 var(--font-label); letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
+  .pl-loader .pl-skip:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+  html.paint-in{ overflow:hidden; }
 </style>
 <script type="application/ld+json">
 {
@@ -349,6 +411,11 @@
 </script>
 </head>
 <body>
+<div class="pl-loader" data-paint-loader hidden>
+  <div aria-hidden="true" class="lp" data-lp data-reveal-paint data-paper="#EFE8DC" data-depth="/images/paint/classic-court-depth.webp" data-motes=".8"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/images/paint/classic-court-960.webp" alt="" width="960" height="540"></div>
+  <p class="pl-slip" aria-hidden="true">The Chicago <em>Classic</em></p>
+  <button class="pl-skip" type="button">Skip</button>
+</div>
 
 
 <header class="nav over-dark" id="nav">
@@ -437,14 +504,16 @@ fill="currentColor" stroke="none">
 
   <!-- 1. HERO: the event, its two names, and the goal -->
   <section class="ace-hero dark cc-hero">
-    <figure class="ace-hero-photo">
+    <figure class="ace-hero-photo cc-hero-loop" data-clip data-clip-nolink>
       <img src="/images/ace/paddle-raise.webp" alt="Juan Ortiz in his sport wheelchair, paddle up, on a dark indoor court" width="1800" height="1200" fetchpriority="high">
+      <video muted loop playsinline preload="none" poster="/videos/classic/classic-loop.44a0ae40.webp" data-src="/videos/classic/classic-loop.148500f7.mp4" width="1080" height="1350" aria-hidden="true"></video>
     </figure>
     <div class="wrap">
       <div class="ace-hero-copy">
-        <h1 class="serif display">The Chicago <em class="italic" style="color:var(--orange)">Classic.</em></h1>
-<p class="hd-meta">Wheelchair pickleball · Date and court to come</p>
-        <p class="lead sub">A wheelchair pickleball tournament for the Chicago area, presented by Adapt To Life. Where and when? Still to come. What we do know: our goal is free registration, transportation and hotels for every athlete. We&rsquo;re not there yet, and you can help us get there.</p>
+        <div class="cc-lock"><img class="cc-badge" src="/images/pickleball/wheelie-big-dills-badge.webp" alt="The Chicago Pickleball: Wheelie Big Dills badge: a pickle in a sport wheelchair swinging a Chicago flag paddle" width="320" height="319" decoding="async"><p class="cc-mark"><span class="cc-mark-top">The first annual</span><span class="cc-mark-name">Chicago <em>Classic</em></span><span class="cc-mark-sport">Wheelchair pickleball</span></p></div>
+        <h1 class="serif display">We&rsquo;re up to <em class="italic" style="color:var(--orange)">something.</em></h1>
+        <p class="lead sub">The first annual Chicago Classic: a wheelchair pickleball tournament presented by Adapt To Life, with our partners The Picklr Mount Prospect and APA. Date and court to come. Our goal is free registration, transportation and hotels for athletes, and you can help us get there.</p>
+        <div class="cc-with"><span>With our partners</span><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236"></a><a href="https://apatournaments.com/" target="_blank" rel="noopener"><img class="apa" src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304"></a></div>
         <div class="actions">
           <a href="/subscribe" class="btn">Get the date first</a>
           <a href="#sponsor" class="btn ghost">Sponsor the Classic</a>
@@ -455,7 +524,7 @@ fill="currentColor" stroke="none">
   </section>
 
   <!-- 2. THE STANDARD: what Monster Smash showed is possible -->
-  <section class="band tint">
+  <section class="band tint cc-paper tear">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
         <h2 class="serif statement">The goal: free registration, transportation and hotels.</h2>
@@ -487,39 +556,52 @@ fill="currentColor" stroke="none">
   </section>
 
   <!-- 3. WHAT IT TAKES: what the money pays for -->
-  <section class="band dark ace-wish" id="covers">
+  <section class="band dark ace-wish cc-night tear tear-night" id="covers">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
         <h2 class="serif statement">Where we&rsquo;re headed.</h2>
         <p class="prose">This is what we want every athlete to have at the Classic. We&rsquo;re building toward it, and sponsors can help us get there sooner.</p>
       </div>
-      <div class="ace-start cc-four" data-m="stagger">
-        <article class="ace-pick">
-          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-          <h3>Free registration</h3>
-          <p>Athletes enter free, if we raise the money. A Founding Partner gets first call on naming the whole tournament once it has a date. <a class="ace-pick-link" href="#sponsor">Sponsor the Classic</a></p>
+      <div class="cc-goals" data-m="stagger">
+        <article class="cc-goal">
+          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".55 .5" data-depth="/images/paint/classic-court-depth.webp" data-motes=".8"><img src="/images/paint/classic-court-960.webp" srcset="/images/paint/classic-court-960.webp 960w, /images/paint/classic-court-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+          <div class="cc-goal-body">
+            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+            <h3>Free registration</h3>
+            <p>Athletes enter free, if we raise the money. A Founding Partner gets first call on naming the whole tournament once it has a date. <a class="ace-pick-link" href="#sponsor">Sponsor the Classic</a></p>
+          </div>
         </article>
-        <article class="ace-pick">
-          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-          <h3>Transportation</h3>
-          <p>Help getting to the tournament, for athletes who need it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor rides</a></p>
+        <article class="cc-goal">
+          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".6 .5" data-depth="/images/paint/classic-arrival-depth.webp" data-motes=".6"><img src="/images/paint/classic-arrival-960.webp" srcset="/images/paint/classic-arrival-960.webp 960w, /images/paint/classic-arrival-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+          <div class="cc-goal-body">
+            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+            <h3>Transportation</h3>
+            <p>Help getting to the tournament, for athletes who need it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor rides</a></p>
+          </div>
         </article>
-        <article class="ace-pick">
-          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-          <h3>Hotels</h3>
-          <p>A room for athletes traveling in, so distance isn&rsquo;t the reason someone misses it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor hotels</a></p>
+        <article class="cc-goal">
+          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".6 .5" data-depth="/images/paint/classic-hotel-depth.webp" data-motes=".3"><img src="/images/paint/classic-hotel-960.webp" srcset="/images/paint/classic-hotel-960.webp 960w, /images/paint/classic-hotel-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+          <div class="cc-goal-body">
+            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+            <h3>Hotels</h3>
+            <p>A room for athletes traveling in, so distance isn&rsquo;t the reason someone misses it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor hotels</a></p>
+          </div>
         </article>
-        <article class="ace-pick">
-          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-          <h3>Meals</h3>
-          <p>Food on tournament day, so athletes can focus on playing. Volunteers help too: <a class="ace-pick-link" href="/volunteer/event-crew">see the event crew role</a></p>
+        <article class="cc-goal">
+          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".6 .5" data-depth="/images/paint/classic-table-depth.webp" data-motes=".7"><img src="/images/paint/classic-table-960.webp" srcset="/images/paint/classic-table-960.webp 960w, /images/paint/classic-table-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+          <div class="cc-goal-body">
+            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+            <h3>Meals</h3>
+            <p>Food on tournament day, so athletes can focus on playing. Volunteers help too: <a class="ace-pick-link" href="/volunteer/event-crew">see the event crew role</a></p>
+          </div>
         </article>
       </div>
+      <p class="cc-art-note">The paintings show where we&rsquo;re headed. They are art made for us with AI from a written brief, not photos of real people.</p>
     </div>
   </section>
 
   <!-- 4. SPONSOR: the Classic's place on the one price list -->
-  <section class="band tint" id="sponsor">
+  <section class="band tint cc-paper tear" id="sponsor">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
         <h2 class="serif statement">Put your name on the Classic.</h2>
@@ -540,7 +622,7 @@ fill="currentColor" stroke="none">
     <div class="wrap">
       <div class="ace-close" data-m="stagger">
         <h2 class="serif display">Help make it free.</h2>
-        <p class="prose">We&rsquo;re not there yet. Our goal is a tournament where every athlete gets free registration, transportation and hotels, and sponsors are how we get there.</p>
+        <p class="prose">We&rsquo;re not there yet. Our goal is a tournament where athletes get free registration, transportation and hotels, and sponsors are how we get there.</p>
         <div class="ace-actions">
           <a href="#sponsor" class="btn">Sponsor the Classic</a>
           <a href="/subscribe" class="btn ghost">Get the date first</a>
@@ -574,7 +656,7 @@ fill="currentColor" stroke="none">
         <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
       </ul>
     </div>
-    <p class="brand-band-note">The US Open, the APP Tour and APA run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
   </div>
 </aside>
 <footer class="footer">
@@ -752,7 +834,9 @@ fill="currentColor" stroke="none">
     }
   })();
 </script>
+<script src="/js/clips.js?v=3a4e158a" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
+<script src="/js/living-paint.js?v=9defb1c5" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>
 </html>

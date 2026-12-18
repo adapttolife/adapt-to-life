@@ -135,7 +135,8 @@ letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots
   after; no absolutes in money or partner copy ("every week" is a campaign name); every money
   button says Donate; frame court-time donations as "A $15 donation covers an athlete's night on
   court" (never "puts an athlete on court", which reads like an entry fee); partner clubs are Open
-  Court clubs, never a "home court"; the US Open picks players by lottery, so never promise a place.
+  Court clubs, never a "home court"; the US Open picks players by lottery, so never promise a place;
+  never label site art or paintings as "made with AI" (Alec, Dec 18 2026).
 - Scoped exclusions & dual-account access: a request to leave a partner out of a specific video or
   campaign post does not remove them from the website or `/links` unless explicitly asked. Whenever
   creating or sharing Adapt To Life Drive folders/files or private Cloudflare Access apps for the

@@ -177,8 +177,8 @@
   /* For the crew: the road ends here. */
   .uo-crew{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4rem); align-items:center; }
   .uo-crew .actions{ display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:1.6rem; }
-  .uo-crew .uo-clip{ width:100%; max-width:340px; justify-self:center; }
-  @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } .uo-crew .uo-clip{ max-width:280px; justify-self:start; } }
+  .uo-crew .uo-clip{ width:100%; }
+  @media (max-width:860px){ .uo-crew{ grid-template-columns:1fr; } }
 
   /* Close */
   .ace-close{ text-align:center; }
@@ -189,6 +189,33 @@
   .uo-follow{ margin-top:2rem; color:var(--cream-mute); }
   .uo-follow a{ color:var(--cream); }
   .uo-fine{ max-width:60ch; margin:2.2rem auto 0; padding-top:1.4rem; border-top:1px solid var(--hairline-dark); font-size:0.88rem; color:var(--cream-faint); }
+
+  /* ---- Dec 18 2026: the painted layer (Alec: real people and real video lead;
+     paintings and paper textures sit behind supporting sections only).
+     Impasto and torn paper on the middle bands, one living painting of Naples
+     under the dates (public/js/living-paint.js). */
+  :root{ --edge-h:clamp(26px,3.4vw,50px); --impasto:url("/images/asnm-paint/impasto-soft-v6.webp"); --edge-a:url("/images/asnm-paint/edge-a.svg"); --edge-b:url("/images/asnm-paint/edge-b.svg");
+    --deckle:url("/images/asnm-paint/deckle-top.svg") 0 0 / 100% 10px no-repeat, url("/images/asnm-paint/deckle-bottom.svg") 0 100% / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 18px) no-repeat; }
+  .uo-paper{ background-color:var(--canvas); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light; }
+  .uo-night{ background-image:linear-gradient(rgba(23,21,19,.58), rgba(23,21,19,.58)), var(--impasto); background-size:100% 100%, 640px; background-blend-mode:normal, soft-light; }
+  .uo-tear::after{ content:""; position:absolute; z-index:3; left:0; right:0; top:calc(-1 * var(--edge-h) + 2px); height:var(--edge-h); pointer-events:none;
+    background-color:var(--tear, var(--canvas)); background-image:var(--impasto); background-size:640px; background-blend-mode:soft-light;
+    -webkit-mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; mask:var(--tear-edge, var(--edge-a)) 0 100% / 1200px 100% repeat-x; }
+  .uo-tear.uo-night::after{ --tear:#171513; --tear-edge:var(--edge-b); }
+  .lp{ position:relative; overflow:hidden; background:var(--lp-bg, var(--night)); }
+  .lp > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .lp > canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s ease; }
+  .lp.live > canvas{ opacity:1; }
+  .lp.live.pre > img{ visibility:hidden; }
+  .uo-print{ margin:clamp(2.4rem,5vw,3.6rem) 0 0; }
+  .uo-print .lp{ aspect-ratio:21/9; -webkit-mask:var(--deckle); mask:var(--deckle); --lp-bg:var(--canvas); }
+  .uo-print figcaption{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 1.5rem; margin-top:.9rem; font-size:.9rem; color:var(--muted); }
+  .uo-print figcaption b{ font-family:var(--font-display); font-weight:800; font-size:1.05rem; color:var(--ink); }
+  @media (max-width:760px){ .uo-print .lp{ aspect-ratio:16/10; } }
+  /* Two real clips from Naples, side by side */
+  .uo-reel{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(.7rem,1.6vw,1rem); width:100%; max-width:460px; justify-self:center; }
+  .uo-reel .uo-clip:nth-child(2){ margin-top:clamp(2rem,5vw,3.5rem); }
+  @media (max-width:860px){ .uo-reel{ max-width:440px; justify-self:start; } }
 </style>
 <script type="application/ld+json">
 {
@@ -442,7 +469,7 @@ fill="currentColor" stroke="none">
   </section>
 
   <!-- 3. GET READY: the three things to do before it opens -->
-  <section class="band dark">
+  <section class="band dark uo-night uo-tear">
     <div class="wrap">
       <div class="ace-head">
         <hr class="tick orange">
@@ -457,7 +484,7 @@ fill="currentColor" stroke="none">
   </section>
 
   <!-- 4. KEY DATES: the player's road as four stops, then the calendar, then spectators -->
-  <section class="band tint" id="dates">
+  <section class="band tint uo-paper uo-tear" id="dates">
     <div class="wrap">
       <div class="ace-head">
         <hr class="tick orange">
@@ -490,6 +517,11 @@ fill="currentColor" stroke="none">
           <p class="uo-stop-p">The 2027 US Open Championships, Naples, Florida.</p>
         </li>
       </ol>
+
+      <figure class="uo-print">
+        <div class="lp" data-lp data-reveal-paint data-paper="#EFE8DC" data-pos=".6 .55" data-depth="/images/paint/usopen-naples-depth.webp" data-motes=".7"><img src="/images/paint/usopen-naples-960.webp" srcset="/images/paint/usopen-naples-960.webp 960w, /images/paint/usopen-naples-1920.webp 1920w" sizes="(max-width:1240px) 100vw, 1200px" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <figcaption><b>Naples in April.</b><span>A painting of where the road ends, made for us with AI from a written brief. The Naples clips further down are real.</span></figcaption>
+      </figure>
 
       <div class="uo-after">
         <div class="uo-cal" id="calendar">
@@ -525,7 +557,10 @@ fill="currentColor" stroke="none">
           <a href="/road" class="btn ghost">See the road</a>
         </div>
       </div>
-      <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-rally.550dc553.webp" data-src="/videos/road/naples-rally.904b2963.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court</b><span>US Open, Naples, Apr 2026</span></figcaption></figure>
+      <div class="uo-reel">
+        <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-rally.550dc553.webp" data-src="/videos/road/naples-rally.904b2963.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>On court</b><span>US Open, Naples, Apr 2026</span></figcaption></figure>
+        <figure class="clip uo-clip" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-banner.82f5cfa7.webp" data-src="/videos/road/naples-banner.18c520d9.mp4" width="720" height="1280" aria-hidden="true"></video><figcaption class="clip-cap"><b>The US Open</b><span>Naples, Apr 2026</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -745,6 +780,7 @@ fill="currentColor" stroke="none">
   })();
 </script>
 <script src="/js/clips.js?v=3a4e158a" defer></script>
+<script src="/js/living-paint.js?v=8a81c22f" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>

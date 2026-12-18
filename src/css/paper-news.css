@@ -1,0 +1,848 @@
+/* ============================================================
+   PAPER NEWS: the blog as a newspaper (/blog and /blog/<post>).
+   Alec, Dec 18 2026: "Keep going, push the blog into a full newspaper look"
+   and "a newspaper, an intimate experience, where the edges of the paper
+   have a tear to it ... maybe it looks a little bit peeled and folded".
+
+   One sheet of newsprint on the beige page: fiber texture, a clean tear
+   along the bottom (paper-edge.css, .pe-torn, never burned) and one dog ear
+   at the top right. On it, a real front page: the nameplate, an edition
+   line between rules, the section index, the lead with its deck, stories in
+   columns with column rules, a rail with the subscribe coupon and the
+   briefs. Photos are printed (scripts/lib/halftone.mjs) and multiplied into
+   the paper, so the fiber shows through their whites.
+
+   Type is the site's own: Sofia Sans Extra Condensed for the nameplate and
+   big headlines (already the display face on /adaptive-sports-near-me),
+   Sofia Sans Condensed for the smaller ones and labels, Sofia Sans to read.
+   No serif: the site has none (it retired Newsreader in Sept 2026).
+
+   Colour: night ink and the paper tokens of the paper universe spec; orange
+   ink is the one accent (section kickers, the active section, links).
+   Built by scripts/build-blog.mjs; loaded on the blog's pages only.
+   ============================================================ */
+
+.bp-news {
+  --newsprint: #f3eee2;
+  --newsprint-shade: #e4dccb;
+  --np-ink: var(--night);
+  --np-rule: rgba(23, 21, 19, 0.2);
+  --np-rule-strong: rgba(23, 21, 19, 0.55);
+  --np-xcond: "Sofia Sans Extra Condensed", "Sofia Sans Condensed", var(--font-display);
+  --np-cond: "Sofia Sans Condensed", var(--font-display);
+  --np-rest: 0 1px 1px rgba(23, 21, 19, 0.1), 0 6px 14px -6px rgba(23, 21, 19, 0.22);
+}
+
+/* ---- the sheet ------------------------------------------------------------ */
+.np-sheet {
+  position: relative;
+  max-width: 1180px;
+  margin: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 32px) clamp(36px, 5vw, 64px);
+  padding: clamp(28px, 3.6vw, 48px) clamp(16px, 3.6vw, 48px) clamp(72px, 9vw, 112px);
+  background: var(--newsprint) url(/images/paper/newsprint-fiber.1573fc19.webp) 0 0 / 512px 512px;
+  color: var(--np-ink);
+  /* Resting height, top and sides only: the bottom is the tear, and the
+     tear draws its own lift shadow (paper-edge.css). */
+  box-shadow:
+    0 -1px 1px rgba(23, 21, 19, 0.06),
+    -1px 0 2px rgba(23, 21, 19, 0.1),
+    1px 0 2px rgba(23, 21, 19, 0.1),
+    6px 2px 14px -8px rgba(23, 21, 19, 0.22);
+}
+@media (min-width: 1244px) {
+  .np-sheet {
+    margin-inline: auto;
+  }
+}
+.np-sheet--post {
+  max-width: 780px;
+  padding-inline: clamp(18px, 6.5vw, 72px);
+}
+@media (min-width: 844px) {
+  .np-sheet--post {
+    margin-inline: auto;
+  }
+}
+
+/* The dog ear: the top right corner folded in. ::before is the page seen
+   where the corner left; ::after is the back of the fold with its shadow. */
+.np-sheet::before,
+.np-sheet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(22px, 3.4vw, 42px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.np-sheet::before {
+  background: linear-gradient(to bottom left, var(--canvas) 50%, transparent 50%);
+  box-shadow: none;
+}
+.np-sheet::after {
+  background: linear-gradient(
+    to top right,
+    var(--newsprint-shade) 0%,
+    var(--newsprint) 46%,
+    var(--newsprint-shade) 50%,
+    transparent 50%
+  );
+  filter: drop-shadow(-2px 3px 2px rgba(23, 21, 19, 0.18));
+}
+
+/* The tear along the bottom of the sheet. */
+.bp-news .bp-edge {
+  position: absolute;
+  inset: auto 0 0;
+  --pe-h: clamp(64px, 7vw, 96px);
+}
+
+/* ---- masthead ------------------------------------------------------------- */
+.bp-news .bp-head {
+  max-width: none;
+  padding: 0;
+  display: block;
+  text-align: center;
+  border: 0;
+  container-type: inline-size;
+}
+/* The h1 carries the nameplate's size (a share of the masthead's width, in
+   container units); the motto inside it sets its own. */
+.np-plate {
+  display: block;
+  margin: 0;
+  font-family: var(--np-xcond);
+  font-size: 13.4cqi;
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--np-ink);
+}
+/* The nameplate fills the measure on every screen: its size is a share of
+   the masthead's width (container units), it never wraps, and the line
+   height is fixed, so the swap from the fallback font cannot move a thing. */
+.np-name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--np-xcond);
+  font-weight: 900;
+  font-size: 1em;
+  line-height: 0.92;
+  letter-spacing: -0.006em;
+  text-transform: uppercase;
+  padding-top: 0.04em;
+}
+.np-motto {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.06rem, 0.7vw + 0.92rem, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--np-ink);
+}
+.np-motto em {
+  font-style: italic;
+  color: var(--orange-ink);
+}
+.np-lede {
+  max-width: 54ch;
+  margin: 0.45rem auto 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.np-edition {
+  margin-top: clamp(0.9rem, 2vw, 1.25rem);
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--np-ink);
+  border-bottom: 4px double var(--np-ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  font-family: var(--np-cond);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--np-ink);
+}
+@media (max-width: 599px) {
+  .np-edition {
+    justify-content: center;
+  }
+  .np-edition span + span::before {
+    content: "\00B7";
+    margin-right: 1rem;
+  }
+  .np-edition span:last-child {
+    flex-basis: 100%;
+  }
+  .np-edition span:last-child::before {
+    content: none;
+  }
+}
+
+/* ---- the section index (the filter) --------------------------------------- */
+.np-index {
+  border-bottom: 1px solid var(--np-ink);
+}
+.bp-news .bp-tabs-row {
+  justify-content: center;
+  gap: 0;
+  border-bottom: 0;
+}
+@media (max-width: 720px) {
+  .bp-news .bp-tabs-row {
+    justify-content: flex-start;
+  }
+}
+.bp-news .bp-tab {
+  position: relative;
+  padding: 0 1.05rem;
+  min-height: 44px;
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.bp-news .bp-tab + .bp-tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 32%;
+  height: 36%;
+  border-left: 1px solid var(--np-rule-strong);
+}
+.bp-news .bp-tab:first-child {
+  padding-left: 0.2rem;
+}
+.bp-news .bp-tab[aria-current="true"] {
+  color: var(--orange-ink);
+  box-shadow: inset 0 -3px 0 var(--orange-ink);
+}
+.bp-news .bp-tab:hover {
+  color: var(--np-ink);
+}
+
+/* ---- shared story pieces --------------------------------------------------- */
+.np-story,
+.np-brief {
+  position: relative;
+}
+.np-kicker {
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--orange-ink);
+}
+.np-hed {
+  margin-top: 0.3rem;
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  color: var(--np-ink);
+  text-wrap: balance;
+}
+.np-hed a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole story is the link; the ring is drawn square around it. */
+.np-hed a::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.np-hed a:focus-visible {
+  outline: none;
+}
+.np-hed a:focus-visible::after {
+  outline: 2px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+.np-story:hover .np-hed a,
+.np-brief:hover .np-hed a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.np-dek {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.np-line {
+  margin-top: 0.55rem;
+  font-family: var(--np-cond);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Printed photos: a thin keyline, no rounding, multiplied into the paper. */
+.np-fig {
+  margin: 0;
+}
+.bp-news .bp-ph-wrap {
+  border-radius: 0;
+  border: 1px solid var(--np-rule-strong);
+  background: transparent;
+  overflow: hidden;
+}
+.bp-news .bp-ph {
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+.np-sechead {
+  padding-top: 0.45rem;
+  border-top: 3px solid var(--np-ink);
+  font-family: var(--np-cond);
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--np-ink);
+}
+
+/* ---- front page ----------------------------------------------------------- */
+.np-front {
+  padding-top: clamp(1.25rem, 2.6vw, 1.75rem);
+  display: grid;
+  gap: 0;
+}
+.np-lead {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--np-ink);
+}
+.np-lead .np-hed {
+  margin-top: 0.4rem;
+  font-family: var(--np-xcond);
+  font-weight: 800;
+  font-size: clamp(2.35rem, 4.2vw + 1rem, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.008em;
+}
+.np-lead .np-dek {
+  margin-top: 0.75rem;
+  font-size: clamp(1.06rem, 0.4vw + 0.98rem, 1.25rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+.np-lead .np-fig {
+  margin-top: 1.1rem;
+}
+/* Columns are separated by a gap with a rule drawn in its middle (::before),
+   so every column, and every photo in it, is the same width. */
+.np-second,
+.np-more-grid {
+  display: grid;
+  --np-gap: 2.5rem;
+  column-gap: var(--np-gap);
+}
+.np-second .np-story {
+  padding: 1.35rem 0;
+}
+.np-second .np-story + .np-story {
+  border-top: 1px solid var(--np-rule);
+}
+.np-second .np-fig {
+  margin-bottom: 0.85rem;
+}
+.np-second .np-hed {
+  font-family: var(--np-xcond);
+  font-size: clamp(1.65rem, 1.4vw + 1.2rem, 2.05rem);
+  line-height: 1;
+}
+@media (min-width: 600px) {
+  .np-second {
+    grid-template-columns: 1fr 1fr;
+  }
+  .np-second .np-story + .np-story {
+    border-top: 0;
+  }
+  .np-second .np-story + .np-story::before {
+    content: "";
+    position: absolute;
+    top: 1.35rem;
+    bottom: 0;
+    left: calc(var(--np-gap) / -2);
+    border-left: 1px solid var(--np-rule);
+  }
+}
+
+.np-rail {
+  padding-top: 1.5rem;
+}
+.np-coupon {
+  padding: 1rem 1.1rem 0.6rem;
+  background: var(--paper);
+  border: 1.5px dashed var(--np-rule-strong);
+  outline: 1px solid var(--paper);
+  outline-offset: -6px;
+}
+.np-coupon-k {
+  font-family: var(--np-xcond);
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--np-ink);
+}
+.np-coupon .bp-sub-label {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.np-coupon .bp-sub-row {
+  flex-direction: column;
+}
+.np-coupon .bp-sub input[type="email"] {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 46px;
+  background: var(--canvas);
+}
+.np-coupon .bp-sub .btn {
+  width: 100%;
+}
+.np-briefs {
+  margin-top: 1.6rem;
+}
+.np-briefs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.np-brief {
+  padding: 0.95rem 0;
+}
+.np-brief + .np-brief {
+  border-top: 1px solid var(--np-rule);
+}
+.np-brief .np-hed {
+  font-size: 1.3rem;
+  line-height: 1.08;
+}
+
+.np-more {
+  margin-top: 1.6rem;
+}
+/* Notices in the rail: the two doors the blog always had. */
+.np-box {
+  margin-top: 1.6rem;
+}
+.np-box .np-sechead {
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+.np-box p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.np-box a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--orange-ink);
+}
+.np-box a .arrow svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+.np-more-grid .np-story {
+  padding: 1.1rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-areas: "kick fig" "hed fig" "dek dek" "line line";
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: 1rem;
+  align-content: start;
+}
+.np-more-grid .np-story + .np-story {
+  border-top: 1px solid var(--np-rule);
+}
+.np-more-grid .np-fig {
+  grid-area: fig;
+  align-self: start;
+}
+.np-more-grid .np-kicker {
+  grid-area: kick;
+}
+.np-more-grid .np-hed {
+  grid-area: hed;
+  align-self: start;
+}
+.np-more-grid .np-dek {
+  grid-area: dek;
+}
+.np-more-grid .np-line {
+  grid-area: line;
+}
+@media (min-width: 600px) {
+  .np-more-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .np-more-grid .np-story {
+    display: block;
+    padding: 1.1rem 0 0.3rem;
+  }
+  .np-more-grid .np-story + .np-story {
+    border-top: 0;
+  }
+  .np-more-grid .np-fig {
+    margin-bottom: 0.75rem;
+  }
+  .np-more-grid .np-story:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    bottom: 0;
+    left: calc(var(--np-gap) / -2);
+    border-left: 1px solid var(--np-rule);
+  }
+}
+@media (min-width: 980px) {
+  .np-more-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .np-more-grid .np-story:not(:nth-child(4n + 1))::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    bottom: 0;
+    left: calc(var(--np-gap) / -2);
+    border-left: 1px solid var(--np-rule);
+  }
+}
+
+/* Wide: lead and its two stories on the left, the rail on the right, a
+   column rule between them. */
+@media (min-width: 980px) {
+  .np-front {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  }
+  .np-main {
+    padding-right: 1.75rem;
+    border-right: 1px solid var(--np-rule);
+  }
+  .np-rail {
+    padding-top: 0;
+    padding-left: 1.75rem;
+  }
+  .np-second .np-story {
+    padding-bottom: 0.4rem;
+  }
+}
+
+/* A section tab swaps the front page for that section's list. */
+.bp-news .bp-feed[data-filter="all"] .np-section-list,
+.bp-news .bp-feed:not([data-filter="all"]) :is(.np-front, .np-more) {
+  display: none;
+}
+.np-section-list {
+  max-width: 860px;
+  margin-inline: auto;
+}
+.bp-news .bp-blurb {
+  padding-top: 1.2rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.bp-news .bp-feed .bp-list {
+  display: block;
+  padding-top: 0.4rem;
+}
+.bp-news .bp-feed .bp-item,
+.bp-news .bp-more .bp-item {
+  grid-template-columns: minmax(0, 1fr) 116px;
+  grid-template-areas: "body img";
+  gap: 0.85rem 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--np-rule);
+}
+@media (min-width: 600px) {
+  .bp-news .bp-feed .bp-item {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+}
+
+/* The metadata and titles of list rows, in the paper's type. */
+.bp-news .bp-meta-sec {
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.11em;
+}
+.bp-news .bp-meta-info {
+  font-family: var(--np-cond);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+}
+.bp-news .bp-t {
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  color: var(--np-ink);
+}
+.bp-news .bp-t a::after {
+  border-radius: 0;
+}
+.bp-news .bp-item:hover .bp-t {
+  color: var(--np-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.bp-news .bp-d {
+  font-size: 1rem;
+}
+
+/* Below the sheet, on the page. */
+.bp-news .bp-more-head h2 {
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: -0.005em;
+}
+
+/* ---- an article ----------------------------------------------------------- */
+.np-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 4px double var(--np-ink);
+}
+.np-strip-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--np-xcond);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 2.4vw + 1rem, 2.35rem);
+  line-height: 1;
+  letter-spacing: -0.004em;
+  text-transform: uppercase;
+  color: var(--np-ink);
+  text-decoration: none;
+}
+.np-strip-name:hover {
+  color: var(--orange-ink);
+}
+.np-strip-ed {
+  font-family: var(--np-cond);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--np-ink);
+}
+.bp-news .bp-post-head {
+  padding-top: 0.6rem;
+}
+.bp-news .bp-crumb ol {
+  font-family: var(--np-cond);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.bp-news .bp-post-t {
+  margin-top: 0.2rem;
+  font-family: var(--np-xcond);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 5.4vw + 1rem, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.008em;
+  color: var(--np-ink);
+}
+.bp-news .bp-post-t em {
+  font-style: italic;
+  color: var(--orange-ink);
+}
+/* The deck: roman, a size between the headline and the text. */
+.bp-news .bp-post-lead {
+  margin-top: 0.85rem;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.12rem, 0.6vw + 1rem, 1.35rem);
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
+.bp-news .bp-byline {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--np-ink);
+  border-bottom: 1px solid var(--np-rule);
+}
+.bp-news .bp-byline-meta {
+  font-family: var(--np-cond);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.09em;
+}
+.bp-news .bp-share {
+  border-radius: 2px;
+  background: transparent;
+  border-color: var(--np-rule-strong);
+}
+.bp-news .bp-cover {
+  margin-top: 1.35rem;
+}
+.bp-news .bp-short {
+  background: transparent;
+  border: 1px solid var(--np-ink);
+  border-radius: 0;
+}
+.bp-news .bp-short h2 {
+  border-bottom: 1px solid var(--np-ink);
+  font-family: var(--np-cond);
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  color: var(--np-ink);
+}
+.bp-news .bp-short ul {
+  color: var(--ink-soft);
+}
+
+/* Text: one column with a generous measure and a drop cap. Two columns at
+   this width would mean a 30 character line; it would not stay readable. */
+.bp-news .bp-body h2 {
+  font-family: var(--np-xcond);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 1.8vw + 1.4rem, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.004em;
+  color: var(--np-ink);
+}
+.bp-news .bp-body h3 {
+  font-family: var(--np-cond);
+  color: var(--np-ink);
+}
+/* Only when the story opens on a paragraph: a drop cap after a heading,
+   halfway down, reads as a mistake. */
+.bp-news .bp-body > p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.09em -0.05em 0;
+  font-family: var(--np-xcond);
+  font-weight: 900;
+  font-size: 4.35em;
+  line-height: 0.8;
+  color: var(--np-ink);
+}
+/* Pull quotes: the newspaper kind, between a heavy and a light rule. */
+.bp-news .bp-body blockquote {
+  margin: 2.1rem 0;
+  padding: 1rem 0 1.05rem;
+  border-left: 0;
+  border-top: 3px solid var(--np-ink);
+  border-bottom: 1px solid var(--np-ink);
+}
+.bp-news .bp-body blockquote p {
+  font-family: var(--np-cond);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.6vw + 1.1rem, 2rem);
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+  color: var(--np-ink);
+}
+.bp-news .bp-body blockquote cite {
+  font-family: var(--np-cond);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+}
+.bp-news .bp-stats li {
+  background: transparent;
+  border: 0;
+  border-top: 3px solid var(--np-ink);
+  border-radius: 0;
+  padding: 0.75rem 0 0.25rem;
+}
+.bp-news .bp-stats b {
+  font-family: var(--np-xcond);
+  color: var(--np-ink);
+}
+.bp-news .bp-frame,
+.bp-news .bp-clip {
+  border-radius: 0;
+}
+.bp-news .bp-end-share {
+  border-top: 1px solid var(--np-ink);
+}
+.bp-news .bp-cta,
+.bp-news .bp-author,
+.bp-news .bp-athlete-door {
+  border-radius: 2px;
+}
+.bp-news .bp-author {
+  border-color: var(--np-rule-strong);
+}
+.bp-news .bp-sources {
+  border-top: 1px solid var(--np-ink);
+}
+
+/* Keep reading, under the sheet: rows on a phone, columns wider up. */
+@media (min-width: 600px) {
+  .bp-news .bp-more .bp-item {
+    grid-template-columns: 1fr;
+    grid-template-areas: "img" "body";
+    border-bottom: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .np-sheet::before,
+  .np-sheet::after,
+  .bp-news .bp-edge {
+    display: none;
+  }
+  .np-sheet {
+    border: 1px solid CanvasText;
+  }
+}
+@media print {
+  .np-sheet {
+    box-shadow: none;
+    background: none;
+  }
+  .np-sheet::before,
+  .np-sheet::after,
+  .bp-news .bp-edge {
+    display: none;
+  }
+}
+
+/* The coupon's status line takes room only once it has something to say
+   (after a tap, so it is not a layout shift). */
+.np-coupon .foot-sub-msg:empty {
+  min-height: 0;
+  margin-top: 0;
+}

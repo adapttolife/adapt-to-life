@@ -17,6 +17,14 @@
 // + inline Share, italicized editorial lead, clean bordered "In short",
 // left-ruled blockquotes, reading-progress bar, and dual athlete/donor doors.
 //
+// The paper (Dec 18 2026, Alec: "push the blog into a full newspaper look"):
+// the hub is the front page of "The Adaptive Record", one sheet of newsprint
+// with a nameplate, an edition line, a section index, the lead, stories in
+// ruled columns and a rail with the subscribe coupon, the briefs and the two
+// doors. Posts sit on the same sheet under a nameplate strip. Photos are
+// printed on newsprint at build time (scripts/lib/halftone.mjs); the look
+// lives in src/css/paper-news.css, loaded on these pages only.
+//
 // Posts are signed by a person, with their face (Alec, Nov 12 2026: "Should
 // the author be me? A person? Use my profile picture more? Give more
 // authenticity"): the byline, a "Written by" box at the end and the structured
@@ -42,6 +50,7 @@ import { pageShell, metaBlock, esc, text } from "./lib/page-shell.mjs";
 import { versionHtml } from "./version-assets.mjs";
 import { STORIES } from "../data/event-stories.mjs";
 import { resultLine } from "./lib/results.mjs";
+import { halftone, PRINT_V } from "./lib/halftone.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://adapttolife.org";
@@ -123,6 +132,27 @@ async function photoOf(key, spec, widths) {
   }
   return { ...out, alt: spec.alt || "" };
 }
+// The same crop printed on newsprint (scripts/lib/halftone.mjs): what the
+// blog's own pages show. The colour photo stays for share cards, structured
+// data and the "More from the blog" rows on other pages. `lines` is the dot
+// screen across the image, so every width in a srcset prints the same dot.
+async function printOf(key, spec, widths, lines) {
+  const { src, x, y, w, h } = spec;
+  const out = {};
+  for (const width of widths.filter((wd, i) => i === 0 || wd <= w * 1.15)) {
+    const tag = createHash("sha256").update(JSON.stringify({ src, x, y, w, h, width, lines, v: PRINT_V, q: 80 })).digest("hex").slice(0, 8);
+    const name = `${key}-${width}.print.${tag}.webp`;
+    wanted.add(name);
+    out[width] = `/images/blog/${name}`;
+    if (existsSync(join(IMG_DIR, name))) continue;
+    if (check) throw new Error(`${key}: ${name} is missing; run npm run blog`);
+    mkdirSync(IMG_DIR, { recursive: true });
+    const crop = await sharp(join(ROOT, src)).extract({ left: x, top: y, width: w, height: h }).toBuffer();
+    await (await halftone(crop, width, lines)).webp({ quality: 80 }).toFile(join(IMG_DIR, name));
+    console.log(`public/images/blog/${name}`);
+  }
+  return { ...out, alt: spec.alt || "" };
+}
 // A person's face: a square region, cut once to a 160px avatar (sharp at 2x
 // for the 72px "Written by" box, and reused for the smaller bylines).
 async function avatarOf(key, spec) {
@@ -155,6 +185,8 @@ const authorOf = (slug, p) => {
 };
 
 const COVER = [480, 800, 1200];
+const THUMB_LINES = 96; // a thumbnail's dot screen, lines across the photo
+const COVER_LINES = 150; // a cover's: finer, since it prints larger
 const largest = (ph) => ph[1200] || ph[800] || ph[480];
 
 // ---- entries: everything the hub lists, newest first ----------------------
@@ -165,9 +197,14 @@ async function entries() {
   for (const e of out) {
     e.mins = minutes(e.post ? e.post.body : pageMain(e.href));
     e.photo = await photoOf(e.key, e.spec, e.post ? COVER : [480]);
+    e.print = await printOf(e.key, e.spec, [480], THUMB_LINES);
+    if (e.post) e.printCover = await printOf(e.key, e.spec, COVER, COVER_LINES);
   }
   // The newest entry leads the hub on a cover, post or page.
-  if (out[0] && !out[0].post) out[0].photo = await photoOf(out[0].key, out[0].spec, COVER);
+  if (out[0] && !out[0].post) {
+    out[0].photo = await photoOf(out[0].key, out[0].spec, COVER);
+    out[0].printCover = await printOf(out[0].key, out[0].spec, COVER, COVER_LINES);
+  }
   return out;
 }
 
@@ -186,18 +223,10 @@ const STYLE = `<style>
   /* Reading progress bar on post pages (GPU-composited, hidden on reduced motion). */
   .bp-progress{ position:fixed; top:0; left:0; width:100%; height:2px; background:var(--orange); transform:scaleX(0); transform-origin:left center; z-index:90; pointer-events:none; }
 
-  /* Hub masthead: tight editorial header + elevated subscribe card on desktop. */
-  .bp-head{ padding-top:clamp(2.1rem,5vw,3.4rem); padding-bottom:clamp(1.6rem,3.5vw,2.2rem); display:grid; gap:1.5rem; align-items:end; }
-  @media (min-width:860px){ .bp-head{ grid-template-columns:minmax(0,1.25fr) minmax(0,0.92fr); gap:2.5rem; } }
-  .bp-h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(2.25rem,4.8vw + 0.7rem,3.35rem); line-height:1.08; letter-spacing:-0.024em; color:var(--ink); max-width:16ch; text-wrap:balance; }
-  .bp-h1 em, .bp-post-t em{ font-style:italic; color:var(--orange-ink); }
-  .bp-lede{ margin-top:0.85rem; font-size:clamp(1.04rem,1.4vw + 0.85rem,1.18rem); line-height:1.56; color:var(--ink-soft); max-width:48ch; text-wrap:pretty; }
-  .bp-head-sub{ padding:1.15rem 1.25rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); }
   .bp-sub{ margin-top:0; max-width:none; }
   .bp-sub-label{ display:block; margin-bottom:0.55rem; font-size:0.88rem; font-weight:700; color:var(--ink); line-height:1.35; }
   .bp-sub-row{ display:flex; flex-wrap:wrap; gap:0.55rem; }
   .bp-sub input[type=email]{ flex:1 1 13rem; min-width:0; min-height:46px; padding:0 0.95rem; border-radius:var(--r-md); border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); font:inherit; font-size:1rem; transition:border-color .16s ease; }
-  .bp-head-sub .bp-sub input[type=email]{ background:var(--canvas); }
   .bp-sub input[type=email]::placeholder{ color:var(--muted); }
   .bp-sub input[type=email]:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; border-color:var(--orange-ink); }
   .bp-sub input[type=email][aria-invalid="true"]{ border-color:var(--err); }
@@ -244,16 +273,7 @@ const STYLE = `<style>
   /* Clipped rounded photo frame with subtle hover lift. */
   .bp-ph-wrap{ display:block; overflow:hidden; border-radius:var(--r-md); border:1px solid var(--rule); background:var(--hairline); }
   .bp-ph{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--hairline); }
-  .bp-item .bp-ph, .bp-lead .bp-ph{ transition:transform .32s var(--ease); }
-  .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:scale(1.025); }
 
-  /* Featured lead story on the hub. */
-  .bp-lead{ position:relative; display:grid; gap:1.25rem; padding-top:clamp(1.6rem,3.5vw,2.25rem); padding-bottom:clamp(1.8rem,4vw,2.5rem); border-bottom:1px solid var(--rule); }
-  .bp-lead > *{ min-width:0; }
-  @media (min-width:860px){ .bp-lead{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:2.4rem; align-items:center; } }
-  .bp-lead .bp-ph-wrap{ border-radius:var(--r-lg); }
-  .bp-lead-t{ margin-top:0.55rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.72rem,3vw + 0.85rem,2.38rem); line-height:1.1; letter-spacing:-0.022em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
-  .bp-lead .bp-d{ margin-top:0.7rem; font-size:1.04rem; line-height:1.58; -webkit-line-clamp:4; }
 
   /* Editorial post list: crisp rows on phone (<600px), 2-col tablet (iPad portrait),
      3-col magazine grid on desktop (>=920px). Mobile row dividers scoped strictly to phone. */
@@ -264,13 +284,13 @@ const STYLE = `<style>
   @media (max-width:599px){
     .bp-item{ grid-template-columns:minmax(0,1fr) 116px; grid-template-areas:"body img"; gap:0.85rem 1rem; padding-top:1.35rem; padding-bottom:1.35rem; border-bottom:1px solid var(--rule); }
   }
-  .bp-item[hidden], .bp-feed[data-filter="all"] .bp-item.is-lead, .bp-feed:not([data-filter="all"]) .bp-lead{ display:none; }
+  .bp-item[hidden]{ display:none; }
   .bp-t{ margin-top:0.35rem; font-family:var(--font-display); font-weight:700; font-size:1.16rem; line-height:1.2; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
-  .bp-t a, .bp-lead-t a{ color:inherit; text-decoration:none; }
-  .bp-t a::after, .bp-lead-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
-  .bp-t a:focus-visible, .bp-lead-t a:focus-visible{ outline:none; }
-  .bp-t a:focus-visible::after, .bp-lead-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
-  .bp-item:hover .bp-t, .bp-lead:hover .bp-lead-t{ color:var(--orange-ink); }
+  .bp-t a{ color:inherit; text-decoration:none; }
+  .bp-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
+  .bp-t a:focus-visible{ outline:none; }
+  .bp-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
+  .bp-item:hover .bp-t{ color:var(--orange-ink); }
   .bp-d{ margin-top:0.42rem; font-size:0.96rem; line-height:1.52; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   @media (min-width:600px){
     .bp-feed .bp-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.1rem 1.75rem; padding-top:2.1rem; }
@@ -282,12 +302,6 @@ const STYLE = `<style>
     .bp-feed .bp-list{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 2rem; }
   }
 
-  .bp-doors{ margin-top:clamp(1.6rem,4vw,2.6rem); padding-top:clamp(2.2rem,5vw,3.2rem); padding-bottom:clamp(2.8rem,6.5vw,4.2rem); border-top:1px solid var(--rule); display:grid; gap:1.8rem; }
-  @media (min-width:700px){ .bp-doors{ grid-template-columns:1fr 1fr; gap:2.6rem; } }
-  .bp-doors h2{ font-family:var(--font-display); font-weight:800; font-size:1.2rem; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; }
-  .bp-doors p{ margin-top:0.4rem; font-size:0.98rem; line-height:1.58; color:var(--ink-soft); }
-  .bp-doors a{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.55rem; min-height:44px; font-weight:700; color:var(--orange-ink); }
-  .bp-doors a .arrow svg{ width:0.85em; height:0.85em; }
 
   /* A post: Court-Side Editorial reading standard.
      Semantic breadcrumb -> Bold airy headline -> Inline avatar + wrap-safe byline + Share ->
@@ -422,8 +436,7 @@ const STYLE = `<style>
 
   @media (prefers-reduced-motion: reduce){
     .bp-progress{ display:none; }
-    .bp-tab, .bp-lead-t, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email], .bp-item .bp-ph, .bp-lead .bp-ph{ transition:none; }
-    .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:none; }
+    .bp-tab, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email]{ transition:none; }
   }
 </style>`;
 
@@ -439,12 +452,16 @@ function head({ title, desc, url, og, ogAlt, type, published, ld, extra = "" }) 
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="Adapt To Life blog" href="${SITE}${FEED}">
-${shell.head.replace('<link rel="preconnect"', metaBlock({ title: esc(title), desc, url, og, ogAlt, type, published }) + '\n<link rel="preconnect"')}
+${shell.head
+  .replace('<link rel="preconnect"', metaBlock({ title: esc(title), desc, url, og, ogAlt, type, published }) + '\n<link rel="preconnect"')
+  // The paper's headlines and nameplate: Sofia Sans Extra Condensed, already
+  // the display face on /adaptive-sports-near-me. One request with the rest.
+  .replace("family=Sofia+Sans+Condensed:", "family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Sofia+Sans+Condensed:")}
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
 </script>
 ${STYLE}${extra}
-${versionHtml('<link rel="stylesheet" href="/css/paper-edge.css">')}
+${versionHtml('<link rel="stylesheet" href="/css/paper-edge.css">\n<link rel="stylesheet" href="/css/paper-news.css">')}
 </head>
 <body>
 
@@ -466,12 +483,14 @@ ${shell.tail}
 const meta = (e) =>
   `<p class="bp-meta"><span class="bp-meta-sec">${SECTIONS[e.section].name}</span><span class="bp-meta-info">${e.showDate ? `<time datetime="${e.published}">${day(e.published)}</time>` : e.label} &middot; ${e.mins} min read</span></p>`;
 
+// Photos on the blog's own pages are the newsprint prints (printOf).
 const thumb = (e) =>
-  `<span class="bp-ph-wrap"><img class="bp-ph" src="${e.photo[480]}" alt="" width="480" height="320" loading="lazy" decoding="async"></span>`;
+  `<span class="bp-ph-wrap"><img class="bp-ph" src="${e.print[480]}" alt="" width="480" height="320" loading="lazy" decoding="async"></span>`;
 
-const cover = (e, { eager = false, sizes }) => {
-  const ws = COVER.filter((w) => e.photo[w]);
-  return `<span class="bp-ph-wrap"><img class="bp-ph" src="${e.photo[800] || e.photo[480]}" srcset="${ws.map((w) => `${e.photo[w]} ${w}w`).join(", ")}" sizes="${sizes}" alt="${esc(e.photo.alt)}" width="1200" height="800"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></span>`;
+const cover = (e, { eager = false, sizes, alt = true }) => {
+  const ph = e.printCover || e.print;
+  const ws = COVER.filter((w) => ph[w]);
+  return `<span class="bp-ph-wrap"><img class="bp-ph" src="${ph[800] || ph[480]}" srcset="${ws.map((w) => `${ph[w]} ${w}w`).join(", ")}" sizes="${sizes}" alt="${alt ? esc(e.photo.alt) : ""}" width="1200" height="800"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></span>`;
 };
 
 const item = (e, { h = "h2", lead = false } = {}) => `          <li class="bp-item${lead ? " is-lead" : ""}" data-section="${e.section}">
@@ -492,6 +511,33 @@ const signup = (source, id, { label = "", intentOnly = false } = {}) => `<form c
         <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"${intentOnly ? " data-ts-intent-only" : ""}></div>
         <p id="${id}Msg" class="foot-sub-msg" role="status" aria-live="polite"></p>
       </form>`;
+
+// ---- the paper --------------------------------------------------------------
+// The blog's nameplate (Dec 18 2026; Alec approved new wording for one, and
+// this name is the pick of the options in the round's EVIDENCE.md). The paper
+// reports on the athletes Adapt To Life supports and the tools it builds; it
+// never claims to run the crew. The edition line counts from the entries:
+// the volume is the year of the newest one (2026 is volume 1), the number is
+// how many entries the paper holds. No weekday: no page names a session day.
+const NAMEPLATE = "The Adaptive Record";
+function edition(all) {
+  const lead = all[0];
+  if (!lead) return "";
+  const vol = Number(lead.published.slice(0, 4)) - 2025;
+  return `<p class="np-edition"><span>Vol. ${vol} &middot; No. ${all.length}</span><span>Chicago</span><span><time datetime="${lead.published}">${dayFull(lead.published)}</time></span></p>`;
+}
+const nameplate = (tag) =>
+  `<${tag} class="np-plate"><span class="np-name">${NAMEPLATE}</span><span class="bp-sr">: </span><span class="np-motto">Building adaptive sports, <em>in public.</em></span></${tag}>`;
+// A story's last line: date (or role) and reading time.
+const byline = (e) =>
+  `<p class="np-line">${e.showDate ? `<time datetime="${e.published}">${day(e.published)}</time>` : e.label} &middot; ${e.mins} min read</p>`;
+const story = (e, { h = "h2", photo = false } = {}) => `          <article class="np-story" data-section="${e.section}">
+            ${photo ? `<figure class="np-fig">${thumb(e)}</figure>` : ""}
+            <p class="np-kicker">${SECTIONS[e.section].name}</p>
+            <${h} class="np-hed"><a href="${e.href}">${e.title}</a></${h}>
+            <p class="np-dek">${e.dek}</p>
+            ${byline(e)}
+          </article>`;
 
 // ---- the hub ---------------------------------------------------------------
 function hub(all) {
@@ -595,66 +641,102 @@ function hub(all) {
     show(location.hash.slice(1) || "all", false);
   })();
 </script>`;
+  // The front page (Dec 18 2026, Alec: "push the blog into a full newspaper
+  // look"): the lead with its deck, two stories under it, a rail with the
+  // subscribe coupon and the briefs, and the rest of the edition across the
+  // bottom. A section tab swaps the front page for that section's list.
+  const second = all.slice(1, 3);
+  const briefs = all.slice(3, 8);
+  const rest = all.slice(8);
   return (
     head({ title, desc, url, og, ogAlt, type: "website", ld }) +
     `
 <main>
 <!-- Generated by scripts/build-blog.mjs from data/blog.mjs. Edit that, then
      run npm run blog. -->
-<div class="bp">
+<div class="bp bp-news">
+  <div class="np-sheet np-sheet--front">
   <header class="bp-col bp-head">
-    <div>
-      <h1 class="bp-h1">Building adaptive sports, <em>in public.</em></h1>
-      <p class="bp-lede">Stories from the athletes we support, tournament recaps, and the real numbers behind getting players on court.</p>
-    </div>
-    <div class="bp-head-sub">
-      ${signup("blog", "bpEm", { label: "Get new stories by email", intentOnly: true })}
-      <p class="bp-rss">Or follow with <a href="${FEED}">RSS</a>.</p>
-    </div>
+    ${nameplate("h1")}
+    <p class="np-lede">Stories from the athletes we support, tournament recaps, and the real numbers behind getting players on court.</p>
+    ${edition(all)}
   </header>
-  <nav class="bp-col" aria-label="Blog sections">
-    ${lead ? `<p class="bp-dateline"><time datetime="${lead.published}">${dayFull(lead.published)}</time></p>` : ""}
+  <nav class="np-index" aria-label="Blog sections">
     <div class="bp-tabs-row">
       <a class="bp-tab" href="/blog" data-tab="all" aria-current="true">All</a>
 ${Object.entries(SECTIONS)
   .map(([k, s]) => `      <a class="bp-tab" href="#${k}" data-tab="${k}" aria-current="false">${s.name}</a>`)
   .join("\n")}
     </div>
-    <p class="bp-blurb" hidden></p>
     <p class="bp-sr bp-filter-status" role="status" aria-live="polite"></p>
   </nav>
 
-  <section class="bp-col bp-feed paper-sheet" data-filter="all" aria-label="Posts">
+  <section class="bp-feed" data-filter="all" aria-label="Posts">
+    <div class="np-front">
+      <div class="np-main">
 ${
   lead
-    ? `    <article class="bp-lead" data-section="${lead.section}">
-      ${cover(lead, { eager: true, sizes: "(min-width: 1080px) 533px, (min-width: 860px) 52vw, 100vw" })}
-      <div>
-        ${meta(lead)}
-        <h2 class="bp-lead-t"><a href="${lead.href}">${lead.title}</a></h2>
-        <p class="bp-d">${lead.dek}</p>
-      </div>
-    </article>
+    ? `        <article class="np-story np-lead" data-section="${lead.section}">
+          <p class="np-kicker">${SECTIONS[lead.section].name}</p>
+          <h2 class="np-hed"><a href="${lead.href}">${lead.title}</a></h2>
+          <p class="np-dek">${lead.dek}</p>
+          <figure class="np-fig">${cover(lead, { eager: true, sizes: "(min-width: 1180px) 680px, (min-width: 980px) 62vw, calc(100vw - 4rem)" })}</figure>
+          ${byline(lead)}
+        </article>
 `
     : ""
-}    <ul class="bp-list">
-${all.map((e) => item(e, { lead: e === lead })).join("\n")}
-    </ul>
+}        <div class="np-second">
+${second.map((e) => story(e, { h: "h2", photo: true })).join("\n")}
+        </div>
+      </div>
+      <aside class="np-rail" aria-label="Subscribe, briefs and notices">
+        <div class="np-coupon">
+          <p class="np-coupon-k" aria-hidden="true">Subscribe</p>
+          ${signup("blog", "bpEm", { label: "Get new stories by email", intentOnly: true })}
+          <p class="bp-rss">Or follow with <a href="${FEED}">RSS</a>.</p>
+        </div>
+        <section class="np-briefs" aria-labelledby="npBriefs">
+          <h2 class="np-sechead" id="npBriefs">In brief</h2>
+          <ul>
+${briefs.map((e) => `            <li class="np-brief" data-section="${e.section}">
+              <p class="np-kicker">${SECTIONS[e.section].name}</p>
+              <h3 class="np-hed"><a href="${e.href}">${e.title}</a></h3>
+              ${byline(e)}
+            </li>`).join("\n")}
+          </ul>
+        </section>
+        <section class="np-box" aria-labelledby="npTell">
+          <h2 class="np-sechead" id="npTell">Have a story we should tell?</h2>
+          <p>Athletes, coaches, clubs and volunteers: tell us what you&rsquo;re building. We ask before we share a word.</p>
+          <a href="/contact?rsn=story">Tell us your story ${ARROW}</a>
+        </section>
+        <section class="np-box" aria-labelledby="npPlay">
+          <h2 class="np-sechead" id="npPlay">Looking for a place to play?</h2>
+          <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in early access beta and always free: anyone can try the live preview, and beta testers search every listing.</p>
+          <a href="/adaptive-sports-near-me">See the directory ${ARROW}</a>
+        </section>
+      </aside>
+    </div>
+${
+  rest.length
+    ? `    <section class="np-more" aria-labelledby="npMore">
+      <h2 class="np-sechead" id="npMore">Also in this edition</h2>
+      <div class="np-more-grid">
+${rest.map((e) => story(e, { h: "h3", photo: true })).join("\n")}
+      </div>
+    </section>
+`
+    : ""
+}    <div class="np-section-list">
+      <p class="bp-blurb" hidden></p>
+      <ul class="bp-list">
+${all.map((e) => item(e, { lead: false })).join("\n")}
+      </ul>
+    </div>
+  </section>
   <div class="paper-edge pe-torn bp-edge" aria-hidden="true"><div class="pe-strip"><i class="pe-fill"></i><i class="pe-art"></i></div></div>
-  </section>
+  </div>
 
-  <section class="bp-col bp-doors" aria-label="More from us">
-    <div>
-      <h2>Have a story we should tell?</h2>
-      <p>Athletes, coaches, clubs and volunteers: tell us what you&rsquo;re building. We ask before we share a word.</p>
-      <a href="/contact?rsn=story">Tell us your story ${ARROW}</a>
-    </div>
-    <div>
-      <h2>Looking for a place to play?</h2>
-      <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in early access beta and always free: anyone can try the live preview, and beta testers search every listing.</p>
-      <a href="/adaptive-sports-near-me">See the directory ${ARROW}</a>
-    </div>
-  </section>
 </div>
 </main>
 ` +
@@ -822,10 +904,14 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
 <main>
 <!-- Generated by scripts/build-blog.mjs from data/blog.mjs. Edit that, then
      run npm run blog. -->
-<div class="bp">
+<div class="bp bp-news">
   <div class="bp-progress" aria-hidden="true"></div>
   <span class="bp-sr bp-share-status" role="status" aria-live="polite"></span>
-  <article class="bp-col bp-col--read paper-sheet">
+  <article class="bp-col--read np-sheet np-sheet--post">
+    <div class="np-strip">
+      <a class="np-strip-name" href="/blog">${NAMEPLATE}</a>
+      <p class="np-strip-ed">Vol. ${Number(all[0].published.slice(0, 4)) - 2025} &middot; No. ${all.length} &middot; Chicago</p>
+    </div>
     <header class="bp-post-head">
       <nav class="bp-crumb" aria-label="Breadcrumb">
         <ol>
@@ -834,6 +920,7 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
         </ol>
       </nav>
       <h1 class="bp-post-t">${p.h1}</h1>
+      <p class="bp-post-lead">${p.lead}</p>
       <div class="bp-byline">
         <img class="bp-avatar" src="${a.avatar}" alt="" width="38" height="38" decoding="async">
         <div class="bp-byline-body">
@@ -843,7 +930,6 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
         <button class="bp-share" type="button">${icon("share")} <span>Share</span></button>
       </div>
     </header>
-    <p class="bp-post-lead">${p.lead}</p>
     <figure class="bp-cover">${cover(e, { eager: true, sizes: "(min-width: 760px) 640px, 100vw" })}</figure>
     <aside class="bp-short" aria-label="In short">
       <h2>In short</h2>

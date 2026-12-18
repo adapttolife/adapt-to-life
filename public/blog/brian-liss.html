@@ -28,8 +28,8 @@
 <meta name="twitter:image:alt" content="The chair didn't fix me. Adapt To Life. Brian Liss smiling on an indoor court, paddle in hand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=65a5646b">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=676028e6">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script type="application/ld+json">
 {
@@ -114,18 +114,10 @@
   /* Reading progress bar on post pages (GPU-composited, hidden on reduced motion). */
   .bp-progress{ position:fixed; top:0; left:0; width:100%; height:2px; background:var(--orange); transform:scaleX(0); transform-origin:left center; z-index:90; pointer-events:none; }
 
-  /* Hub masthead: tight editorial header + elevated subscribe card on desktop. */
-  .bp-head{ padding-top:clamp(2.1rem,5vw,3.4rem); padding-bottom:clamp(1.6rem,3.5vw,2.2rem); display:grid; gap:1.5rem; align-items:end; }
-  @media (min-width:860px){ .bp-head{ grid-template-columns:minmax(0,1.25fr) minmax(0,0.92fr); gap:2.5rem; } }
-  .bp-h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(2.25rem,4.8vw + 0.7rem,3.35rem); line-height:1.08; letter-spacing:-0.024em; color:var(--ink); max-width:16ch; text-wrap:balance; }
-  .bp-h1 em, .bp-post-t em{ font-style:italic; color:var(--orange-ink); }
-  .bp-lede{ margin-top:0.85rem; font-size:clamp(1.04rem,1.4vw + 0.85rem,1.18rem); line-height:1.56; color:var(--ink-soft); max-width:48ch; text-wrap:pretty; }
-  .bp-head-sub{ padding:1.15rem 1.25rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); }
   .bp-sub{ margin-top:0; max-width:none; }
   .bp-sub-label{ display:block; margin-bottom:0.55rem; font-size:0.88rem; font-weight:700; color:var(--ink); line-height:1.35; }
   .bp-sub-row{ display:flex; flex-wrap:wrap; gap:0.55rem; }
   .bp-sub input[type=email]{ flex:1 1 13rem; min-width:0; min-height:46px; padding:0 0.95rem; border-radius:var(--r-md); border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); font:inherit; font-size:1rem; transition:border-color .16s ease; }
-  .bp-head-sub .bp-sub input[type=email]{ background:var(--canvas); }
   .bp-sub input[type=email]::placeholder{ color:var(--muted); }
   .bp-sub input[type=email]:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; border-color:var(--orange-ink); }
   .bp-sub input[type=email][aria-invalid="true"]{ border-color:var(--err); }
@@ -172,16 +164,7 @@
   /* Clipped rounded photo frame with subtle hover lift. */
   .bp-ph-wrap{ display:block; overflow:hidden; border-radius:var(--r-md); border:1px solid var(--rule); background:var(--hairline); }
   .bp-ph{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--hairline); }
-  .bp-item .bp-ph, .bp-lead .bp-ph{ transition:transform .32s var(--ease); }
-  .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:scale(1.025); }
 
-  /* Featured lead story on the hub. */
-  .bp-lead{ position:relative; display:grid; gap:1.25rem; padding-top:clamp(1.6rem,3.5vw,2.25rem); padding-bottom:clamp(1.8rem,4vw,2.5rem); border-bottom:1px solid var(--rule); }
-  .bp-lead > *{ min-width:0; }
-  @media (min-width:860px){ .bp-lead{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:2.4rem; align-items:center; } }
-  .bp-lead .bp-ph-wrap{ border-radius:var(--r-lg); }
-  .bp-lead-t{ margin-top:0.55rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.72rem,3vw + 0.85rem,2.38rem); line-height:1.1; letter-spacing:-0.022em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
-  .bp-lead .bp-d{ margin-top:0.7rem; font-size:1.04rem; line-height:1.58; -webkit-line-clamp:4; }
 
   /* Editorial post list: crisp rows on phone (<600px), 2-col tablet (iPad portrait),
      3-col magazine grid on desktop (>=920px). Mobile row dividers scoped strictly to phone. */
@@ -192,13 +175,13 @@
   @media (max-width:599px){
     .bp-item{ grid-template-columns:minmax(0,1fr) 116px; grid-template-areas:"body img"; gap:0.85rem 1rem; padding-top:1.35rem; padding-bottom:1.35rem; border-bottom:1px solid var(--rule); }
   }
-  .bp-item[hidden], .bp-feed[data-filter="all"] .bp-item.is-lead, .bp-feed:not([data-filter="all"]) .bp-lead{ display:none; }
+  .bp-item[hidden]{ display:none; }
   .bp-t{ margin-top:0.35rem; font-family:var(--font-display); font-weight:700; font-size:1.16rem; line-height:1.2; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
-  .bp-t a, .bp-lead-t a{ color:inherit; text-decoration:none; }
-  .bp-t a::after, .bp-lead-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
-  .bp-t a:focus-visible, .bp-lead-t a:focus-visible{ outline:none; }
-  .bp-t a:focus-visible::after, .bp-lead-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
-  .bp-item:hover .bp-t, .bp-lead:hover .bp-lead-t{ color:var(--orange-ink); }
+  .bp-t a{ color:inherit; text-decoration:none; }
+  .bp-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
+  .bp-t a:focus-visible{ outline:none; }
+  .bp-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
+  .bp-item:hover .bp-t{ color:var(--orange-ink); }
   .bp-d{ margin-top:0.42rem; font-size:0.96rem; line-height:1.52; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   @media (min-width:600px){
     .bp-feed .bp-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.1rem 1.75rem; padding-top:2.1rem; }
@@ -210,12 +193,6 @@
     .bp-feed .bp-list{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 2rem; }
   }
 
-  .bp-doors{ margin-top:clamp(1.6rem,4vw,2.6rem); padding-top:clamp(2.2rem,5vw,3.2rem); padding-bottom:clamp(2.8rem,6.5vw,4.2rem); border-top:1px solid var(--rule); display:grid; gap:1.8rem; }
-  @media (min-width:700px){ .bp-doors{ grid-template-columns:1fr 1fr; gap:2.6rem; } }
-  .bp-doors h2{ font-family:var(--font-display); font-weight:800; font-size:1.2rem; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; }
-  .bp-doors p{ margin-top:0.4rem; font-size:0.98rem; line-height:1.58; color:var(--ink-soft); }
-  .bp-doors a{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.55rem; min-height:44px; font-weight:700; color:var(--orange-ink); }
-  .bp-doors a .arrow svg{ width:0.85em; height:0.85em; }
 
   /* A post: Court-Side Editorial reading standard.
      Semantic breadcrumb -> Bold airy headline -> Inline avatar + wrap-safe byline + Share ->
@@ -350,11 +327,11 @@
 
   @media (prefers-reduced-motion: reduce){
     .bp-progress{ display:none; }
-    .bp-tab, .bp-lead-t, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email], .bp-item .bp-ph, .bp-lead .bp-ph{ transition:none; }
-    .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:none; }
+    .bp-tab, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email]{ transition:none; }
   }
 </style>
 <link rel="stylesheet" href="/css/paper-edge.css?v=7da4e3dc">
+<link rel="stylesheet" href="/css/paper-news.css?v=12472885">
 </head>
 <body>
 
@@ -442,10 +419,14 @@ fill="currentColor" stroke="none">
 <main>
 <!-- Generated by scripts/build-blog.mjs from data/blog.mjs. Edit that, then
      run npm run blog. -->
-<div class="bp">
+<div class="bp bp-news">
   <div class="bp-progress" aria-hidden="true"></div>
   <span class="bp-sr bp-share-status" role="status" aria-live="polite"></span>
-  <article class="bp-col bp-col--read paper-sheet">
+  <article class="bp-col--read np-sheet np-sheet--post">
+    <div class="np-strip">
+      <a class="np-strip-name" href="/blog">The Adaptive Record</a>
+      <p class="np-strip-ed">Vol. 1 &middot; No. 12 &middot; Chicago</p>
+    </div>
     <header class="bp-post-head">
       <nav class="bp-crumb" aria-label="Breadcrumb">
         <ol>
@@ -454,6 +435,7 @@ fill="currentColor" stroke="none">
         </ol>
       </nav>
       <h1 class="bp-post-t">&ldquo;The chair didn&rsquo;t fix me.&rdquo;</h1>
+      <p class="bp-post-lead">Brian Liss plays wheelchair pickleball with Chicago Pickleball: Wheelie Big Dills, a crew Adapt To Life funds and supports. He has won silver and bronze at the US Open.</p>
       <div class="bp-byline">
         <img class="bp-avatar" src="/images/blog/author-alec-160.07997265.webp" alt="" width="38" height="38" decoding="async">
         <div class="bp-byline-body">
@@ -463,8 +445,7 @@ fill="currentColor" stroke="none">
         <button class="bp-share" type="button"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="share" data-style="regular"><path fill="currentColor" d="M216 112v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16v-96a16 16 0 0 1 16-16h24a8 8 0 0 1 0 16H56v96h144v-96h-24a8 8 0 0 1 0-16h24a16 16 0 0 1 16 16M93.66 69.66L120 43.31V136a8 8 0 0 0 16 0V43.31l26.34 26.35a8 8 0 0 0 11.32-11.32l-40-40a8 8 0 0 0-11.32 0l-40 40a8 8 0 0 0 11.32 11.32"/></svg> <span>Share</span></button>
       </div>
     </header>
-    <p class="bp-post-lead">Brian Liss plays wheelchair pickleball with Chicago Pickleball: Wheelie Big Dills, a crew Adapt To Life funds and supports. He has won silver and bronze at the US Open.</p>
-    <figure class="bp-cover"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/brian-liss-800.906df9c0.webp" srcset="/images/blog/brian-liss-480.0376a648.webp 480w, /images/blog/brian-liss-800.906df9c0.webp 800w, /images/blog/brian-liss-1200.c811cb0b.webp 1200w" sizes="(min-width: 760px) 640px, 100vw" alt="Brian Liss leaning into a forehand in his sport wheelchair, neon pickleball suspended in front of him at ACE Pickleball Club" width="1200" height="800" fetchpriority="high" decoding="async"></span></figure>
+    <figure class="bp-cover"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/brian-liss-800.print.c1fd3399.webp" srcset="/images/blog/brian-liss-480.print.db54f004.webp 480w, /images/blog/brian-liss-800.print.c1fd3399.webp 800w, /images/blog/brian-liss-1200.print.2eb9d589.webp 1200w" sizes="(min-width: 760px) 640px, 100vw" alt="Brian Liss leaning into a forehand in his sport wheelchair, neon pickleball suspended in front of him at ACE Pickleball Club" width="1200" height="800" fetchpriority="high" decoding="async"></span></figure>
     <aside class="bp-short" aria-label="In short">
       <h2>In short</h2>
       <ul>
@@ -560,7 +541,7 @@ fill="currentColor" stroke="none">
               <h3 class="bp-t"><a href="/juan">Juan Ortiz</a></h3>
               <p class="bp-d">Paralyzed at 14, Hall of Famer in wheelchair softball, dad of three, and Adapt To Life’s first ambassador.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/juan-480.bf7103e6.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/juan-480.print.93c439ab.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="stories">
             <div class="bp-card-body">
@@ -568,7 +549,7 @@ fill="currentColor" stroke="none">
               <h3 class="bp-t"><a href="/karen">Karen Atkinson</a></h3>
               <p class="bp-d">A retired Army captain, Adapt To Life board member and ambassador, and cofounder of Adaptive Sports Near Me.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/karen-480.4e68cbc2.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/karen-480.print.1bcf7023.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="stories">
             <div class="bp-card-body">
@@ -576,7 +557,7 @@ fill="currentColor" stroke="none">
               <h3 class="bp-t"><a href="/tim">Tim Gruensfelder</a></h3>
               <p class="bp-d">The wheelchair basketball athlete whose love of the game lives on through the Hustle & Heart Fund.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/tim-480.cdc21d10.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/tim-480.print.c93bafcc.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
     </ul>
   </section>

@@ -27,8 +27,8 @@
 <meta name="twitter:image:alt" content="Building adaptive sports, in public. Adapt To Life. A wheelchair pickleball athlete on an indoor court.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=65a5646b">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=676028e6">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script type="application/ld+json">
 {
@@ -177,18 +177,10 @@
   /* Reading progress bar on post pages (GPU-composited, hidden on reduced motion). */
   .bp-progress{ position:fixed; top:0; left:0; width:100%; height:2px; background:var(--orange); transform:scaleX(0); transform-origin:left center; z-index:90; pointer-events:none; }
 
-  /* Hub masthead: tight editorial header + elevated subscribe card on desktop. */
-  .bp-head{ padding-top:clamp(2.1rem,5vw,3.4rem); padding-bottom:clamp(1.6rem,3.5vw,2.2rem); display:grid; gap:1.5rem; align-items:end; }
-  @media (min-width:860px){ .bp-head{ grid-template-columns:minmax(0,1.25fr) minmax(0,0.92fr); gap:2.5rem; } }
-  .bp-h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(2.25rem,4.8vw + 0.7rem,3.35rem); line-height:1.08; letter-spacing:-0.024em; color:var(--ink); max-width:16ch; text-wrap:balance; }
-  .bp-h1 em, .bp-post-t em{ font-style:italic; color:var(--orange-ink); }
-  .bp-lede{ margin-top:0.85rem; font-size:clamp(1.04rem,1.4vw + 0.85rem,1.18rem); line-height:1.56; color:var(--ink-soft); max-width:48ch; text-wrap:pretty; }
-  .bp-head-sub{ padding:1.15rem 1.25rem; background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-lg); }
   .bp-sub{ margin-top:0; max-width:none; }
   .bp-sub-label{ display:block; margin-bottom:0.55rem; font-size:0.88rem; font-weight:700; color:var(--ink); line-height:1.35; }
   .bp-sub-row{ display:flex; flex-wrap:wrap; gap:0.55rem; }
   .bp-sub input[type=email]{ flex:1 1 13rem; min-width:0; min-height:46px; padding:0 0.95rem; border-radius:var(--r-md); border:1px solid var(--rule-strong); background:var(--paper); color:var(--ink); font:inherit; font-size:1rem; transition:border-color .16s ease; }
-  .bp-head-sub .bp-sub input[type=email]{ background:var(--canvas); }
   .bp-sub input[type=email]::placeholder{ color:var(--muted); }
   .bp-sub input[type=email]:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:2px; border-color:var(--orange-ink); }
   .bp-sub input[type=email][aria-invalid="true"]{ border-color:var(--err); }
@@ -235,16 +227,7 @@
   /* Clipped rounded photo frame with subtle hover lift. */
   .bp-ph-wrap{ display:block; overflow:hidden; border-radius:var(--r-md); border:1px solid var(--rule); background:var(--hairline); }
   .bp-ph{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--hairline); }
-  .bp-item .bp-ph, .bp-lead .bp-ph{ transition:transform .32s var(--ease); }
-  .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:scale(1.025); }
 
-  /* Featured lead story on the hub. */
-  .bp-lead{ position:relative; display:grid; gap:1.25rem; padding-top:clamp(1.6rem,3.5vw,2.25rem); padding-bottom:clamp(1.8rem,4vw,2.5rem); border-bottom:1px solid var(--rule); }
-  .bp-lead > *{ min-width:0; }
-  @media (min-width:860px){ .bp-lead{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:2.4rem; align-items:center; } }
-  .bp-lead .bp-ph-wrap{ border-radius:var(--r-lg); }
-  .bp-lead-t{ margin-top:0.55rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.72rem,3vw + 0.85rem,2.38rem); line-height:1.1; letter-spacing:-0.022em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
-  .bp-lead .bp-d{ margin-top:0.7rem; font-size:1.04rem; line-height:1.58; -webkit-line-clamp:4; }
 
   /* Editorial post list: crisp rows on phone (<600px), 2-col tablet (iPad portrait),
      3-col magazine grid on desktop (>=920px). Mobile row dividers scoped strictly to phone. */
@@ -255,13 +238,13 @@
   @media (max-width:599px){
     .bp-item{ grid-template-columns:minmax(0,1fr) 116px; grid-template-areas:"body img"; gap:0.85rem 1rem; padding-top:1.35rem; padding-bottom:1.35rem; border-bottom:1px solid var(--rule); }
   }
-  .bp-item[hidden], .bp-feed[data-filter="all"] .bp-item.is-lead, .bp-feed:not([data-filter="all"]) .bp-lead{ display:none; }
+  .bp-item[hidden]{ display:none; }
   .bp-t{ margin-top:0.35rem; font-family:var(--font-display); font-weight:700; font-size:1.16rem; line-height:1.2; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; transition:color .16s ease; }
-  .bp-t a, .bp-lead-t a{ color:inherit; text-decoration:none; }
-  .bp-t a::after, .bp-lead-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
-  .bp-t a:focus-visible, .bp-lead-t a:focus-visible{ outline:none; }
-  .bp-t a:focus-visible::after, .bp-lead-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
-  .bp-item:hover .bp-t, .bp-lead:hover .bp-lead-t{ color:var(--orange-ink); }
+  .bp-t a{ color:inherit; text-decoration:none; }
+  .bp-t a::after{ content:""; position:absolute; inset:0; border-radius:var(--r-md); }
+  .bp-t a:focus-visible{ outline:none; }
+  .bp-t a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:4px; }
+  .bp-item:hover .bp-t{ color:var(--orange-ink); }
   .bp-d{ margin-top:0.42rem; font-size:0.96rem; line-height:1.52; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   @media (min-width:600px){
     .bp-feed .bp-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.1rem 1.75rem; padding-top:2.1rem; }
@@ -273,12 +256,6 @@
     .bp-feed .bp-list{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 2rem; }
   }
 
-  .bp-doors{ margin-top:clamp(1.6rem,4vw,2.6rem); padding-top:clamp(2.2rem,5vw,3.2rem); padding-bottom:clamp(2.8rem,6.5vw,4.2rem); border-top:1px solid var(--rule); display:grid; gap:1.8rem; }
-  @media (min-width:700px){ .bp-doors{ grid-template-columns:1fr 1fr; gap:2.6rem; } }
-  .bp-doors h2{ font-family:var(--font-display); font-weight:800; font-size:1.2rem; letter-spacing:-0.015em; color:var(--ink); text-wrap:balance; }
-  .bp-doors p{ margin-top:0.4rem; font-size:0.98rem; line-height:1.58; color:var(--ink-soft); }
-  .bp-doors a{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.55rem; min-height:44px; font-weight:700; color:var(--orange-ink); }
-  .bp-doors a .arrow svg{ width:0.85em; height:0.85em; }
 
   /* A post: Court-Side Editorial reading standard.
      Semantic breadcrumb -> Bold airy headline -> Inline avatar + wrap-safe byline + Share ->
@@ -413,11 +390,11 @@
 
   @media (prefers-reduced-motion: reduce){
     .bp-progress{ display:none; }
-    .bp-tab, .bp-lead-t, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email], .bp-item .bp-ph, .bp-lead .bp-ph{ transition:none; }
-    .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:none; }
+    .bp-tab, .bp-t, .bp-share, .bp-body a, .bp-sub input[type=email]{ transition:none; }
   }
 </style>
 <link rel="stylesheet" href="/css/paper-edge.css?v=7da4e3dc">
+<link rel="stylesheet" href="/css/paper-news.css?v=12472885">
 </head>
 <body>
 
@@ -505,14 +482,55 @@ fill="currentColor" stroke="none">
 <main>
 <!-- Generated by scripts/build-blog.mjs from data/blog.mjs. Edit that, then
      run npm run blog. -->
-<div class="bp">
+<div class="bp bp-news">
+  <div class="np-sheet np-sheet--front">
   <header class="bp-col bp-head">
-    <div>
-      <h1 class="bp-h1">Building adaptive sports, <em>in public.</em></h1>
-      <p class="bp-lede">Stories from the athletes we support, tournament recaps, and the real numbers behind getting players on court.</p>
+    <h1 class="np-plate"><span class="np-name">The Adaptive Record</span><span class="bp-sr">: </span><span class="np-motto">Building adaptive sports, <em>in public.</em></span></h1>
+    <p class="np-lede">Stories from the athletes we support, tournament recaps, and the real numbers behind getting players on court.</p>
+    <p class="np-edition"><span>Vol. 1 &middot; No. 12</span><span>Chicago</span><span><time datetime="2026-12-02">December 2, 2026</time></span></p>
+  </header>
+  <nav class="np-index" aria-label="Blog sections">
+    <div class="bp-tabs-row">
+      <a class="bp-tab" href="/blog" data-tab="all" aria-current="true">All</a>
+      <a class="bp-tab" href="#stories" data-tab="stories" aria-current="false">Stories</a>
+      <a class="bp-tab" href="#road" data-tab="road" aria-current="false">On the road</a>
+      <a class="bp-tab" href="#guides" data-tab="guides" aria-current="false">Guides</a>
+      <a class="bp-tab" href="#public" data-tab="public" aria-current="false">Building in public</a>
     </div>
-    <div class="bp-head-sub">
-      <form class="js-subscribe bp-sub" data-source="blog" novalidate>
+    <p class="bp-sr bp-filter-status" role="status" aria-live="polite"></p>
+  </nav>
+
+  <section class="bp-feed" data-filter="all" aria-label="Posts">
+    <div class="np-front">
+      <div class="np-main">
+        <article class="np-story np-lead" data-section="public">
+          <p class="np-kicker">Building in public</p>
+          <h2 class="np-hed"><a href="/rcos">Building Adaptive Sports Near Me with RCOS at RPI</a></h2>
+          <p class="np-dek">How a lunch at Move United turned into two semesters of open source university engineering and a directory of 2,231 programs.</p>
+          <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/rcos-800.print.365dbb20.webp" srcset="/images/blog/rcos-480.print.abeb19b6.webp 480w, /images/blog/rcos-800.print.365dbb20.webp 800w, /images/blog/rcos-1200.print.92140847.webp 1200w" sizes="(min-width: 1180px) 680px, (min-width: 980px) 62vw, calc(100vw - 4rem)" alt="Adaptive Sports Near Me free directory showing search by city and sport across 2,231 programs" width="1200" height="800" fetchpriority="high" decoding="async"></span></figure>
+          <p class="np-line">Technology partner &middot; 3 min read</p>
+        </article>
+        <div class="np-second">
+          <article class="np-story" data-section="public">
+            <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/roadmap-480.print.b90e3215.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span></figure>
+            <p class="np-kicker">Building in public</p>
+            <h2 class="np-hed"><a href="/roadmap">Our roadmap</a></h2>
+            <p class="np-dek">What Adapt To Life runs today, the shared tools we are building next, and where this work is headed.</p>
+            <p class="np-line">Roadmap &middot; 2 min read</p>
+          </article>
+          <article class="np-story" data-section="stories">
+            <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/brian-liss-480.print.e7246733.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span></figure>
+            <p class="np-kicker">Stories</p>
+            <h2 class="np-hed"><a href="/blog/brian-liss">Brian Liss</a></h2>
+            <p class="np-dek">US Open silver and bronze, six medals in all, and a chair that gave him options.</p>
+            <p class="np-line"><time datetime="2026-11-13">Nov 13, 2026</time> &middot; 1 min read</p>
+          </article>
+        </div>
+      </div>
+      <aside class="np-rail" aria-label="Subscribe, briefs and notices">
+        <div class="np-coupon">
+          <p class="np-coupon-k" aria-hidden="true">Subscribe</p>
+          <form class="js-subscribe bp-sub" data-source="blog" novalidate>
         <label class="bp-sub-label" for="bpEm">Get new stories by email</label>
         <div class="bp-sub-row">
           <input id="bpEm" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="bpEmMsg" required>
@@ -522,39 +540,93 @@ fill="currentColor" stroke="none">
         <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only" data-ts-intent-only></div>
         <p id="bpEmMsg" class="foot-sub-msg" role="status" aria-live="polite"></p>
       </form>
-      <p class="bp-rss">Or follow with <a href="/blog/feed.xml">RSS</a>.</p>
+          <p class="bp-rss">Or follow with <a href="/blog/feed.xml">RSS</a>.</p>
+        </div>
+        <section class="np-briefs" aria-labelledby="npBriefs">
+          <h2 class="np-sechead" id="npBriefs">In brief</h2>
+          <ul>
+            <li class="np-brief" data-section="road">
+              <p class="np-kicker">On the road</p>
+              <h3 class="np-hed"><a href="/events/monster-smash-2026">Six medals at Monster Smash</a></h3>
+              <p class="np-line"><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 2 min read</p>
+            </li>
+            <li class="np-brief" data-section="road">
+              <p class="np-kicker">On the road</p>
+              <h3 class="np-hed"><a href="/events/app-vlasic-classic-2026">The APP Tour’s first wheelchair division</a></h3>
+              <p class="np-line"><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 2 min read</p>
+            </li>
+            <li class="np-brief" data-section="guides">
+              <p class="np-kicker">Guides</p>
+              <h3 class="np-hed"><a href="/sport-wheelchair-cost">What a sport wheelchair really costs</a></h3>
+              <p class="np-line"><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 2 min read</p>
+            </li>
+            <li class="np-brief" data-section="guides">
+              <p class="np-kicker">Guides</p>
+              <h3 class="np-hed"><a href="/sponsor-adaptive-athletes">Sponsor an athlete in Chicago</a></h3>
+              <p class="np-line"><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 3 min read</p>
+            </li>
+            <li class="np-brief" data-section="guides">
+              <p class="np-kicker">Guides</p>
+              <h3 class="np-hed"><a href="/corporate-matching">Double your gift with an employer match</a></h3>
+              <p class="np-line"><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 2 min read</p>
+            </li>
+          </ul>
+        </section>
+        <section class="np-box" aria-labelledby="npTell">
+          <h2 class="np-sechead" id="npTell">Have a story we should tell?</h2>
+          <p>Athletes, coaches, clubs and volunteers: tell us what you&rsquo;re building. We ask before we share a word.</p>
+          <a href="/contact?rsn=story">Tell us your story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+        </section>
+        <section class="np-box" aria-labelledby="npPlay">
+          <h2 class="np-sechead" id="npPlay">Looking for a place to play?</h2>
+          <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in early access beta and always free: anyone can try the live preview, and beta testers search every listing.</p>
+          <a href="/adaptive-sports-near-me">See the directory <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+        </section>
+      </aside>
     </div>
-  </header>
-  <nav class="bp-col" aria-label="Blog sections">
-    <p class="bp-dateline"><time datetime="2026-12-02">December 2, 2026</time></p>
-    <div class="bp-tabs-row">
-      <a class="bp-tab" href="/blog" data-tab="all" aria-current="true">All</a>
-      <a class="bp-tab" href="#stories" data-tab="stories" aria-current="false">Stories</a>
-      <a class="bp-tab" href="#road" data-tab="road" aria-current="false">On the road</a>
-      <a class="bp-tab" href="#guides" data-tab="guides" aria-current="false">Guides</a>
-      <a class="bp-tab" href="#public" data-tab="public" aria-current="false">Building in public</a>
-    </div>
-    <p class="bp-blurb" hidden></p>
-    <p class="bp-sr bp-filter-status" role="status" aria-live="polite"></p>
-  </nav>
-
-  <section class="bp-col bp-feed paper-sheet" data-filter="all" aria-label="Posts">
-    <article class="bp-lead" data-section="public">
-      <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/rcos-800.c9fef608.webp" srcset="/images/blog/rcos-480.1b36b9b6.webp 480w, /images/blog/rcos-800.c9fef608.webp 800w, /images/blog/rcos-1200.ed20a3ae.webp 1200w" sizes="(min-width: 1080px) 533px, (min-width: 860px) 52vw, 100vw" alt="Adaptive Sports Near Me free directory showing search by city and sport across 2,231 programs" width="1200" height="800" fetchpriority="high" decoding="async"></span>
-      <div>
-        <p class="bp-meta"><span class="bp-meta-sec">Building in public</span><span class="bp-meta-info">Technology partner &middot; 3 min read</span></p>
-        <h2 class="bp-lead-t"><a href="/rcos">Building Adaptive Sports Near Me with RCOS at RPI</a></h2>
-        <p class="bp-d">How a lunch at Move United turned into two semesters of open source university engineering and a directory of 2,231 programs.</p>
+    <section class="np-more" aria-labelledby="npMore">
+      <h2 class="np-sechead" id="npMore">Also in this edition</h2>
+      <div class="np-more-grid">
+          <article class="np-story" data-section="public">
+            <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/numbers-480.print.f16204a9.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span></figure>
+            <p class="np-kicker">Building in public</p>
+            <h3 class="np-hed"><a href="/numbers">The numbers</a></h3>
+            <p class="np-dek">Every number in our goal for the year ahead, and what each one pays for.</p>
+            <p class="np-line">Updated live &middot; 3 min read</p>
+          </article>
+          <article class="np-story" data-section="stories">
+            <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/juan-480.print.93c439ab.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span></figure>
+            <p class="np-kicker">Stories</p>
+            <h3 class="np-hed"><a href="/juan">Juan Ortiz</a></h3>
+            <p class="np-dek">Paralyzed at 14, Hall of Famer in wheelchair softball, dad of three, and Adapt To Life’s first ambassador.</p>
+            <p class="np-line">Ambassador &middot; 5 min read</p>
+          </article>
+          <article class="np-story" data-section="stories">
+            <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/karen-480.print.1bcf7023.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span></figure>
+            <p class="np-kicker">Stories</p>
+            <h3 class="np-hed"><a href="/karen">Karen Atkinson</a></h3>
+            <p class="np-dek">A retired Army captain, Adapt To Life board member and ambassador, and cofounder of Adaptive Sports Near Me.</p>
+            <p class="np-line">Board member · Ambassador &middot; 6 min read</p>
+          </article>
+          <article class="np-story" data-section="stories">
+            <figure class="np-fig"><span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/tim-480.print.c93bafcc.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span></figure>
+            <p class="np-kicker">Stories</p>
+            <h3 class="np-hed"><a href="/tim">Tim Gruensfelder</a></h3>
+            <p class="np-dek">The wheelchair basketball athlete whose love of the game lives on through the Hustle & Heart Fund.</p>
+            <p class="np-line">In memory &middot; 1 min read</p>
+          </article>
       </div>
-    </article>
-    <ul class="bp-list">
-          <li class="bp-item is-lead" data-section="public">
+    </section>
+    <div class="np-section-list">
+      <p class="bp-blurb" hidden></p>
+      <ul class="bp-list">
+          <li class="bp-item" data-section="public">
             <div class="bp-card-body">
               <p class="bp-meta"><span class="bp-meta-sec">Building in public</span><span class="bp-meta-info">Technology partner &middot; 3 min read</span></p>
               <h2 class="bp-t"><a href="/rcos">Building Adaptive Sports Near Me with RCOS at RPI</a></h2>
               <p class="bp-d">How a lunch at Move United turned into two semesters of open source university engineering and a directory of 2,231 programs.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/rcos-480.1b36b9b6.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/rcos-480.print.d160e906.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="public">
             <div class="bp-card-body">
@@ -562,7 +634,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/roadmap">Our roadmap</a></h2>
               <p class="bp-d">What Adapt To Life runs today, the shared tools we are building next, and where this work is headed.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/roadmap-480.92537a41.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/roadmap-480.print.b90e3215.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="stories">
             <div class="bp-card-body">
@@ -570,7 +642,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/blog/brian-liss">Brian Liss</a></h2>
               <p class="bp-d">US Open silver and bronze, six medals in all, and a chair that gave him options.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/brian-liss-480.0376a648.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/brian-liss-480.print.e7246733.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="road">
             <div class="bp-card-body">
@@ -578,7 +650,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/events/monster-smash-2026">Six medals at Monster Smash</a></h2>
               <p class="bp-d">A Halloween tournament weekend at The Pickle Lodge in Cincinnati. The host made it free for wheelchair athletes, and the athletes we support came home with six medals.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/monster-smash-2026-480.a71291ed.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/monster-smash-2026-480.print.fdf01ed3.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="road">
             <div class="bp-card-body">
@@ -586,7 +658,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/events/app-vlasic-classic-2026">The APP Tour’s first wheelchair division</a></h2>
               <p class="bp-d">Juan Ortiz asked the APP Tour for a wheelchair division in Highland Park. Five full teams played the APP’s first.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/app-vlasic-classic-2026-480.d8ba888e.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/app-vlasic-classic-2026-480.print.bbb893a5.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="guides">
             <div class="bp-card-body">
@@ -594,7 +666,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/sport-wheelchair-cost">What a sport wheelchair really costs</a></h2>
               <p class="bp-d">A sport wheelchair runs $4,000 to $6,000, and insurance doesn’t cover it.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/sport-wheelchair-cost-480.9cdcc13e.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/sport-wheelchair-cost-480.print.8b7c5c3c.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="guides">
             <div class="bp-card-body">
@@ -602,7 +674,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/sponsor-adaptive-athletes">Sponsor an athlete in Chicago</a></h2>
               <p class="bp-d">What sponsoring a wheelchair pickleball athlete pays for, and what a sponsor gets back.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/sponsor-adaptive-athletes-480.e319b7cd.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/sponsor-adaptive-athletes-480.print.064f4d8e.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="guides">
             <div class="bp-card-body">
@@ -610,7 +682,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/corporate-matching">Double your gift with an employer match</a></h2>
               <p class="bp-d">Many employers match gifts to 501(c)(3) nonprofits. How to get yours matched, with our legal name, EIN and IRS letter.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/corporate-matching-480.67591723.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/corporate-matching-480.print.b5b1fdf8.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="public">
             <div class="bp-card-body">
@@ -618,7 +690,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/numbers">The numbers</a></h2>
               <p class="bp-d">Every number in our goal for the year ahead, and what each one pays for.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/numbers-480.4b1ae874.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/numbers-480.print.f16204a9.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="stories">
             <div class="bp-card-body">
@@ -626,7 +698,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/juan">Juan Ortiz</a></h2>
               <p class="bp-d">Paralyzed at 14, Hall of Famer in wheelchair softball, dad of three, and Adapt To Life’s first ambassador.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/juan-480.bf7103e6.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/juan-480.print.93c439ab.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="stories">
             <div class="bp-card-body">
@@ -634,7 +706,7 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/karen">Karen Atkinson</a></h2>
               <p class="bp-d">A retired Army captain, Adapt To Life board member and ambassador, and cofounder of Adaptive Sports Near Me.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/karen-480.4e68cbc2.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/karen-480.print.1bcf7023.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
           <li class="bp-item" data-section="stories">
             <div class="bp-card-body">
@@ -642,24 +714,14 @@ fill="currentColor" stroke="none">
               <h2 class="bp-t"><a href="/tim">Tim Gruensfelder</a></h2>
               <p class="bp-d">The wheelchair basketball athlete whose love of the game lives on through the Hustle & Heart Fund.</p>
             </div>
-            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/tim-480.cdc21d10.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+            <span class="bp-ph-wrap"><img class="bp-ph" src="/images/blog/tim-480.print.c93bafcc.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
           </li>
-    </ul>
+      </ul>
+    </div>
+  </section>
   <div class="paper-edge pe-torn bp-edge" aria-hidden="true"><div class="pe-strip"><i class="pe-fill"></i><i class="pe-art"></i></div></div>
-  </section>
+  </div>
 
-  <section class="bp-col bp-doors" aria-label="More from us">
-    <div>
-      <h2>Have a story we should tell?</h2>
-      <p>Athletes, coaches, clubs and volunteers: tell us what you&rsquo;re building. We ask before we share a word.</p>
-      <a href="/contact?rsn=story">Tell us your story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
-    </div>
-    <div>
-      <h2>Looking for a place to play?</h2>
-      <p>Adaptive Sports Near Me is our free directory of adaptive sports programs, grants and events. It&rsquo;s in early access beta and always free: anyone can try the live preview, and beta testers search every listing.</p>
-      <a href="/adaptive-sports-near-me">See the directory <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
-    </div>
-  </section>
 </div>
 </main>
 

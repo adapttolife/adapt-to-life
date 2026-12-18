@@ -4922,50 +4922,6 @@ a.win-band:focus-visible {
   }
 }
 
-/* Paper surfaces for dispatches, community notices, and archive photographs. */
-.bp .paper-sheet {
-  position: relative;
-  width: calc(100% - clamp(32px, 6vw, 64px));
-  margin-block: clamp(16px, 3vw, 32px);
-  padding: clamp(18px, 4vw, 58px);
-  --newsprint: #f3eee2;
-  background: var(--newsprint) url(/images/paper/newsprint.webp);
-  background-blend-mode: multiply;
-  border-top: 4px double var(--ink);
-  box-shadow:
-    0 1px 1px rgba(23, 21, 19, 0.1),
-    0 6px 14px -6px rgba(23, 21, 19, 0.22);
-}
-.paper-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: 30px;
-  height: 30px;
-  background: linear-gradient(
-    45deg,
-    transparent 44%,
-    rgba(23, 21, 19, 0.18) 49%,
-    #e4dccb 51%
-  );
-}
-.bp .bp-edge {
-  position: absolute;
-  inset: auto 0 0;
-  --pe-h: 175px;
-}
-.bp .bp-head {
-  border-bottom: 1px solid var(--rule-strong);
-}
-.bp-dateline {
-  font-size: var(--fs-meta);
-}
-@media (min-width: 1080px) {
-  .bp-feed .bp-list > li {
-    border-inline-start: 1px solid var(--rule);
-    padding-inline-start: 1rem;
-  }
-}
 /* Community board (/events "In the works"), board v2. A framed cork board with
    real objects on it: an entry ticket, a printed flyer, a post-it and a photo
    print. Light comes from the top left; shadows fall down and a little right

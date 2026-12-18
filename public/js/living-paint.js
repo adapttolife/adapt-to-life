@@ -250,7 +250,7 @@
         document.documentElement.classList.remove("paint-in");
         setTimeout(function () { var it = find(lp); if (it) { visible.delete(it); it.gl.getExtension("WEBGL_lose_context") && it.gl.getExtension("WEBGL_lose_context").loseContext(); } loaderEl.remove(); }, 900);
       };
-      ["keydown", "pointerdown", "wheel", "touchstart"].forEach(function (ev) { addEventListener(ev, lift, { once: true, passive: true }); });
+      ["keydown", "pointerdown", "click", "wheel", "touchstart"].forEach(function (ev) { addEventListener(ev, lift, { once: true, passive: true }); });
       setTimeout(lift, 3200); /* never hold the page longer than this */
       setup(lp, { always: true, revealNow: true, revealMs: 1500, onRevealed: function () { setTimeout(lift, 350); } });
     }

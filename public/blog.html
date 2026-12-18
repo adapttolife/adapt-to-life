@@ -417,6 +417,8 @@
     .bp-item:hover .bp-ph, .bp-lead:hover .bp-ph{ transform:none; }
   }
 </style>
+<link rel="stylesheet" href="/css/paper-edge.css?v=7da4e3dc">
+<style>.bp-edge{ --pe-h:clamp(64px,7vw,96px); margin-block:clamp(1.6rem,3.4vw,2.2rem) clamp(2.4rem,4.6vw,3.2rem); }</style>
 </head>
 <body>
 
@@ -524,6 +526,9 @@ fill="currentColor" stroke="none">
       <p class="bp-rss">Or follow with <a href="/blog/feed.xml">RSS</a>.</p>
     </div>
   </header>
+  <!-- The masthead is a torn sheet: fiber and a lift shadow, never burned
+       (src/css/paper-edge.css). -->
+  <div class="paper-edge pe-torn bp-edge" aria-hidden="true"><div class="pe-strip"><i class="pe-fill"></i><i class="pe-art"></i></div></div>
 
   <nav class="bp-col" aria-label="Blog sections">
     <div class="bp-tabs-row">

@@ -670,7 +670,7 @@ ${second.map((e) => story(e, { h: "h2", photo: true })).join("\n")}
       </div>
       <aside class="np-rail" aria-label="Subscribe, briefs and notices">
         <div class="np-coupon">
-          <p class="np-coupon-k" aria-hidden="true">Subscribe</p>
+          <p class="np-coupon-k">Subscribe</p>
           ${signup("blog", "bpEm", { label: "Get new stories by email", intentOnly: true })}
           <p class="bp-rss">Or follow with <a href="${FEED}">RSS</a>.</p>
         </div>

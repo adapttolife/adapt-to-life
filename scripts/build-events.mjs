@@ -14,17 +14,42 @@
 //       every published entry as a plain row, newest first. The page script
 //       clears it and draws the live cards and rows over it, as before.
 //
-//   node scripts/build-events.mjs          write public/events.html
-//   node scripts/build-events.mjs --check  fail if events.html is stale
-import { readFileSync, writeFileSync } from "node:fs";
+//   <!-- events:cal --> ... <!-- /events:cal -->  the calendar: month grids
+//       with marked days, an agenda, what is coming without a date, and the
+//       subscribe buttons (scripts/lib/events-calendar.mjs). It reads without
+//       JavaScript; the script after it in events.html marks today, finds
+//       what is next and switches months.
+//   <!-- events:feeds --> ... <!-- /events:feeds -->  in <head>: the
+//       <link rel="alternate"> tags for the two feeds below.
+//   public/events.ics  the subscription feed (iCalendar), all dated entries
+//   public/events.xml  the same dates as RSS, for feed readers
+//
+// The dated entries are the published `drives` plus `dates` in
+// public/data/campaigns.json; `date_to_come` is listed but never put on a day.
+//
+//   node scripts/build-events.mjs          write the page and both feeds
+//   node scripts/build-events.mjs --check  fail if any of the three is stale
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  calendarEntries,
+  calendarHtml,
+  feedLinks,
+  icsFeed,
+  rssFeed,
+  when as whenOf,
+  TYPES,
+} from "./lib/events-calendar.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(ROOT, "public/events.html");
 const SITE = "https://adapttolife.org";
 const data = JSON.parse(readFileSync(join(ROOT, "public/data/campaigns.json"), "utf8"));
 const drives = data.drives.filter((d) => d.published !== false);
+// Dated things someone else runs that the site points to (the US Open lottery
+// and the US Open). They join the calendar, the feeds and the record.
+const dates = (data.dates || []).filter((d) => d.published !== false);
 
 const start = (d) => d.starts_at || d.opens;
 const end = (d) => d.ends_at || d.closes || start(d);
@@ -97,37 +122,16 @@ const ld = {
         { "@type": "ListItem", position: 2, name: "Events", item: SITE + "/events" },
       ],
     },
-    ...[...drives].sort((a, b) => start(a).localeCompare(start(b))).map(event),
+    // A lottery window is not an Event in schema.org's sense, so of `dates`
+    // only tournaments get a node.
+    ...[...drives, ...dates.filter((d) => d.type === "tournament")]
+      .sort((a, b) => start(a).localeCompare(start(b)))
+      .map(event),
   ],
 };
 
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-function when(d) {
-  const [ay, am, ad] = start(d).split("-").map(Number);
-  const [by, bm, bd] = end(d).split("-").map(Number);
-  if (start(d) === end(d)) return `${MONTHS[am - 1]} ${ad}, ${ay}`;
-  if (ay === by && am === bm) return `${MONTHS[am - 1]} ${ad} to ${bd}, ${ay}`;
-  return `${MONTHS[am - 1]} ${ad} to ${MONTHS[bm - 1]} ${bd}, ${by}`;
-}
-const label = (d) =>
-  d.type === "fundraiser"
-    ? "Fundraiser"
-    : d.type === "tournament"
-      ? "Tournament"
-      : "Event";
+const when = (d) => whenOf({ start: start(d), end: end(d) });
+const label = (d) => TYPES[d.type] || "Event";
 const place = (d) =>
   [d.venue, [d.city, d.state].filter(Boolean).join(", ")]
     .filter(Boolean)
@@ -144,15 +148,15 @@ function row(d) {
     : d.cta_url
       ? `<a href="${esc(d.cta_url)}" rel="noopener" target="_blank">${esc(d.name)}</a>`
       : esc(d.name);
-  return `        <li class="ev-row"><p class="ev-when">${when(d)}</p><div><p class="ev-name">${name}</p>${
+  return `        <li class="ev-row" data-start="${start(d)}" data-end="${end(d)}"><p class="ev-when">${when(d)}</p><div><p class="ev-name">${name}</p>${
     res.length ? `<p class="ev-res">${res.join("")}</p>` : ""
   }<p class="ev-meta">${[label(d), place(d)].filter(Boolean).join(" &middot; ")}${
     d.host && d.host_url
-      ? ` &middot; Hosted by <a class="ev-host" href="${esc(d.host_url)}" rel="noopener" target="_blank">${esc(d.host)}</a>`
+      ? ` &middot; ${d.type === "lottery" ? "Run by" : "Hosted by"} ${d.host_article ? d.host_article + " " : ""}<a class="ev-host" href="${esc(d.host_url)}" rel="noopener" target="_blank">${esc(d.host)}</a>`
       : ""
-  }</p></div>${d.page ? `<a class="ev-go" href="${esc(d.page)}">${d.type === "fundraiser" ? "See the drive" : "Read the story"}</a>` : "<span></span>"}</li>`;
+  }</p></div>${d.page ? `<a class="ev-go" href="${esc(d.page)}">${d.link_label || (d.type === "fundraiser" ? "See the drive" : "Read the story")}<span class="cal-sr">: ${esc(d.name)}</span></a>` : "<span></span>"}</li>`;
 }
-const rows = [...drives]
+const rows = [...drives, ...dates]
   .sort((a, b) => start(b).localeCompare(start(a)))
   .map(row)
   .join("\n");
@@ -242,15 +246,28 @@ put(
 );
 put("list", rows);
 put("board", board);
+put("cal", calendarHtml(data));
+put("feeds", feedLinks());
 
-const current = readFileSync(FILE, "utf8");
+const entries = calendarEntries(data);
+const out = [
+  [FILE, html],
+  [join(ROOT, "public/events.ics"), icsFeed(entries)],
+  [join(ROOT, "public/events.xml"), rssFeed(entries)],
+];
 if (process.argv.includes("--check")) {
-  if (current !== html) {
-    console.error("public/events.html is stale: run node scripts/build-events.mjs");
+  const stale = out.filter(
+    ([f, body]) => !existsSync(f) || readFileSync(f, "utf8") !== body,
+  );
+  if (stale.length) {
+    for (const [f] of stale)
+      console.error(
+        `${f.replace(ROOT + "/", "")} is stale: run node scripts/build-events.mjs`,
+      );
     process.exit(1);
   }
-  console.log("events.html is up to date");
+  console.log("events.html, events.ics and events.xml are up to date");
 } else {
-  writeFileSync(FILE, html);
-  console.log(`events.html: ${drives.length} events written`);
+  for (const [f, body] of out) writeFileSync(f, body);
+  console.log(`events.html, events.ics, events.xml: ${entries.length} dated entries`);
 }

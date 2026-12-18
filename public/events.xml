@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Adapt To Life events</title>
+    <link>https://adapttolife.org/events</link>
+    <atom:link href="https://adapttolife.org/events.xml" rel="self" type="application/rss+xml"/>
+    <description>Tournaments, fundraisers and key dates for Chicago Pickleball: Wheelie Big Dills, the wheelchair pickleball crew Adapt To Life funds and supports.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>2027 US Open Pickleball Championships: Apr 16 to 24, 2027</title>
+      <link>https://adapttolife.org/us-open-2027</link>
+      <guid isPermaLink="false">https://adapttolife.org/events#ev-us-open-2027</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Tournament</category>
+      <description>Apr 16 to 24, 2027. Naples, FL. The last stop on the road to the US Open, for athletes whose names come up in the lottery. Hosted by the US Open Pickleball Championships.</description>
+    </item>
+    <item>
+      <title>US Open Player Lottery notifications: Jan 27, 2027</title>
+      <link>https://adapttolife.org/us-open-2027</link>
+      <guid isPermaLink="false">https://adapttolife.org/events#ev-us-open-2027-lottery-notifications</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Lottery date</category>
+      <description>Jan 27, 2027. The US Open sends its Player Lottery notifications on January 27. Run by the US Open Pickleball Championships.</description>
+    </item>
+    <item>
+      <title>2027 US Open Player Lottery: Jan 13 to 19, 2027</title>
+      <link>https://adapttolife.org/us-open-2027</link>
+      <guid isPermaLink="false">https://adapttolife.org/events#ev-us-open-2027-lottery</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Lottery date</category>
+      <description>Jan 13 to 19, 2027. Opens January 13 at 10 a.m. ET. Entries close at midnight ET on January 19. The Player Lottery is free to enter at usopenpickleball.com. The US Open Pickleball Championships run it and pick players by lottery, so a place is never guaranteed. Run by the US Open Pickleball Championships.</description>
+    </item>
+    <item>
+      <title>Monster Smash: Oct 23 to 25, 2026</title>
+      <link>https://adapttolife.org/events/monster-smash-2026</link>
+      <guid isPermaLink="false">https://adapttolife.org/events#ev-monster-smash-2026</guid>
+      <pubDate>Fri, 23 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Tournament</category>
+      <description>Oct 23 to 25, 2026. The Pickle Lodge at Lunken Landing, Cincinnati, OH. A Halloween tournament weekend in Cincinnati. Our athletes are in the wheelchair brackets. Hosted by The Pickle Lodge.</description>
+    </item>
+    <item>
+      <title>August popcorn drive: Aug 6 to 13, 2026</title>
+      <link>https://adapttolife.org/popcorn</link>
+      <guid isPermaLink="false">https://adapttolife.org/events#ev-popcorn-2026-08</guid>
+      <pubDate>Thu, 06 Aug 2026 12:00:00 GMT</pubDate>
+      <category>Fundraiser</category>
+      <description>Aug 6 to 13, 2026. Double Good handles orders and shipping. The fund receives 50% of popcorn sales toward the campaign.</description>
+    </item>
+    <item>
+      <title>APP Vlasic Classic Chicago: Aug 5 to 9, 2026</title>
+      <link>https://adapttolife.org/events/app-vlasic-classic-2026</link>
+      <guid isPermaLink="false">https://adapttolife.org/events#ev-app-vlasic-classic-2026</guid>
+      <pubDate>Wed, 05 Aug 2026 12:00:00 GMT</pubDate>
+      <category>Tournament</category>
+      <description>Aug 5 to 9, 2026. Danny Cunniff Park, Highland Park, IL. Our athletes play the Wheelchair Open Doubles bracket on Sunday the 9th. Free to watch, and the best look you will get at what the fund pays for. Hosted by APP Tour.</description>
+    </item>
+  </channel>
+</rss>

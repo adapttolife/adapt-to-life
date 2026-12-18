@@ -92,3 +92,18 @@
   Content-Type: text/calendar; charset=utf-8
   Content-Disposition: inline
   Cache-Control: public, max-age=300
+
+# The events calendar feeds (scripts/build-events.mjs). /events.ics is what
+# "Add to Apple Calendar" and "Add to Google Calendar" on /events subscribe to,
+# so it must go out as text/calendar; calendar apps fetch it again on their own
+# schedule, and an hour of cache keeps a new date from waiting long. /events.xml
+# is the same dates as RSS for feed readers.
+/events.ics
+  Content-Type: text/calendar; charset=utf-8
+  Content-Disposition: inline; filename="adapt-to-life-events.ics"
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
+/events.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600

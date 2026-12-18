@@ -285,3 +285,10 @@
     display: none;
   }
 }
+
+/* Night on night (/events): the soft shadow under the lip fades out
+   instead of stopping in a straight line over the section below. */
+.pe-burn.pe-low .pe-art {
+  -webkit-mask: linear-gradient(#000 62%, transparent 96%);
+  mask: linear-gradient(#000 62%, transparent 96%);
+}

@@ -10,7 +10,11 @@
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var conn =
     navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  if (calm.matches || (conn && conn.saveData)) return;
+  // One check for both: asked for less motion, or for less data.
+  function still() {
+    return calm.matches || !!(conn && conn.saveData);
+  }
+  if (still()) return;
 
   // A small seeded generator, so a page looks the same on every visit.
   function rng(seed) {
@@ -60,39 +64,49 @@
     edge.classList.add("is-live");
   }
 
-  var seen = new WeakMap();
+  // Visible = the painted strip or its spark column is on screen, with no
+  // margin. The zero height anchor itself never counts.
+  var shown = new WeakMap();
   function sync(edge) {
-    var on = seen.get(edge) && !document.hidden;
+    var on = (shown.get(edge) || 0) > 0 && !document.hidden;
     if (on) edge.removeAttribute("data-pe-paused");
     else edge.setAttribute("data-pe-paused", "");
   }
-  var io = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (e) {
-        seen.set(e.target, e.isIntersecting);
-        if (e.isIntersecting)
-          light(e.target, Array.prototype.indexOf.call(edges, e.target));
-        sync(e.target);
-      });
-    },
-    { rootMargin: "120px 0px" },
-  );
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var edge = e.target.closest(".paper-edge");
+      var was = e.target.__peIn === true;
+      if (was !== e.isIntersecting) {
+        e.target.__peIn = e.isIntersecting;
+        shown.set(edge, (shown.get(edge) || 0) + (e.isIntersecting ? 1 : -1));
+      }
+      if (e.isIntersecting)
+        light(edge, Array.prototype.indexOf.call(edges, edge));
+      sync(edge);
+    });
+  });
   Array.prototype.forEach.call(edges, function (edge) {
     edge.setAttribute("data-pe-paused", "");
-    io.observe(edge);
+    var strip = edge.querySelector(".pe-strip");
+    var sparks = edge.querySelector(".pe-sparks");
+    if (strip) io.observe(strip);
+    if (sparks) io.observe(sparks);
   });
   document.addEventListener("visibilitychange", function () {
     Array.prototype.forEach.call(edges, sync);
   });
-  // If the reader turns on reduced motion mid visit, go back to the still.
+  // If the reader turns on reduced motion or Save-Data mid visit, go back
+  // to the still for good.
   var stop = function () {
-    if (!calm.matches) return;
+    if (!still()) return;
+    io.disconnect();
     Array.prototype.forEach.call(edges, function (edge) {
       edge.classList.remove("is-live");
+      edge.setAttribute("data-pe-paused", "");
       var box = edge.querySelector(".pe-sparks");
       if (box) box.textContent = "";
-      io.unobserve(edge);
     });
   };
   if (calm.addEventListener) calm.addEventListener("change", stop);
+  if (conn && conn.addEventListener) conn.addEventListener("change", stop);
 })();

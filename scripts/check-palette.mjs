@@ -219,6 +219,13 @@ const ART = new Set([
   "fcffe6", // its shine
   "d9904f", // the bronze medal
   "cd7f32", // its ring
+  // Fire on a burned hero edge, in paper-edge.css only (Alec, Dec 18 2026: a
+  // burned edge is "a little bit brown, orange, and yellow... it naturally
+  // just allows us to expand our color palette"). Sparks and glow, never text,
+  // buttons or fills.
+  "c2330f", // ember, deep
+  "ff9a2e", // ember, hot
+  "ffc94d", // ember glow
   "ff966e", // orange as light: the warm sky glow behind the home hero
   "ff6e46",
   "ff7850",

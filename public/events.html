@@ -43,7 +43,7 @@
   .ev-hero .display{ margin-top:1.3rem; max-width:12ch; font-size:clamp(2.9rem,6vw,5.4rem); line-height:0.96; }
   .ev-hero .sub{ margin-top:1.2rem; max-width:40ch; color:var(--cream-mute); }
 
-  .ev-up{ padding-top:clamp(0.5rem,2vw,1.5rem); }
+  .ev-up{ padding-top:clamp(2.4rem,5vw,3.6rem); } /* room under the hero's burned edge */
   .ev-up > .wrap > .eyebrow{ display:block; margin-bottom:1.2rem; }
   .ev-date{ display:flex; align-items:baseline; gap:0.7rem; }
   .ev-date b{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.6rem,5vw,3.6rem); line-height:0.9; letter-spacing:-0.04em; color:var(--orange); }
@@ -75,6 +75,8 @@
   @media (max-width:760px){ .ev-works-list{ grid-template-columns:1fr; } }
 </style>
 <script src="/js/attribution.js?v=27f3106f" defer></script>
+<!-- After attribution.js on purpose: generated pages copy this head up to that line, and only /events has the burned hero edge. -->
+<link rel="stylesheet" href="/css/paper-edge.css?v=0bc0f404">
 <!-- events:ld -->
 <script type="application/ld+json">
 {
@@ -286,6 +288,8 @@ fill="currentColor" stroke="none">
       <p class="lead sub">Wheelchair pickleball tournaments, fundraisers, and adaptive sports events in the Chicago area, with the athletes we support and our partner clubs.</p>
     </div>
   </section>
+  <!-- The hero's bottom edge is paper (src/css/paper-edge.css). -->
+  <div class="paper-edge pe-burn pe-low" aria-hidden="true" style="--pe-below:var(--night)"><div class="pe-strip"><i class="pe-fill"></i><i class="pe-art"></i><i class="pe-ember pe-ember-a"></i><i class="pe-ember pe-ember-b"></i><i class="pe-sparks"></i></div></div>
 
   <!-- COMING UP: every upcoming event as the shared card (campaigns.js
        eventCard), soonest first, with its own photo when it has one. -->
@@ -568,5 +572,6 @@ fill="currentColor" stroke="none">
 </script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
+<script src="/js/paper-edge.js?v=6101c827" defer></script>
 </body>
 </html>

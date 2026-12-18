@@ -1,0 +1,287 @@
+/* ============================================================
+   PAPER EDGE: the bottom edge of a main hero, torn or burned.
+   Spec: the paper universe design spec (Dec 18 2026). Art: public/images/paper/
+   (seamless tiles; the mask is 2400 x 280, the soft art half that).
+
+   <div class="paper-edge pe-burn" aria-hidden="true" data-paper-edge>
+     <div class="pe-strip"><i class="pe-fill"></i><i class="pe-art"></i>
+       <i class="pe-ember pe-ember-a"></i><i class="pe-ember pe-ember-b"></i>
+       <i class="pe-sparks"></i></div>
+   </div>
+
+   It goes between the hero and the next section and takes no height
+   (zero CLS). 57% of the strip lies over the hero, 43% over the next
+   section. --pe-below is the color of the section under the hero.
+   The still (no JS, reduced motion, Save-Data) is the default: motion
+   is only ever added on top by paper-edge.js (.is-live).
+   ============================================================ */
+.paper-edge {
+  --pe-h: clamp(84px, 9.6vw, 140px);
+  --pe-below: var(--canvas, #efe8dc);
+  position: relative;
+  z-index: 4;
+  height: 0;
+  pointer-events: none;
+}
+.pe-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--pe-h) * -0.5714);
+  height: var(--pe-h);
+}
+.pe-strip > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-repeat: repeat-x;
+  background-position: 50% 0;
+  background-size: auto var(--pe-h);
+}
+/* The next section's color, cut to the edge shape. Only as tall as the
+   part over the hero, so it never covers the section below. */
+.pe-strip > .pe-fill {
+  bottom: auto;
+  height: calc(var(--pe-h) * 0.5714 + 1px);
+  background: var(--pe-below);
+  -webkit-mask: var(--pe-mask) 50% 0 / auto var(--pe-h) repeat-x;
+  mask: var(--pe-mask) 50% 0 / auto var(--pe-h) repeat-x;
+}
+.pe-strip > .pe-art {
+  background-image: var(--pe-art);
+}
+.pe-strip > .pe-ember,
+.pe-strip > .pe-sparks {
+  display: none;
+}
+
+/* A. Clean tear: fiber and a lift shadow. Never burned. */
+.pe-torn {
+  --pe-mask: url("/images/paper/torn-mask.webp");
+  --pe-art: url("/images/paper/torn-fiber.webp");
+}
+
+/* B. Burned: char, an ember line, a glow, sparks. */
+.pe-burn {
+  --pe-mask: url("/images/paper/burn-mask.webp");
+  --pe-art: url("/images/paper/burn-char.webp");
+  --pe-ember-a: url("/images/paper/burn-ember-a.webp");
+  --pe-ember-b: url("/images/paper/burn-ember-b.webp");
+}
+.pe-burn .pe-ember {
+  display: block;
+}
+.pe-burn .pe-ember-a {
+  background-image: var(--pe-ember-a);
+  opacity: 0.9;
+}
+.pe-burn .pe-ember-b {
+  background-image: var(--pe-ember-b);
+  opacity: 0.5;
+}
+
+/* Sparks rise from the lip into the hero. The box is the bottom of the hero. */
+.pe-burn .pe-sparks {
+  display: block;
+  inset: auto 0 calc(var(--pe-h) * 0.5);
+  height: clamp(170px, 26vw, 260px);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to top, #000 55%, transparent);
+  mask: linear-gradient(to top, #000 55%, transparent);
+}
+/* A short, words only hero keeps its sparks low, clear of the copy. */
+.pe-burn.pe-low .pe-sparks {
+  height: clamp(84px, 12vw, 120px);
+}
+/* The still: four sparks that never move. */
+.pe-burn .pe-sparks::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background:
+    radial-gradient(
+        circle,
+        #f9f7f2 0 1px,
+        #ffc94d 1.6px,
+        rgba(255, 92, 57, 0.55) 3px,
+        rgba(255, 92, 57, 0) 6px
+      )
+      14% 78% / 14px 14px no-repeat,
+    radial-gradient(
+        circle,
+        #ffc94d 0 1px,
+        rgba(255, 92, 57, 0.6) 2.4px,
+        rgba(255, 92, 57, 0) 5px
+      )
+      37% 52% / 12px 12px no-repeat,
+    radial-gradient(
+        circle,
+        #f9f7f2 0 1.2px,
+        #ffc94d 2px,
+        rgba(255, 92, 57, 0.5) 3.4px,
+        rgba(255, 92, 57, 0) 7px
+      )
+      68% 70% / 16px 16px no-repeat,
+    radial-gradient(
+        circle,
+        #ff9a2e 0 1px,
+        rgba(194, 51, 15, 0.6) 2.2px,
+        rgba(194, 51, 15, 0) 4.5px
+      )
+      86% 38% / 10px 10px no-repeat;
+}
+.pe-burn.is-live .pe-sparks::before {
+  display: none;
+}
+
+/* ---- Motion: only when paper-edge.js says so (.is-live) ---- */
+.pe-burn.is-live .pe-ember-a {
+  animation: pe-breath-a 5.2s ease-in-out infinite alternate;
+}
+.pe-burn.is-live .pe-ember-b {
+  animation: pe-breath-b 7.4s ease-in-out infinite alternate;
+}
+@keyframes pe-breath-a {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes pe-breath-b {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pe-spark {
+  position: absolute;
+  bottom: var(--y, 0px);
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  margin-left: calc(var(--s) * -0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: pe-rise var(--d) linear var(--dl) infinite;
+}
+.pe-spark > i {
+  position: absolute;
+  inset: 0;
+  animation: pe-sway var(--sw) ease-in-out var(--dl) infinite alternate;
+}
+.pe-spark > i > b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* the dot is the middle third; the rest is its halo */
+  background: radial-gradient(
+    circle,
+    #f9f7f2 0 10%,
+    #ffc94d 17%,
+    rgba(255, 92, 57, 0.6) 30%,
+    rgba(255, 92, 57, 0.16) 50%,
+    rgba(255, 92, 57, 0) 70%
+  );
+}
+.pe-spark.pe-cool > i > b {
+  background: radial-gradient(
+    circle,
+    #ff9a2e 0 12%,
+    rgba(255, 92, 57, 0.7) 24%,
+    rgba(194, 51, 15, 0.2) 48%,
+    rgba(194, 51, 15, 0) 68%
+  );
+}
+/* One in five is a four point star that twinkles: "memories and stars". */
+.pe-spark.pe-star > i > b {
+  border-radius: 0;
+  background: radial-gradient(
+    circle,
+    #f9f7f2 0 14%,
+    #ffc94d 40%,
+    rgba(255, 154, 46, 0.5) 100%
+  );
+  -webkit-clip-path: polygon(
+    50% 0,
+    58% 42%,
+    100% 50%,
+    58% 58%,
+    50% 100%,
+    42% 58%,
+    0 50%,
+    42% 42%
+  );
+  clip-path: polygon(
+    50% 0,
+    58% 42%,
+    100% 50%,
+    58% 58%,
+    50% 100%,
+    42% 58%,
+    0 50%,
+    42% 42%
+  );
+  animation: pe-twinkle 0.9s ease-in-out var(--dl) infinite alternate;
+}
+@keyframes pe-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--dx), calc(var(--r) * -1), 0) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes pe-sway {
+  from {
+    transform: translate3d(calc(var(--w) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--w), 0, 0);
+  }
+}
+@keyframes pe-twinkle {
+  from {
+    transform: scale(0.6) rotate(0deg);
+  }
+  to {
+    transform: scale(1) rotate(18deg);
+  }
+}
+/* Off screen or in a hidden tab: everything holds still. */
+.paper-edge[data-pe-paused] .pe-ember,
+.paper-edge[data-pe-paused] .pe-spark,
+.paper-edge[data-pe-paused] .pe-spark * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pe-burn .pe-ember,
+  .pe-spark,
+  .pe-spark * {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .paper-edge {
+    display: none;
+  }
+}
+@media print {
+  .paper-edge {
+    display: none;
+  }
+}

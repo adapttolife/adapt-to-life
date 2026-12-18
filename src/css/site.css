@@ -4921,3 +4921,670 @@ a.win-band:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Community board (/events "In the works"), board v2. A framed cork board with
+   real objects on it: an entry ticket, a printed flyer, a post-it and a photo
+   print. Light comes from the top left; shadows fall down and a little right
+   (DESIGN-SPEC section 7). The paper tilts, the words never do: .pb-copy turns
+   back by the same angle. Assets: /images/paper/board (cork photo, oak frame,
+   Blender tacks, paper grain). */
+.pb {
+  --fw: clamp(11px, 1.5vw, 18px);
+  --cork: #b88a5a;
+  --cork-dark: #8f6238;
+  --postit: #f7df7a;
+  --print: #f4f0e6;
+  --card: #f9f7f2;
+  --grain: url(/images/paper/board/grain.ba1d1bd4.webp);
+  --rest: 1px 1px 1px rgba(23, 21, 19, 0.16), 2px 7px 14px -6px rgba(23, 21, 19, 0.42);
+  --lift: 2px 2px 2px rgba(23, 21, 19, 0.16), 3px 16px 24px -8px rgba(23, 21, 19, 0.5);
+  position: relative;
+  padding: var(--fw);
+  border-radius: 4px;
+  background: var(--cork-dark) url(/images/paper/board/oak-h.aaa5126f.webp) 0 0 / 768px
+    96px;
+  box-shadow:
+    inset 0 1px 0 rgba(249, 247, 242, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+    0 2px 3px rgba(0, 0, 0, 0.5),
+    0 26px 48px -18px rgba(0, 0, 0, 0.75);
+}
+/* side rails, mitred into the top and bottom rails */
+.pb::before,
+.pb::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--fw);
+  background: var(--cork-dark) url(/images/paper/board/oak-v.c67f5cb5.webp) 0 0 / 96px
+    768px;
+  pointer-events: none;
+}
+.pb::before {
+  left: 0;
+  border-radius: 4px 0 0 4px;
+  clip-path: polygon(0 0, 100% var(--fw), 100% calc(100% - var(--fw)), 0 100%);
+  box-shadow: inset 1px 0 0 rgba(249, 247, 242, 0.22);
+}
+.pb::after {
+  right: 0;
+  border-radius: 0 4px 4px 0;
+  clip-path: polygon(0 var(--fw), 100% 0, 100% 100%, 0 calc(100% - var(--fw)));
+  filter: brightness(0.82);
+}
+.pb-cork {
+  position: relative;
+  padding: clamp(18px, 3.4vw, 46px) clamp(16px, 3.2vw, 44px) clamp(26px, 4vw, 54px);
+  background: var(--cork) url(/images/paper/board/cork-800.c1d63f8a.webp) 0 0 / 400px
+    400px;
+  box-shadow:
+    inset 0 3px 5px rgba(0, 0, 0, 0.5),
+    inset 3px 0 5px rgba(0, 0, 0, 0.28),
+    inset -2px 0 4px rgba(0, 0, 0, 0.2),
+    inset 0 -1px 2px rgba(249, 247, 242, 0.16);
+}
+/* light falloff: warm from the top left, dimmer to the bottom right */
+.pb-cork::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 16% 6%, rgba(249, 247, 242, 0.2), transparent 58%),
+    linear-gradient(158deg, transparent 42%, rgba(23, 21, 19, 0.24));
+}
+
+/* "In the works": a strip of label maker tape pressed onto the cork */
+.pb-label {
+  position: relative;
+  z-index: 3;
+  margin: 0 0 clamp(16px, 2.4vw, 26px);
+}
+.pb-label span {
+  display: inline-block;
+  padding: 7px 16px 6px;
+  transform: rotate(-1.2deg);
+  background: linear-gradient(
+    180deg,
+    #3b3b46 0%,
+    var(--night) 46%,
+    var(--night-raised) 100%
+  );
+  color: var(--paper);
+  font: 800 0.9375rem/1 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.7),
+    0 -1px 0 rgba(249, 247, 242, 0.14);
+  border-radius: 2px;
+  clip-path: polygon(0 0, 100% 0, 99.2% 50%, 100% 100%, 0 100%, 0.8% 50%);
+  box-shadow: var(--rest);
+}
+
+.pb-items {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+.pb-item {
+  --tilt: 0deg;
+  position: relative;
+  z-index: 1;
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pb-paper {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  color: var(--night);
+  background-color: var(--card);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  box-shadow: var(--rest);
+  transition: box-shadow 0.25s ease;
+}
+.pb-copy {
+  position: relative;
+  transform: rotate(calc(-1 * var(--tilt)));
+}
+.pb-title {
+  margin: 0;
+  font: 800 clamp(1.15rem, 1.7vw, 1.35rem)/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--night);
+}
+.pb-title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* the whole object is the link: the overlay overshoots and .pb-paper clips it
+   to the paper's own shape */
+.pb-title a::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -600px;
+}
+.pb-paper {
+  overflow: hidden;
+}
+.pb-text {
+  margin: 0.55rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.pb-item:hover,
+.pb-item:focus-within {
+  z-index: 4;
+  transform: rotate(0deg) translateY(-3px);
+}
+.pb-item:hover .pb-paper,
+.pb-item:focus-within .pb-paper {
+  box-shadow: var(--lift);
+}
+.pb-item:has(:focus-visible) {
+  outline: 2px solid var(--orange);
+  outline-offset: 6px;
+}
+.pb-title a:focus-visible {
+  outline: none;
+}
+
+/* thumbtack: Blender render, 14px head, needle and contact shadow baked in */
+.pb-tack {
+  position: absolute;
+  z-index: 3;
+  top: -4px;
+  left: calc(50% - 12px + var(--x, 0px));
+  width: 24px;
+  height: 24px;
+  background: url(/images/paper/board/tack-red.8dbdac84.webp) 0 0 / 100% 100%;
+  pointer-events: none;
+}
+.pb-tack--night {
+  background-image: url(/images/paper/board/tack-night.b790022e.webp);
+}
+/* masking tape: translucent, torn ends */
+.pb-tape {
+  position: absolute;
+  z-index: 3;
+  width: 86px;
+  height: 24px;
+  background: rgba(239, 232, 220, 0.86) var(--grain);
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgba(23, 21, 19, 0.18);
+  clip-path: polygon(
+    2% 8%,
+    0 22%,
+    3% 38%,
+    0 55%,
+    2% 72%,
+    0 90%,
+    4% 100%,
+    97% 100%,
+    100% 84%,
+    98% 66%,
+    100% 48%,
+    97% 30%,
+    100% 12%,
+    96% 0,
+    3% 0
+  );
+  pointer-events: none;
+}
+.pb-tape--tl {
+  top: -8px;
+  left: -22px;
+  transform: rotate(-34deg);
+}
+.pb-tape--tr {
+  top: -8px;
+  right: -22px;
+  transform: rotate(32deg);
+}
+.pb-tape--top {
+  top: -12px;
+  left: calc(50% - 43px);
+  transform: rotate(-3deg);
+}
+
+/* entry ticket: stub, perforation and punched notches */
+.pb-ticket .pb-paper {
+  --stub: 70px;
+  display: grid;
+  grid-template-columns: var(--stub) 1fr;
+  box-shadow: none;
+  -webkit-mask:
+    radial-gradient(circle 9px at var(--stub) 0, #0000 96%, #000) top / 100% 51%
+      no-repeat,
+    radial-gradient(circle 9px at var(--stub) 100%, #0000 96%, #000) bottom / 100% 51%
+      no-repeat;
+  mask:
+    radial-gradient(circle 9px at var(--stub) 0, #0000 96%, #000) top / 100% 51%
+      no-repeat,
+    radial-gradient(circle 9px at var(--stub) 100%, #0000 96%, #000) bottom / 100% 51%
+      no-repeat;
+}
+.pb-ticket {
+  filter: drop-shadow(1px 1px 1px rgba(23, 21, 19, 0.2))
+    drop-shadow(2px 6px 8px rgba(23, 21, 19, 0.34));
+}
+.pb-ticket:hover,
+.pb-ticket:focus-within {
+  filter: drop-shadow(2px 2px 2px rgba(23, 21, 19, 0.2))
+    drop-shadow(3px 12px 14px rgba(23, 21, 19, 0.4));
+}
+.pb-stub {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 8px;
+  background: var(--orange) var(--grain);
+  background-blend-mode: multiply;
+  border-right: 2px dashed rgba(23, 21, 19, 0.45);
+  color: var(--night);
+}
+.pb-stub span,
+.pb-stub b {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 800 var(--fs-label) / 1 var(--font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.pb-stub b {
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+.pb-ticket .pb-copy {
+  padding: 20px 26px 26px 24px;
+  border-left: 0;
+  background: linear-gradient(var(--orange-ink), var(--orange-ink)) 24px 18px / 36px 3px
+    no-repeat;
+  padding-top: 32px;
+}
+
+/* printed flyer: one ink plus black, real photo, crew badge, tear-off tabs */
+.pb-flyer .pb-paper {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 0;
+  background-color: var(--print);
+}
+.pb-kicker {
+  margin: 4px 0 10px;
+  padding: 6px 0 5px;
+  border-top: 3px solid var(--night);
+  border-bottom: 1px solid var(--night);
+  font: 800 var(--fs-label) / 1 var(--font-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange-ink);
+}
+.pb-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+.pb-photo > img:first-child {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  filter: contrast(1.05);
+}
+.pb-badge {
+  position: absolute;
+  top: -20px;
+  right: 8px;
+  width: clamp(68px, 7vw, 92px);
+  height: auto;
+  aspect-ratio: 320 / 319;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 1px 1px rgba(23, 21, 19, 0.3));
+}
+.pb-flyer .pb-copy {
+  padding: 16px 0 18px;
+  max-width: 30ch;
+}
+.pb-flyer .pb-title {
+  font:
+    900 clamp(1.7rem, 2.7vw, 2.35rem) / 0.94 "Sofia Sans Condensed",
+    var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.pb-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  grid-auto-rows: 96px;
+  height: 96px;
+  margin: auto -16px 0;
+  overflow: hidden;
+}
+.pb-tabs span {
+  display: grid;
+  background: var(--print) var(--grain);
+  background-blend-mode: multiply;
+  border-top: 1px dashed rgba(23, 21, 19, 0.5);
+  place-items: center;
+  border-right: 1px dashed rgba(23, 21, 19, 0.38);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font:
+    700 var(--fs-label) / 1 "Sofia Sans Condensed",
+    var(--font-display);
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+/* one tab already taken: the gap shows the cork behind */
+.pb-tabs span:nth-child(3) {
+  visibility: hidden;
+}
+.pb-tabs span:nth-child(2) {
+  border-right: 0;
+}
+.pb-flyer .pb-paper {
+  background: none;
+  box-shadow: none;
+}
+.pb-flyer .pb-paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 96px;
+  background: var(--print) var(--grain);
+  background-blend-mode: multiply;
+}
+.pb-flyer {
+  filter: drop-shadow(1px 1px 1px rgba(23, 21, 19, 0.2))
+    drop-shadow(2px 7px 9px rgba(23, 21, 19, 0.34));
+}
+.pb-flyer:hover,
+.pb-flyer:focus-within {
+  filter: drop-shadow(2px 2px 2px rgba(23, 21, 19, 0.2))
+    drop-shadow(3px 13px 15px rgba(23, 21, 19, 0.4));
+}
+
+/* post-it: adhesive band, curled free edge with shaped corner shadows */
+.pb-postit .pb-paper {
+  min-height: 200px;
+  padding: 34px 24px 30px;
+  background-color: var(--postit);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(143, 98, 56, 0.2),
+      rgba(143, 98, 56, 0.07) 20%,
+      transparent 21%
+    ),
+    linear-gradient(0deg, rgba(143, 98, 56, 0.16), transparent 12px), var(--grain);
+  border-radius: 0 0 3px 3px / 0 0 12px 12px;
+  box-shadow: 0 1px 1px rgba(23, 21, 19, 0.14);
+}
+.pb-postit::before,
+.pb-postit::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 9px;
+  width: 46%;
+  height: 32%;
+  box-shadow: 2px 13px 13px rgba(23, 21, 19, 0.5);
+  pointer-events: none;
+}
+.pb-postit::before {
+  left: 6px;
+  transform: skew(-6deg) rotate(-3deg);
+}
+.pb-postit::after {
+  right: 6px;
+  transform: skew(6deg) rotate(4deg);
+}
+.pb-postit .pb-title {
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+}
+.pb-postit:hover .pb-paper,
+.pb-postit:focus-within .pb-paper {
+  box-shadow: 0 2px 3px rgba(23, 21, 19, 0.18);
+}
+
+/* photo print: white border, tape at the top */
+.pb-print .pb-paper {
+  padding: 10px 10px 0;
+  background-color: var(--print);
+}
+.pb-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: sepia(0.08) saturate(0.9);
+}
+.pb-print figcaption {
+  padding: 9px 2px 11px;
+  font: 700 var(--fs-label) / 1.2 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transform: rotate(calc(-1 * var(--tilt)));
+}
+
+/* phone: a stacked board that still reads as pinned objects */
+.pb-ticket {
+  width: 100%;
+}
+.pb-flyer {
+  width: 94%;
+  margin-top: 6px;
+}
+.pb-postit {
+  width: 82%;
+  max-width: 300px;
+  justify-self: end;
+  margin: -10px 6px 0 0;
+}
+@media (max-width: 639px) {
+  .pb-tape--tl {
+    left: -8px;
+  }
+  .pb-tape--tr {
+    right: -8px;
+  }
+}
+.pb-print {
+  width: 74%;
+  max-width: 300px;
+  margin-top: -6px;
+  margin-left: 4%;
+}
+
+/* iPad portrait and small laptops: ticket across, flyer left, post-it and print right */
+@media (min-width: 640px) {
+  .pb-items {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 26px 20px;
+    align-items: start;
+  }
+  .pb-ticket {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: auto;
+  }
+  .pb-flyer {
+    grid-column: 1 / span 7;
+    grid-row: 2 / span 2;
+    width: auto;
+    margin-top: 0;
+  }
+  .pb-postit {
+    grid-column: 8 / -1;
+    grid-row: 2;
+    width: auto;
+    max-width: none;
+    justify-self: stretch;
+    margin: 8px 0 0 -6px;
+  }
+  .pb-postit .pb-paper {
+    aspect-ratio: 1;
+  }
+  .pb-print {
+    grid-column: 8 / -1;
+    grid-row: 3;
+    width: auto;
+    max-width: none;
+    margin: -4px 6px 0 10px;
+  }
+}
+/* iPad landscape and desktop: flyer tall on the left, ticket across the top right */
+@media (min-width: 1000px) {
+  .pb-items {
+    gap: 30px 26px;
+    grid-template-rows: auto 1fr;
+  }
+  .pb-flyer {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+  }
+  .pb-flyer .pb-photo {
+    aspect-ratio: 16 / 10;
+  }
+  .pb-ticket {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    margin-top: 12px;
+  }
+  .pb-ticket .pb-title {
+    font-size: 1.5rem;
+  }
+  .pb-ticket .pb-copy {
+    padding: 36px 34px 30px 30px;
+    background-position: 30px 22px;
+  }
+  .pb-postit {
+    grid-column: 6 / span 4;
+    grid-row: 2;
+    align-self: center;
+    margin: 0 4px 0 10px;
+  }
+  .pb-postit .pb-paper {
+    padding: 44px 32px 32px;
+  }
+  .pb-postit .pb-title {
+    font-size: 1.6rem;
+  }
+  .pb-postit .pb-text {
+    font-size: 1.0625rem;
+  }
+  .pb-print {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 4px 4px 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-item,
+  .pb-paper {
+    transition: none;
+  }
+  .pb-item:hover {
+    transform: rotate(var(--tilt));
+  }
+}
+@media (forced-colors: active) {
+  .pb,
+  .pb-cork {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .pb-tack,
+  .pb-tape,
+  .pb::before,
+  .pb::after,
+  .pb-cork::before,
+  .pb-tabs {
+    display: none;
+  }
+  .pb-paper {
+    border: 1px solid CanvasText;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+@media print {
+  .pb,
+  .pb-cork {
+    background: none;
+    box-shadow: none;
+  }
+  .pb-tack,
+  .pb-tape,
+  .pb-tabs {
+    display: none;
+  }
+}
+figure.paper-print {
+  position: relative;
+  margin: 16px auto;
+  padding: 10px 10px 14px;
+  align-self: start;
+  max-width: 560px;
+  background: #f9f7f2;
+  transform: rotate(-1deg);
+  box-shadow:
+    0 1px 1px rgba(23, 21, 19, 0.1),
+    0 6px 14px -6px rgba(23, 21, 19, 0.22);
+}
+figure.paper-print::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: 34%;
+  width: 30%;
+  height: 21px;
+  transform: rotate(-4deg);
+  background:
+    linear-gradient(
+      172deg,
+      transparent 28%,
+      rgba(249, 247, 242, 0.28) 47%,
+      transparent 56%
+    ),
+    #dbcba9ce;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 20%,
+    100% 40%,
+    98% 63%,
+    100% 84%,
+    99% 100%,
+    0 100%,
+    2% 78%,
+    0 57%,
+    2% 31%
+  );
+  box-shadow: inset 0 -2px 2px rgba(23, 21, 19, 0.18);
+}
+figure.paper-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}

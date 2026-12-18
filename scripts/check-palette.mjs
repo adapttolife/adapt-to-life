@@ -194,6 +194,13 @@ const SYSTEM = {
   black: "#000000", // shadows only
 };
 const ART = new Set([
+  // The paper extension of DESIGN-SPEC section 3 (atl paper universe, Dec 18
+  // 2026), on the /events community board only: cork, its speckle and frame
+  // shade, the post-it and the photo print border.
+  "b88a5a", // --cork
+  "8f6238", // --cork-dark
+  "f7df7a", // --postit-yellow
+  "f4f0e6", // --print-border
   // ACE Pickleball Club's own brand colours, on /ace only (Alec, Nov 10 2026:
   // "use ACE's colour scheme and not just our colours... This is ACE and ATL").
   "3ec3f1", // ACE sky blue
@@ -224,10 +231,22 @@ const ART = new Set([
   "ff7850",
   "ff965a",
 ]);
+// Colors allowed in ONE file only. Fire on a burned hero edge lives in
+// paper-edge.css (Alec, Dec 18 2026: a burned edge is "a little bit brown,
+// orange, and yellow... it naturally just allows us to expand our color
+// palette"). Sparks and glow there, never text, buttons or fills elsewhere.
+const FILE_ART = {
+  "paper-news.css": new Set(["f3eee2", "e4dccb"]), // blog newsprint and its folded underside
+  "paper-edge.css": new Set([
+    "c2330f", // ember, deep
+    "ff9a2e", // ember, hot
+    "ffc94d", // ember glow
+  ]),
+};
 const SYS = Object.values(SYSTEM).map((h) =>
   [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
 );
-function offSystem(text) {
+function offSystem(text, extra = new Set()) {
   const out = [];
   const src = text.replace(/\/\*[\s\S]*?\*\//g, "");
   for (const m of src.matchAll(
@@ -240,7 +259,7 @@ function offSystem(text) {
       rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
     } else rgb = [+m[1], +m[2], +m[3]];
     const hex = rgb.map((x) => x.toString(16).padStart(2, "0")).join("");
-    if (ART.has(hex)) continue;
+    if (ART.has(hex) || extra.has(hex)) continue;
     const d = Math.min(
       ...SYS.map((v) => Math.hypot(rgb[0] - v[0], rgb[1] - v[1], rgb[2] - v[2])),
     );
@@ -269,7 +288,7 @@ for (const url of STRICT) {
     text = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"/g)]
       .map((m) => m[1] || m[2] || "")
       .join("\n");
-  const bad2 = offSystem(text);
+  const bad2 = offSystem(text, FILE_ART[url.pathname.split("/").pop()]);
   if (bad2.length)
     fail(
       `${url.pathname.split("/").pop()}: off the Night & Orange system: ${bad2.slice(0, 6).join(", ")}`,

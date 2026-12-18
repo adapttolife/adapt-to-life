@@ -32,6 +32,8 @@ Rules that hold the layers together:
   facts, stats, badges or buttons on it. Only its bottom edge is paper.
 - Paintings use real colors (green and blue courts, white lines, a yellow ball), loose brushwork
   and faces of a few strokes, so nobody in a painting is a portrait of a real person.
+- Never label paintings or site artwork as "made with AI" (or add AI creation notes or captions).
+  The art stands on its own; `test/no_ai_labels.test.js` enforces it across `public/`.
 - Anything a person types into, pays through or reads a number from stays clean: forms, the
   donation card, sponsor tiers, tables, the nav and the footer.
 - One special object per page is usually enough. Do not stack more than three texture families

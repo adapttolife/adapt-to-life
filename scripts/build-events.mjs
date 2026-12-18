@@ -39,6 +39,7 @@ import {
   icsFeed,
   rssFeed,
   when as whenOf,
+  goLabel,
   TYPES,
 } from "./lib/events-calendar.mjs";
 
@@ -154,7 +155,7 @@ function row(d) {
     d.host && d.host_url
       ? ` &middot; ${d.type === "lottery" ? "Run by" : "Hosted by"} ${d.host_article ? d.host_article + " " : ""}<a class="ev-host" href="${esc(d.host_url)}" rel="noopener" target="_blank">${esc(d.host)}</a>`
       : ""
-  }</p></div>${d.page ? `<a class="ev-go" href="${esc(d.page)}">${d.link_label || (d.type === "fundraiser" ? "See the drive" : "Read the story")}<span class="cal-sr">: ${esc(d.name)}</span></a>` : "<span></span>"}</li>`;
+  }</p></div>${d.page && goLabel(d) ? `<a class="ev-go" href="${esc(d.page)}">${esc(goLabel(d))}<span class="cal-sr">: ${esc(d.name)}</span></a>` : "<span></span>"}</li>`;
 }
 const rows = [...drives, ...dates]
   .sort((a, b) => start(b).localeCompare(start(a)))

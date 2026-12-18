@@ -17,10 +17,18 @@ export const VIDEO_PATH = /^\/videos\/.+\.(mp4|m4v|webm|mov)$/i;
 // Fingerprinted names (name.<8 hex>.mp4) never change content, so browsers can
 // keep them for a year. Anything else revalidates daily.
 const FINGERPRINTED = /\.[0-9a-f]{8}\.(mp4|m4v|webm|mov)$/i;
-const TYPES = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime" };
+const TYPES = {
+  mp4: "video/mp4",
+  m4v: "video/mp4",
+  webm: "video/webm",
+  mov: "video/quicktime",
+};
 
 export function isVideoRequest(request, url) {
-  return (request.method === "GET" || request.method === "HEAD") && VIDEO_PATH.test(url.pathname);
+  return (
+    (request.method === "GET" || request.method === "HEAD") &&
+    VIDEO_PATH.test(url.pathname)
+  );
 }
 
 export function parseRange(header, size) {
@@ -41,35 +49,142 @@ export function parseRange(header, size) {
   return { start, end };
 }
 
+const MAX_ASSET_ATTEMPTS = 3;
+
+function isNetworkLost(err) {
+  return Boolean(
+    err &&
+    typeof err.message === "string" &&
+    err.message.includes("Network connection lost"),
+  );
+}
+
+function knownByteLength(res) {
+  if (res.headers.get("Content-Encoding")) return null;
+  const raw = res.headers.get("Content-Length");
+  if (!raw || !/^\d+$/.test(raw.trim())) return null;
+  const n = Number(raw.trim());
+  return Number.isSafeInteger(n) ? n : null;
+}
+
+function sliceStream(body, start, end) {
+  if (!body) return null;
+  const reader = body.getReader();
+  let pos = 0;
+  return new ReadableStream({
+    async pull(controller) {
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) {
+            controller.close();
+            return;
+          }
+          const chunkStart = pos;
+          const chunkEnd = pos + value.byteLength - 1;
+          pos += value.byteLength;
+          if (chunkEnd < start) continue;
+          const sliceStart = Math.max(0, start - chunkStart);
+          const sliceEnd = Math.min(value.byteLength, end - chunkStart + 1);
+          if (sliceStart < sliceEnd) {
+            controller.enqueue(value.subarray(sliceStart, sliceEnd));
+          }
+          if (pos > end) {
+            await reader.cancel().catch(() => {});
+            controller.close();
+            return;
+          }
+          return;
+        }
+      } catch (err) {
+        await reader.cancel().catch(() => {});
+        controller.error(err);
+      }
+    },
+    cancel(reason) {
+      return reader.cancel(reason).catch(() => {});
+    },
+  });
+}
+
+async function loadAsset(env, assetUrl) {
+  for (let attempt = 1; attempt <= MAX_ASSET_ATTEMPTS; attempt++) {
+    try {
+      const plain = new Request(assetUrl, {
+        method: "GET",
+        headers: { "Accept-Encoding": "identity" },
+      });
+      const res = await env.ASSETS.fetch(plain);
+      if (!res.ok) return { res, size: null, buffer: null };
+      const size = knownByteLength(res);
+      if (size !== null) return { res, size, buffer: null };
+      const buffer = await res.arrayBuffer();
+      return { res, size: buffer.byteLength, buffer };
+    } catch (err) {
+      if (!isNetworkLost(err)) throw err;
+      if (attempt === MAX_ASSET_ATTEMPTS) {
+        console.error("video asset fetch failed after retries:", assetUrl, err.message);
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
 export async function serveVideo(request, env) {
   const url = new URL(request.url);
-  const plain = new Request(url.origin + url.pathname, { method: "GET", headers: { "Accept-Encoding": "identity" } });
-  const res = await env.ASSETS.fetch(plain);
+  const loaded = await loadAsset(env, url.origin + url.pathname);
+  if (!loaded) {
+    return new Response("Temporary video fetch error", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain",
+        "Cache-Control": "no-store",
+        "Retry-After": "1",
+      },
+    });
+  }
+  const { res, size, buffer } = loaded;
   if (!res.ok) return res;
-  const body = await res.arrayBuffer();
-  const size = body.byteLength;
   const headers = new Headers(res.headers);
   headers.set("Accept-Ranges", "bytes");
   headers.delete("Content-Encoding");
   const ext = url.pathname.split(".").pop().toLowerCase();
-  if (!headers.get("Content-Type")) headers.set("Content-Type", TYPES[ext] || "application/octet-stream");
+  if (!headers.get("Content-Type"))
+    headers.set("Content-Type", TYPES[ext] || "application/octet-stream");
   headers.set(
     "Cache-Control",
-    FINGERPRINTED.test(url.pathname) ? "public, max-age=31536000, immutable" : "public, max-age=86400",
+    FINGERPRINTED.test(url.pathname)
+      ? "public, max-age=31536000, immutable"
+      : "public, max-age=86400",
   );
   const range = parseRange(request.headers.get("Range"), size);
   const head = request.method === "HEAD";
   if (range === "unsatisfiable") {
+    if (!buffer) await res.body?.cancel().catch(() => {});
     headers.set("Content-Range", `bytes */${size}`);
     headers.set("Content-Length", "0");
     return new Response(null, { status: 416, headers });
   }
   if (!range) {
+    if (head && !buffer) await res.body?.cancel().catch(() => {});
     headers.set("Content-Length", String(size));
-    return new Response(head ? null : body, { status: 200, headers });
+    return new Response(head ? null : (buffer ?? res.body), { status: 200, headers });
   }
   const { start, end } = range;
   headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
   headers.set("Content-Length", String(end - start + 1));
-  return new Response(head ? null : body.slice(start, end + 1), { status: 206, headers });
+  if (head) {
+    if (!buffer) await res.body?.cancel().catch(() => {});
+    return new Response(null, { status: 206, headers });
+  }
+  if (buffer) {
+    return new Response(new Uint8Array(buffer, start, end - start + 1), {
+      status: 206,
+      headers,
+    });
+  }
+  const body =
+    start === 0 && end === size - 1 ? res.body : sliceStream(res.body, start, end);
+  return new Response(body, { status: 206, headers });
 }

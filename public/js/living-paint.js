@@ -157,7 +157,7 @@
       gl.uniform1f(U.uFocus, +(el.dataset.focus || .5));
       gl.uniform1f(U.uMotes, +(el.dataset.motes || 0));
       gl.uniform3fv(U.uPaper, hex(el.dataset.paper || "#EFE8DC"));
-      if (!el.isConnected || stopped) { var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); return; } /* the loader lifted before its painting arrived: never draw a detached canvas */
+      if (!el.isConnected || stopped) { var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); return; } /* the loader lifted before its painting arrived, or Reduce Motion stopped every painting: never draw */
       var pos = (el.dataset.pos || ".5 .5").split(" ").map(Number);
       var it = {
         el: el, c: c, gl: gl, U: U, iw: src.naturalWidth, ih: src.naturalHeight, px: pos[0], py: pos[1],
@@ -169,7 +169,7 @@
       size(it);
       if ("ResizeObserver" in window) { it.ro = new ResizeObserver(function () { size(it); }); it.ro.observe(el); }
       items.push(it);
-      requestAnimationFrame(function () { el.classList.add("live"); });
+      requestAnimationFrame(function () { if (!stopped) el.classList.add("live"); });
       if (opts.always || isIn(el)) { visible.add(it); kick(); }
       if (!opts.always) watch.observe(el);
       return it;

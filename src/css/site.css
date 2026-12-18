@@ -2445,6 +2445,7 @@ a.info-v {
     max-height: 176px;
     width: 100%;
     object-fit: cover;
+    object-position: center top;
   }
 }
 

@@ -27,10 +27,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=1b7e0aea">
+<link rel="stylesheet" href="/css/site.css?v=96c82027">
 <link rel="stylesheet" href="/css/paper-edge.css?v=7da4e3dc">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
+<script>if(navigator.connection&&navigator.connection.saveData)document.documentElement.classList.add("save-data");</script>
 <style>
   /* The 2027 US Open Player Lottery (Dec 17 2026). Built from the US Open's
      own announcement, for the crew and the athletes we support on the road to

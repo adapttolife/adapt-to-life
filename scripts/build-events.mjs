@@ -176,7 +176,7 @@ const board = `      <div class="ev-works pb">
                 <p class="pb-stub" aria-hidden="true"><span>Lottery</span><b>2027</b></p>
                 <div class="pb-copy">
                   <h4 class="pb-title"><a href="/us-open-2027">2027 US Open Player Lottery</a></h4>
-                  <p class="pb-text">Free to enter, January 13 to 20. Run by the US Open; the tournament is April 16 to 24 in Naples.</p>
+                  <p class="pb-text">Free to enter from January 13 until midnight ET on January 19. Run by the US Open; the tournament is April 16 to 24 in Naples.</p>
                 </div>
               </div>
               ${tape("tl")}${tape("tr")}

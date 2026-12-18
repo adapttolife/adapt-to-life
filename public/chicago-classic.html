@@ -350,13 +350,14 @@
   .lp > canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s ease; }
   .lp.live > canvas{ opacity:1; }
   .lp.live.pre > img{ visibility:hidden; }
-  /* The goals, each over its painting */
-  .cc-goals{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,3vw,2.4rem) clamp(1.2rem,2.4vw,2rem); margin-top:clamp(2.2rem,4.5vw,3.5rem); }
-  .cc-goal{ margin:0; }
-  .cc-goal .lp{ aspect-ratio:16/9; -webkit-mask:var(--deckle); mask:var(--deckle); }
-  .cc-goal-body{ padding:1.1rem .2rem 0; }
-  .cc-goal h3{ margin-top:.5rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.6rem); letter-spacing:-0.02em; color:var(--cream); }
-  .cc-goal p:last-child{ margin-top:.5rem; color:var(--cream-mute); line-height:1.5; max-width:44ch; }
+  /* One living court scene for the band, then the four goals as crisp ruled rows */
+  .cc-scene{ margin:clamp(2rem,4vw,3rem) 0 0; }
+  .cc-scene .lp{ aspect-ratio:21/9; -webkit-mask:var(--deckle); mask:var(--deckle); }
+  @media (max-width:760px){ .cc-scene .lp{ aspect-ratio:16/10; } }
+  .cc-goals{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(1.8rem,4vw,3.2rem); margin-top:clamp(2rem,4vw,2.8rem); }
+  .cc-goal{ margin:0; padding:clamp(1.25rem,2.4vw,1.65rem) 0; border-top:1px solid var(--hairline-dark); }
+  .cc-goal h3{ margin-top:.55rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.6rem); letter-spacing:-0.02em; color:var(--cream); }
+  .cc-goal p:last-child{ margin-top:.5rem; color:var(--cream-mute); line-height:1.52; max-width:44ch; }
   @media (max-width:760px){ .cc-goals{ grid-template-columns:1fr; } }
   /* The paint-in loader */
   .pl-loader{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; background:var(--canvas); transition:transform .85s cubic-bezier(.7,0,.2,1); }
@@ -572,40 +573,31 @@ fill="currentColor" stroke="none">
         <h2 class="serif statement">Where we&rsquo;re headed.</h2>
         <p class="prose">This is what we want every athlete to have at the Classic. We&rsquo;re building toward it, and sponsors can help us get there sooner.</p>
       </div>
-      <div class="cc-goals" data-m="stagger">
-        <article class="cc-goal">
-          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".55 .5" data-depth="/images/paint/classic-court-depth.webp" data-motes=".8"><img src="/images/paint/classic-court-960.webp" srcset="/images/paint/classic-court-960.webp 960w, /images/paint/classic-court-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-          <div class="cc-goal-body">
-            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-            <h3>Free registration</h3>
-            <p>Athletes enter free, if we raise the money. A Founding Partner gets first call on naming the whole tournament once it has a date. <a class="ace-pick-link" href="#sponsor">Sponsor the Classic</a></p>
-          </div>
-        </article>
-        <article class="cc-goal">
-          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".6 .5" data-depth="/images/paint/classic-arrival-depth.webp" data-motes=".6"><img src="/images/paint/classic-arrival-960.webp" srcset="/images/paint/classic-arrival-960.webp 960w, /images/paint/classic-arrival-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-          <div class="cc-goal-body">
-            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-            <h3>Transportation</h3>
-            <p>Help getting to the tournament, for athletes who need it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor rides</a></p>
-          </div>
-        </article>
-        <article class="cc-goal">
-          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".6 .5" data-depth="/images/paint/classic-hotel-depth.webp" data-motes=".3"><img src="/images/paint/classic-hotel-960.webp" srcset="/images/paint/classic-hotel-960.webp 960w, /images/paint/classic-hotel-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-          <div class="cc-goal-body">
-            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-            <h3>Hotels</h3>
-            <p>A room for athletes traveling in, so distance isn&rsquo;t the reason someone misses it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor hotels</a></p>
-          </div>
-        </article>
-        <article class="cc-goal">
-          <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".6 .5" data-depth="/images/paint/classic-table-depth.webp" data-motes=".7"><img src="/images/paint/classic-table-960.webp" srcset="/images/paint/classic-table-960.webp 960w, /images/paint/classic-table-1920.webp 1920w" sizes="(max-width:760px) 100vw, 50vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-          <div class="cc-goal-body">
-            <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
-            <h3>Meals</h3>
-            <p>Food on tournament day, so athletes can focus on playing. Volunteers help too: <a class="ace-pick-link" href="/volunteer/event-crew">see the event crew role</a></p>
-          </div>
-        </article>
-      </div>
+      <figure class="cc-scene">
+        <div class="lp" data-lp data-reveal-paint data-paper="#171513" data-pos=".55 .5" data-depth="/images/paint/classic-court-depth.webp" data-motes=".8"><img src="/images/paint/classic-court-960.webp" srcset="/images/paint/classic-court-960.webp 960w, /images/paint/classic-court-1920.webp 1920w" sizes="(max-width:1240px) 100vw, 1200px" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+      </figure>
+      <ul class="cc-goals" data-m="stagger">
+        <li class="cc-goal">
+          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+          <h3>Free registration</h3>
+          <p>Athletes enter free, if we raise the money. A Founding Partner gets first call on naming the whole tournament once it has a date. <a class="ace-pick-link" href="#sponsor">Sponsor the Classic</a></p>
+        </li>
+        <li class="cc-goal">
+          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+          <h3>Transportation</h3>
+          <p>Help getting to the tournament, for athletes who need it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor rides</a></p>
+        </li>
+        <li class="cc-goal">
+          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+          <h3>Hotels</h3>
+          <p>A room for athletes traveling in, so distance isn&rsquo;t the reason someone misses it. <a class="ace-pick-link" href="/contact?rsn=sponsor">Sponsor hotels</a></p>
+        </li>
+        <li class="cc-goal">
+          <p class="ace-pick-tag"><span class="tag tag--info"><i class="sym sym--goal" aria-hidden="true"></i>The goal</span></p>
+          <h3>Meals</h3>
+          <p>Food on tournament day, so athletes can focus on playing. Volunteers help too: <a class="ace-pick-link" href="/volunteer/event-crew">see the event crew role</a></p>
+        </li>
+      </ul>
     </div>
   </section>
 

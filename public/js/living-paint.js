@@ -167,7 +167,7 @@
       el.appendChild(c);
       if (it.reveal < 1) el.classList.add("pre");
       size(it);
-      if ("ResizeObserver" in window) new ResizeObserver(function () { size(it); }).observe(el);
+      if ("ResizeObserver" in window) { it.ro = new ResizeObserver(function () { size(it); }); it.ro.observe(el); }
       items.push(it);
       requestAnimationFrame(function () { el.classList.add("live"); });
       if (opts.always || isIn(el)) { visible.add(it); kick(); }
@@ -249,7 +249,7 @@
         if (done) return; done = true;
         loaderEl.classList.add("lift"); loaderEl.inert = true; /* focus never lands on Skip while it fades */
         document.documentElement.classList.remove("paint-in");
-        setTimeout(function () { var it = find(lp); if (it) { visible.delete(it); it.gl.getExtension("WEBGL_lose_context") && it.gl.getExtension("WEBGL_lose_context").loseContext(); } loaderEl.remove(); }, 900);
+        setTimeout(function () { var it = find(lp); if (it) { visible.delete(it); items.splice(items.indexOf(it), 1); if (it.ro) it.ro.disconnect(); var lose = it.gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); } loaderEl.remove(); }, 900);
       };
       ["keydown", "pointerdown", "click", "wheel", "touchstart"].forEach(function (ev) { addEventListener(ev, lift, { once: true, passive: true }); });
       setTimeout(lift, 3200); /* never hold the page longer than this */

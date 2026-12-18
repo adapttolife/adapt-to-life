@@ -72,13 +72,13 @@ function nextDay(date) {
 }
 
 // RFC 5545 text escaping, then folding at 75 octets.
-const esc = (s) =>
+export const esc = (s) =>
   String(s)
     .replace(/\\/g, "\\\\")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,")
     .replace(/\r?\n/g, "\\n");
-function fold(line) {
+export function fold(line) {
   const bytes = Buffer.from(line, "utf8");
   if (bytes.length <= 75) return line;
   const out = [];

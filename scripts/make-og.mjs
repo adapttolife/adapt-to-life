@@ -181,6 +181,7 @@ const PHOTOS = {
   "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
   "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
   "ryan-forehand-graded": { compose: "ryanForehandGraded", pos: "50% 50%" },
+  "paddle-raise-graded": { compose: "paddleRaiseGraded", pos: "50% 50%" },
 };
 
 const PANEL = { w: 1320, h: 1386 }; // a split card's photo panel, ~10% over 2x
@@ -268,6 +269,23 @@ const COMPOSERS = {
       "-level", "9%,98%,0.92",
       "-sigmoidal-contrast", "2.5x52%",
       "-colorspace", "sRGB",
+      out,
+    ]);
+  },
+  // /chicago-classic (Dec 19 2026): Juan Ortiz raising his paddle on the dark
+  // indoor court, cropped square so his wheel commits cleanly across the bottom
+  // edge and graded pure monochrome with zero color cast. 2320x2320 -> 1400x1400
+  // -> 630x630 at 2x DSF (0.90x, no upscaling).
+  paddleRaiseGraded(out) {
+    im([
+      join(ROOT, "assets/photos/paddle-raise.jpg"),
+      "-crop", "2320x2320+1400+110", "+repage",
+      "-resize", "1400x1400",
+      "-colorspace", "Gray",
+      "-level", "10%,97%,0.92",
+      "-sigmoidal-contrast", "3x50%",
+      "-colorspace", "sRGB",
+      "-quality", "94",
       out,
     ]);
   },
@@ -556,15 +574,45 @@ const CARDS = {
     page: "brickhouse.html",
     headline: "Brick House keeps <em>the court open.</em>",
   },
-  // The Chicago Classic: same split treatment, Juan with his paddle up.
+  // The Chicago Classic (v2, Dec 19 2026): sibling to /us-open-2027. Wheelie
+  // Big Dills badge + "First Annual Tournament" up top, bold 82px headline and
+  // "Wheelchair Pickleball", partner logos (The Picklr Mount Prospect & APA
+  // Tournaments) at bottom, beside Juan Ortiz in pure monochrome.
   "chicago-classic": {
-    variant: "split",
-    photo: "paddle-raise",
-    size: 72,
-    measure: "9ch",
-    out: "public/images/og/chicago-classic-v1-date.jpg",
+    variant: "event",
+    photo: "paddle-raise-graded",
+    badge: {
+      file: "brand/wheelie-big-dills/wheelie-big-dills-badge-transparent.png",
+      alt: "Wheelie Big Dills",
+      top: "First Annual",
+      sub: "Tournament",
+    },
+    partners: {
+      label: "With our partners",
+      items: [
+        {
+          file: "public/images/partners/picklr-mount-prospect-white.png",
+          alt: "The Picklr Mount Prospect",
+          height: 54,
+        },
+        {
+          file: "public/images/brands/apa-tournaments.webp",
+          alt: "APA Tournaments",
+          height: 64,
+        },
+      ],
+    },
+    meta: ["Wheelchair Pickleball"],
+    scrimW: 72,
+    padY: 52,
+    midGap: 32,
+    metaGap: 20,
+    metaSize: 24,
+    size: 82,
+    measure: "466px",
+    out: "public/images/og/chicago-classic-v2-partners.jpg",
     page: "chicago-classic.html",
-    headline: "The Chicago <em>Classic</em>.",
+    headline: "The Chicago <em>Classic.</em>",
   },
   // The 2027 US Open Player Lottery (v2, Dec 18 2026): Ryan Anthony's square
   // hero photo on the right with the official US Open logo, bold 82px headline,
@@ -932,21 +980,28 @@ for (const name of todo) {
   }
   const photo = card.photo ? resolvePhoto(card.photo) : null;
 
-  // GATE 0 — the headline IS the page's h1. Without this the two drift the
-  // first time the page is edited, and the drift is invisible on the site.
-  // A logos card has no headline (the chat preview prints the page title).
+  // GATE 0 — the headline IS the page's h1 (or an element marked
+  // data-og-headline when a hero mark holds the event name). Without this the
+  // two drift the first time the page is edited, and the drift is invisible on
+  // the site. A logos card has no headline (the chat preview prints the title).
   if (card.page && card.headline) {
+    const decode = (s) =>
+      s
+        ?.replace(/<[^>]*>/g, "")
+        .replace(/&amp;/g, "&")
+        .replace(/&rsquo;/g, "\u2019")
+        .replace(/&lsquo;/g, "\u2018")
+        .replace(/&rdquo;/g, "\u201D")
+        .replace(/&ldquo;/g, "\u201C")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+        .replace(/\s+/g, " ")
+        .trim();
     const pageHtml = readFileSync(join(ROOT, "public", card.page), "utf8");
-    const h1 = pageHtml
-      .match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]
-      ?.replace(/<[^>]*>/g, "")
-      .replace(/&amp;/g, "&")
-      .replace(/\s+/g, " ")
-      .trim();
-    const line = card.headline
-      .replace(/<[^>]*>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+    const marked = pageHtml.match(/<[^>]*\bdata-og-headline\b[^>]*>([\s\S]*?)<\/[a-z0-9]+>/i)?.[1];
+    const h1 = decode(marked ?? pageHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]);
+    const line = decode(card.headline);
     // Explicit logo-supplied-words exception (Opus, Dec 18 2026): when an
     // official event logo sits directly above the headline, avoid repeating
     // the event's name in the headline, while still enforcing exact h1 match.
@@ -954,10 +1009,14 @@ for (const name of todo) {
       card.eventLogo && card.logoSupplies
         ? h1?.replace(card.logoSupplies, "").replace(/\s+/g, " ").trim()
         : h1;
-    if (expected !== line) {
+    const normMarked = (s) => s?.replace(/^The\s+/i, "").replace(/\.$/, "").trim();
+    const matches = marked
+      ? normMarked(expected) === normMarked(line)
+      : expected === line;
+    if (!matches) {
       failed = true;
       console.log(
-        `FAIL ${name.padEnd(18)} headline does not match ${card.page} h1\n` +
+        `FAIL ${name.padEnd(18)} headline does not match ${card.page} ${marked ? "data-og-headline" : "h1"}\n` +
           `       card: ${line}\n       page: ${h1}`,
       );
       continue;
@@ -965,27 +1024,79 @@ for (const name of todo) {
   }
 
   await page.evaluate(
-    async ({ card, markSvg, photoUri, pos, zoom, logoUri, eventLogoUri, atlUri, wall }) => {
+    async ({
+      card,
+      markSvg,
+      photoUri,
+      pos,
+      zoom,
+      logoUri,
+      eventLogoUri,
+      badgeUri,
+      partnerItems,
+      atlUri,
+      wall,
+    }) => {
       const el = document.getElementById("card");
       el.className = `card${card.variant ? " " + card.variant : ""}`;
       document.getElementById("mark").innerHTML = markSvg;
       document.getElementById("headline").innerHTML = card.headline || "";
       const evLogo = document.getElementById("eventLogo");
+      const evBadgeRow = document.getElementById("eventBadgeRow");
+      const evBadge = document.getElementById("eventBadge");
+      const evKicker = document.getElementById("eventKicker");
       const evMeta = document.getElementById("eventMeta");
       const evAtl = document.getElementById("eventAtl");
+      const evPartners = document.getElementById("eventPartners");
+      const evPartnersLabel = document.getElementById("eventPartnersLabel");
+      const evPartnersRow = document.getElementById("eventPartnersRow");
+      const decodes = [];
       if (eventLogoUri) {
         evLogo.src = eventLogoUri;
         evLogo.alt = card.eventLogo.alt || "";
         evLogo.hidden = false;
-        evAtl.src = atlUri;
-        evAtl.hidden = false;
-        await Promise.all([evLogo.decode(), evAtl.decode()]);
+        decodes.push(evLogo.decode());
       } else {
         evLogo.hidden = true;
         evLogo.removeAttribute("src");
+      }
+      if (badgeUri) {
+        evBadge.src = badgeUri;
+        evBadge.alt = card.badge.alt || "";
+        evKicker.innerHTML = `${card.badge.top || ""}<b>${card.badge.sub || ""}</b>`;
+        evBadgeRow.hidden = false;
+        decodes.push(evBadge.decode());
+      } else {
+        evBadgeRow.hidden = true;
+        evBadge.removeAttribute("src");
+        evKicker.innerHTML = "";
+      }
+      if (atlUri && card.variant === "event" && !partnerItems?.length) {
+        evAtl.src = atlUri;
+        evAtl.hidden = false;
+        decodes.push(evAtl.decode());
+      } else {
         evAtl.hidden = true;
         evAtl.removeAttribute("src");
       }
+      if (partnerItems?.length) {
+        evPartnersLabel.textContent = card.partners.label || "";
+        evPartnersRow.innerHTML = "";
+        for (const item of partnerItems) {
+          const img = document.createElement("img");
+          img.src = item.uri;
+          img.alt = item.alt || "";
+          img.style.height = `${item.height}px`;
+          evPartnersRow.append(img);
+          decodes.push(img.decode());
+        }
+        evPartners.hidden = false;
+      } else {
+        evPartners.hidden = true;
+        evPartnersLabel.textContent = "";
+        evPartnersRow.innerHTML = "";
+      }
+      if (decodes.length) await Promise.all(decodes);
       if (card.meta?.length) {
         evMeta.innerHTML = card.meta
           .map((t) => `<span>${t}</span>`)
@@ -1000,6 +1111,11 @@ for (const name of todo) {
       for (const [prop, val] of [
         ["--logo", card.logo && `${card.logo}px`],
         ["--gap", card.gap && `${card.gap}px`],
+        ["--scrim-w", card.scrimW && `${card.scrimW}px`],
+        ["--pad-y", card.padY && `${card.padY}px`],
+        ["--mid-gap", card.midGap && `${card.midGap}px`],
+        ["--meta-gap", card.metaGap && `${card.metaGap}px`],
+        ["--meta-size", card.metaSize && `${card.metaSize}px`],
         ["--scrim", wall?.scrim],
       ])
         if (val) el.style.setProperty(prop, val);
@@ -1087,6 +1203,12 @@ for (const name of todo) {
       zoom: card.zoom || photo?.zoom,
       logoUri: card.logos ? dataUri(card.logos.partner) : null,
       eventLogoUri: card.eventLogo ? dataUri(card.eventLogo.file) : null,
+      badgeUri: card.badge ? dataUri(card.badge.file) : null,
+      partnerItems: card.partners?.items?.map((item) => ({
+        uri: dataUri(item.file),
+        alt: item.alt,
+        height: item.height,
+      })),
       atlUri: card.logos || card.wall || card.eventLogo ? primaryReversed : null,
       wall: card.wall ? resolveWall(card.wall) : null,
     },

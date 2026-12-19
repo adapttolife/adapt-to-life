@@ -272,3 +272,76 @@ test("local staging Google sign-in uses the configured localhost callback", asyn
     "http://127.0.0.1:8787/admin/auth/google/callback",
   );
 });
+
+test("Google callback logs client/crawler rejections with console.warn instead of console.error", async (t) => {
+  const warnings = [];
+  const errors = [];
+  t.mock.method(console, "warn", (...args) => warnings.push(args));
+  t.mock.method(console, "error", (...args) => errors.push(args));
+
+  const env = {
+    ADMIN_GOOGLE_CLIENT_ID: "atl-admin-client.apps.googleusercontent.com",
+    ADMIN_GOOGLE_CLIENT_SECRET: "google-client-secret",
+    ADMIN_AUTH_SIGNING_KEY: "admin-signing-test-key",
+    ASNM_DB: {},
+  };
+
+  for (const [url, expectedReason] of [
+    [
+      "https://adapttolife.org/admin/auth/google/callback",
+      "google-login-state-missing",
+    ],
+    [
+      "https://adapttolife.org/admin/auth/google/callback?error=access_denied",
+      "google-sign-in-cancelled",
+    ],
+  ]) {
+    const response = await worker.fetch(new Request(url), env, {});
+    assert.equal(response.status, 303);
+    assert.equal(
+      response.headers.get("Location"),
+      "https://adapttolife.org/admin?auth=failed",
+    );
+    assert.deepEqual(warnings.at(-1), [
+      "Google admin sign-in rejected",
+      { reason: expectedReason },
+    ]);
+  }
+  assert.equal(errors.length, 0);
+});
+
+test("Google callback still logs upstream OAuth failures with console.error", async (t) => {
+  const fixture = await authorizationFixture();
+  const warnings = [];
+  const errors = [];
+  t.mock.method(console, "warn", (...args) => warnings.push(args));
+  t.mock.method(console, "error", (...args) => errors.push(args));
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ error: "invalid_client" }, { status: 400 }),
+  );
+
+  const response = await worker.fetch(
+    fixture.request,
+    {
+      ADMIN_GOOGLE_CLIENT_ID: fixture.clientId,
+      ADMIN_GOOGLE_CLIENT_SECRET: "google-client-secret",
+      ADMIN_AUTH_SIGNING_KEY: "admin-signing-test-key",
+      ASNM_DB: {},
+    },
+    {},
+  );
+
+  assert.equal(response.status, 303);
+  assert.equal(warnings.length, 0);
+  assert.deepEqual(errors, [
+    [
+      "Google admin sign-in failed",
+      { reason: "google-code-exchange-failed:invalid_client" },
+    ],
+  ]);
+});
+
+test("robots.txt keeps /admin off crawler paths", () => {
+  const robots = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8");
+  assert.match(robots, /^Disallow: \/admin$/m);
+});

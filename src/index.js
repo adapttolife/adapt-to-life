@@ -1368,6 +1368,14 @@ async function adminGoogleLogin(request, env, url) {
   }
 }
 
+const GOOGLE_ADMIN_CLIENT_REJECTION_REASONS = new Set([
+  "google-sign-in-cancelled",
+  "google-login-state-missing",
+  "google-login-state-signature-invalid",
+  "google-login-state-claims-invalid",
+  "google-authorization-code-missing",
+]);
+
 async function adminGoogleCallback(request, env, url) {
   const origin = adminLoginOrigin(request, url, googleAdminLocalAuthOrigin(env));
   const secure = origin.startsWith("https:");
@@ -1400,9 +1408,12 @@ async function adminGoogleCallback(request, env, url) {
     headers.append("Set-Cookie", session.cookie);
     return new Response(null, { status: 303, headers });
   } catch (error) {
-    console.error("Google admin sign-in failed", {
-      reason: error instanceof Error ? error.message : "unknown",
-    });
+    const reason = error instanceof Error ? error.message : "unknown";
+    if (GOOGLE_ADMIN_CLIENT_REJECTION_REASONS.has(reason)) {
+      console.warn("Google admin sign-in rejected", { reason });
+    } else {
+      console.error("Google admin sign-in failed", { reason });
+    }
     return new Response(null, { status: 303, headers });
   }
 }

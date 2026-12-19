@@ -74,7 +74,8 @@ const ALT = {
   picklr: "Open play, open doors. Adapt To Life. A player in a sport wheelchair stretches wide for a backhand.",
   "chicago-adaptive-sports": "Push. Play. Persist. Adapt To Life. Juan Ortiz in a Chicago Adaptive Sports shirt.",
   amp: "Active. Mobile. Proud. Adapt To Life. Karen Atkinson water skiing in a sit-ski, a jet ski behind her.",
-  "chicago-classic": "The Chicago Classic. Adapt To Life. Juan Ortiz in his sport wheelchair, paddle up, on a dark indoor court.",
+  "chicago-classic":
+    "The Chicago Classic, first annual wheelchair pickleball tournament. Wheelie Big Dills badge, The Picklr Mount Prospect and APA Tournaments partner logos beside Juan Ortiz in his sport wheelchair, paddle up, in black and white.",
   "us-open-2027":
     "2027 US Open Player Lottery, January 13 to 19, free to enter. Franklin US Open Pickleball Championships and Adapt To Life logos beside Ryan Anthony reaching for a forehand in his sport wheelchair.",
   ace: "Something Chicago hasn't seen. Adapt To Life. A player in a sport wheelchair bumps fists with a player across the net.",
@@ -120,7 +121,7 @@ const FILE = {
   brickhouse: "brickhouse-v4-open.jpg",
   pickleball: "pickleball-v5-name.jpg",
   ace: "ace-v4-partner.jpg",
-  "chicago-classic": "chicago-classic-v1-date.jpg",
+  "chicago-classic": "chicago-classic-v2-partners.jpg",
   "us-open-2027": "us-open-2027-v2-ryan.jpg",
   road: "road-v5-season.jpg",
   picklr: "picklr-v1-partner.jpg",

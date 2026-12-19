@@ -6,15 +6,16 @@
 <meta name="theme-color" content="#0f0e0d">
 <meta name="color-scheme" content="light only">
 <title>Wheelchair Pickleball at The Picklr, Mount Prospect | Adapt To Life</title>
-<meta name="description" content="The Picklr in Mount Prospect is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills. Watch live court videos and register free for Learn to Play Hybrid Pickleball on Saturday, January 30, 2027.">
+<meta name="description" content="The Picklr in Mount Prospect is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills. Register for Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, and watch 18 free hybrid lessons.">
 <link rel="canonical" href="https://adapttolife.org/picklr">
 <link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
-<link rel="preload" as="image" href="/videos/picklr/hero-rally.181d27b9.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/videos/picklr/hero-wide.9488aead.webp" media="(min-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/videos/picklr/hero-narrow.71a65646.webp" media="(max-width:767px)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Picklr, our partner club | Adapt To Life">
-<meta property="og:description" content="The Picklr in Mount Prospect is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, free in The Picklr app.">
+<meta property="og:description" content="The Picklr in Mount Prospect is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, and watch 18 hybrid lessons.">
 <meta property="og:image" content="https://adapttolife.org/images/og/picklr-v1-partner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +23,7 @@
 <meta property="og:url" content="https://adapttolife.org/picklr">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Picklr, our partner club | Adapt To Life">
-<meta name="twitter:description" content="The Picklr in Mount Prospect is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, free in The Picklr app.">
+<meta name="twitter:description" content="The Picklr in Mount Prospect is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, and watch 18 hybrid lessons.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/picklr-v1-partner.jpg">
 <meta name="twitter:image:alt" content="Open play, open doors. Adapt To Life and The Picklr Mount Prospect.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,19 +31,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=a5947963">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <style>
-  /* The Picklr Mount Prospect partner page: live court video first.
-     The Picklr's blue pairs with Adapt To Life's night, cream and orange:
+  /* The Picklr Mount Prospect partner page (video banner + hybrid clinic + 18 Play Together lessons).
+     Picklr blue pairs with Adapt To Life Night & Orange:
      --pk-blue for marks and rules, --pk-sky for words on night (>6:1),
      --pk-ink for buttons and labels on light surfaces (>5.8:1). */
   main{ --pk-blue:#0075E7; --pk-sky:#3D96F5; --pk-ink:#0060C0; --accent-rgb:0 117 231; }
-  .pk-em{ color:var(--pk-ink); }
-  .dark .pk-em{ color:var(--pk-sky); }
+  .pk-em{ color:var(--pk-sky); }
   main .textlink{ border-bottom-color:var(--pk-blue); }
   main .textlink:hover{ color:var(--pk-ink); border-bottom-color:var(--pk-ink); }
   main :is(.dark, .on-dark) .textlink{ border-bottom-color:var(--pk-sky); }
   main :is(.dark, .on-dark) .textlink:hover{ color:var(--pk-sky); border-bottom-color:var(--pk-sky); }
+  main > section{ scroll-margin-top:78px; }
 
   /* The Picklr slashes: two blue pairs from their P mark, finished with our orange. */
   .pk-slash{ display:flex; gap:7px; height:12px; margin-top:clamp(1.6rem,3vw,2.2rem); max-width:420px; }
@@ -53,17 +53,24 @@
   .pk-slash i:nth-child(4){ flex:3; margin-right:10px; }
   .pk-slash i.o{ flex:1.4; background:var(--orange); }
 
-  /* 1. HERO: real Picklr Mount Prospect video in motion (matches Brick House hero grammar). */
-  .pk-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 940px); display:flex; align-items:center; padding:clamp(6.8rem,12vh,8.6rem) 0 clamp(3.6rem,8vh,5.5rem); background:var(--night); }
-  .pk-hero::before{ content:""; position:absolute; inset:-12px; z-index:-2; background:url('/images/picklr/court-wide.webp') 50% 45%/cover no-repeat; filter:blur(4px) saturate(0.88) brightness(0.45); }
-  .pk-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:
-      radial-gradient(ellipse 42% 55% at 76% 50%, rgba(0,117,231,0.22) 0%, transparent 70%),
-      linear-gradient(90deg, rgba(15,14,13,0.96) 0%, rgba(15,14,13,0.84) 48%, rgba(15,14,13,0.48) 100%); }
-  .pk-hero-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
-  .ace-duo{ display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.6rem); }
-  .bh-atl{ height:clamp(68px,6.8vw,92px); width:auto; color:var(--cream); }
-  .ace-logo{ height:clamp(56px,5.8vw,78px); width:auto; }
-  .bh-x{ --ball:#DFF23D; flex:none; width:clamp(40px,4vw,54px); height:auto; overflow:visible; }
+  /* 1. HERO: full-bleed edge-to-edge banner video (16:9 desktop + dedicated 9:16 phone cut). */
+  .pk-hero{ position:relative; isolation:isolate; overflow:hidden; height:calc(100svh - 70px); min-height:600px; max-height:920px; display:grid; align-items:end; background:var(--photo-black); }
+  .pk-hero-media{ position:absolute; inset:0; z-index:0; }
+  .pk-hero-poster{ position:absolute; inset:0; display:block; margin:0; }
+  .pk-hero-poster img{ width:100%; height:100%; object-fit:cover; object-position:50% 42%; display:block; }
+  .pk-hero-film{ position:absolute; inset:0; margin:0; background:none !important; }
+  .pk-hero-film video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; display:block; opacity:0; transition:opacity 0.35s ease; }
+  .pk-hero-film[data-clip-ready="1"] video{ opacity:1; }
+  .pk-hero-media::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:
+      linear-gradient(90deg, rgba(15,14,13,0.90) 0%, rgba(15,14,13,0.72) 30%, rgba(15,14,13,0.28) 58%, rgba(15,14,13,0) 78%),
+      linear-gradient(0deg, var(--night) 0%, rgba(23,21,19,0) 26%),
+      linear-gradient(180deg, rgba(15,14,13,0.55) 0%, rgba(15,14,13,0) 16%); }
+  .pk-hero > .wrap{ position:relative; z-index:2; width:100%; padding-top:clamp(2rem,4vh,3rem); padding-bottom:clamp(3.2rem,8.5vh,6rem); }
+  .pk-hero-copy{ max-width:640px; }
+  .ace-duo{ display:flex; align-items:center; gap:clamp(0.85rem,1.8vw,1.25rem); }
+  .bh-atl{ height:clamp(44px,4.2vw,60px); width:auto; color:var(--cream); }
+  .ace-logo{ height:clamp(40px,3.8vw,56px); width:auto; }
+  .bh-x{ --ball:#DFF23D; flex:none; width:clamp(30px,2.8vw,38px); height:auto; overflow:visible; }
   .bh-x path{ fill:none; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; }
   .bh-x-spray path{ stroke:var(--ball); stroke-width:16; opacity:0.55; }
   .bh-x-paint path{ stroke:var(--ball); stroke-width:11; }
@@ -76,161 +83,162 @@
     .bh-x-shine path:last-child{ animation-delay:0.78s; }
   }
   @keyframes bh-paint{ to{ stroke-dashoffset:0; } }
-
-  .pk-hero .display{ max-width:13ch; margin-top:clamp(1.4rem,2.8vw,2.2rem); font-size:clamp(2.8rem,5.2vw,4.9rem); line-height:0.95; }
-  .pk-hero .sub{ max-width:38ch; margin-top:1.25rem; color:var(--cream-mute); }
+  .pk-hero .display{ max-width:11ch; margin-top:clamp(1.1rem,2.2vw,1.6rem); font-size:clamp(3.4rem,6.4vw,6.2rem); line-height:0.9; letter-spacing:-0.028em; }
+  .pk-hero .sub{ max-width:41ch; margin-top:1.1rem; font-size:clamp(1.06rem,1.25vw,1.24rem); color:var(--cream-mute); }
   .pk-hero .sub a{ color:var(--cream); text-decoration:underline; text-decoration-color:var(--pk-sky); text-decoration-thickness:2px; text-underline-offset:4px; }
-  .pk-hero .actions{ display:flex; flex-wrap:wrap; gap:0.85rem 1rem; margin-top:1.75rem; }
-  .partner-links{ margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:0.5rem 1.2rem; font-family:var(--font-label); font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-mute); }
-  .partner-links a{ color:var(--cream); text-decoration:none; border-bottom:1px solid var(--pk-sky); display:inline-flex; align-items:center; gap:0.25rem; padding-bottom:2px; }
-  .partner-links a:hover{ color:var(--pk-sky); }
-  .partner-links .arrow svg{ width:0.85em; height:0.85em; }
+  .pk-hero .actions{ display:flex; flex-wrap:wrap; gap:0.85rem 1rem; margin-top:1.55rem; }
+  .pk-hero-credit{ position:absolute; right:var(--gutter); bottom:1.35rem; z-index:2; margin:0; font-family:var(--font-label); font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:rgba(249,247,242,0.72); }
 
-  /* Hero looping video frame (muted, driven by clips.js, instant WebP poster). */
-  .pk-film{ position:relative; margin:0; justify-self:center; width:min(100%, 396px, calc((100svh - 180px) * 0.5625)); aspect-ratio:9/16; border-radius:16px; overflow:hidden;
-    background:var(--night-raised) url('/videos/picklr/hero-rally.181d27b9.webp') 50% 50%/cover no-repeat;
-    border:1px solid rgba(249,247,242,0.14);
-    box-shadow:0 36px 80px -24px rgba(0,0,0,0.82); }
-  .pk-film video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity 0.35s ease; }
-  .pk-film[data-clip-ready="1"] video{ opacity:1; }
-  .pk-film-cap{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:2.4rem 1.15rem 1rem;
-    background:linear-gradient(180deg, rgba(15,14,13,0) 0%, rgba(15,14,13,0.86) 100%);
-    color:var(--cream); font-size:0.88rem; line-height:1.35; }
-  .pk-film-cap b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1rem; letter-spacing:-0.01em; }
-  .pk-film-cap span{ color:var(--cream-mute); }
-
-  @media (max-width:900px){
-    .pk-hero{ --fh:min(64svh, 580px); display:block; min-height:0; padding:0 0 clamp(2.4rem,6vh,3.2rem); }
-    .pk-hero::before, .pk-hero::after{ display:none; }
-    .pk-hero-grid{ display:flex; flex-direction:column; gap:0; }
-    .pk-film{ order:-1; align-self:stretch; width:calc(100% + 2 * var(--gutter)); height:var(--fh); aspect-ratio:auto; margin:0 calc(-1 * var(--gutter)); border-radius:0; border:0; box-shadow:none; }
-    .pk-film video{ object-position:50% 40%; }
-    .pk-film::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:
-        linear-gradient(to top, var(--night) 0%, rgba(15,14,13,0.88) 14%, rgba(15,14,13,0.52) 32%, rgba(15,14,13,0) 56%),
-        linear-gradient(to bottom, rgba(15,14,13,0.62) 0%, rgba(15,14,13,0) 22%); }
-    .pk-film-cap{ display:none; }
-    .pk-hero-copy{ position:relative; z-index:2; margin-top:calc(var(--fh) * -0.24); }
-    .ace-duo{ gap:0.75rem; }
-    .bh-atl{ height:52px; }
-    .ace-logo{ height:auto; width:min(45vw, 180px); }
-    .bh-x{ width:34px; }
-    .pk-hero .display{ margin-top:1.1rem; font-size:clamp(2.5rem,11vw,3.4rem); }
-    .pk-hero .sub{ margin-top:0.95rem; }
-    .pk-hero .actions{ margin-top:1.4rem; }
-    .pk-hero .actions .btn{ flex:1 1 100%; justify-content:center; }
+  @media (max-width:767px){
+    .pk-hero{ --fh:min(62svh, 520px); height:auto; min-height:0; max-height:none; display:block; padding-bottom:clamp(2rem,5vh,2.8rem); background:var(--night); }
+    .pk-hero-media{ position:relative; inset:auto; height:var(--fh); width:100%; }
+    .pk-hero-poster img, .pk-hero-film video{ object-position:50% 54%; }
+    .pk-hero-media::after{ background:
+        linear-gradient(0deg, var(--night) 0%, rgba(23,21,19,0.92) 20%, rgba(23,21,19,0.52) 40%, rgba(23,21,19,0) 62%),
+        linear-gradient(180deg, rgba(15,14,13,0.55) 0%, rgba(15,14,13,0) 18%); }
+    .pk-hero > .wrap{ padding-top:0; padding-bottom:0; margin-top:calc(var(--fh) * -0.24); }
+    .bh-atl{ height:40px; }
+    .ace-logo{ height:auto; width:min(40vw, 156px); }
+    .bh-x{ width:28px; }
+    .pk-hero .display{ font-size:clamp(2.5rem,11vw,3.3rem); margin-top:0.8rem; }
+    .pk-hero .sub{ margin-top:0.75rem; font-size:0.98rem; }
+    .pk-hero .actions{ margin-top:1.1rem; flex-direction:column; gap:0.65rem; }
+    .pk-hero .actions .btn{ width:100%; justify-content:center; }
+    .pk-hero-credit{ display:none; }
   }
 
-  /* 2. UPCOMING EVENT: Learn to Play Hybrid Pickleball (video walkthrough + details + 4 steps) */
-  .pk-hybrid{ position:relative; scroll-margin-top:5.5rem; }
+  /* 2. EVENT: Learn to Play Hybrid Pickleball, January 30 (4-cell fact strip + equal-height walkthrough & steps) */
   .pk-hybrid-head{ max-width:56ch; }
-  .pk-hybrid-head .statement{ margin-top:0.85rem; }
-  .pk-hybrid-head .prose{ margin-top:1rem; }
-  .pk-hybrid-stage{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:clamp(1.6rem,4vw,3rem); margin-top:clamp(2rem,4vw,3rem); align-items:start; }
-  .pk-video-col{ position:sticky; top:6rem; }
-  .pk-walkthrough{ margin:0; }
-  .pk-walkthrough-frame{ border-radius:20px; overflow:hidden; background:var(--night); border:1px solid rgba(23,21,19,0.16); box-shadow:0 24px 60px -30px rgba(23,21,19,0.38); aspect-ratio:9/16; }
-  .pk-walkthrough-frame video{ width:100%; height:100%; display:block; object-fit:cover; background:var(--night); }
-  .pk-walkthrough figcaption{ margin-top:0.85rem; font-size:0.92rem; line-height:1.45; color:var(--muted); }
-  .pk-walkthrough figcaption b{ color:var(--ink); font-weight:800; }
-  .pk-hybrid-cards{ display:flex; flex-direction:column; gap:clamp(1.2rem,2.5vw,1.6rem); }
-  .pk-card{ background:var(--cream); border:1px solid rgba(23,21,19,0.13); border-radius:20px; padding:clamp(1.5rem,3vw,2.2rem); box-shadow:0 20px 50px -36px rgba(23,21,19,0.22); }
-  .pk-card h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.65rem); letter-spacing:-0.02em; line-height:1.15; color:var(--ink); }
-  .pk-facts{ margin:1.3rem 0 0; padding:0; }
-  .pk-facts > div{ display:grid; grid-template-columns:minmax(6.8rem,auto) 1fr; gap:0.5rem 1.2rem; padding:0.85rem 0; border-top:1px solid rgba(23,21,19,0.1); align-items:baseline; }
-  .pk-facts > div:first-child{ border-top:0; padding-top:0; }
-  .pk-facts dt{ font-family:var(--font-label); font-size:0.75rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--pk-ink); }
-  .pk-facts dd{ margin:0; font-size:1.02rem; line-height:1.48; color:var(--ink); }
-  .pk-facts dd b{ font-weight:800; }
-  .pk-app-links{ display:flex; flex-wrap:wrap; gap:0.7rem 0.9rem; margin-top:1.5rem; padding-top:1.3rem; border-top:1px solid rgba(23,21,19,0.1); }
+  .pk-hybrid-head .prose{ margin-top:0.95rem; }
+  .pk-strip{ list-style:none; margin:clamp(1.8rem,3.6vw,2.6rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.85rem; }
+  .pk-strip li{ background:var(--cream); border:1px solid rgba(23,21,19,0.13); border-radius:18px; padding:1.15rem 1.25rem; display:flex; flex-direction:column; gap:0.35rem; }
+  .pk-strip-k{ font-family:var(--font-label); font-size:0.75rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--pk-ink); }
+  .pk-strip-v{ font-family:var(--font-display); font-weight:900; font-size:clamp(1.25rem,1.9vw,1.5rem); line-height:1.15; letter-spacing:-0.02em; color:var(--ink); }
+  .pk-strip-sub{ font-size:0.9rem; color:var(--muted); line-height:1.4; }
+  .pk-strip-sub a{ color:var(--pk-ink); font-weight:700; border-bottom:1px solid var(--pk-ink); }
+  .pk-strip-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 1.5rem; margin-top:1.25rem; }
+  .pk-app-links{ display:flex; flex-wrap:wrap; gap:0.7rem 0.9rem; }
   .pk-app-links .btn{ background:var(--pk-ink); border-color:var(--pk-ink); color:var(--cream); }
-  .pk-app-links .btn:hover{ background:var(--pk-blue); border-color:var(--pk-blue); }
+  .pk-app-links .btn:hover{ background:var(--night); border-color:var(--night); color:var(--cream); }
   .pk-app-links .btn.ghost{ background:transparent; color:var(--pk-ink); border-color:var(--pk-ink); }
   .pk-app-links .btn.ghost:hover{ background:rgb(var(--accent-rgb) / 0.08); }
-  .pk-steps{ list-style:none; margin:1.4rem 0 0; padding:0; counter-reset:pkstep; display:flex; flex-direction:column; gap:1rem; }
-  .pk-steps li{ counter-increment:pkstep; display:grid; grid-template-columns:2.4rem 1fr; gap:0.9rem; align-items:start; padding-top:1rem; border-top:1px solid rgba(23,21,19,0.1); }
-  .pk-steps li:first-child{ padding-top:0; border-top:0; }
+  .pk-host-line{ margin:0; font-size:0.94rem; color:var(--muted); max-width:52ch; line-height:1.5; }
+  .pk-hybrid-stage{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:clamp(1.5rem,3.6vw,2.6rem); margin-top:clamp(1.8rem,3.6vw,2.6rem); align-items:stretch; }
+  .pk-walkthrough{ margin:0; display:flex; flex-direction:column; }
+  .pk-walkthrough-frame{ border-radius:20px; overflow:hidden; background:var(--photo-black); border:1px solid rgba(23,21,19,0.16); box-shadow:0 24px 60px -30px rgba(23,21,19,0.38); aspect-ratio:9/16; }
+  .pk-walkthrough-frame video{ width:100%; height:100%; display:block; object-fit:cover; background:var(--photo-black); }
+  .pk-walkthrough figcaption{ margin-top:0.8rem; font-size:0.92rem; line-height:1.45; color:var(--muted); }
+  .pk-walkthrough figcaption b{ color:var(--ink); font-weight:800; }
+  .pk-card{ background:var(--cream); border:1px solid rgba(23,21,19,0.13); border-radius:20px; padding:clamp(1.5rem,3vw,2.2rem); box-shadow:0 20px 50px -36px rgba(23,21,19,0.22); display:flex; flex-direction:column; justify-content:space-between; }
+  .pk-card h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.35rem,2.1vw,1.7rem); letter-spacing:-0.02em; line-height:1.15; color:var(--ink); }
+  .pk-steps{ list-style:none; margin:1.4rem 0 0; padding:0; counter-reset:pkstep; display:flex; flex-direction:column; gap:1.1rem; }
+  .pk-steps li{ counter-increment:pkstep; display:grid; grid-template-columns:2.4rem 1fr; gap:0.95rem; align-items:start; }
+  .pk-steps li + li{ padding-top:1.1rem; border-top:1px solid rgba(23,21,19,0.1); }
   .pk-steps li::before{ content:counter(pkstep); width:2.4rem; height:2.4rem; border-radius:999px; background:rgb(var(--accent-rgb) / 0.12); color:var(--pk-ink); font-family:var(--font-display); font-weight:800; font-size:1.12rem; display:flex; align-items:center; justify-content:center; }
   .pk-steps b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; color:var(--ink); }
   .pk-steps span{ display:block; margin-top:0.25rem; color:var(--muted); line-height:1.5; }
   .pk-steps strong{ color:var(--ink); font-weight:700; }
-  .pk-step-note{ margin-top:1.4rem; padding:1rem 1.2rem; border:1px solid rgb(var(--accent-rgb) / 0.24); background:rgb(var(--accent-rgb) / 0.06); border-radius:14px; font-size:0.95rem; line-height:1.5; color:var(--ink); }
+  .pk-step-note{ margin-top:1.5rem; padding:1rem 1.2rem; border:1px solid rgb(var(--accent-rgb) / 0.24); background:rgb(var(--accent-rgb) / 0.06); border-radius:14px; font-size:0.95rem; line-height:1.5; color:var(--ink); }
   @media (max-width:940px){
+    .pk-strip{ grid-template-columns:repeat(2,minmax(0,1fr)); }
     .pk-hybrid-stage{ grid-template-columns:1fr; }
-    .pk-video-col{ position:static; max-width:340px; margin-inline:auto; width:100%; }
-  }
-  @media (max-width:480px){
-    .pk-facts > div{ grid-template-columns:1fr; gap:0.2rem; }
+    .pk-walkthrough{ max-width:340px; margin-inline:auto; width:100%; }
   }
 
-  /* 3. ON COURT IN MOUNT PROSPECT: three real Picklr looping court clips */
-  .pk-court-band{ position:relative; isolation:isolate; overflow:hidden; }
-  .pk-court-band::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 60% 45% at 80% 15%, rgba(0,117,231,0.18) 0%, transparent 72%); }
-  .pk-court-band .statement{ color:var(--cream); }
-  .pk-court-band .prose{ color:var(--cream-mute); }
-  .pk-reel{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.2vw,1.6rem); margin-top:clamp(2rem,4vw,3rem); }
-  .pk-clip{ position:relative; margin:0; aspect-ratio:9/16; border-radius:16px; overflow:hidden; border:1px solid rgba(249,247,242,0.14);
-    background-color:var(--night-raised); background-size:cover; background-position:center;
-    box-shadow:0 24px 54px -28px rgba(0,0,0,0.72); }
-  .pk-clip video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity 0.35s ease; }
-  .pk-clip[data-clip-ready="1"] video{ opacity:1; }
-  .pk-clip .clip-cap{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:2.6rem 1.15rem 1.05rem;
-    background:linear-gradient(180deg, rgba(15,14,13,0) 0%, rgba(15,14,13,0.88) 100%);
-    color:var(--cream); font-size:0.9rem; line-height:1.35; }
-  .pk-clip .clip-cap b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.12rem; color:var(--cream); }
-  .pk-clip .clip-cap span{ display:block; margin-top:0.15rem; color:var(--cream-mute); }
-  @media (max-width:780px){
-    .pk-reel{ grid-template-columns:1fr; max-width:400px; margin-inline:auto; }
+  /* 3. PLAY TOGETHER: 3D court intro + 18 clean hybrid pickleball video lessons */
+  .hyb-band{ position:relative; isolation:isolate; overflow:hidden; }
+  .hyb-band::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 60% 45% at 80% 10%, rgba(0,117,231,0.20) 0%, transparent 72%); }
+  .hyb-intro{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:clamp(1.8rem,4.5vw,3.5rem); align-items:center; }
+  .hyb-copy .statement{ color:var(--cream); }
+  .hyb-copy .prose{ margin-top:1rem; color:var(--cream-mute); max-width:48ch; }
+  .hyb-rules{ list-style:none; margin:1.35rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.85rem; }
+  .hyb-rules li{ padding:0.95rem 1.1rem; border-radius:16px; background:rgba(249,247,242,0.04); border:1px solid rgba(249,247,242,0.13); }
+  .hyb-rules b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.1rem; color:var(--pk-sky); }
+  .hyb-rules span{ display:block; margin-top:0.25rem; font-size:0.92rem; line-height:1.45; color:var(--cream-mute); }
+  .hyb-court-clip{ position:relative; margin:0; aspect-ratio:16/9; border-radius:18px; overflow:hidden; border:1px solid rgba(249,247,242,0.16); background:var(--photo-black) url('/videos/picklr/court-3d.cdad78d2.webp') 50% 50%/cover no-repeat; box-shadow:0 30px 70px -30px rgba(0,0,0,0.85); }
+  .hyb-court-clip video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity 0.35s ease; }
+  .hyb-court-clip[data-clip-ready="1"] video{ opacity:1; }
+  .hyb-shelf{ margin-top:clamp(2.4rem,5vw,3.6rem); }
+  .hyb-shelf-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding-bottom:0.95rem; border-bottom:1px solid rgba(249,247,242,0.14); }
+  .hyb-shelf-k{ display:block; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--pk-sky); }
+  .hyb-shelf-head h3{ margin-top:0.35rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.5rem,2.8vw,1.95rem); letter-spacing:-0.02em; color:var(--cream); }
+  .hyb-shelf-head .who{ margin-top:0.25rem; color:var(--cream-mute); font-size:0.96rem; }
+  .hyb-shelf-nav{ display:flex; gap:0.45rem; flex:none; }
+  .hyb-shelf-nav[hidden]{ display:none; }
+  .hyb-shelf-btn{ width:44px; height:44px; border-radius:999px; border:1px solid rgba(249,247,242,0.22); background:rgba(249,247,242,0.06); color:var(--cream); font-size:1.1rem; cursor:pointer; display:grid; place-items:center; transition:background .15s, border-color .15s, opacity .15s; }
+  .hyb-shelf-btn:hover{ background:var(--pk-blue); border-color:var(--pk-blue); color:var(--cream); }
+  .hyb-shelf-btn:disabled{ opacity:0.32; cursor:default; background:rgba(249,247,242,0.04); border-color:rgba(249,247,242,0.14); }
+  .hyb-shelf-btn .hyb-back{ transform:rotate(180deg); display:inline-flex; }
+  .hyb-previews{ --gap:clamp(0.75rem,1.6vw,1.05rem); list-style:none; margin:1.25rem 0 0; padding:0 0 0.75rem; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 4 * var(--gap)) / 5); gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:thin; }
+  .hyb-previews > li{ scroll-snap-align:start; }
+  .hyb-previews figure{ margin:0; }
+  .hyb-previews video{ display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.16); }
+  .hyb-previews figcaption{ margin-top:0.6rem; display:grid; gap:0.2rem; }
+  .hyb-previews figcaption b{ font-family:var(--font-display); font-weight:800; font-style:normal; font-size:1rem; line-height:1.22; color:var(--cream); }
+  .hyb-meta{ display:inline-flex; align-items:center; gap:0.3rem; font-size:0.88rem; color:var(--cream-mute); white-space:nowrap; }
+  .hyb-dur{ color:var(--orange); }
+  @media (max-width:980px){
+    .hyb-intro{ grid-template-columns:1fr; }
+    .hyb-previews{ grid-auto-columns:calc((100% - 3 * var(--gap)) / 3.2); }
   }
+  @media (max-width:640px){
+    .hyb-rules{ grid-template-columns:1fr; }
+    .hyb-shelf-nav{ display:none !important; }
+    .hyb-previews{ --gap:0.75rem; grid-auto-columns:62%; margin-right:calc(-1 * var(--gutter, 1.25rem)); padding-right:var(--gutter, 1.25rem); }
+  }
+  @media (prefers-reduced-motion: reduce){ .hyb-previews{ scroll-behavior:auto; } }
 
-  /* 4. HOW IT STARTED: four stops on one blue court line */
-  .ace-head{ max-width:48ch; }
+  /* 4. THE CLUB (merges About + Mount Prospect overview) */
+  .pk-club-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(1.8rem,4.5vw,3.5rem); align-items:center; }
+  .pk-club-copy .prose{ margin-top:1rem; max-width:48ch; }
+  .pk-club-copy .textlink{ margin-top:1.2rem; display:inline-flex; }
+  .pk-club-facts{ list-style:none; margin:0; padding:0; display:grid; gap:0.9rem; }
+  .pk-club-facts li{ padding:1.25rem 1.4rem; border-radius:18px; background:var(--cream); border:1px solid rgba(23,21,19,0.13); }
+  .pk-club-facts li:last-child{ border-color:rgba(23,21,19,0.22); }
+  .pk-club-facts b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.35rem; letter-spacing:-0.02em; color:var(--ink); }
+  .pk-club-facts span{ display:block; margin-top:0.3rem; color:var(--muted); line-height:1.5; }
+  @media (max-width:860px){ .pk-club-grid{ grid-template-columns:1fr; } }
+
+  /* 5. HOW IT STARTED: four stops on one blue court line */
+  .ace-head{ max-width:52ch; }
   .ace-head .statement{ margin-top:0.4rem; }
   .ace-head .prose{ margin-top:1rem; }
   .ace-story{ list-style:none; margin:clamp(2rem,4vw,3rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1.2rem,2.5vw,2rem); position:relative; }
-  .ace-story::before{ content:""; position:absolute; left:0; right:0; top:7px; height:2px; background:linear-gradient(90deg, rgb(var(--accent-rgb) / 0.3), var(--pk-blue)); }
+  .ace-story::before{ content:""; position:absolute; left:0; right:0; top:7px; height:2px; background:linear-gradient(90deg, rgb(var(--accent-rgb) / 0.35), var(--pk-sky)); }
   .ace-story li{ position:relative; padding-top:1.6rem; }
-  .ace-story li::before{ content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--cream); border:2px solid var(--pk-blue); }
-  .ace-story li.lit::before{ background:var(--pk-blue); }
-  .ace-story b{ display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(1.1rem,1.8vw,1.3rem); letter-spacing:-0.01em; color:var(--ink); }
-  .ace-story li.lit b{ color:var(--pk-ink); }
-  .ace-story span{ display:block; margin-top:0.4rem; max-width:28ch; color:var(--muted); line-height:1.5; }
+  .ace-story li::before{ content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--night); border:2px solid var(--pk-sky); }
+  .ace-story li.lit::before{ background:var(--pk-sky); }
+  .ace-story b{ display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(1.1rem,1.8vw,1.3rem); letter-spacing:-0.01em; color:var(--cream); }
+  .ace-story li.lit b{ color:var(--pk-sky); }
+  .ace-story span{ display:block; margin-top:0.4rem; max-width:28ch; color:var(--cream-mute); line-height:1.5; }
   @media (max-width:860px){
     .ace-story{ grid-template-columns:1fr; gap:1.5rem; padding-left:1.8rem; }
-    .ace-story::before{ left:7px; right:auto; top:0; bottom:0; width:2px; height:auto; background:linear-gradient(180deg, rgb(var(--accent-rgb) / 0.3), var(--pk-blue)); }
+    .ace-story::before{ left:7px; right:auto; top:0; bottom:0; width:2px; height:auto; background:linear-gradient(180deg, rgb(var(--accent-rgb) / 0.35), var(--pk-sky)); }
     .ace-story li{ padding-top:0; }
     .ace-story li::before{ left:-1.8rem; top:0.2rem; }
   }
 
-  /* 5. WHAT WE'RE BUILDING TOGETHER */
-  .ace-wish{ position:relative; isolation:isolate; overflow:hidden; background-image:none; }
-  .ace-wish::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 45% at 20% 85%, rgba(0,117,231,0.16) 0%, transparent 72%); }
-  .ace-wish .statement{ color:var(--cream); }
-  .ace-wish .ace-head .prose{ color:var(--cream-mute); }
-  .ace-start{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(1rem,2vw,1.4rem); margin-top:clamp(2rem,4vw,3rem); }
-  .ace-pick{ position:relative; padding:clamp(1.5rem,2.6vw,2.1rem); border-radius:20px; background:rgba(249,247,242,0.04); border:1px solid rgba(249,247,242,0.14); }
-  .ace-pick.is-live{ background:rgb(var(--accent-rgb) / 0.12); border-color:rgb(var(--accent-rgb) / 0.42); }
-  .ace-pick-tag{ font-family:var(--font-label); font-weight:800; font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--pk-sky); }
-  .ace-pick h3{ margin-top:0.65rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2.1vw,1.65rem); line-height:1.15; letter-spacing:-0.02em; color:var(--cream); }
-  .ace-pick p:last-child{ margin-top:0.7rem; color:var(--cream-mute); line-height:1.55; }
-  .ace-pick-link{ display:inline-block; margin-top:0.9rem; font-weight:700; color:var(--pk-sky); border-bottom:2px solid currentColor; padding-bottom:2px; }
+  /* 6. WHAT WE'RE BUILDING TOGETHER (3 cards, no filler) */
+  .ace-start{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2vw,1.4rem); margin-top:clamp(2rem,4vw,3rem); }
+  .ace-pick{ position:relative; padding:clamp(1.4rem,2.4vw,1.9rem); border-radius:20px; background:var(--cream); border:1px solid rgba(23,21,19,0.13); }
+  .ace-pick.is-live{ border-color:rgb(var(--accent-rgb) / 0.45); }
+  .ace-pick-tag{ font-family:var(--font-label); font-weight:800; font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--pk-ink); }
+  .ace-pick h3{ margin-top:0.65rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.25rem,1.9vw,1.55rem); line-height:1.15; letter-spacing:-0.02em; color:var(--ink); }
+  .ace-pick p:last-child{ margin-top:0.7rem; color:var(--muted); line-height:1.55; }
+  .ace-pick-link{ display:inline-block; margin-top:0.85rem; font-weight:700; color:var(--pk-ink); border-bottom:2px solid currentColor; padding-bottom:2px; }
+  .pk-cal-note{ margin-top:1.4rem; color:var(--muted); font-size:0.96rem; }
   @media (max-width:860px){ .ace-start{ grid-template-columns:1fr; } }
 
-  /* 6. ABOUT + CLOSE */
-  .pk-about{ max-width:62ch; }
-  .pk-about .textlink{ margin-top:1.2rem; display:inline-flex; }
+  /* 7. CLOSE (full-color court still under radial scrim, zero grayscale filter) */
   .ace-final{ position:relative; isolation:isolate; overflow:hidden; }
-  .ace-final::before{ content:""; position:absolute; inset:0; z-index:-2; background:url('/images/picklr/court-wide.webp') 50% 45%/cover no-repeat; filter:grayscale(1) brightness(0.38); }
-  .ace-final::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 65% 75% at 50% 50%, rgba(15,14,13,0.52) 0%, rgba(15,14,13,0.92) 100%); }
+  .ace-final::before{ content:""; position:absolute; inset:0; z-index:-2; background:url('/videos/picklr/hero-wide.9488aead.webp') 50% 42%/cover no-repeat; }
+  .ace-final::after{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 68% 78% at 50% 50%, rgba(15,14,13,0.72) 0%, rgba(15,14,13,0.95) 100%); }
   .ace-close{ text-align:center; }
   .ace-close .display{ max-width:15ch; margin:0 auto; }
   .ace-close .prose{ max-width:46ch; margin:1.2rem auto 0; color:var(--cream-mute); }
   .ace-actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; justify-content:center; margin-top:2.1rem; }
   .ace-sign{ margin-top:clamp(1.8rem,4vw,2.6rem); font-size:1.02rem; color:var(--cream-mute); }
   .ace-sign .textlink{ border-bottom-color:currentColor; }
-
-  /* Calm immediate paint: the painted X in the hero is the page's single authored motion moment. */
-  .ace-motion [data-m="stagger"] > *,
-  .ace-motion .ace-story li{ opacity:1; transform:none; }
 </style>
 <script type="application/ld+json">
 {
@@ -325,7 +333,6 @@
 </head>
 <body>
 
-
 <header class="nav over-dark" id="nav">
   <div class="wrap nav-inner">
     <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
@@ -407,12 +414,20 @@ fill="currentColor" stroke="none">
   </div>
 </header>
 
-
 <main>
 
-  <!-- 1. HERO: LIVE PICKLR MOUNT PROSPECT VIDEO -->
+  <!-- 1. HERO: full-bleed banner video (16:9 desktop + reframed 9:16 phone cut) -->
   <section class="pk-hero dark">
-    <div class="wrap pk-hero-grid">
+    <div class="pk-hero-media">
+      <picture class="pk-hero-poster">
+        <source media="(max-width:767px)" srcset="/videos/picklr/hero-narrow.71a65646.webp" width="720" height="1280">
+        <img src="/videos/picklr/hero-wide.9488aead.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      </picture>
+      <figure class="pk-hero-film" data-clip data-clip-nolink>
+        <video muted loop playsinline preload="none" data-src="/videos/picklr/hero-wide.c92d2816.mp4" data-src-narrow="/videos/picklr/hero-narrow.13d592b7.mp4" data-poster-narrow="/videos/picklr/hero-narrow.71a65646.webp" aria-hidden="true"></video>
+      </figure>
+    </div>
+    <div class="wrap">
       <div class="pk-hero-copy">
         <div class="ace-duo">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="bh-atl" role="img" aria-label="Adapt To Life" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
@@ -472,54 +487,61 @@ fill="currentColor" stroke="none">
           <img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" class="ace-logo" width="723" height="236">
         </div>
         <h1 class="serif display">Open play, <em class="italic pk-em">open doors.</em></h1>
-        <p class="lead sub"><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">The Picklr in Mount Prospect</a> is an Open Court partner club for Chicago Pickleball: Wheelie Big Dills, right alongside the club&rsquo;s own players.</p>
+        <p class="lead sub"><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">The Picklr in Mount Prospect</a> is an Open Court partner club, and Chicago Pickleball: Wheelie Big Dills plays right beside the club&rsquo;s own players.</p>
         <div class="actions">
-          <a href="#hybrid" class="btn">January 30 hybrid event</a>
-          <a href="/sponsorship#tiers" class="btn ghost">Ways to sponsor</a>
+          <a href="#hybrid" class="btn">Learn to Play Hybrid, Jan 30</a>
+          <a href="#play-together" class="btn ghost">Watch hybrid lessons</a>
         </div>
-        <p class="partner-links">Find The Picklr Mount Prospect: <a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">Website <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a> <a href="https://www.google.com/maps/search/?api=1&amp;query=211+W+Rand+Rd+Mount+Prospect+IL+60056" target="_blank" rel="noopener">Directions <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a></p>
       </div>
-      <figure class="pk-film" data-clip data-clip-nolink>
-        <video muted loop playsinline preload="none" poster="/videos/picklr/hero-rally.181d27b9.webp" data-src="/videos/picklr/hero-rally.c9d7f9b3.mp4" width="540" height="960" aria-hidden="true"></video>
-        <figcaption class="pk-film-cap"><b>Saturday play in Mount Prospect</b><span>Bob Swanson on court at The Picklr</span></figcaption>
-      </figure>
     </div>
+    <p class="pk-hero-credit">On court at The Picklr Mount Prospect</p>
   </section>
 
   <!-- 2. UPCOMING EVENT: LEARN TO PLAY HYBRID PICKLEBALL -->
   <section class="band pk-hybrid" id="hybrid">
     <div class="wrap">
-      <div class="pk-hybrid-head" data-m="stagger">
-        <p><span class="tag tag--good">Saturday, January 30, 2027</span></p>
-        <h2 class="serif statement">Learn to Play Hybrid Pickleball.</h2>
-        <p class="prose">Wheelchair athletes from the Wheelie Big Dills and standing players team up on court at The Picklr Mount Prospect. Every level is welcome, and there is zero cost to sign up.</p>
+      <div class="pk-hybrid-head">
+        <h2 class="serif statement">Learn to Play Hybrid Pickleball, January 30.</h2>
+        <p class="prose">Wheelchair athletes from the Wheelie Big Dills and standing players team up on court at The Picklr Mount Prospect. Every level is welcome.</p>
+      </div>
+      <ul class="pk-strip" aria-label="Event details">
+        <li>
+          <span class="pk-strip-k">Date</span>
+          <span class="pk-strip-v">Sat, Jan 30, 2027</span>
+          <span class="pk-strip-sub">Save it in the app</span>
+        </li>
+        <li>
+          <span class="pk-strip-k">Time</span>
+          <span class="pk-strip-v">1 to 3 p.m.</span>
+          <span class="pk-strip-sub">Two hours of hybrid play</span>
+        </li>
+        <li>
+          <span class="pk-strip-k">Where</span>
+          <span class="pk-strip-v">The Picklr Mount Prospect</span>
+          <span class="pk-strip-sub">211 W. Rand Rd. &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=211+W+Rand+Rd+Mount+Prospect+IL+60056" target="_blank" rel="noopener">Directions</a></span>
+        </li>
+        <li>
+          <span class="pk-strip-k">Cost</span>
+          <span class="pk-strip-v">Free</span>
+          <span class="pk-strip-sub">Open to members and guests</span>
+        </li>
+      </ul>
+      <div class="pk-strip-bar">
+        <div class="pk-app-links">
+          <a class="btn" href="https://apps.apple.com/us/app/the-picklr/id1663342732" target="_blank" rel="noopener">The Picklr on iOS</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.playbypoint.thepicklrlogan&amp;hl=en_US" target="_blank" rel="noopener">The Picklr on Android</a>
+        </div>
+        <p class="pk-host-line">Hosted by The Picklr Mount Prospect with the Wheelie Big Dills. Adapt To Life funds and supports the crew.</p>
       </div>
       <div class="pk-hybrid-stage">
-        <div class="pk-video-col">
-          <figure class="pk-walkthrough">
-            <div class="pk-walkthrough-frame">
-              <video controls playsinline preload="none" poster="/videos/picklr/hybrid-register.47f77202.webp" src="/videos/picklr/hybrid-register.320d0d7f.mp4" width="720" height="1280" aria-label="Learn to Play Hybrid Pickleball registration walkthrough for The Picklr Mount Prospect, 47 seconds, narrated with on screen steps."></video>
-            </div>
-            <figcaption><b>Watch how to register.</b> All four steps in The Picklr app, from choosing Mount Prospect to selecting Learn to Play Hybrid.</figcaption>
-          </figure>
-        </div>
-        <div class="pk-hybrid-cards" data-m="stagger">
-          <div class="pk-card">
-            <h3>Event details</h3>
-            <dl class="pk-facts">
-              <div><dt>Date</dt><dd><b>Saturday, January 30, 2027</b></dd></div>
-              <div><dt>Time</dt><dd><b>1:00 to 3:00 p.m.</b></dd></div>
-              <div><dt>Location</dt><dd>The Picklr Mount Prospect<br>211 W. Rand Rd., Mount Prospect, IL 60056</dd></div>
-              <div><dt>Cost</dt><dd><b>Free</b> (zero cost to sign up)</dd></div>
-              <div><dt>Who plays</dt><dd>Wheelchair and standing players together on court. Club members, the Wheelie Big Dills and community players are all welcome.</dd></div>
-              <div><dt>Hosted by</dt><dd>The Picklr Mount Prospect with the Wheelie Big Dills. Adapt To Life funds and supports the crew.</dd></div>
-            </dl>
-            <div class="pk-app-links">
-              <a class="btn" href="https://apps.apple.com/us/app/the-picklr/id1663342732" target="_blank" rel="noopener">The Picklr on iOS</a>
-              <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.playbypoint.thepicklrlogan&amp;hl=en_US" target="_blank" rel="noopener">The Picklr on Android</a>
-            </div>
+        <figure class="pk-walkthrough">
+          <div class="pk-walkthrough-frame">
+            <video controls playsinline preload="none" poster="/videos/picklr/hybrid-register.26d6977e.webp" src="/videos/picklr/hybrid-register.320d0d7f.mp4" width="720" height="1280" aria-label="Learn to Play Hybrid Pickleball registration walkthrough for The Picklr Mount Prospect, narrated with on screen steps."></video>
           </div>
-          <div class="pk-card">
+          <figcaption><b>Watch how to register.</b> All four taps in The Picklr app, from choosing Mount Prospect to picking Learn to Play Hybrid.</figcaption>
+        </figure>
+        <div class="pk-card">
+          <div>
             <h3>How to register in The Picklr app</h3>
             <ol class="pk-steps">
               <li>
@@ -543,110 +565,193 @@ fill="currentColor" stroke="none">
               <li>
                 <div>
                   <b>Open Pickleball 101 and pick the event</b>
-                  <span>Go under the <strong>Pickleball 101</strong> tab and select <strong>Learn to Play Hybrid</strong> for January 30 from 1:00 to 3:00 p.m.</span>
+                  <span>Go under the <strong>Pickleball 101</strong> tab and select <strong>Learn to Play Hybrid</strong> for January 30 from 1 to 3 p.m.</span>
                 </div>
               </li>
             </ol>
-            <p class="pk-step-note">Sixteen wheelchair and standing players are already signed up. Register in the app to hold your spot at zero cost.</p>
           </div>
+          <p class="pk-step-note">Both wheelchair and standing players can sign up free in the app. Watch a few Play Together lessons below before you step on court.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ON COURT IN MOUNT PROSPECT: REAL PICKLR VIDEO REEL -->
-  <section class="band dark pk-court-band" id="on-court">
+  <!-- 3. PLAY TOGETHER: GROWING HYBRID PICKLEBALL (3D court + 18 clean hybrid lessons) -->
+  <section class="band dark hyb-band" id="play-together">
     <div class="wrap">
-      <div class="ace-head" data-m="stagger">
-        <h2 class="serif statement">On court in Mount Prospect.</h2>
-        <p class="prose">Real points from Saturday sessions at The Picklr Mount Prospect, right beside the club&rsquo;s own players on the indoor blue courts.</p>
+      <div class="hyb-intro">
+        <div class="hyb-copy">
+          <h2 class="serif statement">One court. Two ways to play.</h2>
+          <p class="prose">Hybrid doubles pairs a standing player with a wheelchair player on the same side of the net. Growing hybrid play is how adaptive pickleball grows inside every club: members do not need a separate league to share a court.</p>
+          <ul class="hyb-rules" aria-label="Hybrid pickleball rules">
+            <li><b>1 bounce, standing</b><span>Standing players play by standard pickleball rules.</span></li>
+            <li><b>2 bounces, wheelchair</b><span>Wheelchair players get up to two bounces anywhere on the playing surface.</span></li>
+          </ul>
+        </div>
+        <figure class="hyb-court-clip" data-clip data-clip-nolink>
+          <video muted loop playsinline preload="none" poster="/videos/picklr/court-3d.cdad78d2.webp" data-src="/videos/picklr/court-3d.55ecae9a.mp4" width="1280" height="720" aria-hidden="true"></video>
+        </figure>
       </div>
-      <div class="pk-reel" data-m="stagger">
-        <figure class="pk-clip" data-clip data-clip-nolink>
-          <video muted loop playsinline preload="none" poster="/videos/picklr/bob-overhead.32124b7b.webp" data-src="/videos/picklr/bob-overhead.c7b46368.mp4" width="540" height="960" aria-hidden="true"></video>
-          <figcaption class="clip-cap"><b>Bob Swanson</b><span>Forehand sweep and overhead reach</span></figcaption>
-        </figure>
-        <figure class="pk-clip" data-clip data-clip-nolink>
-          <video muted loop playsinline preload="none" poster="/videos/picklr/juan-rally.1b720041.webp" data-src="/videos/picklr/juan-rally.3a08753f.mp4" width="540" height="960" aria-hidden="true"></video>
-          <figcaption class="clip-cap"><b>Juan Ortiz</b><span>Singles rally in Mount Prospect</span></figcaption>
-        </figure>
-        <figure class="pk-clip" data-clip data-clip-nolink>
-          <video muted loop playsinline preload="none" poster="/videos/picklr/crew-court.052d94ba.webp" data-src="/videos/picklr/crew-court.9da7bd17.mp4" width="540" height="960" aria-hidden="true"></video>
-          <figcaption class="clip-cap"><b>Saturday crew</b><span>Alongside club members on court</span></figcaption>
-        </figure>
+      <div class="hyb-shelf" id="lessons">
+        <div class="hyb-shelf-head">
+          <div>
+            <span class="hyb-shelf-k">Series 1 &middot; 18 lessons</span>
+            <h3>Play together</h3>
+            <p class="who">For standing players with a partner, or an opponent, in a chair. Under 90 seconds each, narrated with captions.</p>
+          </div>
+          <div class="hyb-shelf-nav" hidden>
+            <button type="button" class="hyb-shelf-btn" data-dir="-1" aria-label="Earlier Play together lessons"><span class="arrow hyb-back"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></button>
+            <button type="button" class="hyb-shelf-btn" data-dir="1" aria-label="More Play together lessons"><span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></button>
+          </div>
+        </div>
+        <ul class="hyb-previews" aria-label="Play together hybrid lessons">
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-return.aec7a9eb.webp" width="720" height="1280" src="/videos/hybrid/hybrid-return.a7a277c8.mp4" aria-label="Lesson: your return sets up your partner. Hybrid doubles, 81 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Your return sets up your partner</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>81 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-angles.44155711.webp" width="720" height="1280" src="/videos/hybrid/hybrid-angles.6b0763b0.mp4" aria-label="Lesson: see the angles from the next contact. Hybrid doubles, 66 seconds, narrated with captions on screen."></video>
+          <figcaption><b>See the angles from the next contact</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>66 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-drop.c231af59.webp" width="720" height="1280" src="/videos/hybrid/hybrid-drop.07a67c65.mp4" aria-label="Lesson: use the drop to move as a team. Hybrid doubles, 62 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Use the drop to move as a team</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>62 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-cover.d03beb1c.webp" width="720" height="1280" src="/videos/hybrid/hybrid-cover.bd9df362.mp4" aria-label="Lesson: cover the ball and give your partner time. Hybrid doubles, 64 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Cover the ball and give your partner time</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>64 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-poach.4de1b6c0.webp" width="720" height="1280" src="/videos/hybrid/hybrid-poach.176bcb32.mp4" aria-label="Lesson: poach with a plan. Hybrid doubles, 55 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Poach with a plan</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>55 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-plan.ac973d8d.webp" width="720" height="1280" src="/videos/hybrid/hybrid-plan.bc890ce7.mp4" aria-label="Lesson: make a plan before the point. Hybrid doubles, 60 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Make a plan before the point</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>60 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-space.54e81762.webp" width="720" height="1280" src="/videos/hybrid/hybrid-space.6c9f5f43.mp4" aria-label="Lesson: stay connected without crowding. Hybrid doubles, 59 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Stay connected without crowding</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>59 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-pattern.94b7142b.webp" width="720" height="1280" src="/videos/hybrid/hybrid-pattern.b0c9ea20.mp4" aria-label="Lesson: respond when one partner gets most of the balls. Hybrid doubles, 63 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Respond when one partner gets most of the balls</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>63 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-build.04a715d4.webp" width="720" height="1280" src="/videos/hybrid/hybrid-build.c4a736fe.mp4" aria-label="Lesson: build the point one shot at a time. Hybrid doubles, 58 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Build the point one shot at a time</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>58 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-decision.0c118c0c.webp" width="720" height="1280" src="/videos/hybrid/hybrid-decision.dac630e3.mp4" aria-label="Lesson: review the decision before the result. Hybrid doubles, 53 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Review the decision before the result</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>53 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-support.28f2a011.webp" width="720" height="1280" src="/videos/hybrid/hybrid-support.d0c9ad1a.mp4" aria-label="Lesson: help your partner play the next point. Hybrid doubles, 55 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Help your partner play the next point</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>55 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-practice.1659688c.webp" width="720" height="1280" src="/videos/hybrid/hybrid-practice.99e0e981.mp4" aria-label="Lesson: practice one tactical problem. Hybrid doubles, 65 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Practice one tactical problem</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>65 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-dink.7831175a.webp" width="720" height="1280" src="/videos/hybrid/hybrid-dink.8818429b.mp4" aria-label="Lesson: dink with patience at the kitchen line. Hybrid doubles, 55 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Dink with patience at the kitchen line</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>55 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-reset.af5154c9.webp" width="720" height="1280" src="/videos/hybrid/hybrid-reset.1a2e1f95.mp4" aria-label="Lesson: reset the hard ball into the kitchen. Hybrid doubles, 53 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Reset the hard ball into the kitchen</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>53 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-drive-drop.cbd5c173.webp" width="720" height="1280" src="/videos/hybrid/hybrid-drive-drop.b8fa128b.mp4" aria-label="Lesson: drive or drop: read the return. Hybrid doubles, 56 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Drive or drop: read the return</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>56 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-stack.e816f638.webp" width="720" height="1280" src="/videos/hybrid/hybrid-stack.2d69361f.mp4" aria-label="Lesson: stack so the chair keeps its side. Hybrid doubles, 60 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Stack so the chair keeps its side</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>60 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-lob.7b5b2270.webp" width="720" height="1280" src="/videos/hybrid/hybrid-lob.11b16d39.mp4" aria-label="Lesson: defend the lob as a team. Hybrid doubles, 61 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Defend the lob as a team</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>61 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-speedup.da7d74d3.webp" width="720" height="1280" src="/videos/hybrid/hybrid-speedup.c765c7d4.mp4" aria-label="Lesson: speed up the ball that sits up. Hybrid doubles, 52 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Speed up the ball that sits up</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>52 seconds</span></figcaption>
+        </figure></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- 4. HOW IT STARTED -->
-  <section class="band tint">
+  <!-- 4. THE CLUB (merges About + Mount Prospect overview) -->
+  <section class="band" id="club">
+    <div class="wrap pk-club-grid">
+      <div class="pk-club-copy">
+        <h2 class="serif statement">Indoor courts, and room for the crew.</h2>
+        <p class="prose">The Picklr runs indoor pickleball clubs across the country, including Mount Prospect. Its team installed wide gates for sport chairs and opened its courts to wheelchair pickleball.</p>
+        <a class="textlink" href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">Visit The Picklr Mount Prospect <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a>
+        <div class="pk-slash" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="o"></i></div>
+      </div>
+      <ul class="pk-club-facts">
+        <li><b>14 indoor courts</b><span>Climate controlled blue courts built for year round open play in Mount Prospect.</span></li>
+        <li><b>Wide accessible gates</b><span>Installed by the club in November 2026 so sport chairs roll straight onto court.</span></li>
+        <li><b>Shared open play</b><span>The Wheelie Big Dills and club regulars play side by side on the same courts.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT STARTED -->
+  <section class="band dark" id="story">
     <div class="wrap">
-      <div class="ace-head" data-m="stagger">
+      <div class="ace-head">
         <h2 class="serif statement">One open house. One email.</h2>
         <p class="prose">This partnership started with the crew showing up to play.</p>
       </div>
-      <ol class="ace-story" data-m="seq">
+      <ol class="ace-story">
         <li><b>October 4, 2026</b><span>The crew plays at The Picklr&rsquo;s open house in Mount Prospect, and the regulars stop to watch.</span></li>
         <li><b>October 5</b><span>Juan Ortiz, our first ambassador, writes to the club for <a class="textlink" href="/chicago-adaptive-sports" style="font:inherit;letter-spacing:inherit;">Chicago Adaptive Sports</a> and Adapt To Life, about court time, clinics and tournaments.</span></li>
-        <li><b>November 2026</b><span>The Picklr installs wide wheelchair accessible court gates, and Saturday sessions with the Wheelie Big Dills get underway.</span></li>
-        <li class="lit"><b>January 30, 2027</b><span>Learn to Play Hybrid Pickleball brings wheelchair and standing players together on four accessible courts, free to sign up.</span></li>
+        <li><b>November 2026</b><span>The Picklr installs wide wheelchair accessible court gates, and regular sessions with the Wheelie Big Dills get underway.</span></li>
+        <li class="lit"><b>January 30, 2027</b><span>Learn to Play Hybrid Pickleball brings wheelchair and standing players together on four accessible courts.</span></li>
       </ol>
     </div>
   </section>
 
-  <!-- 5. WHAT WE'RE BUILDING -->
-  <section class="band dark ace-wish" id="together">
+  <!-- 6. WHAT WE'RE BUILDING TOGETHER -->
+  <section class="band" id="together">
     <div class="wrap">
-      <div class="ace-head" data-m="stagger">
+      <div class="ace-head">
         <h2 class="serif statement">What we&rsquo;re building together.</h2>
         <p class="prose">Open play and our first hybrid clinic are live, with more on the way as dates are set.</p>
       </div>
-      <div class="ace-start" data-m="stagger">
+      <div class="ace-start">
         <article class="ace-pick is-live">
           <p class="ace-pick-tag">Now</p>
           <h3>Open play</h3>
-          <p>The crew plays Saturday indoor sessions alongside the club&rsquo;s own players, with wide gates onto the courts.</p>
+          <p>The crew plays indoor sessions alongside the club&rsquo;s own players, with wide gates onto the courts.</p>
         </article>
         <article class="ace-pick is-live">
           <p class="ace-pick-tag">Jan 30, 2027</p>
           <h3>Hybrid clinics</h3>
-          <p>Learn to Play Hybrid Pickleball is live for Saturday, January 30, from 1:00 to 3:00 p.m., free to sign up in The Picklr app. <a class="ace-pick-link" href="#hybrid">How to register</a></p>
+          <p>Learn to Play Hybrid Pickleball brings wheelchair and standing players onto the same side of the net. <a class="ace-pick-link" href="#hybrid">How to register</a></p>
         </article>
         <article class="ace-pick">
           <p class="ace-pick-tag">On the table</p>
           <h3>Tournaments and fundraisers</h3>
-          <p>The club is open to adaptive and hybrid tournament brackets and community fundraisers. <a class="ace-pick-link" href="/sponsorship#tiers">Ways to sponsor</a></p>
-        </article>
-        <article class="ace-pick">
-          <p class="ace-pick-tag">More to come</p>
-          <h3>Watch this space</h3>
-          <p>New dates go up here and on <a class="textlink" href="/events" style="font:inherit;letter-spacing:inherit;">the events calendar</a> as they are set. <a class="ace-pick-link" href="/subscribe">Get updates</a></p>
+          <p>The club is open to adaptive and hybrid tournament brackets and community fundraisers.</p>
         </article>
       </div>
+      <p class="pk-cal-note">New dates go up on <a class="textlink" href="/events">the events calendar</a> as they are set.</p>
     </div>
   </section>
 
-  <!-- 6. ABOUT -->
-  <section class="band">
-    <div class="wrap pk-about">
-      <div class="ace-head" data-m="stagger">
-        <h2 class="serif statement">Indoor courts, and room for the crew.</h2>
-        <p class="prose">The Picklr runs indoor pickleball clubs across the country, including Mount Prospect. Its team installed wide gates for sport chairs and opened its courts to wheelchair pickleball, and we&rsquo;re grateful.</p>
-        <a class="textlink" href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">Visit The Picklr Mount Prospect</a>
-        <div class="pk-slash" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="o"></i></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLOSE -->
+  <!-- 7. CLOSE -->
   <section class="closing dark band-lg ace-final">
     <div class="wrap">
-      <div class="ace-close" data-m="stagger">
+      <div class="ace-close">
         <h2 class="serif display">More open play in Mount Prospect.</h2>
         <p class="prose">A $15 donation covers an athlete&rsquo;s night on court. Sponsorships and gifts go to the Hustle &amp; Heart Fund.</p>
         <div class="ace-actions">
-          <a href="/sponsorship#tiers" class="btn">Ways to sponsor</a>
-          <a href="/donate" class="btn ghost">Donate</a>
+          <a href="/donate" class="btn">Donate</a>
+          <a href="/sponsorship#tiers" class="btn ghost">Ways to sponsor</a>
         </div>
         <p class="ace-sign"><a class="textlink" href="/sponsorship" style="color:inherit;">See all our partners</a></p>
       </div>
@@ -654,7 +759,6 @@ fill="currentColor" stroke="none">
   </section>
 
 </main>
-
 
 <aside class="brand-band" aria-label="Events and partners">
   <div class="wrap brand-band-inner">
@@ -821,41 +925,34 @@ fill="currentColor" stroke="none">
 </script>
 
 <script>
-  /* ACE page motion: scroll-in, count-up, hero parallax. Inert unless the
-     head script set html.ace-motion. */
+  /* Play together shelf: desktop prev/next arrows and one lesson plays at a time. */
   (function(){
-    var root=document.documentElement; if(!root.classList.contains('ace-motion')) return;
-    document.querySelectorAll('[data-m]').forEach(function(el){
-      var kids = el.getAttribute('data-m')==='up' ? [] : el.children;
-      for(var i=0;i<kids.length;i++) kids[i].style.setProperty('--d', i);
-    });
-    function count(el){
-      var end=parseFloat(el.getAttribute('data-count')), dec=+(el.getAttribute('data-dec')||0), t0=null, dur=1600;
-      function f(n){ return dec ? n.toFixed(dec) : Math.round(n).toLocaleString('en-US'); }
-      el.textContent=f(0);
-      function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=f(end*e); if(k<1) requestAnimationFrame(step); else el.textContent=f(end); }
-      requestAnimationFrame(step);
-    }
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        e.target.classList.add('in');
-        e.target.querySelectorAll('[data-count]').forEach(function(c,i){ setTimeout(function(){ count(c); }, 200+i*120); });
-        io.unobserve(e.target);
+    document.querySelectorAll('.hyb-shelf').forEach(function(shelf){
+      var row = shelf.querySelector('.hyb-previews'), nav = shelf.querySelector('.hyb-shelf-nav');
+      if (!row || !nav) return;
+      var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+      function sync(){
+        var max = row.scrollWidth - row.clientWidth;
+        nav.hidden = max < 4;
+        prev.disabled = row.scrollLeft < 4;
+        next.disabled = row.scrollLeft > max - 4;
+      }
+      nav.addEventListener('click', function(e){
+        var b = e.target.closest('.hyb-shelf-btn');
+        if (b) row.scrollBy({ left: Number(b.getAttribute('data-dir')) * row.clientWidth * 0.8 });
       });
-    },{ threshold:0.18, rootMargin:'0px 0px -6% 0px' });
-    document.querySelectorAll('[data-m]').forEach(function(el){ io.observe(el); });
-    var photo=document.querySelector('.ace-hero-photo'), hero=document.querySelector('.ace-hero');
-    if(photo && matchMedia('(min-width:901px)').matches){
-      var ticking=false;
-      window.addEventListener('scroll',function(){
-        if(ticking) return; ticking=true;
-        requestAnimationFrame(function(){ var y=Math.min(window.scrollY, hero.offsetHeight); photo.style.transform='translate3d(0,'+(y*0.22)+'px,0)'; ticking=false; });
-      },{ passive:true });
-    }
+      row.addEventListener('scroll', function(){ requestAnimationFrame(sync); }, { passive:true });
+      window.addEventListener('resize', sync);
+      sync();
+    });
+    document.addEventListener('play', function(e){
+      var t = e.target;
+      if (!t.closest || !t.closest('.hyb-previews, .pk-walkthrough')) return;
+      document.querySelectorAll('.hyb-previews video, .pk-walkthrough video').forEach(function(v){ if (v !== t) v.pause(); });
+    }, true);
   })();
 </script>
-<script src="/js/clips.js?v=3a4e158a" defer></script>
+<script src="/js/clips.js?v=6b7d88aa" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>

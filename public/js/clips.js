@@ -70,10 +70,18 @@
     }
   }
 
+  function isNarrow() {
+    return window.matchMedia && window.matchMedia("(max-width:767px)").matches;
+  }
+
   function primePoster(c) {
-    var poster = c.video.getAttribute("poster") || c.video.getAttribute("data-poster");
+    var narrowPoster = c.video.getAttribute("data-poster-narrow");
+    var poster =
+      (narrowPoster && isNarrow() ? narrowPoster : null) ||
+      c.video.getAttribute("poster") ||
+      c.video.getAttribute("data-poster");
     if (poster) {
-      if (!c.video.getAttribute("poster")) {
+      if (c.video.getAttribute("poster") !== poster) {
         c.video.setAttribute("poster", poster);
         c.video.removeAttribute("data-poster");
       }
@@ -101,7 +109,8 @@
       // fetches and decodes the first frame; avoids black-box flashes.
       c.el.setAttribute("data-clip-ready", "0");
       v.preload = "auto";
-      v.src = v.getAttribute("data-src");
+      var narrowSrc = v.getAttribute("data-src-narrow");
+      v.src = narrowSrc && isNarrow() ? narrowSrc : v.getAttribute("data-src");
       v.load();
     } else if (v.readyState < 2 || v.videoWidth === 0) {
       c.el.setAttribute("data-clip-ready", "0");

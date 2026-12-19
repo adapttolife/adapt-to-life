@@ -73,7 +73,7 @@
       "page": "/chicago-classic",
       "published": false,
       "beneficiary": "Every athlete who plays it",
-      "when": "Date and court to come",
+      "when": "At The Picklr Mount Prospect, date to come",
       "blurb": "Our goal: free registration, transportation and hotels for every athlete.",
       "goal": null,
       "raised": null,
@@ -229,12 +229,12 @@
   ],
   "date_to_come": [
     {
-      "_note": "public/chicago-classic.html: 'Presented by Adapt To Life. Date and court to come.'",
+      "_note": "public/chicago-classic.html: 'Presented by Adapt To Life at The Picklr Mount Prospect. Date to come.'",
       "slug": "chicago-classic",
       "name": "The Chicago Classic, Wheelchair Pickleball Tournament",
       "type": "tournament",
       "page": "/chicago-classic",
-      "summary": "Presented by Adapt To Life. Date and court to come."
+      "summary": "Presented by Adapt To Life at The Picklr Mount Prospect. Date to come."
     },
     {
       "_note": "public/ace.html#together and the /events board.",

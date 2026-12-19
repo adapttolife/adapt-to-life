@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#0f0e0d">
 <meta name="color-scheme" content="light only">
 <title>Wheelchair Pickleball at The Picklr, Mount Prospect | Adapt To Life</title>
-<meta name="description" content="The Picklr in Mount Prospect is our partner club for open play with Chicago Pickleball: Wheelie Big Dills. Clinics, tournaments and fundraisers are on the table.">
+<meta name="description" content="The Picklr in Mount Prospect is our partner club for open play with Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, from 1:00 to 3:00 p.m., free to sign up in The Picklr app.">
 <link rel="canonical" href="https://adapttolife.org/picklr">
 <link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Picklr, our partner club | Adapt To Life">
-<meta property="og:description" content="The Picklr in Mount Prospect is our partner club for open play with Chicago Pickleball: Wheelie Big Dills. Clinics, tournaments and fundraisers are on the table.">
+<meta property="og:description" content="The Picklr in Mount Prospect is our partner club for open play with Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, from 1:00 to 3:00 p.m., free to sign up in The Picklr app.">
 <meta property="og:image" content="https://adapttolife.org/images/og/picklr-v1-partner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://adapttolife.org/picklr">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Picklr, our partner club | Adapt To Life">
-<meta name="twitter:description" content="The Picklr in Mount Prospect is our partner club for open play with Chicago Pickleball: Wheelie Big Dills. Clinics, tournaments and fundraisers are on the table.">
+<meta name="twitter:description" content="The Picklr in Mount Prospect is our partner club for open play with Chicago Pickleball: Wheelie Big Dills. Join Learn to Play Hybrid Pickleball on Saturday, January 30, 2027, from 1:00 to 3:00 p.m., free to sign up in The Picklr app.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/picklr-v1-partner.jpg">
 <meta name="twitter:image:alt" content="Open play, open doors. Adapt To Life. A player in a sport wheelchair stretches wide for a backhand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,6 +315,36 @@
   .partner-links a{ color:var(--cream); text-decoration:none; border-bottom:1px solid var(--pk-sky); display:inline-flex; align-items:center; gap:0.25rem; }
   .partner-links a:hover{ color:var(--pk-sky); }
   .partner-links .arrow svg{ width:0.85em; height:0.85em; }
+
+  /* Upcoming event: Learn to Play Hybrid Pickleball */
+  .pk-hybrid{ position:relative; scroll-margin-top:5.5rem; }
+  .pk-hybrid-head{ max-width:54ch; }
+  .pk-hybrid-head .statement{ margin-top:0.9rem; }
+  .pk-hybrid-head .prose{ margin-top:1rem; }
+  .pk-hybrid-grid{ display:grid; grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr); gap:clamp(1.6rem,4vw,3.2rem); margin-top:clamp(2rem,4vw,3rem); align-items:start; }
+  .pk-card{ background:var(--cream); border:1px solid var(--rule, rgba(23,21,19,0.12)); border-top:4px solid var(--pk-blue); border-radius:20px; padding:clamp(1.5rem,3vw,2.2rem); box-shadow:0 24px 60px -40px rgba(23,21,19,0.28); }
+  .pk-card h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.65rem); letter-spacing:-0.02em; line-height:1.15; }
+  .pk-facts{ margin:1.3rem 0 0; padding:0; }
+  .pk-facts > div{ display:grid; grid-template-columns:minmax(6.8rem,auto) 1fr; gap:0.5rem 1.2rem; padding:0.85rem 0; border-top:1px solid var(--rule, rgba(23,21,19,0.1)); align-items:baseline; }
+  .pk-facts > div:first-child{ border-top:0; padding-top:0; }
+  .pk-facts dt{ font-family:var(--font-label); font-size:0.75rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--pk-ink); }
+  .pk-facts dd{ margin:0; font-size:1.02rem; line-height:1.45; color:var(--ink); }
+  .pk-facts dd b{ font-weight:800; }
+  .pk-app-links{ display:flex; flex-wrap:wrap; gap:0.7rem 0.9rem; margin-top:1.5rem; padding-top:1.3rem; border-top:1px solid var(--rule, rgba(23,21,19,0.1)); }
+  .pk-app-links .btn{ background:var(--pk-blue); border-color:var(--pk-blue); color:var(--cream); }
+  .pk-app-links .btn:hover{ background:var(--pk-ink); border-color:var(--pk-ink); }
+  .pk-app-links .btn.ghost{ background:transparent; color:var(--pk-ink); border-color:var(--pk-blue); }
+  .pk-app-links .btn.ghost:hover{ background:rgb(var(--accent-rgb) / 0.08); }
+  .pk-steps{ list-style:none; margin:1.4rem 0 0; padding:0; counter-reset:pkstep; display:flex; flex-direction:column; gap:1rem; }
+  .pk-steps li{ counter-increment:pkstep; display:grid; grid-template-columns:2.4rem 1fr; gap:0.9rem; align-items:start; padding-top:1rem; border-top:1px solid var(--rule, rgba(23,21,19,0.1)); }
+  .pk-steps li:first-child{ padding-top:0; border-top:0; }
+  .pk-steps li::before{ content:counter(pkstep); width:2.4rem; height:2.4rem; border-radius:999px; background:rgb(var(--accent-rgb) / 0.12); color:var(--pk-ink); font-family:var(--font-display); font-weight:800; font-size:1.15rem; display:flex; align-items:center; justify-content:center; }
+  .pk-steps b{ display:block; font-family:var(--font-display); font-weight:800; font-size:1.12rem; line-height:1.2; color:var(--ink); }
+  .pk-steps span{ display:block; margin-top:0.25rem; color:var(--muted); line-height:1.5; }
+  .pk-steps strong{ color:var(--ink); font-weight:700; }
+  .pk-step-note{ margin-top:1.4rem; padding:1rem 1.15rem; border-left:3px solid var(--pk-blue); background:rgb(var(--accent-rgb) / 0.06); border-radius:0 12px 12px 0; font-size:0.95rem; line-height:1.5; color:var(--ink); }
+  @media (max-width:860px){ .pk-hybrid-grid{ grid-template-columns:1fr; } }
+  @media (max-width:480px){ .pk-facts > div{ grid-template-columns:1fr; gap:0.2rem; } }
 </style>
 <style>.ace-hero .sub a{ color:inherit; text-decoration:underline; text-decoration-color:var(--pk-sky); text-decoration-thickness:2px; text-underline-offset:4px; }</style>
 <script type="application/ld+json">
@@ -361,10 +391,47 @@
         "url": "https://thepicklr.com/location/mount-prospect/",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "211 W. Rand Rd.",
           "addressLocality": "Mount Prospect",
           "addressRegion": "IL",
+          "postalCode": "60056",
           "addressCountry": "US"
         }
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://adapttolife.org/picklr#hybrid",
+      "name": "Learn to Play Hybrid Pickleball",
+      "description": "Free Learn to Play Hybrid Pickleball session at The Picklr Mount Prospect on Saturday, January 30, 2027, from 1:00 to 3:00 p.m. Wheelchair and standing players team up on court.",
+      "startDate": "2027-01-30T13:00:00-06:00",
+      "endDate": "2027-01-30T15:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "isAccessibleForFree": true,
+      "sport": "Wheelchair pickleball",
+      "url": "https://adapttolife.org/picklr#hybrid",
+      "location": {
+        "@type": "Place",
+        "name": "The Picklr Mount Prospect",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "211 W. Rand Rd.",
+          "addressLocality": "Mount Prospect",
+          "addressRegion": "IL",
+          "postalCode": "60056",
+          "addressCountry": "US"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "The Picklr Mount Prospect",
+        "url": "https://thepicklr.com/location/mount-prospect/"
+      },
+      "performer": {
+        "@type": "SportsTeam",
+        "name": "Chicago Pickleball: Wheelie Big Dills",
+        "url": "https://adapttolife.org/pickleball"
       }
     }
   ]
@@ -526,7 +593,7 @@ fill="currentColor" stroke="none">
         <h1 class="serif display">Open play, <em class="italic pk-em">open doors.</em></h1>
         <p class="lead sub"><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">The Picklr in Mount Prospect</a> is our partner club for open play with Chicago Pickleball: Wheelie Big Dills, right alongside the club&rsquo;s own players.</p>
         <div class="actions">
-          <a href="#together" class="btn">What we&rsquo;re building</a>
+          <a href="#hybrid" class="btn">January 30 hybrid event</a>
           <a href="/sponsorship#tiers" class="btn ghost">Ways to sponsor</a>
         </div>
         <p class="partner-links">Find The Picklr Mount Prospect: <a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener">Website <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Picklr+Mount+Prospect+IL" target="_blank" rel="noopener">Directions <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a></p>
@@ -535,7 +602,65 @@ fill="currentColor" stroke="none">
     <span class="ace-cue" aria-hidden="true"></span>
   </section>
 
-  <!-- 2. HOW IT STARTED -->
+  <!-- 2. UPCOMING EVENT: LEARN TO PLAY HYBRID PICKLEBALL -->
+  <section class="band pk-hybrid" id="hybrid">
+    <div class="wrap">
+      <div class="pk-hybrid-head" data-m="stagger">
+        <p><span class="tag tag--good"><span class="live-dot" aria-hidden="true"></span>Saturday, January 30, 2027</span></p>
+        <h2 class="serif statement">Learn to Play Hybrid Pickleball.</h2>
+        <p class="prose">Wheelchair athletes from the Wheelie Big Dills and standing players team up on court at The Picklr Mount Prospect. Every level is welcome, and there is zero cost to sign up.</p>
+      </div>
+      <div class="pk-hybrid-grid" data-m="stagger">
+        <div class="pk-card">
+          <h3>Event details</h3>
+          <dl class="pk-facts">
+            <div><dt>Date</dt><dd><b>Saturday, January 30, 2027</b></dd></div>
+            <div><dt>Time</dt><dd><b>1:00 to 3:00 p.m.</b></dd></div>
+            <div><dt>Location</dt><dd>The Picklr Mount Prospect<br>211 W. Rand Rd., Mount Prospect, IL 60056</dd></div>
+            <div><dt>Cost</dt><dd><b>Free</b> (zero cost to sign up)</dd></div>
+            <div><dt>Who plays</dt><dd>Wheelchair and standing players together on court. Club members, the Wheelie Big Dills and community players are all welcome.</dd></div>
+            <div><dt>Hosted by</dt><dd>The Picklr Mount Prospect with the Wheelie Big Dills. Adapt To Life funds and supports the crew.</dd></div>
+          </dl>
+          <div class="pk-app-links">
+            <a class="btn" href="https://apps.apple.com/us/app/the-picklr/id1663342732" target="_blank" rel="noopener">The Picklr on iOS</a>
+            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.playbypoint.thepicklrlogan&amp;hl=en_US" target="_blank" rel="noopener">The Picklr on Android</a>
+          </div>
+        </div>
+        <div class="pk-card">
+          <h3>How to register in The Picklr app</h3>
+          <ol class="pk-steps">
+            <li>
+              <div>
+                <b>Open The Picklr app on Mount Prospect</b>
+                <span>Open The Picklr app and make sure your location is set to <strong>Mount Prospect</strong>.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Tap the blue Book Now button</b>
+                <span>Look toward the bottom of the screen and tap the blue <strong>Book Now</strong> button.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Select Join a Program and hit Next</b>
+                <span>Choose <strong>Join a Program</strong> from the booking options, then tap <strong>Next</strong>.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Open Pickleball 101 and pick the event</b>
+                <span>Go under the <strong>Pickleball 101</strong> tab and select <strong>Learn to Play Hybrid</strong> for January 30 from 1:00 to 3:00 p.m.</span>
+              </div>
+            </li>
+          </ol>
+          <p class="pk-step-note">Sixteen wheelchair and standing players are already signed up. Register in the app to hold your spot at zero cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOW IT STARTED -->
   <section class="band tint">
     <div class="wrap">
       <div class="ace-head" data-m="stagger">
@@ -565,9 +690,9 @@ fill="currentColor" stroke="none">
           <p>The crew plays alongside the club&rsquo;s own players, and new people see what wheelchair pickleball looks like.</p>
         </article>
         <article class="ace-pick">
-          <p class="ace-pick-tag">On the table</p>
-          <h3>Clinics</h3>
-          <p>Learn-to-play sessions from sport chairs, for club members and newcomers.</p>
+          <p class="ace-pick-tag"><span class="tag tag--good"><span class="live-dot" aria-hidden="true"></span>Jan 30</span></p>
+          <h3>Hybrid clinics</h3>
+          <p>Learn to Play Hybrid Pickleball is live for Saturday, January 30, from 1:00 to 3:00 p.m., free to sign up in The Picklr app. <a class="ace-pick-link" href="#hybrid">How to register</a></p>
         </article>
         <article class="ace-pick">
           <p class="ace-pick-tag">On the table</p>

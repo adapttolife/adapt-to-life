@@ -98,6 +98,24 @@ STATUS:CONFIRMED
 SEQUENCE:0
 END:VEVENT
 BEGIN:VEVENT
+UID:picklr-learn-to-play-hybrid-2027@adapttolife.org
+DTSTAMP:20261219T120000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Learn to Play Hybrid Pickleball
+LOCATION:The Picklr Mount Prospect\, 211 W. Rand Rd.\, Mount Prospect\, IL 
+ 60056
+DESCRIPTION:1:00 to 3:00 p.m.\, free to sign up in The Picklr app. Wheelcha
+ ir and standing players team up on court at The Picklr Mount Prospect. Fre
+ e to sign up in The Picklr app. Hosted by The Picklr Mount Prospect. https
+ ://adapttolife.org/picklr#hybrid
+URL:https://adapttolife.org/picklr#hybrid
+CATEGORIES:Event
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
 UID:us-open-2027@adapttolife.org
 DTSTAMP:20261218T120000Z
 DTSTART;VALUE=DATE:20270416

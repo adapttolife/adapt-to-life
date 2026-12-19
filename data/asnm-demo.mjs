@@ -117,7 +117,7 @@ const rows = [
     "IL",
     "Open Court club",
     ["pickleball"],
-    "Chicago Pickleball: Wheelie Big Dills joins open play alongside club players.",
+    "An Open Court club with wide accessible gates, open play and hybrid pickleball alongside club players, and host court for the Chicago Classic.",
     "https://adapttolife.org/picklr",
     "Chicago",
     "",

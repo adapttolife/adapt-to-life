@@ -195,7 +195,7 @@ const board = `      <div class="ev-works pb">
                 </div>
                 <div class="pb-copy">
                   <h4 class="pb-title"><a href="/chicago-classic">The Chicago Classic, Wheelchair Pickleball Tournament</a></h4>
-                  <p class="pb-text">Presented by Adapt To Life. Date and court to come.</p>
+                  <p class="pb-text">Presented by Adapt To Life at The Picklr Mount Prospect. Date to come.</p>
                 </div>
                 <p class="pb-tabs" aria-hidden="true">${"<span>/chicago-classic</span>".repeat(16)}</p>
               </div>

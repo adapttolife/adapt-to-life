@@ -1021,6 +1021,10 @@ const KEY_PAGES = [
   ["/numbers", "The numbers", "Our goal for the year ahead and what each part pays for."],
   ["/donate", "Donate", "Give to the Hustle & Heart Fund. Donations are tax deductible to the extent allowed by law."],
   ["/sponsorship", "Partners", "Our partner clubs and nonprofits, and how sponsorship works."],
+  ["/picklr", "The Picklr Mount Prospect", "An Open Court partner club with wide accessible gates, hosting Learn to Play Hybrid Pickleball (January 30, 2027, 1:00 to 3:00 p.m., free), 18 free Play Together hybrid lessons, and the first annual Chicago Classic Wheelchair Pickleball Tournament (date to come)."],
+  ["/ace", "ACE Pickleball Club Des Plaines", "An Open Court partner club where Adapt To Life funds court time and memberships for athletes who train to compete, with Try Adaptive Night (date to come) and 18 free Play Together hybrid lessons."],
+  ["/brickhouse", "Brick House Pickleball Lake Forest", "An Open Court partner club open 24/7/365 with a weekly coached wheelchair pickleball night led by Pete Petersen."],
+  ["/chicago-classic", "The Chicago Classic, Wheelchair Pickleball Tournament", "The first annual Chicago Classic, presented by Adapt To Life and hosted by partner club The Picklr Mount Prospect with APA Tournaments (date to come). Goal: free registration, transportation, and hotels for every athlete."],
   ["/ambassadors", "Ambassadors", "Juan Ortiz and Karen Atkinson. Ambassadors grow adaptive sports where they live, each in their own lane: some champion crews and the Hustle & Heart Fund, some build free tools, and many join what is already working."],
   ["/events", "Events", "Tournaments and fundraisers, upcoming and past."],
   ["/apply", "Apply for support", "How athletes apply to the Hustle & Heart Fund."],
@@ -1045,6 +1049,9 @@ function facts() {
 - Adapt To Life's team has four groups: Board of Directors (Alec Tranel, Karen Atkinson, Doug Salcedo), Leadership Team (Pete Petersen, Ryan Anthony, Mike Carrico, Faisal Nageer), Ambassadors (Juan Ortiz and Karen Atkinson), and Admin (Matt Adamski, Treasurer; Cindy Siegel, Secretary), with volunteers sharing the rest of the work. As of December 2026, everyone on the team serves as an unpaid volunteer.
 - Adapt To Life works two ways: funding through the Hustle & Heart Fund, which works through ambassadors, crews, and local programs, and free tools, starting with Adaptive Sports Near Me. Ambassadors each find their own lane and are not asked to start a new initiative.
 - Adapt To Life funds and supports Chicago Pickleball: Wheelie Big Dills (the Wheelie Big Dills). It does not run the crew; partner clubs host and run the play.
+- Adapt To Life's three Open Court partner clubs in the Chicago area are ACE Pickleball Club (Des Plaines), Brick House Pickleball (Lake Forest), and The Picklr (Mount Prospect, where wide accessible court gates were installed in November 2026).
+- Hybrid pickleball pairs a wheelchair player (up to two bounces under USA Pickleball wheelchair rules) with a standing player (one bounce) on the same court. Adapt To Life publishes 18 free Play Together hybrid pickleball lessons on /picklr and /ace, and The Picklr Mount Prospect hosts Learn to Play Hybrid Pickleball on Saturday, January 30, 2027 from 1:00 to 3:00 p.m. (free to sign up in The Picklr app).
+- The first annual Chicago Classic Wheelchair Pickleball Tournament, presented by Adapt To Life with partners The Picklr Mount Prospect and APA Tournaments, will be hosted at The Picklr Mount Prospect (date to come).
 - Adaptive Sports Near Me (https://adaptivesportsnearme.com), cofounded by Karen Atkinson and Alec Tranel and built in the open with students from the Rensselaer Center for Open Source (RCOS) at Rensselaer Polytechnic Institute, lists 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources.
 - Alec Tranel is Adapt To Life's founder and executive director.
 ${results.join("\n")}

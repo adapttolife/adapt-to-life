@@ -6,24 +6,26 @@
 <meta name="theme-color" content="#0f0e0d">
 <meta name="color-scheme" content="light only">
 <title>Wheelchair Pickleball at ACE Pickleball Club, Des Plaines | Adapt To Life</title>
-<meta name="description" content="ACE Pickleball Club in Des Plaines is our partner club: court time we fund, Try Adaptive Night, fundraiser tournaments and the Chicago Classic.">
+<meta name="description" content="ACE Pickleball Club in Des Plaines is our Open Court partner club: court video, 18 hybrid pickleball lessons, Try Adaptive Night, and how we grow together.">
 <link rel="canonical" href="https://adapttolife.org/ace">
 <link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
+<link rel="preload" as="image" href="/videos/ace/hero-wide.7c3b4402.webp" media="(min-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/videos/ace/hero-narrow.8b055185.webp" media="(max-width:767px)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ACE Pickleball Club, our partner club | Adapt To Life">
-<meta property="og:description" content="ACE Pickleball Club in Des Plaines is our partner club: court time we fund, Try Adaptive Night, fundraiser tournaments and the Chicago Classic.">
+<meta property="og:description" content="ACE Pickleball Club in Des Plaines is our Open Court partner club: court video, 18 hybrid pickleball lessons, Try Adaptive Night, and how we grow together.">
 <meta property="og:image" content="https://adapttolife.org/images/og/ace-v4-partner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Something Chicago hasn't seen. Adapt To Life. A player in a sport wheelchair bumps fists with a player across the net.">
+<meta property="og:image:alt" content="Something Chicago hasn&rsquo;t seen. Adapt To Life. A player in a sport wheelchair bumps fists with a player across the net.">
 <meta property="og:url" content="https://adapttolife.org/ace">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ACE Pickleball Club, our partner club | Adapt To Life">
-<meta name="twitter:description" content="ACE Pickleball Club in Des Plaines is our partner club: court time we fund, Try Adaptive Night, fundraiser tournaments and the Chicago Classic.">
+<meta name="twitter:description" content="ACE Pickleball Club in Des Plaines is our Open Court partner club: court video, 18 hybrid pickleball lessons, Try Adaptive Night, and how we grow together.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/ace-v4-partner.jpg">
-<meta name="twitter:image:alt" content="Something Chicago hasn't seen. Adapt To Life. A player in a sport wheelchair bumps fists with a player across the net.">
+<meta name="twitter:image:alt" content="Something Chicago hasn&rsquo;t seen. Adapt To Life. A player in a sport wheelchair bumps fists with a player across the net.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -31,125 +33,149 @@
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <style>
-  /* ACE partner page, reset Nov 11 2026. Five moves: the hero (kept), Why ACE
-     (the courts), How we grow together (#together, the screen Alec's text
-     opens on), Alec's note, and the close (athletes, then the menu board).
-     Motion plays only when the head script set html.ace-motion (JS on, motion
-     allowed); otherwise every final state is simply there. */
-  main > section{ scroll-margin-top:78px; } /* the 70px sticky bar + 8px */
+  /* ACE partner page (upgraded with full-bleed 4K banner video, 18 Play Together
+     hybrid lessons, and 4K Des Plaines athlete clips). */
+  main{ --ace-blue:#3EC3F1; --ace-pink:#ED0973; --ace-pink-ink:#C4075F; }
+  main > section{ scroll-margin-top:78px; }
 
-  /* ---- 1. Hero ---------------------------------------------------------- */
-  .ace-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(100svh, 980px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,9vh,6rem); background:var(--night); }
-  .ace-hero-photo{ position:absolute; top:0; bottom:0; right:0; left:30%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 30%); mask-image:linear-gradient(90deg, transparent 0%, #000 30%); will-change:transform; }
-  .ace-hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:55% 35%; display:block; animation:ace-push 22s ease-in-out infinite alternate; transform-origin:70% 40%; }
-  @keyframes ace-push{ from{ transform:scale(1.02); } to{ transform:scale(1.08); } }
-  .ace-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:
-      radial-gradient(ellipse 50% 60% at 18% 60%, rgba(255,92,57,0.2) 0%, transparent 70%),
-      linear-gradient(90deg, rgba(23,21,19,0.6) 0%, rgba(59,59,70,0.3) 40%, transparent 60%),
-      linear-gradient(0deg, rgba(23,21,19,0.85) 0%, transparent 28%); }
-  .ace-hero-copy{ max-width:34rem; }
-  .ace-kicker{ font-family:var(--font-body, inherit); font-weight:500; font-size:1.02rem; letter-spacing:0; text-transform:none; color:var(--cream-mute); }
-  .ace-duo{ display:flex; align-items:center; gap:clamp(1rem,2.2vw,1.6rem); margin-top:clamp(1.4rem,2.6vw,2rem); }
-  .bh-atl{ height:clamp(70px,7vw,92px); width:auto; color:var(--cream); filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5)); }
-  .ace-logo{ height:clamp(40px,4vw,52px); width:auto; filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5)); }
-  .ace-hero .display{ max-width:13ch; margin-top:clamp(1.6rem,3vw,2.4rem); font-size:clamp(2.8rem,5vw,4.8rem); line-height:0.95; text-shadow:0 4px 40px rgba(0,0,0,0.5); }
-  .ace-hero .sub{ max-width:36ch; margin-top:1.3rem; color:var(--cream-mute); }
-  .ace-hero .sub a{ color:inherit; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:4px; }
-  .ace-hero-link{ margin-top:1.6rem; }
-  .ace-hero-link span{ transition:transform .2s var(--ease); }
-  .ace-hero-link:hover span{ transform:translateY(3px); }
-  .ace-cue{ position:absolute; left:50%; bottom:1.6rem; transform:translateX(-50%); width:2px; height:44px; background:linear-gradient(180deg, transparent, var(--orange)); opacity:0.8; }
-  @media (max-width:900px){
-    /* The tall photo leads; the words sit on the night gradient over its
-       bottom 45%, so the fist bump stays clear above them. */
-    .ace-hero{ --ph:min(80svh, 700px); display:block; min-height:0; padding:0 0 clamp(2.8rem,7vh,3.6rem); }
-    .ace-hero-photo{ position:relative; inset:auto; left:auto; height:var(--ph); -webkit-mask-image:none; mask-image:none; }
-    .ace-hero-photo img{ object-position:30% 20%; animation:none; }
-    .ace-hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(23,21,19,0.5) 0%, transparent 16%, transparent 44%, rgba(23,21,19,0.86) 60%, var(--night) 78%); }
-    .ace-hero::after{ display:none; }
-    .ace-hero .wrap{ margin-top:calc(var(--ph) * -0.45); position:relative; }
-    .ace-cue{ display:none; }
-  }
-  @media (max-width:520px){
-    .ace-duo{ gap:0.7rem; margin-top:1.1rem; }
-    .bh-atl{ height:52px; }
-    .ace-logo{ height:auto; width:min(54vw, 210px); }
-    .ace-hero .display{ margin-top:1.2rem; }
-
-  }
-  .bh-x{ --ball:#DFF23D; flex:none; width:clamp(40px,4vw,56px); height:auto; overflow:visible; filter:drop-shadow(0 0 8px rgba(223,242,61,0.22)); }
-  @media (max-width:520px){ .bh-x{ width:34px; } }
+  /* ---- 1. Full-bleed 4K Hero Banner Video ------------------------------- */
+  .ace-hero{ position:relative; isolation:isolate; overflow:hidden; height:calc(100svh - 70px); min-height:600px; max-height:920px; display:grid; align-items:end; background:var(--photo-black); }
+  .ace-hero-media{ position:absolute; inset:0; z-index:0; }
+  .ace-hero-poster{ position:absolute; inset:0; display:block; margin:0; }
+  .ace-hero-poster img{ width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; }
+  .ace-hero-film{ position:absolute; inset:0; margin:0; background:none !important; }
+  .ace-hero-film video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; opacity:0; transition:opacity 0.35s ease; }
+  .ace-hero-film[data-clip-ready="1"] video{ opacity:1; }
+  .ace-hero-media::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:
+      linear-gradient(90deg, rgba(15,14,13,0.90) 0%, rgba(15,14,13,0.72) 32%, rgba(15,14,13,0.28) 58%, rgba(15,14,13,0) 78%),
+      linear-gradient(0deg, var(--night) 0%, rgba(23,21,19,0) 26%),
+      linear-gradient(180deg, rgba(15,14,13,0.55) 0%, rgba(15,14,13,0) 16%); }
+  .ace-hero > .wrap{ position:relative; z-index:2; width:100%; padding-top:clamp(2rem,4vh,3rem); padding-bottom:clamp(2.4rem,6vh,4.2rem); }
+  .ace-hero-copy{ max-width:640px; }
+  .ace-duo{ display:flex; align-items:center; gap:clamp(0.85rem,1.8vw,1.3rem); }
+  .bh-atl{ height:clamp(44px,4.2vw,60px); width:auto; color:var(--cream); }
+  .ace-logo{ height:clamp(32px,3.2vw,44px); width:auto; }
+  .bh-x{ --ball:#DFF23D; flex:none; width:clamp(30px,2.8vw,38px); height:auto; overflow:visible; }
   .bh-x path{ fill:none; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; }
-  .bh-x-spray path{ stroke:var(--ball); stroke-width:16; opacity:0.6; }
+  .bh-x-spray path{ stroke:var(--ball); stroke-width:16; opacity:0.55; }
   .bh-x-paint path{ stroke:var(--ball); stroke-width:11; }
   .bh-x-shine path{ stroke:#FCFFE6; stroke-width:2.4; opacity:0.6; }
   @keyframes bh-paint{ to{ stroke-dashoffset:0; } }
-  @keyframes ace-rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
-  @keyframes ace-lift{ from{ transform:translateY(26px); } to{ transform:none; } }
-  @keyframes ace-line{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
-  @keyframes ace-cue{ 0%{ transform:translateX(-50%) scaleY(0); opacity:0; } 40%{ transform:translateX(-50%) scaleY(1); opacity:.9; } 100%{ transform:translateX(-50%) scaleY(1) translateY(16px); opacity:0; } }
   @media (prefers-reduced-motion: no-preference){
-    /* The hero plays once on load in CSS; the headline only rises (it never
-       starts invisible), so it stays a paint-ready LCP candidate. */
     .bh-x path{ stroke-dashoffset:1; animation:bh-paint 0.42s cubic-bezier(.6,.05,.3,1) forwards; }
-    .bh-x g path:first-child{ animation-delay:0.35s; }
-    .bh-x g path:last-child{ animation-delay:0.72s; }
-    .bh-x-shine path:first-child{ animation-delay:0.5s; }
-    .bh-x-shine path:last-child{ animation-delay:0.87s; }
-    .ace-duo .bh-atl{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .15s both; }
-    .ace-duo .ace-logo{ animation:ace-rise .7s cubic-bezier(.2,.7,.2,1) .95s both; }
-    .ace-hero .display{ animation:ace-lift .9s cubic-bezier(.2,.7,.2,1) .1s both; }
-    .ace-hero .sub{ animation:ace-rise .8s cubic-bezier(.2,.7,.2,1) .45s both; }
-    .ace-hero-link{ animation:ace-rise .8s cubic-bezier(.2,.7,.2,1) .65s both; }
-    .ace-cue{ transform-origin:top; animation:ace-cue 2.2s ease-in-out 1.4s infinite; }
+    .bh-x g path:first-child{ animation-delay:0.3s; }
+    .bh-x g path:last-child{ animation-delay:0.62s; }
+    .bh-x-shine path:first-child{ animation-delay:0.45s; }
+    .bh-x-shine path:last-child{ animation-delay:0.78s; }
   }
-  @media (prefers-reduced-motion: reduce){ .ace-hero-photo img{ animation:none; } }
+  .ace-hero .display{ max-width:12ch; margin-top:clamp(1.1rem,2.2vw,1.6rem); font-size:clamp(3.2rem,6vw,5.8rem); line-height:0.92; letter-spacing:-0.028em; }
+  .ace-hero .sub{ max-width:42ch; margin-top:1.1rem; font-size:clamp(1.06rem,1.25vw,1.24rem); color:var(--cream-mute); }
+  .ace-hero .sub a{ color:var(--cream); text-decoration:underline; text-decoration-color:var(--ace-blue); text-decoration-thickness:2px; text-underline-offset:4px; }
+  .ace-hero .actions{ display:flex; flex-wrap:wrap; gap:0.85rem 1rem; margin-top:1.55rem; }
+  .ace-hero-credit{ position:absolute; right:var(--gutter); bottom:1.35rem; z-index:2; margin:0; font-family:var(--font-label); font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:rgba(249,247,242,0.72); }
+  @media (max-width:767px){
+    .ace-hero{ --fh:min(62svh, 520px); height:auto; min-height:0; max-height:none; display:block; padding-bottom:clamp(2rem,5vh,2.8rem); background:var(--night); }
+    .ace-hero-media{ position:relative; inset:auto; height:var(--fh); width:100%; }
+    .ace-hero-poster img, .ace-hero-film video{ object-position:50% 20%; }
+    .ace-hero-media::after{ background:
+        linear-gradient(0deg, var(--night) 0%, rgba(23,21,19,0.92) 20%, rgba(23,21,19,0.52) 40%, rgba(23,21,19,0) 62%),
+        linear-gradient(180deg, rgba(15,14,13,0.55) 0%, rgba(15,14,13,0) 18%); }
+    .ace-hero > .wrap{ padding-top:0; padding-bottom:0; margin-top:calc(var(--fh) * -0.24); }
+    .bh-atl{ height:40px; }
+    .ace-logo{ height:auto; width:min(42vw, 168px); }
+    .bh-x{ width:28px; }
+    .ace-hero .display{ font-size:clamp(2.45rem,10.5vw,3.3rem); margin-top:0.8rem; }
+    .ace-hero .sub{ margin-top:0.75rem; font-size:0.98rem; }
+    .ace-hero .actions{ margin-top:1.1rem; flex-direction:column; gap:0.65rem; }
+    .ace-hero .actions .btn{ width:100%; justify-content:center; }
+    .ace-hero-credit{ display:none; }
+  }
 
-  /* ---- 2. Why ACE: one photograph, one big line, three pillars ---------- */
-  .ace-why{ --ace-blue:#3EC3F1; --ace-pink:#ED0973; position:relative; overflow-x:clip; background:#000; color:var(--cream); padding-bottom:var(--pad); }
-  .ace-why-photo{ position:relative; margin:0; }
-  .ace-why-photo img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:62% 30%; }
-  .ace-why-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.82) 74%, #000 100%); }
-  .ace-why-head{ position:relative; z-index:1; margin-top:clamp(-12rem,-34vw,-7rem); }
-  .ace-why .ace-why-head .eyebrow.orange{ color:var(--ace-blue); }
-  .ace-why-line{ margin-top:0.8rem; max-width:14ch; font-family:var(--font-display); font-weight:900; font-size:clamp(2.6rem,9.5vw,6.4rem); line-height:0.95; letter-spacing:-0.035em; color:var(--cream); text-shadow:0 6px 40px rgba(0,0,0,0.45); }
-  .ace-why-line em{ display:block; color:var(--ace-pink); }
-  /* ACE's own split stripe, blue into pink, with our orange at the end: ACE x ATL */
-  .ace-stripe{ display:flex; height:12px; margin:clamp(1.8rem,4vw,2.6rem) calc(-1 * var(--gutter)) 0; }
+  /* ---- 2. Play Together: Growing Hybrid Pickleball (light band) --------- */
+  .hyb-light-head{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:clamp(1.6rem,4vw,3.2rem); align-items:end; }
+  .hyb-light-copy .prose{ margin-top:0.95rem; max-width:50ch; }
+  .hyb-rules{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.85rem; }
+  .hyb-rules li{ padding:1.1rem 1.2rem; border-radius:16px; background:var(--cream); border:1px solid rgba(23,21,19,0.13); }
+  .hyb-rules b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.12rem; color:var(--ink); }
+  .hyb-rules li:nth-child(2) b{ color:var(--ace-pink-ink); }
+  .hyb-rules span{ display:block; margin-top:0.25rem; font-size:0.92rem; line-height:1.45; color:var(--muted); }
+  .hyb-shelf{ margin-top:clamp(2.2rem,4.5vw,3.2rem); }
+  .hyb-shelf-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding-bottom:0.9rem; border-bottom:1px solid rgba(23,21,19,0.14); }
+  .hyb-shelf-k{ display:block; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--ace-pink-ink); }
+  .hyb-shelf-head h3{ margin-top:0.3rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.5rem,2.8vw,1.95rem); letter-spacing:-0.02em; color:var(--ink); }
+  .hyb-shelf-head .who{ margin-top:0.2rem; color:var(--muted); font-size:0.96rem; }
+  .hyb-shelf-nav{ display:flex; gap:0.45rem; flex:none; }
+  .hyb-shelf-nav[hidden]{ display:none; }
+  .hyb-shelf-btn{ width:44px; height:44px; border-radius:999px; border:1px solid rgba(23,21,19,0.18); background:var(--cream); color:var(--ink); font-size:1.1rem; cursor:pointer; display:grid; place-items:center; transition:background .15s, border-color .15s, opacity .15s; }
+  .hyb-shelf-btn:hover{ background:var(--orange); border-color:var(--orange); color:var(--night); }
+  .hyb-shelf-btn:disabled{ opacity:0.35; cursor:default; background:var(--cream); border-color:rgba(23,21,19,0.14); color:var(--ink); }
+  .hyb-shelf-btn .hyb-back{ transform:rotate(180deg); display:inline-flex; }
+  .hyb-previews{ --gap:clamp(0.75rem,1.6vw,1.05rem); list-style:none; margin:1.2rem 0 0; padding:0 0 0.75rem; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 4 * var(--gap)) / 5); gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:thin; }
+  .hyb-previews > li{ scroll-snap-align:start; }
+  .hyb-previews figure{ margin:0; }
+  .hyb-previews video{ display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:16px; background:var(--night); border:1px solid rgba(23,21,19,0.14); }
+  .hyb-previews figcaption{ margin-top:0.6rem; display:grid; gap:0.2rem; }
+  .hyb-previews figcaption b{ font-family:var(--font-display); font-weight:800; font-style:normal; font-size:1rem; line-height:1.22; color:var(--ink); }
+  .hyb-meta{ display:inline-flex; align-items:center; gap:0.3rem; font-size:0.88rem; color:var(--muted); white-space:nowrap; }
+  .hyb-dur{ color:var(--orange-ink); }
+  @media (max-width:980px){
+    .hyb-light-head{ grid-template-columns:1fr; }
+    .hyb-previews{ grid-auto-columns:calc((100% - 3 * var(--gap)) / 3.2); }
+  }
+  @media (max-width:640px){
+    .hyb-rules{ grid-template-columns:1fr; }
+    .hyb-shelf-nav{ display:none !important; }
+    .hyb-previews{ --gap:0.75rem; grid-auto-columns:62%; margin-right:calc(-1 * var(--gutter, 1.25rem)); padding-right:var(--gutter, 1.25rem); }
+  }
+  @media (prefers-reduced-motion: reduce){ .hyb-previews{ scroll-behavior:auto; } }
+
+  /* ---- 3. Why ACE + Native 4K On-Court Clips ---------------------------- */
+  .ace-why{ position:relative; overflow-x:clip; background:var(--photo-black); color:var(--cream); padding:var(--pad) 0; }
+  .ace-why-line{ max-width:16ch; font-family:var(--font-display); font-weight:900; font-size:clamp(2.4rem,6.5vw,4.8rem); line-height:0.95; letter-spacing:-0.03em; color:var(--cream); }
+  .ace-stripe{ display:flex; height:12px; margin:clamp(1.6rem,3.5vw,2.4rem) calc(-1 * var(--gutter)) 0; }
   .ace-stripe i{ display:block; transform:skewX(-28deg); }
   .ace-stripe i:nth-child(1){ flex:5; background:var(--ace-blue); margin-left:-12px; }
   .ace-stripe i:nth-child(2){ flex:4; background:var(--ace-pink); margin-left:6px; }
   .ace-stripe i:nth-child(3){ flex:1.2; background:var(--orange); margin:0 -12px 0 6px; }
-  .ace-pillars{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1.8rem,4vw,2.4rem); margin:clamp(2.8rem,7vw,4.5rem) 0 0; }
+  .ace-showcase{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap:clamp(1rem,2vw,1.5rem); margin-top:clamp(2rem,4.5vw,3.2rem); align-items:stretch; }
+  .ace-shot{ margin:0; display:flex; flex-direction:column; }
+  .ace-shot-frame{ position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(249,247,242,0.14); background-color:var(--night-raised); background-size:cover; background-position:center; }
+  .ace-shot--wide .ace-shot-frame{ height:100%; min-height:320px; }
+  .ace-shot--wide img{ width:100%; height:100%; object-fit:cover; object-position:55% 32%; display:block; }
+  .ace-shot--port .ace-shot-frame{ aspect-ratio:4/5; }
+  .ace-shot--port video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity 0.35s ease; }
+  .ace-shot--port .ace-shot-frame[data-clip-ready="1"] video{ opacity:1; }
+  .ace-shot figcaption{ margin-top:0.65rem; display:grid; gap:0.15rem; }
+  .ace-shot figcaption b{ font-family:var(--font-display); font-weight:800; font-style:normal; font-size:1.05rem; color:var(--cream); }
+  .ace-shot figcaption span{ font-size:0.9rem; color:var(--cream-mute); line-height:1.4; }
+  .ace-pillars{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(1.8rem,4vw,3.2rem); margin:clamp(2.8rem,6vw,4.2rem) 0 0; }
   .ace-pillars > div{ --c:var(--ace-blue); border-top:3px solid var(--c); padding-top:1.1rem; }
   .ace-pillars > div:nth-child(2){ --c:var(--ace-pink); }
-  .ace-pillars dt{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.8rem,8vw,4.6rem); line-height:0.9; letter-spacing:-0.04em; color:var(--c); }
+  .ace-pillars dt{ font-family:var(--font-display); font-weight:900; font-style:normal; font-size:clamp(2.4rem,5.2vw,3.8rem); line-height:0.92; letter-spacing:-0.03em; color:var(--c); }
   .ace-pillars dt .stat-ic-row{ margin-bottom:0.7rem; }
   .ace-pillars dt .stat-ic{ width:2.1rem; height:2.1rem; color:var(--c); }
-  .ace-pillars dd{ margin:0.7rem 0 0; max-width:26ch; font-size:clamp(1.05rem,1.6vw,1.2rem); line-height:1.5; color:var(--cream-mute); }
+  .ace-pillars dd{ margin:0.7rem 0 0; max-width:26ch; font-size:clamp(1.02rem,1.4vw,1.15rem); line-height:1.5; color:var(--cream-mute); }
   .ace-pillars dd b{ color:var(--cream); font-weight:700; }
-  .ace-since{ margin-top:clamp(2.6rem,6vw,4rem); max-width:34ch; font-family:var(--font-display); font-weight:700; font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.3; letter-spacing:-0.015em; color:var(--cream); }
-  .ace-since em{ color:var(--orange); }
-  .ace-since{ color:var(--cream); }
-  .ace-find{ margin-top:2.4rem; padding-top:1.1rem; border-top:1px solid rgba(249,247,242,0.14); font-size:0.88rem; line-height:1.9; color:var(--cream-mute); }
+  .ace-since{ margin-top:clamp(2.4rem,5vw,3.6rem); max-width:36ch; font-family:var(--font-display); font-weight:700; font-size:clamp(1.3rem,2.4vw,1.75rem); line-height:1.3; letter-spacing:-0.015em; color:var(--cream); }
+  .ace-since em{ color:var(--orange); font-style:normal; }
+  .ace-find{ margin-top:2.2rem; padding-top:1.1rem; border-top:1px solid rgba(249,247,242,0.14); font-size:0.9rem; line-height:1.9; color:var(--cream-mute); }
   .ace-find a{ display:inline-flex; align-items:center; gap:0.2rem; margin-right:0.9rem; color:var(--cream); font-weight:600; border-bottom:1px solid var(--ace-blue); }
   .ace-find a:hover{ color:var(--ace-blue); }
   .ace-find .arrow svg{ width:0.8em; height:0.8em; }
   .ace-find > span{ display:none; }
-  @media (min-width:900px){
-    .ace-why-photo img{ aspect-ratio:auto; height:min(88vh, 860px); object-position:60% 30%; }
-    .ace-why-photo::after{ background:linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.85) 82%, #000 100%), linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 48%); }
-    .ace-why-head{ margin-top:-15rem; }
-    .ace-pillars{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(2rem,4vw,3.5rem); }
+  @media (max-width:900px){
+    .ace-showcase{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ace-shot--wide{ grid-column:1 / -1; }
+    .ace-shot--wide .ace-shot-frame{ aspect-ratio:16/10; min-height:0; }
+    .ace-pillars{ grid-template-columns:1fr; }
   }
 
-  /* ---- 3. How we grow together ----------------------------------------- */
-  .ace-grow{ background:var(--paper); overflow-x:clip; padding-top:48px; }
+  /* ---- 4. How we grow together (preserved) ------------------------------ */
+  .ace-grow{ background:var(--canvas); overflow-x:clip; padding-top:var(--pad); }
   .ace-mini{ display:flex; align-items:center; gap:0.55rem; height:30px; color:var(--night); }
   .ace-mini .bh-atl{ height:30px; width:auto; color:var(--night); filter:none; animation:none; }
   .ace-mini-x{ font-family:var(--font-display); font-weight:800; font-size:1.1rem; line-height:1; color:#C4075F; }
   .ace-mini img{ height:28px; width:auto; }
-  .ace-grow-head .eyebrow{ display:block; margin-top:1.1rem; }
   .ace-grow-head .display{ max-width:11ch; margin-top:0.5rem; font-size:clamp(40px,11vw,88px); }
   .ace-pull{ max-width:38ch; margin-top:1rem; font-family:var(--font-display); font-weight:500; font-size:1.25rem; line-height:1.45; color:var(--ink-warm); }
   .ace-stairs{ position:relative; list-style:none; margin:2.4rem 0 0; padding:0; display:grid; gap:2.4rem; }
@@ -157,11 +183,11 @@
   .ace-rail path{ fill:none; stroke:var(--orange); stroke-width:2; stroke-linecap:round; }
   .ace-rail .ace-rail-a{ stroke-dasharray:3 7; stroke-opacity:.8; }
   .ace-rail .ace-rail-b{ stroke-dasharray:12 6; }
-  .ace-rail .ace-rail-draw{ stroke:#F9F7F2; stroke-width:14; stroke-dasharray:1; stroke-dashoffset:0; }
+  .ace-rail .ace-rail-draw{ stroke:#EFE8DC; stroke-width:14; stroke-dasharray:1; stroke-dashoffset:0; }
   .ace-step{ position:relative; z-index:1; padding-left:28px; }
-  .ace-step::before{ content:""; position:absolute; left:-5px; top:0.25rem; width:12px; height:12px; border-radius:50%; background:var(--paper); box-shadow:inset 0 0 0 2px var(--orange); }
+  .ace-step::before{ content:""; position:absolute; left:-5px; top:0.25rem; width:12px; height:12px; border-radius:50%; background:var(--canvas); box-shadow:inset 0 0 0 2px var(--orange); }
   .ace-step.s3::before{ background:var(--orange); box-shadow:0 0 0 4px rgb(var(--accent-rgb) / 0.18), 0 0 16px var(--orange-glow); }
-  .ace-stairs:not(.has-rail) .ace-step{ border-left:2px solid rgb(var(--accent-rgb) / 0.6); margin-left:0; } /* no JS: a plain rail */
+  .ace-stairs:not(.has-rail) .ace-step{ border-left:2px solid rgb(var(--accent-rgb) / 0.6); margin-left:0; }
   .ace-stairs:not(.has-rail) .ace-step::before{ left:-7px; }
   .ace-step h3{ margin-top:0.6rem; font-family:var(--font-display); font-weight:800; font-size:2rem; line-height:1; letter-spacing:-0.035em; color:var(--night); }
   .ace-step.s2 h3{ font-size:2.25rem; }
@@ -169,15 +195,16 @@
   .ace-step-v > p{ margin-top:0.6rem; max-width:44ch; color:var(--ink-soft); }
   .ace-step ul{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; gap:0.6rem; }
   .ace-step ul li{ position:relative; padding-left:1.5rem; max-width:46ch; font-family:var(--font-display); font-weight:600; font-size:1.02rem; line-height:1.4; color:var(--ink); }
-  .ace-step ul li::before{ content:""; position:absolute; left:0; top:0.66em; width:0.85rem; height:2px; background:var(--orange); box-shadow:0 0 10px -2px var(--orange-glow); }
-  .ace-step-v > p.ace-idea{ margin-top:0.8rem; font-style:italic; font-size:0.98rem; color:rgb(23 21 19 / 0.75); }
-  .ace-pace{ position:relative; z-index:1; padding-left:28px; font-family:var(--font-display); font-style:italic; font-weight:800; font-size:clamp(2rem,8.6vw,2.4rem); line-height:1.02; letter-spacing:-0.035em; color:var(--night); text-wrap:balance; }
-  .ace-pace::before{ content:""; position:absolute; left:-7px; top:0.32em; width:16px; height:16px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 5px rgb(var(--accent-rgb) / 0.2), 0 0 20px var(--orange-glow); }
+  .ace-step ul li::before{ content:""; position:absolute; left:0; top:0.66em; width:0.85rem; height:2px; background:var(--orange); }
+  .ace-step-v > p.ace-idea{ margin-top:0.8rem; font-size:0.98rem; color:rgb(23 21 19 / 0.78); }
+  .ace-pace{ position:relative; z-index:1; padding-left:28px; font-family:var(--font-display); font-weight:800; font-size:clamp(2rem,8.6vw,2.4rem); line-height:1.02; letter-spacing:-0.035em; color:var(--night); text-wrap:balance; }
+  .ace-pace em{ font-style:normal; color:var(--orange-ink); }
+  .ace-pace::before{ content:""; position:absolute; left:-7px; top:0.32em; width:16px; height:16px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 5px rgb(var(--accent-rgb) / 0.2); }
   .ace-stairs:not(.has-rail) .ace-pace{ border-left:2px solid rgb(var(--accent-rgb) / 0.6); }
   .ace-stairs:not(.has-rail) .ace-pace::before{ left:-9px; }
   .ace-ledger{ display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; margin-top:3rem; }
-  .ace-ledger > div{ padding:1.4rem 1.3rem 1.5rem; background:var(--canvas); border:1px solid rgba(59,59,70,0.12); border-top:3px solid var(--night); border-radius:var(--r-lg); }
-  .ace-ledger > .for-ace{ border-top-color:var(--orange); box-shadow:0 22px 44px -32px rgba(23,21,19,0.45); }
+  .ace-ledger > div{ padding:1.4rem 1.3rem 1.5rem; background:var(--cream); border:1px solid rgba(59,59,70,0.14); border-radius:var(--r-lg); }
+  .ace-ledger > .for-ace{ border-color:rgba(255,92,57,0.45); box-shadow:0 22px 44px -32px rgba(23,21,19,0.45); }
   .ace-ledger h3{ font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-warm); }
   .ace-ledger .for-ace h3{ color:var(--orange-ink); }
   .ace-ledger ul{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; gap:0.7rem; }
@@ -192,7 +219,6 @@
     .ace-ledger > div{ padding:1.8rem 2rem 2rem; }
   }
   @media (min-width:900px){
-    .ace-grow{ padding-top:var(--pad); }
     .ace-grow-head{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:clamp(2rem,5vw,4rem); align-items:end; }
     .ace-grow-head > *{ grid-column:1; }
     .ace-grow-head .ace-pull{ grid-column:2; grid-row:1 / span 3; align-self:end; margin:0 0 0.6rem; }
@@ -213,11 +239,9 @@
   .ace-proof{ display:grid; grid-template-columns:minmax(0,1fr); gap:2rem; }
   .ace-proof-photo{ position:relative; margin:0; overflow:hidden; border-radius:var(--r-lg); }
   .ace-proof-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(155deg, rgba(23,21,19,0.6) 0%, rgba(23,21,19,0) 34%); pointer-events:none; }
-  /* A phone video frame from Monster Smash: zoomed onto the fist bump and the
-     Adapt To Life shirts, so nothing else's branding is in frame. */
   .ace-proof-photo img{ width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:50% 50%; transform:scale(1.64); transform-origin:7% 70%; }
   .ace-proof-text .statement{ margin-top:0.7rem; }
-  .ace-big{ margin-top:1.4rem; font-family:var(--font-display); font-weight:900; font-size:clamp(56px,16vw,120px); line-height:.88; letter-spacing:-0.05em; color:var(--orange); font-variant-numeric:tabular-nums; text-shadow:0 0 50px rgb(var(--accent-rgb) / 0.2); }
+  .ace-big{ margin-top:1.4rem; font-family:var(--font-display); font-weight:900; font-size:clamp(56px,16vw,120px); line-height:.88; letter-spacing:-0.05em; color:var(--orange); font-variant-numeric:tabular-nums; }
   .ace-big-cap{ margin-top:0.7rem; max-width:36ch; color:var(--cream-mute); }
   .ace-proof-text .prose{ margin-top:1.4rem; max-width:52ch; }
   .ace-menu{ display:grid; grid-template-columns:minmax(0,1fr); gap:2rem; margin-top:64px; padding-top:64px; border-top:1px solid rgba(249,247,242,0.14); }
@@ -241,23 +265,21 @@
     .ace-price{ font-size:2rem; }
     .ace-dots{ margin-top:1.3rem; }
   }
-
   .ace-tally{ list-style:none; margin:1.8rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
   .ace-tally li{ --m:var(--gold); position:relative; display:grid; justify-items:start; padding:clamp(0.9rem,2.4vw,1.2rem); border-radius:var(--r-xl); background:linear-gradient(160deg, color-mix(in srgb, var(--m) 18%, transparent), color-mix(in srgb, var(--m) 4%, transparent) 70%); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--m) 40%, transparent); }
   .ace-tally .s{ --m:var(--cream-mute); }
   .ace-tally .b{ --m:#d9904f; }
   .ace-proof-text .stat-logos{ margin-top:1.4rem; }
-  .ace-medal-svg{ width:clamp(2.2rem,7vw,3rem); height:auto; color:var(--m); filter:drop-shadow(0 4px 14px color-mix(in srgb, var(--m) 45%, transparent)); }
-  .ace-tally b{ margin-top:0.6rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.4rem,7vw,3.4rem); line-height:0.9; letter-spacing:-0.04em; color:var(--cream); }
+  .ace-medal-svg{ width:clamp(2.2rem,7vw,3rem); height:auto; color:var(--m); }
+  .ace-tally b{ margin-top:0.6rem; font-family:var(--font-display); font-weight:900; font-style:normal; font-size:clamp(2.4rem,7vw,3.4rem); line-height:0.9; letter-spacing:-0.04em; color:var(--cream); }
   .ace-tally span{ margin-top:0.35rem; font-family:var(--font-label); font-weight:800; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--m); }
   .ace-tally small{ margin-top:0.25rem; font-size:0.85rem; line-height:1.35; color:var(--cream-mute); }
   .ace-tally-cap{ margin-top:0.9rem; font-size:0.92rem; color:var(--cream-mute); }
   .ace-proof-next strong{ color:var(--cream); font-weight:700; }
 
-  /* ---- Motion (html.ace-motion only) ------------------------------------ */
+  /* ---- Motion (scroll rail + count-ups) --------------------------------- */
   .ace-motion [data-m="up"]{ opacity:0; transform:translateY(24px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
   .ace-motion [data-m="up"].is-in{ opacity:1; transform:none; }
-  @keyframes ace-glow{ 0%{ box-shadow:0 0 0 0 var(--orange-glow); } 45%{ box-shadow:0 0 0 7px rgb(var(--accent-rgb) / 0.22), 0 0 22px 4px var(--orange-glow); } 100%{ box-shadow:0 0 0 0 rgb(var(--accent-rgb) / 0), 0 0 10px 0 rgb(var(--accent-rgb) / 0.3); } }
   .ace-motion .ace-rail .ace-rail-draw{ stroke-dashoffset:1; transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.3,1) .15s; }
   .ace-motion .ace-stairs.is-in .ace-rail .ace-rail-draw{ stroke-dashoffset:0; }
   .ace-motion .ace-step{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -267,7 +289,6 @@
   .ace-motion .ace-pace{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .ace-motion .ace-stairs.is-in .ace-pace{ opacity:1; transform:none; transition-delay:.9s; }
 </style>
-<style>.ace-hero .sub a{ color:inherit; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:4px; }</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -330,7 +351,6 @@
 </script>
 </head>
 <body>
-
 
 <header class="nav over-dark" id="nav">
   <div class="wrap nav-inner">
@@ -413,20 +433,21 @@ fill="currentColor" stroke="none">
   </div>
 </header>
 
-
 <main>
 
-  <!-- 1. HERO: the fist bump at the net, the two marks, the line Alec chose -->
+  <!-- 1. HERO: full-bleed native 4K ACE Des Plaines banner video -->
   <section class="ace-hero dark">
-    <figure class="ace-hero-photo">
-      <picture>
-        <source media="(max-width:900px)" srcset="/images/ace/hero-fistbump-tall.webp">
-        <img src="/images/ace/hero-fistbump.webp" alt="A player in a sport wheelchair bumps fists with a player across the net" width="2000" height="1333" fetchpriority="high">
+    <div class="ace-hero-media">
+      <picture class="ace-hero-poster">
+        <source media="(max-width:767px)" srcset="/videos/ace/hero-narrow.8b055185.webp" width="1080" height="1920">
+        <img src="/videos/ace/hero-wide.7c3b4402.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
       </picture>
-    </figure>
+      <figure class="ace-hero-film" data-clip data-clip-nolink>
+        <video muted loop playsinline preload="none" data-src="/videos/ace/hero-wide.84b8d91b.mp4" data-src-narrow="/videos/ace/hero-narrow.8d5b0636.mp4" data-poster-narrow="/videos/ace/hero-narrow.8b055185.webp" aria-hidden="true"></video>
+      </figure>
+    </div>
     <div class="wrap">
       <div class="ace-hero-copy">
-        <p class="ace-kicker">Our partner club in Des Plaines</p>
         <div class="ace-duo">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="bh-atl" role="img" aria-label="Adapt To Life" focusable="false"><g id="atl-mark" transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
 fill="currentColor" stroke="none">
@@ -485,29 +506,150 @@ fill="currentColor" stroke="none">
           <img src="/images/ace/ace-logo-white.png" alt="ACE Pickleball Club" class="ace-logo" width="760" height="105">
         </div>
         <h1 class="serif display">Something Chicago <em class="italic" style="color:var(--orange)">hasn&rsquo;t seen.</em></h1>
-        <p class="lead sub"><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener">ACE Pickleball Club</a> made room on its courts for Chicago Pickleball: Wheelie Big Dills. Here&rsquo;s what we&rsquo;re building together.</p>
-        <a class="textlink ace-hero-link" href="#together">How we grow together <span aria-hidden="true">&darr;</span></a>
+        <p class="lead sub"><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener">ACE Pickleball Club</a> in Des Plaines is an Open Court partner club, and Chicago Pickleball: Wheelie Big Dills plays right beside the club&rsquo;s own players.</p>
+        <div class="actions">
+          <a href="#play-together" class="btn">Watch hybrid lessons</a>
+          <a href="#together" class="btn ghost">How we grow together</a>
+        </div>
       </div>
     </div>
-    <span class="ace-cue" aria-hidden="true"></span>
+    <p class="ace-hero-credit">On court at ACE Pickleball Club, Des Plaines</p>
   </section>
 
-  <!-- 2. WHY ACE: the photograph, one line with weight, three pillars -->
-  <section class="ace-why dark" id="why">
-    <figure class="ace-why-photo">
-      <img src="/images/athletes/wheelie-5.webp" alt="A player in a sport wheelchair reaches into a forehand under the ACE Pickleball Club logo" loading="lazy" width="1500" height="1000">
-    </figure>
+  <!-- 2. PLAY TOGETHER: GROWING HYBRID PICKLEBALL (18 clean lessons) -->
+  <section class="band" id="play-together">
     <div class="wrap">
-      <div class="ace-why-head" data-m="up">
-        <h2 class="ace-why-line">Every athlete deserves an open court. ACE opened its doors.</h2>
+      <div class="hyb-light-head">
+        <div class="hyb-light-copy">
+          <h2 class="serif statement">One court. Two ways to play.</h2>
+          <p class="prose">Hybrid doubles pairs a standing player with a wheelchair player on the same side of the net. Growing hybrid play at ACE is how adaptive pickleball grows across the club: members can jump straight into a game with the Wheelie Big Dills.</p>
+        </div>
+        <ul class="hyb-rules" aria-label="Hybrid pickleball rules">
+          <li><b>1 bounce, standing</b><span>Standing players play by standard pickleball rules.</span></li>
+          <li><b>2 bounces, wheelchair</b><span>Wheelchair players get up to two bounces anywhere on the playing surface.</span></li>
+        </ul>
       </div>
+      <div class="hyb-shelf" id="lessons">
+        <div class="hyb-shelf-head">
+          <div>
+            <span class="hyb-shelf-k">Series 1 &middot; 18 lessons</span>
+            <h3>Play together</h3>
+            <p class="who">For standing players with a partner, or an opponent, in a chair. Under 90 seconds each, narrated with captions.</p>
+          </div>
+          <div class="hyb-shelf-nav" hidden>
+            <button type="button" class="hyb-shelf-btn" data-dir="-1" aria-label="Earlier Play together lessons"><span class="arrow hyb-back"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></button>
+            <button type="button" class="hyb-shelf-btn" data-dir="1" aria-label="More Play together lessons"><span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></button>
+          </div>
+        </div>
+        <ul class="hyb-previews" aria-label="Play together hybrid lessons">
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-return.aec7a9eb.webp" width="720" height="1280" src="/videos/hybrid/hybrid-return.a7a277c8.mp4" aria-label="Lesson: your return sets up your partner. Hybrid doubles, 81 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Your return sets up your partner</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>81 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-angles.44155711.webp" width="720" height="1280" src="/videos/hybrid/hybrid-angles.6b0763b0.mp4" aria-label="Lesson: see the angles from the next contact. Hybrid doubles, 66 seconds, narrated with captions on screen."></video>
+          <figcaption><b>See the angles from the next contact</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>66 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-drop.c231af59.webp" width="720" height="1280" src="/videos/hybrid/hybrid-drop.07a67c65.mp4" aria-label="Lesson: use the drop to move as a team. Hybrid doubles, 62 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Use the drop to move as a team</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>62 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-cover.d03beb1c.webp" width="720" height="1280" src="/videos/hybrid/hybrid-cover.bd9df362.mp4" aria-label="Lesson: cover the ball and give your partner time. Hybrid doubles, 64 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Cover the ball and give your partner time</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>64 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-poach.4de1b6c0.webp" width="720" height="1280" src="/videos/hybrid/hybrid-poach.176bcb32.mp4" aria-label="Lesson: poach with a plan. Hybrid doubles, 55 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Poach with a plan</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>55 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-plan.ac973d8d.webp" width="720" height="1280" src="/videos/hybrid/hybrid-plan.bc890ce7.mp4" aria-label="Lesson: make a plan before the point. Hybrid doubles, 60 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Make a plan before the point</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>60 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-space.54e81762.webp" width="720" height="1280" src="/videos/hybrid/hybrid-space.6c9f5f43.mp4" aria-label="Lesson: stay connected without crowding. Hybrid doubles, 59 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Stay connected without crowding</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>59 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-pattern.94b7142b.webp" width="720" height="1280" src="/videos/hybrid/hybrid-pattern.b0c9ea20.mp4" aria-label="Lesson: respond when one partner gets most of the balls. Hybrid doubles, 63 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Respond when one partner gets most of the balls</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>63 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-build.04a715d4.webp" width="720" height="1280" src="/videos/hybrid/hybrid-build.c4a736fe.mp4" aria-label="Lesson: build the point one shot at a time. Hybrid doubles, 58 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Build the point one shot at a time</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>58 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-decision.0c118c0c.webp" width="720" height="1280" src="/videos/hybrid/hybrid-decision.dac630e3.mp4" aria-label="Lesson: review the decision before the result. Hybrid doubles, 53 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Review the decision before the result</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>53 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-support.28f2a011.webp" width="720" height="1280" src="/videos/hybrid/hybrid-support.d0c9ad1a.mp4" aria-label="Lesson: help your partner play the next point. Hybrid doubles, 55 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Help your partner play the next point</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>55 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-practice.1659688c.webp" width="720" height="1280" src="/videos/hybrid/hybrid-practice.99e0e981.mp4" aria-label="Lesson: practice one tactical problem. Hybrid doubles, 65 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Practice one tactical problem</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>65 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-dink.7831175a.webp" width="720" height="1280" src="/videos/hybrid/hybrid-dink.8818429b.mp4" aria-label="Lesson: dink with patience at the kitchen line. Hybrid doubles, 55 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Dink with patience at the kitchen line</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>55 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-reset.af5154c9.webp" width="720" height="1280" src="/videos/hybrid/hybrid-reset.1a2e1f95.mp4" aria-label="Lesson: reset the hard ball into the kitchen. Hybrid doubles, 53 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Reset the hard ball into the kitchen</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>53 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-drive-drop.cbd5c173.webp" width="720" height="1280" src="/videos/hybrid/hybrid-drive-drop.b8fa128b.mp4" aria-label="Lesson: drive or drop: read the return. Hybrid doubles, 56 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Drive or drop: read the return</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>56 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-stack.e816f638.webp" width="720" height="1280" src="/videos/hybrid/hybrid-stack.2d69361f.mp4" aria-label="Lesson: stack so the chair keeps its side. Hybrid doubles, 60 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Stack so the chair keeps its side</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>60 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-lob.7b5b2270.webp" width="720" height="1280" src="/videos/hybrid/hybrid-lob.11b16d39.mp4" aria-label="Lesson: defend the lob as a team. Hybrid doubles, 61 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Defend the lob as a team</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>61 seconds</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <video controls playsinline preload="none" poster="/videos/hybrid/hybrid-speedup.da7d74d3.webp" width="720" height="1280" src="/videos/hybrid/hybrid-speedup.c765c7d4.mp4" aria-label="Lesson: speed up the ball that sits up. Hybrid doubles, 52 seconds, narrated with captions on screen."></video>
+          <figcaption><b>Speed up the ball that sits up</b><span class="hyb-meta"><i class="sym sym--time hyb-dur" aria-hidden="true"></i>52 seconds</span></figcaption>
+        </figure></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY ACE + NATIVE 4K ON-COURT CLIPS -->
+  <section class="ace-why dark" id="why">
+    <div class="wrap">
+      <h2 class="ace-why-line">Every athlete deserves an open court. ACE opened its doors.</h2>
       <div class="ace-stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ace-showcase">
+        <figure class="ace-shot ace-shot--wide">
+          <div class="ace-shot-frame">
+            <img src="/images/athletes/wheelie-5.webp" alt="A player in a sport wheelchair reaches into a forehand under the ACE Pickleball Club logo" loading="lazy" width="1500" height="1000">
+          </div>
+          <figcaption><b>ACE Des Plaines</b><span>Thirteen cushioned indoor courts built for year round open play</span></figcaption>
+        </figure>
+        <figure class="ace-shot ace-shot--port">
+          <div class="ace-shot-frame" data-clip data-clip-nolink style="background-image:url('/videos/ace/portrait-bob.40e7d9e3.webp')">
+            <video muted loop playsinline preload="none" poster="/videos/ace/portrait-bob.40e7d9e3.webp" data-src="/videos/ace/portrait-bob.2779a160.mp4" width="1080" height="1350" aria-hidden="true"></video>
+          </div>
+          <figcaption><b>Bob Swanson</b><span>Serving under the ACE logo in Des Plaines</span></figcaption>
+        </figure>
+        <figure class="ace-shot ace-shot--port">
+          <div class="ace-shot-frame" data-clip data-clip-nolink style="background-image:url('/videos/ace/portrait-samir.6c7d10dd.webp')">
+            <video muted loop playsinline preload="none" poster="/videos/ace/portrait-samir.6c7d10dd.webp" data-src="/videos/ace/portrait-samir.217cac97.mp4" width="1080" height="1350" aria-hidden="true"></video>
+          </div>
+          <figcaption><b>Samir</b><span>Doubles rally during open play at ACE</span></figcaption>
+        </figure>
+      </div>
       <dl class="ace-pillars" data-m="up">
         <div><dt><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="courts" data-style="duotone"><g fill="currentColor"><path d="M232 88v80h-16a40 40 0 0 1 0-80ZM40 88H24v80h16a40 40 0 0 0 0-80" opacity=".2"/><path d="M224 48H32a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V64a16 16 0 0 0-16-16m0 112h-8a32 32 0 0 1 0-64h8ZM32 96h8a32 32 0 0 1 0 64h-8Zm0 80h8a48 48 0 0 0 0-96h-8V64h88v128H32Zm192 16h-88V64h88v16h-8a48 48 0 0 0 0 96h8z"/></g></svg></span><span data-count="13" data-from="1" data-dur="600">13</span> courts</dt><dd>Indoor and cushioned, with <b>one reserved for the crew</b> every week.</dd></div>
         <div><dt><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="community" data-style="duotone"><g fill="currentColor"><path d="M168 144a40 40 0 1 1-40-40a40 40 0 0 1 40 40M64 56a32 32 0 1 0 32 32a32 32 0 0 0-32-32m128 0a32 32 0 1 0 32 32a32 32 0 0 0-32-32" opacity=".2"/><path d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1 0-16a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.85 8a57 57 0 0 0-98.15 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></g></svg></span>Members</dt><dd>Who <b>play side by side</b> with the athletes in open play.</dd></div>
         <div><dt><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="coaching" data-style="duotone"><g fill="currentColor"><path d="M192 80v96h-88a32 32 0 1 0-32-32h-8V80Z" opacity=".2"/><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M80 144a24 24 0 1 1 24 24a24 24 0 0 1-24-24m136 56h-56.57a64.4 64.4 0 0 0-28.83-26.16a40 40 0 1 0-53.2 0A64.4 64.4 0 0 0 48.57 200H40V56h176ZM56 96V80a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v96a8 8 0 0 1-8 8h-16a8 8 0 0 1 0-16h8V88H72v8a8 8 0 0 1-16 0"/></g></svg></span>Coaches</dt><dd>Who <b>make players better</b> and meet athletes where they are, ambulatory or in a wheelchair.</dd></div>
       </dl>
-      <p class="ace-since" data-m="up">ACE stood with adaptive pickleball in August, months before the crew&rsquo;s first night. In November, <em class="italic">the crew took the court.</em></p>
+      <p class="ace-since" data-m="up">ACE stood with adaptive pickleball in August, months before the crew&rsquo;s first night. In November, <em>the crew took the court.</em></p>
       <p class="ace-find">Find ACE Pickleball Club: <a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener">Website <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a> <span aria-hidden="true">&middot;</span> <a href="https://www.instagram.com/acepickleballclub" target="_blank" rel="noopener">Instagram <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a> <span aria-hidden="true">&middot;</span> <a href="https://www.facebook.com/acepickleballclub.hq" target="_blank" rel="noopener">Facebook <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a> <span aria-hidden="true">&middot;</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=ACE+Pickleball+Club+727+West+Golf+Road+Des+Plaines+IL+60016" target="_blank" rel="noopener">Directions <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="external" data-style="bold"><path fill="currentColor" d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></span></a></p>
     </div>
   </section>
@@ -545,7 +687,7 @@ fill="currentColor" stroke="none">
             <ul>
               <li>A member fundraiser with ACE</li>
               <li>Try Adaptive Night: ACE members play from sport chairs alongside the crew</li>
-              <li>The Chicago Classic, a wheelchair pickleball tournament presented by Adapt To Life. Date and court to come.</li>
+              <li>The Chicago Classic, a wheelchair pickleball tournament presented by Adapt To Life at The Picklr Mount Prospect. Date to come.</li>
             </ul>
           </div>
         </li>
@@ -624,14 +766,13 @@ fill="currentColor" stroke="none">
             <a href="/donate" class="btn">Donate</a>
             <a href="/sponsorship#tiers" class="textlink">Ways to sponsor</a>
           </div>
-          <p class="ace-run">Run a club? <a href="/sponsorship#clubs">Make yours an Open Court club.</a></p>
+          <p class="ace-run">Run a club? <a href="/sponsorship#clubs">Make yours an Open Court club.</a> &middot; <a href="/sponsorship">See all partners</a></p>
         </div>
       </div>
     </div>
   </section>
 
 </main>
-
 
 <aside class="brand-band" aria-label="Events and partners">
   <div class="wrap brand-band-inner">
@@ -857,17 +998,38 @@ fill="currentColor" stroke="none">
       });
     },{ threshold:0.15, rootMargin:'0px 0px -6% 0px' });
     document.querySelectorAll('[data-m]').forEach(function(el){ io.observe(el); });
-
-    var photo=document.querySelector('.ace-hero-photo'), hero=document.querySelector('.ace-hero');
-    if(photo && matchMedia('(min-width:901px)').matches){
-      var ticking=false;
-      window.addEventListener('scroll',function(){
-        if(ticking) return; ticking=true;
-        requestAnimationFrame(function(){ var y=Math.min(window.scrollY, hero.offsetHeight); photo.style.transform='translate3d(0,'+(y*0.22)+'px,0)'; ticking=false; });
-      },{ passive:true });
-    }
   })();
 </script>
+
+<script>
+  /* Play together shelf: desktop prev/next arrows and one lesson plays at a time. */
+  (function(){
+    document.querySelectorAll('.hyb-shelf').forEach(function(shelf){
+      var row = shelf.querySelector('.hyb-previews'), nav = shelf.querySelector('.hyb-shelf-nav');
+      if (!row || !nav) return;
+      var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+      function sync(){
+        var max = row.scrollWidth - row.clientWidth;
+        nav.hidden = max < 4;
+        prev.disabled = row.scrollLeft < 4;
+        next.disabled = row.scrollLeft > max - 4;
+      }
+      nav.addEventListener('click', function(e){
+        var b = e.target.closest('.hyb-shelf-btn');
+        if (b) row.scrollBy({ left: Number(b.getAttribute('data-dir')) * row.clientWidth * 0.8 });
+      });
+      row.addEventListener('scroll', function(){ requestAnimationFrame(sync); }, { passive:true });
+      window.addEventListener('resize', sync);
+      sync();
+    });
+    document.addEventListener('play', function(e){
+      var t = e.target;
+      if (!t.closest || !t.closest('.hyb-previews')) return;
+      document.querySelectorAll('.hyb-previews video').forEach(function(v){ if (v !== t) v.pause(); });
+    }, true);
+  })();
+</script>
+<script src="/js/clips.js?v=6b7d88aa" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>

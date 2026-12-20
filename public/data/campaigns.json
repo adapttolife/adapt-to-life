@@ -44,7 +44,7 @@
       "next": {
         "label": "the Chicago Classic",
         "page": "/chicago-classic",
-        "detail": "Our goal: free registration, transportation and hotels for every athlete. Gifts past the road go toward it, and it gets its own budget once it has a date."
+        "detail": "Hosted by The Picklr Mount Prospect with APA. Our goal: free registration, transportation and hotels for every athlete. Gifts past the road go toward it, and it gets its own budget once it has a date."
       },
       "cta_label": "Donate",
       "cta_url": "/donate",
@@ -73,7 +73,7 @@
       "page": "/chicago-classic",
       "published": false,
       "beneficiary": "Every athlete who plays it",
-      "when": "Date and court to come",
+      "when": "At The Picklr Mount Prospect, date to come",
       "blurb": "Our goal: free registration, transportation and hotels for every athlete.",
       "goal": null,
       "raised": null,
@@ -189,6 +189,26 @@
       "added": "2026-12-18"
     },
     {
+      "_note": "public/picklr.html#hybrid: Learn to Play Hybrid Pickleball at The Picklr Mount Prospect, Saturday, January 30, 2027 from 1:00 to 3:00 p.m., free to sign up in The Picklr app.",
+      "slug": "picklr-learn-to-play-hybrid-2027",
+      "name": "Learn to Play Hybrid Pickleball",
+      "type": "event",
+      "published": true,
+      "page": "/picklr#hybrid",
+      "link_label": "Event details and how to register",
+      "starts_at": "2027-01-30",
+      "ends_at": "2027-01-30",
+      "time_note": "1:00 to 3:00 p.m.",
+      "summary": "Wheelchair and standing players team up on court at The Picklr Mount Prospect. Free to sign up in The Picklr app.",
+      "venue": "The Picklr Mount Prospect",
+      "address": "211 W. Rand Rd., Mount Prospect, IL 60056",
+      "city": "Mount Prospect",
+      "state": "IL",
+      "host": "The Picklr Mount Prospect",
+      "host_url": "https://thepicklr.com/location/mount-prospect/",
+      "added": "2026-12-19"
+    },
+    {
       "_note": "public/us-open-2027.html and public/road.html: Naples, Florida, April 16 to 24, 2027. No relationship field on purpose: the US Open picks players by lottery, so nothing here says the crew plays it.",
       "slug": "us-open-2027",
       "name": "2027 US Open Pickleball Championships",
@@ -209,12 +229,12 @@
   ],
   "date_to_come": [
     {
-      "_note": "public/chicago-classic.html: 'Presented by Adapt To Life. Date and court to come.'",
+      "_note": "public/chicago-classic.html: 'Presented by Adapt To Life at The Picklr Mount Prospect. Date to come.'",
       "slug": "chicago-classic",
       "name": "The Chicago Classic, Wheelchair Pickleball Tournament",
       "type": "tournament",
       "page": "/chicago-classic",
-      "summary": "Presented by Adapt To Life. Date and court to come."
+      "summary": "Presented by Adapt To Life at The Picklr Mount Prospect. Date to come."
     },
     {
       "_note": "public/ace.html#together and the /events board.",

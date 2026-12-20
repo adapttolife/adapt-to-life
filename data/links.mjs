@@ -235,8 +235,8 @@ export const STORIES = [
   ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-celebrate.f467454d.webp", 352, 352, false],
   ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.dbb155df.webp", 352, 352, false],
   ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.6da91f42.webp", 352, 352, false],
-  ["/ace", "ACE Pickleball Club, Des Plaines", "An Open Court club, and Try Adaptive Night", "/images/links/ace-adaptive.48cbd772.webp", 352, 352, false],
-  ["/picklr", "The Picklr, Mount Prospect", "An Open Court club for open play", "/images/partners/picklr-mount-prospect-white.png", 723, 236, true],
+  ["/ace", "ACE Pickleball Club, Des Plaines", "Open Court club, Try Adaptive Night and 18 hybrid lessons", "/images/links/ace-adaptive.48cbd772.webp", 352, 352, false],
+  ["/picklr", "The Picklr, Mount Prospect", "Learn to Play Hybrid Jan 30, 18 hybrid lessons and the Chicago Classic", "/images/partners/picklr-mount-prospect-white.png", 723, 236, true],
   ["/sponsor-adaptive-athletes", "Sponsor an athlete", "Court time, training and tournament travel", "/images/links/sponsor-reach.7bfeed45.webp", 352, 352, false],
 ];
 
@@ -262,6 +262,8 @@ export const FROM = {
   brickhouse: "partners",
   picklr: "partners",
   ace: "partners",
+  hybrid: "stories",
+  classic: "stories",
   bob: "reels",
   reels: "reels",
   video: "reels",

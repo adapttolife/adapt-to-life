@@ -6,7 +6,9 @@ import {
   buildHoldForApprovalUpdate,
   buildReviewDecisionPayload,
   buildIdempotencyKey,
+  computePayloadSha,
   createSafeDraftPost,
+  holdPostForApproval,
   listConnectedAccounts,
   fetchAllAnalyticsPosts,
   reviewHeldPost,
@@ -150,9 +152,14 @@ test("buildSafeDraftPostPayload enforces Zernio v2 Stage A contract (isDraft onl
   assert.equal(draft.publishNow, undefined);
   assert.equal(draft.scheduledFor, undefined);
   assert.equal(draft.externalId, "ATL-2026-12-001");
-  assert.deepEqual(draft.platforms[0].platformOptions, { shareToFeed: true });
+  assert.deepEqual(draft.platforms[0].platformOptions, {
+    shareToFeed: true,
+    thumbnailUrl: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg",
+    isAiGenerated: false,
+  });
   assert.equal(draft.platforms[1].platform, "twitter");
   assert.equal(draft.mediaItems[0].url, "https://videos.adapttolife.org/v/giving-tuesday-2026.mp4");
+  assert.equal(computePayloadSha(draft).length, 64);
 
   // Deterministic RFC 4122 UUIDv5 Idempotency-Key
   const keyA = buildIdempotencyKey("ATL-2026-12-001", draft);
@@ -363,4 +370,193 @@ test("summarizeAnalytics aggregates v2 post metrics per platform and respects --
   assert.equal(last30.totals.posts, 1);
   assert.equal(last30.totals.views, 1000);
   assert.equal(last30.byPlatform.facebook, undefined);
+});
+
+test("buildSafeDraftPostPayload supports JPEG photos, carousels, and Stories while blocking bad media, hashtags, and unsafe Instagram options", () => {
+  const photo = buildSafeDraftPostPayload({
+    content: "Open court night in Chicago.",
+    platforms: [
+      {
+        platform: "instagram",
+        accountId: "6b133fc24a3de1de7a6b9e67",
+        platformOptions: { userTags: [{ username: "usemybody4something", x: 0.4, y: 0.6 }] },
+      },
+    ],
+    mediaItems: [{ type: "image", url: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg" }],
+  });
+  assert.equal(photo.platforms[0].platformOptions.isAiGenerated, false);
+
+  const carousel = buildSafeDraftPostPayload({
+    content: "Full courts in Mount Prospect.",
+    platforms: [
+      {
+        platform: "instagram",
+        accountId: "6b133fc24a3de1de7a6b9e67",
+        platformOptions: {
+          collaborators: ["thepicklr.mountprospect"],
+          userTags: [{ username: "usemybody4something", x: 0.5, y: 0.5, mediaIndex: 1 }],
+        },
+      },
+    ],
+    mediaItems: [
+      { type: "image", url: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg" },
+      { type: "image", url: "https://videos.adapttolife.org/i/open-court-2.jpg" },
+    ],
+  });
+  assert.equal(carousel.mediaItems.length, 2);
+
+  // Story allows empty content
+  const story = buildSafeDraftPostPayload({
+    content: "",
+    platforms: [
+      {
+        platform: "instagram",
+        accountId: "6b133fc24a3de1de7a6b9e67",
+        platformOptions: { contentType: "story" },
+      },
+    ],
+    mediaItems: [{ type: "image", url: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg" }],
+  });
+  assert.equal(story.content, "");
+  assert.equal(story.platforms[0].platformOptions.contentType, "story");
+
+  // Refusals
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "No hashtags",
+        hashtags: ["pickleball"],
+        platforms: [{ platform: "linkedin", accountId: "acc_1" }],
+      }),
+    /UNKNOWN_FIELD/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "PNG refused",
+        platforms: [{ platform: "instagram", accountId: "acc_ig" }],
+        mediaItems: [{ type: "image", url: "https://adapttolife.org/images/court.png" }],
+      }),
+    /MEDIA_NOT_WATCH_HUB/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "Video as image refused",
+        platforms: [{ platform: "instagram", accountId: "acc_ig" }],
+        mediaItems: [{ type: "image", url: "https://videos.adapttolife.org/v/giving-tuesday-2026.mp4" }],
+      }),
+    /MEDIA_INVALID/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "Drive customMedia refused",
+        platforms: [
+          {
+            platform: "instagram",
+            accountId: "acc_ig",
+            customMedia: [{ type: "video", url: "https://drive.google.com/file/d/abc/view" }],
+          },
+        ],
+      }),
+    /MEDIA_NOT_WATCH_HUB/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "AI label refused",
+        platforms: [
+          { platform: "instagram", accountId: "acc_ig", platformOptions: { isAiGenerated: true } },
+        ],
+        mediaItems: [{ type: "video", url: "https://videos.adapttolife.org/v/giving-tuesday-2026.mp4" }],
+      }),
+    /BRAND_RULE/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "SS_PERFORMANCE refused",
+        platforms: [
+          {
+            platform: "instagram",
+            accountId: "acc_ig",
+            platformOptions: { trialParams: { graduationStrategy: "SS_PERFORMANCE" } },
+          },
+        ],
+        mediaItems: [{ type: "video", url: "https://videos.adapttolife.org/v/giving-tuesday-2026.mp4" }],
+      }),
+    /MANUAL/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "Photo tag missing xy",
+        platforms: [
+          {
+            platform: "instagram",
+            accountId: "acc_ig",
+            platformOptions: { userTags: [{ username: "usemybody4something" }] },
+          },
+        ],
+        mediaItems: [{ type: "image", url: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg" }],
+      }),
+    /x and y/,
+  );
+  assert.throws(
+    () =>
+      buildSafeDraftPostPayload({
+        content: "",
+        platforms: [
+          {
+            platform: "instagram",
+            accountId: "acc_ig",
+            platformOptions: { contentType: "story", collaborators: ["thepicklr.mountprospect"] },
+          },
+        ],
+        mediaItems: [{ type: "image", url: "https://videos.adapttolife.org/poster/giving-tuesday-2026.jpg" }],
+      }),
+    /Story forbids/,
+  );
+});
+
+test("holdPostForApproval reverts to draft if Zernio returns scheduled and reviewHeldPost blocks imminent approvals", async () => {
+  const patches = [];
+  const buggyClient = {
+    v2: {
+      posts: {
+        updatePost: async (arg) => {
+          patches.push(arg);
+          if (patches.length === 1) return { id: "p_1", status: "scheduled" };
+          return { id: "p_1", status: "draft" };
+        },
+        createPostReview: async () => ({ id: "p_1", status: "scheduled" }),
+      },
+    },
+  };
+
+  const now = new Date("2026-12-05T19:00:00.000Z");
+  await assert.rejects(
+    () =>
+      holdPostForApproval(
+        buggyClient,
+        "p_1",
+        { alecYes: "alec-yes", scheduledFor: "2026-12-09T11:00:00-06:00" },
+        { now },
+      ),
+    /STAGE_B_DID_NOT_HOLD/,
+  );
+  assert.equal(patches.length, 2);
+  assert.deepEqual(patches[1].body, { isDraft: true });
+
+  await assert.rejects(
+    () =>
+      reviewHeldPost(
+        buggyClient,
+        "p_1",
+        { decision: "approve", alecYes: "alec-yes" },
+        { scheduledFor: "2026-12-05T19:04:00Z", now },
+      ),
+    /SCHEDULE_TOO_SOON/,
+  );
 });

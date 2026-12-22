@@ -153,6 +153,7 @@
       if (busy) return;
       if (file) return void save();
       busy = true;
+      b.classList.remove("is-done");
       b.setAttribute("aria-disabled", "true");
       b.textContent = "Getting it…";
       say("");
@@ -404,6 +405,7 @@
     var email = form.elements.email.value.trim();
     if (!email) {
       msg.textContent = "Please enter your email.";
+      b.textContent = "Continue";
       form.elements.email.focus();
       return;
     }

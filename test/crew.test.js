@@ -479,3 +479,15 @@ test("the crew file takes a repeated address, an empty account type and a moved 
     /twice/,
   );
 });
+
+test("the live site sends noindex for the portal as a header too", () => {
+  const headers = read("public/_headers");
+  for (const page of ["/crew", "/crew.html"])
+    assert.match(
+      headers,
+      new RegExp(
+        `^${page.replace(".", "\\.")}\\n  X-Robots-Tag: noindex, nofollow$`,
+        "m",
+      ),
+    );
+});

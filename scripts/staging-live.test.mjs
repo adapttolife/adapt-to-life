@@ -10,13 +10,14 @@ test("staging uses its ASNM staging binding and has no cron", () => {
   const preview = config.env.staging;
   assert.deepEqual(preview.ratelimits, config.ratelimits);
   assert.equal(preview.d1_databases.at(-1).database_name, "asnm-db-staging");
-  assert.deepEqual(preview.send_email, [{ name: "SEND_EMAIL" }]);
-  assert.equal(preview.vars.MAIL_TRANSPORT, "resend");
-  // Staging carries production's vars; only its name and its mail allow list
-  // (team addresses only, src/mail-transport.js) differ.
+  assert.deepEqual(preview.send_email, []);
+  assert.equal(preview.vars.MAIL_TRANSPORT, "none");
+  // Staging carries production's vars; only its name, its mail (none, and an
+  // allow list behind that) and its Turnstile test keys differ.
   assert.ok(preview.vars.MAIL_ALLOW);
   for (const [key, value] of Object.entries(config.vars)) {
-    if (key !== "ENV_NAME") assert.equal(preview.vars[key], value, key);
+    if (!["ENV_NAME", "MAIL_TRANSPORT"].includes(key))
+      assert.equal(preview.vars[key], value, key);
   }
   assert.deepEqual(preview.triggers.crons, []);
   assert.ok(config.triggers.crons.length > 0);

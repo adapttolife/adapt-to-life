@@ -47,6 +47,35 @@ export function assertSeparateStagingWorker(config = readWranglerConfig()) {
   return name;
 }
 
+// Throws unless every database staging binds is its own (F-002, Nov 2026:
+// staging read and wrote production's waivers, intake and agent mail). An id is
+// required because wrangler would otherwise create or look up a database by
+// name during the deploy, and an empty one with no tables would go live.
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+export function assertStagingData(config = readWranglerConfig()) {
+  const databases = config.env.staging.d1_databases;
+  if (!databases?.length) throw new Error("env.staging binds no databases.");
+  // The whole section, in any case, so a preview_database_id counts too.
+  const section = JSON.stringify(config.env.staging).toLowerCase();
+  for (const d of config.d1_databases)
+    if (section.includes(d.database_id.toLowerCase()))
+      throw new Error(
+        `env.staging names the production database ${d.database_name} (${d.database_id}). Refusing to build staging.`,
+      );
+  const missing = [];
+  for (const d of databases) {
+    if (!d.database_name?.endsWith("-staging"))
+      throw new Error(
+        `env.staging binds ${d.binding} to "${d.database_name}", which is not a -staging database.`,
+      );
+    if (!UUID.test(d.database_id || "")) missing.push(d.database_name);
+  }
+  if (missing.length)
+    throw new Error(
+      `env.staging has no valid database_id for ${missing.join(", ")}. Run \`cfrun node scripts/setup-staging-d1.mjs --create\` and commit the ids it writes to wrangler.jsonc.`,
+    );
+}
+
 export function wranglerArgs(branch, { deploy = false, dryRun = false } = {}) {
   if (deploy && !DEPLOYING_BRANCHES.has(branch))
     throw new Error(
@@ -68,6 +97,7 @@ export function runStaging({ deploy = process.argv.includes("--deploy") } = {}) 
     throw new Error("Only --deploy and --dry-run are supported.");
   const args = wranglerArgs(branch, { deploy, dryRun: extra.includes("--dry-run") });
   const worker = assertSeparateStagingWorker();
+  assertStagingData();
   console.log(
     args.includes("--dry-run")
       ? `Validating branch ${branch}: build and tests only, nothing uploaded (previews go through the playground)`

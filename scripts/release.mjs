@@ -13,8 +13,8 @@
 //      that commit with no -dirty, and scripts/check-layout.mjs passes there
 //      (Chrome and Safari engines, phone and desktop). Every live D1 database
 //      matches the schema files at that commit, column by column
-//      (scripts/check-d1-schema.mjs): staging and production share them, so a
-//      table that drifted from its file fails here, not on a signer.
+//      (scripts/check-d1-schema.mjs), production's and staging's own copies, so
+//      a table that drifted from its file fails here, not on a signer.
 //   3. Open (or reuse) the staging -> main release PR and merge it, pinned to
 //      the commit that was checked (--match-head-commit).
 //   4. Production is that commit: adapttolife.org/build.txt shows the merge

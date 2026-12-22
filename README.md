@@ -143,23 +143,31 @@ the commit with the pushed commit.
 Review previews go through the playground, not staging (see `AGENTS.md`). Only
 the `staging` branch deploys, so one build at a time lands there.
 
-Staging uses the live production databases. It is a copy for looking, not
-for doing: it holds one secret, the Givebutter read key that fills the
-fundraising total, so its pages match production. It has no mail, newsletter,
-agent mail, report link, Body Shop contact or admin sign-in credentials, so
-those routes fail closed there (no mail sent, no outside system written), and `src/staging.js` blocks the Givebutter webhook, the
-newsletter sign-up and waiver signing outright. Adding a secret to staging
-means production credentials on a second Worker that writes to production
-data, so it needs the owner's yes. Forms still write to the shared databases;
-test them on production or locally.
+Staging has its own databases, `atl-waivers-staging`, `agent-mail-staging`, `atl-crew-staging`,
+`atl-intake-staging` and `asnm-db-staging`, and never binds a production one
+(F-002). They start empty: no real waiver, donor or applicant is ever copied
+there. `cfrun node scripts/setup-staging-d1.mjs --create` creates the first
+four, builds their tables from the schema files and writes their ids into
+`wrangler.jsonc`; `npm run preview` and `npm run deploy:staging` refuse to run
+while an id is missing or belongs to production.
+
+It is a copy for looking, not for doing. It sends no mail (`MAIL_TRANSPORT` is
+`none`, and there is no `send_email` binding), and its Turnstile keys are
+Cloudflare's published test pair, which `src/staging.js` puts on the pages. Its
+secrets are the Givebutter read key that fills the fundraising total and the
+Google sign-in client (`docs/admin-google-sso.md`). It has no newsletter, agent
+mail, report link or Body Shop contact credentials, so those routes fail closed,
+and `src/staging.js` blocks the public forms, the Givebutter webhook and gift
+sync, agent mail, the newsletter sign-up and waiver signing outright; test them
+on production or locally. Its URL is public, so adding a secret needs the owner's yes.
 
 Staging exports only the HTTP handler and has an empty cron list. Production
 continues to own scheduled jobs. Non-inherited Wrangler vars and bindings are
 repeated under `env.staging`; keep their service settings aligned with production.
 Secrets are set on the `adapt-to-life-staging` Worker itself (it no longer
-inherits production's), never in committed vars. Production has
-`preview_urls: false`: nothing should run on production bindings except
-production.
+inherits production's), never in committed vars. Both Workers have
+`preview_urls: false`: a stored version keeps the bindings it was deployed with,
+so an old version's URL would still reach whatever it was bound to then.
 
 Every wrangler invocation stamps `public/build.txt` through the `build` hook in `wrangler.jsonc`,
 including a bare `cfrun npx wrangler deploy`, and `check-site.mjs` fails if the build it reaches is

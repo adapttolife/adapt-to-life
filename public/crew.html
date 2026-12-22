@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0f0e0d">
+<meta name="color-scheme" content="light only">
+<title>Athlete portal | Adapt To Life</title>
+<meta name="description" content="Videos ready to post and a place to send your clips, for Chicago Pickleball: Wheelie Big Dills.">
+<link rel="canonical" href="https://adapttolife.org/crew">
+<link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=a5947963">
+<link rel="stylesheet" href="/css/crew.css?v=594909db">
+</head>
+<body class="cr-body">
+<!-- The athlete portal. Unlisted: never link it from a public page. What it
+     shows comes from /api/crew/me after sign-in (docs/CREW-PORTAL.md). -->
+<header class="cr-top dark">
+  <div class="wrap">
+    <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+    <button class="cr-out" id="crOut" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="cr-main">
+  <div class="wrap">
+    <p class="cr-notice" id="crWait" role="status" hidden></p>
+    <noscript><p class="cr-notice">This page needs JavaScript. Please turn it on, or text Alec for the video.</p></noscript>
+
+    <section class="cr-in" id="crSignIn" hidden>
+      <h1>Athlete portal</h1>
+      <p class="cr-lead">For Chicago Pickleball: Wheelie Big Dills. Get videos ready to post, and send us your clips.</p>
+      <form id="crForm" novalidate>
+        <label for="crEmail">Your email</label>
+        <input id="crEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="crMsg crNoCode">
+        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
+        <button class="btn" type="submit">Continue</button>
+        <p class="cr-msg" id="crMsg" role="alert"></p>
+        <p class="cr-note" id="crNoCode">Use the email Alec has for you. No password and no code. This phone stays signed in for 90 days.</p>
+      </form>
+    </section>
+
+    <div id="crHome" hidden>
+      <h1 id="crHello" tabindex="-1">Hi.</h1>
+      <p class="cr-lead" id="crLead">Post these from your own account. Each one takes four quick steps.</p>
+      <p class="cr-notice" id="crInApp" hidden>You&rsquo;re in Instagram or Facebook&rsquo;s browser, which can&rsquo;t save videos. Open its menu and choose to open this page in Safari or Chrome.</p>
+
+      <section class="cr-sec" aria-labelledby="crPostH">
+        <h2 id="crPostH">Ready to post</h2>
+        <div id="crPacks"></div>
+        <p class="cr-notice" id="crNone" hidden>Nothing to post right now. New videos show up here after they go live on @adapt_to_life_org.</p>
+      </section>
+
+      <section class="cr-sec cr-send dark" aria-labelledby="crSendH">
+        <div>
+          <h2 id="crSendH">Send us your clips</h2>
+          <p>Court video, photos, anything from your phone. We use them in the next videos.</p>
+        </div>
+        <a class="btn" id="crSend" href="https://videos.adapttolife.org/share" target="_blank" rel="noopener noreferrer">Send clips</a>
+      </section>
+
+      <section class="cr-sec" id="crNextSec" aria-labelledby="crNextH" hidden>
+        <h2 id="crNextH">Coming up</h2>
+        <ul class="cr-next" id="crNext" role="list"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="cr-foot">
+  <div class="wrap">Questions? Text Alec, or email <a href="mailto:hello@adapttolife.org">hello@adapttolife.org</a>.</div>
+</footer>
+
+<script src="/js/crew.js?v=ea88556b" defer></script>
+<script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
+</body>
+</html>

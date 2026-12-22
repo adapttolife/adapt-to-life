@@ -204,8 +204,8 @@ Each site has one mail module (`src/mail-transport.js`, kept the same in both re
 - Sends attachments as bytes; the transport encodes them.
 - **Is limited per recipient** for sign-in links (today only per IP), and sent only when something
   changed (the ASNM profile notice).
-- **Belongs to the environment that created it.** Staging and production share the same D1
-  databases, so a row staging wrote could be sent later by production's cron. Every outbox row
+- **Belongs to the environment that created it.** Staging has its own D1 databases and
+  `MAIL_TRANSPORT` `none` (F-002), so it sends nothing. As a second wall, every outbox row
   records `env`; each Worker sends only its own rows, and staging and preview send only to an
   allow list of team addresses (`MAIL_ALLOW`). Anything else is logged and dropped, so a test can
   never email a real applicant or donor.
@@ -313,15 +313,14 @@ in October, and the meter only writes to its own log.
 ## Testing before it counts
 
 A change to mail is done when a real message arrives, not when tests pass. For each row in the
-confirmation table: submit it once from a phone on production, using a team inbox, and on staging
-where staging serves that form (it blocks the newsletter, waiver and donation routes today), then
+confirmation table: submit it once from a phone on production, using a team inbox (staging sends no mail), then
 check the inbox (not spam), the From, Reply-To, the unsubscribe link and the Resend delivery event. Record the Resend message id in the PR.
 
-Staging (`adapt-to-life-staging`) has no Resend key, so it sends nothing, and since PR A it refuses
+Staging (`adapt-to-life-staging`) has no Resend key and no mail transport, so it sends nothing, and since PR A it refuses
 `/unsubscribe`, `/api/subscribe`, `/api/waiver`, `/api/givebutter-webhook`, `/api/shop-contact` and
-the contact, apply and volunteer forms (`src/staging.js`), because they would write to production
-Resend, the shared tables and the CRM. Test those on production with a team inbox until a later PR
-reopens them.
+the contact, apply and volunteer forms (`src/staging.js`), so nothing
+there can reach a real person or outside system. Test those on production with a team inbox until
+a later PR reopens them.
 
 ## Order of work
 

@@ -160,6 +160,8 @@
     { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail", "database_id": "a280a0e4-96db-4b39-a1fb-99f57b8d27be" },
     { "binding": "INTAKE", "database_name": "atl-intake", "database_id": "5f9c4771-25ba-4e83-aadf-00bc698329bf" },
     { "binding": "ASNM_DB", "database_name": "asnm-db", "database_id": "055916fd-3e58-4599-b11e-ffaedabe0f0b" },
+    // The athlete portal, /crew (src/crew.js, docs/CREW-PORTAL.md).
+    { "binding": "CREW_DB", "database_name": "atl-crew", "database_id": "31fc3ab8-633e-4707-8ade-9fc1303adefc" },
     // Corporate Governance E-Signature Engine (production-only; intentionally absent from env.staging).
     { "binding": "GOV_DB", "database_name": "atl-governance", "database_id": "75b4c276-eb51-4b56-89d5-a71b26a8643d" }
   ],
@@ -184,7 +186,8 @@
   "triggers": {
     "crons": ["*/10 * * * *"]
   },
-  // Staging shares production services; only production runs scheduled jobs.
+  // Staging has its own databases and sends no mail; only production runs
+  // scheduled jobs.
   "env": {
     "staging": {
       // Staging is its OWN Worker. Until 2026-11-23 this said "adapt-to-life",
@@ -198,7 +201,10 @@
       "name": "adapt-to-life-staging",
       "main": "src/staging.js",
       "workers_dev": true,
-      "preview_urls": true,
+      // Off: each stored version keeps the bindings it was deployed with, so a
+      // version URL from before staging had its own databases would still reach
+      // production's (F-002). Previews go through the playground.
+      "preview_urls": false,
       "vars": {
         "ENV_NAME": "staging",
         "STAGING": "1",
@@ -224,14 +230,19 @@
         "ROAD_NAMED": "0",
         "ROAD_NAMED_ONLINE": "0",
         "R2_ACCESS_KEY_ID": "d27b427aadef63a7ec1e05eaec108bc0",
-        // Same transport as production, but only to team addresses: anything
-        // else is dropped before Resend is called (src/mail-transport.js).
-        // Without its own RESEND_API_KEY secret, staging sends nothing at all.
-        "MAIL_TRANSPORT": "resend",
+        // Staging sends no mail: no transport and no send_email binding (F-002).
+        // MAIL_ALLOW is the second wall for the code that names Resend itself
+        // (newsletter, donor journey): team addresses only (src/mail-transport.js).
+        "MAIL_TRANSPORT": "none",
         "MAIL_FROM_DOMAINS": "mail.adapttolife.org,mail.adaptbodyshop.com",
         "MAIL_ALLOW": "hello@adapttolife.org,@adapttolife.org,@adaptivesportsnearme.com,@faisaln.com,alec@alecability.com",
         "GMAIL_FROM": "hello@adapttolife.org",
-        "TURNSTILE_MODE": "off",
+        // Cloudflare's published always-pass test pair, not credentials
+        // (developers.cloudflare.com/turnstile/troubleshooting/testing). They keep
+        // the real verify path running; src/staging.js puts the test sitekey on
+        // the pages. Never use them on production.
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA",
         "ASNM_ADMIN_ORIGIN": "https://staging-adaptivesportsnearme.adapt-to-life.workers.dev",
         "RESEND_SEGMENT_ID": "a2640e82-34df-446d-b5f8-0ad6f31d352e",
         "RESEND_TOPIC_ATL": "40930021-28d6-4ecb-84c4-e256e3dbf60a",
@@ -245,14 +256,18 @@
       "routes": [],
       // Run the real application for every route, with staging cache/index headers.
       "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+      // Staging's own databases, never production's (F-002). The ids are written
+      // here by scripts/setup-staging-d1.mjs --create; until each one is set,
+      // scripts/branch-preview.mjs refuses to build or deploy staging.
       "d1_databases": [
-        { "binding": "WAIVERS_DB", "database_name": "atl-waivers", "database_id": "a1050703-c625-4028-962b-49cc3fa317fd" },
-        { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail", "database_id": "a280a0e4-96db-4b39-a1fb-99f57b8d27be" },
-        { "binding": "INTAKE", "database_name": "atl-intake", "database_id": "5f9c4771-25ba-4e83-aadf-00bc698329bf" },
+        { "binding": "WAIVERS_DB", "database_name": "atl-waivers-staging", "database_id": "7a486de2-2470-4194-ae7a-2d1a1ded6432" },
+        { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail-staging", "database_id": "e6239b46-8600-4dd9-91a5-a3cefee89e80" },
+        { "binding": "INTAKE", "database_name": "atl-intake-staging", "database_id": "78a2cbc0-91eb-45a9-a085-3ad344aa0fb2" },
+        { "binding": "CREW_DB", "database_name": "atl-crew-staging", "database_id": "3b725c61-8e74-4dda-8729-51e4626885ff" },
         { "binding": "ASNM_DB", "database_name": "asnm-db-staging", "database_id": "d3f67da7-60a3-44b6-9215-28665492d3f9" }
       ],
       "r2_buckets": [],
-      "send_email": [{ "name": "SEND_EMAIL" }],
+      "send_email": [],
       "ratelimits": [{ "name": "FORM_LIMITER", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }],
       "triggers": { "crons": [] }
     }

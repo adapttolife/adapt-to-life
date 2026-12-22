@@ -153,18 +153,25 @@ test("the ATL Worker's own domains are untouched by this slice", () => {
   );
 });
 
-test("staging uses the ASNM staging database, sends passwordless admin links, and has no cron triggers", () => {
+test("staging uses the ASNM staging database, sends no mail, and has no cron triggers", () => {
   assert.equal(atl.env.staging.main, "src/staging.js");
   assert.equal(atl.env.staging.assets.run_worker_first, true);
   assert.deepEqual(atl.env.staging.routes, []);
   assert.equal(atl.env.staging.d1_databases.at(-1).database_name, "asnm-db-staging");
   assert.deepEqual(atl.env.staging.r2_buckets, []);
-  assert.deepEqual(atl.env.staging.send_email, [{ name: "SEND_EMAIL" }]);
+  assert.deepEqual(atl.env.staging.send_email, []);
   assert.deepEqual(atl.env.staging.triggers.crons, []);
-  assert.equal(atl.env.staging.vars.MAIL_TRANSPORT, "resend");
+  assert.equal(atl.env.staging.vars.MAIL_TRANSPORT, "none");
   assert.notEqual(
     atl.vars.TURNSTILE_MODE,
     "off",
     "production must not disable Turnstile",
   );
+  // Staging verifies for real, against Cloudflare's test pair (F-002), and the
+  // test pair never reaches production.
+  assert.equal(atl.env.staging.vars.TURNSTILE_MODE, undefined);
+  assert.match(atl.env.staging.vars.TURNSTILE_SITE_KEY, /^1x0+AA$/);
+  assert.match(atl.env.staging.vars.TURNSTILE_SECRET_KEY, /^1x0+AA$/);
+  assert.equal(atl.vars.TURNSTILE_SITE_KEY, undefined);
+  assert.equal(atl.vars.TURNSTILE_SECRET_KEY, undefined);
 });

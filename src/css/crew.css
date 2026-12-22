@@ -1,0 +1,355 @@
+/* The athlete portal (public/crew.html). One job per block, in the order a
+   thumb reaches them: post a video, send clips, see what is next. */
+.cr-body {
+  background: var(--canvas);
+}
+.cr-body ::selection {
+  background: var(--orange);
+  color: var(--night);
+}
+.cr-top {
+  background: var(--photo-black);
+  color: var(--cream);
+}
+.cr-top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.cr-top .brand {
+  min-height: 44px;
+  color: var(--cream);
+}
+.cr-out {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--cream-mute);
+  font: 600 0.92rem/1 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: rgba(249, 247, 242, 0.35);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cr-out:hover {
+  color: var(--cream);
+}
+.cr-out:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.cr-main {
+  min-height: 70vh;
+  padding-block: clamp(2.2rem, 6vw, 4rem) clamp(3.5rem, 8vw, 6rem);
+}
+.cr-top .wrap,
+.cr-main .wrap,
+.cr-foot .wrap {
+  max-width: 62rem;
+}
+.cr-main h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 3.9rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+}
+.cr-main [hidden] {
+  display: none !important;
+}
+.cr-lead {
+  margin: 0.9rem 0 0;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+/* Sign in */
+.cr-in form {
+  max-width: 26rem;
+  margin-top: 1.9rem;
+}
+.cr-in label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+.cr-in input[type="email"] {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.06rem/1.2 var(--font-body);
+  caret-color: var(--orange-ink);
+}
+.cr-in input[type="email"]::placeholder {
+  color: var(--muted);
+}
+.cr-in input[type="email"]:focus-visible {
+  outline: 2px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+.cr-in .btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.8rem;
+  justify-content: center;
+  font-size: 1.04rem;
+}
+.cr-in .cf-turnstile:not(:empty) {
+  margin-top: 0.8rem;
+}
+.cr-note {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.cr-msg {
+  margin: 0.8rem 0 0;
+  color: var(--orange-ink); /* --err is just under 4.5:1 on the beige page */
+  font-weight: 600;
+  line-height: 1.45;
+}
+/* Kept in the page while empty, so a screen reader hears it fill. */
+.cr-msg:empty {
+  margin: 0;
+}
+
+/* A plain notice: an in-app browser, or a page that would not load */
+.cr-notice {
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+.cr-sec {
+  margin-top: clamp(2.6rem, 6vw, 4rem);
+}
+.cr-sec > h2 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+}
+
+/* One video and its four steps */
+.cr-pack {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr);
+  column-gap: 1.1rem;
+  padding: 1.1rem;
+  border-radius: var(--r-xl);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.cr-pack + .cr-pack {
+  margin-top: 1.4rem;
+}
+.cr-cover {
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--night);
+  aspect-ratio: 9 / 16;
+}
+.cr-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-cover:focus-visible,
+.cr-watch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.cr-title {
+  align-self: center;
+}
+.cr-title h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+}
+.cr-watch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.2rem;
+  color: var(--orange-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cr-steps {
+  grid-column: 1 / -1;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cr-step {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  column-gap: 0.55rem;
+  padding: 1rem 0 1.05rem;
+  border-top: 1px solid var(--rule);
+}
+.cr-step:last-child {
+  padding-bottom: 0.2rem;
+}
+.cr-n {
+  color: var(--orange-ink);
+  font: italic 900 1.5rem/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.cr-step h4 {
+  margin: 0;
+  font: 800 1.12rem/1.35 var(--font-body);
+  letter-spacing: -0.01em;
+}
+.cr-step p {
+  margin: 0.25rem 0 0;
+  max-width: 38rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.cr-step .cr-caption {
+  margin-top: 0.5rem;
+  color: var(--ink);
+  font-size: 1.06em;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.cr-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.cr-acts .btn {
+  min-height: 48px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.cr-acts .btn[aria-disabled="true"] {
+  cursor: progress;
+}
+.cr-acts .btn.is-done {
+  background: var(--good-ink);
+  border-color: var(--good-ink);
+  color: var(--cream);
+}
+.cr-step .cr-status {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cr-step .cr-status:empty {
+  margin: 0;
+}
+.cr-status a {
+  color: var(--orange-ink);
+}
+
+/* Send us your clips: the page's one dark block */
+.cr-send {
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  border-radius: var(--r-xl);
+  background: var(--night);
+  color: var(--cream);
+}
+.cr-send h2 {
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+}
+.cr-send p {
+  margin: 0.55rem 0 0;
+  max-width: 34rem;
+  color: var(--cream-mute);
+  line-height: 1.5;
+}
+.cr-send .btn {
+  min-height: 52px;
+  justify-content: center;
+}
+
+.cr-next {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cr-next li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.cr-next h3 {
+  margin: 0;
+  font-size: 1.22rem;
+  letter-spacing: -0.015em;
+}
+.cr-next p {
+  margin: 0.3rem 0 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.cr-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--orange-ink);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.cr-foot {
+  padding-block: 1.6rem 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.cr-foot a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 479px) {
+  .cr-acts .btn {
+    flex: 1 1 100%;
+  }
+}
+@media (min-width: 760px) {
+  .cr-pack {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2.2rem;
+    padding: 1.6rem;
+  }
+  .cr-cover {
+    grid-row: 1 / span 2;
+  }
+  .cr-steps {
+    grid-column: 2;
+    margin-top: 0.7rem;
+  }
+  .cr-send {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

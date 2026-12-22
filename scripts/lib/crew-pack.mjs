@@ -104,15 +104,19 @@ ON CONFLICT(id) DO UPDATE SET ${update.map((c) => `${c} = excluded.${c}`).join("
 export function membersSql(list, now = new Date().toISOString()) {
   const problems = [];
   const seen = new Map();
+  const slugs = new Set();
   const sql = [];
+  const addresses = []; // written last, so an address can move between people
   for (const m of list || []) {
     const who = m?.slug || "(no slug)";
     if (!SLUG.test(m?.slug || ""))
       problems.push(`${who}: slug is missing or not a slug`);
+    if (slugs.has(m?.slug)) problems.push(`${who}: is in the file twice`);
+    slugs.add(m?.slug);
     if (!m?.name) problems.push(`${who}: name is missing`);
     if (m?.ig_account && !["public", "private"].includes(m.ig_account))
       problems.push(`${who}: ig_account must be public, private or left out`);
-    const emails = (m?.emails || []).map(cleanEmail);
+    const emails = [...new Set((m?.emails || []).map(cleanEmail))];
     if (!emails.length) problems.push(`${who}: no email, so they could not sign in`);
     if (emails.includes("")) problems.push(`${who}: one email is not valid`);
     for (const e of emails) {
@@ -122,11 +126,13 @@ export function membersSql(list, now = new Date().toISOString()) {
     }
     const id = `(SELECT id FROM crew_members WHERE slug = ${sqlValue(m?.slug)})`;
     sql.push(
-      `INSERT INTO crew_members (id, slug, name, lane, ig_account, active, created_at) VALUES (${sqlValue(randomUUID())}, ${sqlValue(m?.slug)}, ${sqlValue(m?.name)}, 'crew', ${sqlValue(m?.ig_account)}, 1, ${sqlValue(now)}) ON CONFLICT(slug) DO UPDATE SET name = excluded.name, ig_account = excluded.ig_account, active = 1;`,
+      `INSERT INTO crew_members (id, slug, name, lane, ig_account, active, created_at) VALUES (${sqlValue(randomUUID())}, ${sqlValue(m?.slug)}, ${sqlValue(m?.name)}, 'crew', ${sqlValue(m?.ig_account || null)}, 1, ${sqlValue(now)}) ON CONFLICT(slug) DO UPDATE SET name = excluded.name, ig_account = excluded.ig_account, active = 1;`,
       // The file is the whole truth about one person's addresses, and dropping
       // one signs that person out.
       `DELETE FROM crew_sessions WHERE member_id = ${id} AND EXISTS (SELECT 1 FROM crew_emails WHERE member_id = ${id} AND email NOT IN (${emails.map(sqlValue).join(", ") || "''"}));`,
       `DELETE FROM crew_emails WHERE member_id = ${id};`,
+    );
+    addresses.push(
       ...emails.map(
         (e) =>
           `INSERT INTO crew_emails (email, member_id) VALUES (${sqlValue(e)}, ${id});`,
@@ -134,7 +140,7 @@ export function membersSql(list, now = new Date().toISOString()) {
     );
   }
   if (!sql.length) problems.push("the file lists nobody");
-  return { sql: sql.join("\n"), problems };
+  return { sql: [...sql, ...addresses].join("\n"), problems };
 }
 
 export function removeSql(slug) {

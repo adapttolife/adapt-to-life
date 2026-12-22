@@ -18,6 +18,7 @@
   min-height: 64px;
 }
 .cr-top .brand {
+  min-height: 44px;
   color: var(--cream);
 }
 .cr-out {
@@ -112,12 +113,13 @@
 }
 .cr-msg {
   margin: 0.8rem 0 0;
-  color: var(--err);
+  color: var(--orange-ink); /* --err is just under 4.5:1 on the beige page */
   font-weight: 600;
   line-height: 1.45;
 }
+/* Kept in the page while empty, so a screen reader hears it fill. */
 .cr-msg:empty {
-  display: none;
+  margin: 0;
 }
 
 /* A plain notice: an in-app browser, or a page that would not load */
@@ -255,8 +257,8 @@
   color: var(--ink);
   font-weight: 600;
 }
-.cr-status:empty {
-  display: none;
+.cr-step .cr-status:empty {
+  margin: 0;
 }
 .cr-status a {
   color: var(--orange-ink);

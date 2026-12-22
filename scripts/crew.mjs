@@ -99,7 +99,8 @@ if (command === "list") {
   console.log(row);
   await write(postSql(row));
 } else if (command === "members" && target) {
-  if (!staging && !path.relative(ROOT, realpathSync(target)).startsWith(".."))
+  const from = path.relative(ROOT, realpathSync(target));
+  if (!staging && from !== ".." && !from.startsWith(`..${path.sep}`))
     fail("Keep the members file outside this repo: it holds real email addresses.");
   const list = JSON.parse(readFileSync(target, "utf8"));
   const { sql, problems } = membersSql(list);

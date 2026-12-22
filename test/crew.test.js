@@ -435,3 +435,47 @@ test("the page is unlisted, and the migration builds the same tables as the sche
     body(read("schema/crew.sql")),
   );
 });
+
+test("one network using up a person's videos never pauses that person elsewhere", async () => {
+  const cookie = await signIn("one@example.test");
+  const video = (ip) =>
+    call("tap", { body: { kind: "video", post: "picklr" }, cookie, ip });
+  for (let i = 0; i < LIMITS.videosPerMember; i++)
+    assert.equal((await video("198.51.100.9")).status, 200);
+  assert.equal((await video("198.51.100.9")).status, 429);
+  assert.equal((await video("203.0.113.5")).status, 200);
+});
+
+test("other taps stop being counted after a while, and still answer ok", async () => {
+  const cookie = await signIn("one@example.test");
+  for (let i = 0; i < LIMITS.tapsPerMember + 5; i++)
+    assert.equal((await call("tap", { body: { kind: "upload" }, cookie })).status, 200);
+  const { n } = env.CREW_DB.sql
+    .prepare("SELECT COUNT(*) AS n FROM crew_events WHERE kind = 'upload'")
+    .get();
+  assert.equal(n, LIMITS.tapsPerMember);
+});
+
+test("the crew file takes a repeated address, an empty account type and a moved address", () => {
+  const person = (slug, emails, more = {}) => ({ slug, name: slug, emails, ...more });
+  const { sql, problems } = membersSql([
+    person("test-one", ["Two@example.test", "two@example.test"], { ig_account: "" }),
+    person("test-two", ["new.two@example.test"]),
+  ]);
+  assert.deepEqual(problems, []);
+  env.CREW_DB.sql.exec(sql);
+  const rows = env.CREW_DB.sql
+    .prepare(
+      "SELECT m.slug, e.email FROM crew_emails e JOIN crew_members m ON m.id = e.member_id ORDER BY m.slug",
+    )
+    .all();
+  assert.deepEqual(
+    rows.map((r) => `${r.slug} ${r.email}`),
+    ["test-one two@example.test", "test-two new.two@example.test"],
+  );
+  assert.match(
+    membersSql([person("a", ["a@example.test"]), person("a", ["b@example.test"])])
+      .problems[0],
+    /twice/,
+  );
+});

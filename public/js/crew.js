@@ -26,22 +26,6 @@
       });
     });
   }
-  // The email they signed in with, kept only on this phone and only until they
-  // sign out. Private browsing can refuse storage; then they type it again.
-  var KEY = "atl-crew-email";
-  function remember(email) {
-    try {
-      if (email) localStorage.setItem(KEY, email);
-      else localStorage.removeItem(KEY);
-    } catch (_) {}
-  }
-  function recall() {
-    try {
-      return localStorage.getItem(KEY) || "";
-    } catch (_) {
-      return "";
-    }
-  }
   // Counting a tap is for us; it never gets in anyone's way.
   function count(kind, post) {
     api("tap", { kind: kind, post: post }).catch(function () {});
@@ -76,17 +60,17 @@
 
   /* ---- saving a file --------------------------------------------------- */
 
-  // A phone saves to Photos through its share sheet, and Safari only opens
-  // that from a fresh tap. A video takes longer to load than a tap lasts, so
-  // it is two taps: get the file, then save it. A computer just downloads it.
+  // An iPhone or iPad saves to Photos through its share sheet, and Safari only
+  // opens that from a fresh tap. A video takes longer to load than a tap lasts,
+  // so it is two taps: get the file, then save it. Everything else downloads
+  // it, which is also what puts a video in an Android phone's gallery.
+  var sharing = false; // one save menu at a time, whichever button opened it
   function canSaveToPhotos(file) {
-    // An iPad with a trackpad says its pointer is fine, and calls itself a Mac.
-    var ipad = navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform);
-    return (
-      (ipad || window.matchMedia("(pointer: coarse)").matches) &&
-      !!navigator.canShare &&
-      navigator.canShare({ files: [file] })
-    );
+    // An iPad calls itself a Mac.
+    var apple =
+      /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    return apple && !!navigator.canShare && navigator.canShare({ files: [file] });
   }
 
   function load(url, type, onProgress) {
@@ -101,7 +85,9 @@
         return reader.read().then(function (r) {
           if (r.done) {
             if (got !== total) throw new Error("incomplete");
-            return new Blob(parts, { type: type });
+            var blob = new Blob(parts, { type: type });
+            parts.length = 0; // a phone has no room for two copies
+            return blob;
           }
           parts.push(r.value);
           got += r.value.length;
@@ -115,6 +101,7 @@
   function saver(opts) {
     var b = opts.button;
     var status = opts.status;
+    var toPhotos = "Save " + opts.what + " to Photos";
     var file = null;
     var photos = false; // decided once, when the file arrives
     var busy = false;
@@ -127,8 +114,9 @@
     }
     function done(text) {
       b.classList.add("is-done");
-      b.textContent = opts.again;
+      b.textContent = "Save " + opts.what + " again";
       say(text);
+      file = null; // free the memory; saving again gets it again
     }
     function save() {
       if (!photos) {
@@ -141,17 +129,21 @@
         setTimeout(function () {
           URL.revokeObjectURL(a.href);
         }, 60000);
-        done(opts.saved + " saved to your downloads.");
+        done("The " + opts.what + " is in your downloads.");
         return Promise.resolve();
       }
+      if (sharing) return Promise.resolve();
+      sharing = true;
       return navigator.share({ files: [file] }).then(
         function () {
-          done(opts.saved + " done. Check your Photos.");
+          sharing = false;
+          done("Done. The " + opts.what + " should be in your Photos.");
         },
         function (err) {
+          sharing = false;
           if (err && err.name === "AbortError") return; // they closed the menu
-          b.textContent = "Save to Photos";
-          if (err && err.name === "NotAllowedError") say("Ready. Tap Save to Photos.");
+          if (err && err.name === "NotAllowedError")
+            say("Ready. Tap " + toPhotos + ".");
           else say("Your phone didn’t open the save menu.", opts.fallback());
         },
       );
@@ -175,8 +167,8 @@
           file = new File([blob], opts.name, { type: opts.type });
           photos = canSaveToPhotos(file);
           if (!photos) return save();
-          b.textContent = "Save to Photos";
-          say("Ready. Tap Save to Photos, then " + opts.menu + " in the menu.");
+          b.textContent = toPhotos;
+          say("Ready. Tap " + toPhotos + ", then " + opts.menu + " in the menu.");
         })
         .catch(function (err) {
           b.textContent = opts.label;
@@ -261,7 +253,7 @@
     // 1. Save
     var one = step(steps, 1, "Save the video and its cover");
     var acts = el("div", "cr-acts");
-    var size = p.bytes ? " (" + Math.round(p.bytes / 1e6) + " MB)" : "";
+    var size = p.bytes ? " (" + Math.max(1, Math.round(p.bytes / 1e6)) + " MB)" : "";
     var getVideo = button("btn", "Save video" + size);
     var getCover = button("btn ghost", "Save cover");
     var saveStatus = statusLine();
@@ -271,15 +263,17 @@
     saver({
       button: getVideo,
       status: saveStatus,
-      saved: "Video",
       label: "Save video" + size,
-      again: "Save video again",
+      what: "video",
       menu: "Save Video",
       type: "video/mp4",
       name: p.slug + ".mp4",
       url: function () {
         return api("tap", { kind: "video", post: p.id }).then(function (r) {
-          if (r.status === 401) return void location.reload();
+          if (r.status === 401) {
+            location.reload(); // signed out: the page asks for the email again
+            return new Promise(function () {});
+          }
           if (!r.ok) {
             var err = new Error(r.error);
             err.plain = true;
@@ -296,9 +290,8 @@
     saver({
       button: getCover,
       status: saveStatus,
-      saved: "Cover",
       label: "Save cover",
-      again: "Save cover again",
+      what: "cover",
       menu: "Save Image",
       type: "image/jpeg",
       name: p.slug + "-cover.jpg",
@@ -333,7 +326,7 @@
           ? "In Instagram, tap Tag people, then Invite collaborators, and pick us."
           : igAccount === "private"
             ? "Your account is private, so tag us instead of inviting us."
-            : "Is your account public? Invite us as a collaborator instead.",
+            : "If your account is public, invite us instead: tap Tag people, then Invite collaborators, and pick us.",
       ),
       el(
         "p",
@@ -341,12 +334,6 @@
         "On Facebook, write Adapt To Life. The @ name only works on Instagram.",
       ),
     );
-    var copyHandle = button("btn ghost", "Copy " + HANDLE);
-    var handleStatus = statusLine();
-    var handleActs = el("div", "cr-acts");
-    handleActs.append(copyHandle);
-    three.append(handleActs, handleStatus);
-    copier(copyHandle, handleStatus, HANDLE, "Copy " + HANDLE);
 
     // 4. Cover and location
     var four = step(steps, 4, "Pick the cover, add the place");
@@ -366,7 +353,7 @@
   }
 
   function render(data) {
-    var first = data.member.name.split(" ")[0];
+    var first = data.member.name.trim().split(/\s+/)[0];
     $("crHello").textContent = "Hi, " + first + ".";
     var packs = $("crPacks");
     packs.replaceChildren();
@@ -375,10 +362,7 @@
     });
     $("crNone").hidden = data.packs.length > 0;
     $("crLead").hidden = !data.packs.length;
-    // The upload page asks for an email too. This phone knows the one they used.
-    var send = new URL(data.upload_url);
-    if (recall()) send.searchParams.set("email", recall());
-    $("crSend").href = send.toString();
+    $("crSend").href = data.upload_url;
     var list = $("crNext");
     list.replaceChildren();
     data.updates.forEach(function (u) {
@@ -403,12 +387,15 @@
   function open() {
     return api("me").then(function (data) {
       if (data.ok) render(data);
-      else if (data.status === 401) {
-        remember("");
-        show("sign-in");
-      } else throw new Error(data.error);
+      else if (data.status === 401) show("sign-in");
+      else throw new Error(data.error);
     });
   }
+
+  form.addEventListener("turnstile:waiting", function () {
+    $("crMsg").textContent = "";
+    form.querySelector("button[type=submit]").textContent = "One moment…";
+  });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -434,7 +421,6 @@
           msg.textContent = data.error;
           return;
         }
-        remember(email);
         return open().then(function () {
           if (signIn.hidden) {
             window.scrollTo(0, 0);
@@ -462,7 +448,6 @@
   out.addEventListener("click", function () {
     api("sign-out", {}).then(
       function () {
-        remember("");
         location.reload();
       },
       function () {

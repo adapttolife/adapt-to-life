@@ -23,9 +23,10 @@ the page.
   those needs an emailed link first.
 - The page is unlisted and `noindex`. Never link it from a public page, the sitemap or `llms.txt`.
 - Clips go through the open upload page on `videos.adapttolife.org`, which has its own release
-  checkbox and limits. A name on an upload is what the sender typed, never verified. The page fills in
-  their name, and the email they signed in with, which stays on their phone.
-- Limits: 10 wrong emails an hour from one network, then a pause; 30 videos an hour per person.
+  checkbox and limits. A name on an upload is what the sender typed, never verified. The portal fills in their name. The upload page asks for their email once
+  and remembers it on that phone. We never put an email in a link.
+- Limits: 10 wrong emails an hour from one network, then a pause; 30 videos an hour per person
+  from one network.
   Unusual activity sends one email an hour to hello@. Turnstile checks the sign-in form.
 - The database keeps a hash of each sign-in, never the sign-in itself. Activity is deleted after 30
   days, and a phone stays signed in for 90.

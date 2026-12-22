@@ -19,7 +19,8 @@ const DAY = 24 * HOUR;
 export const LIMITS = {
   missesPerNetwork: 10, // wrong emails from one network in an hour: refuse it
   missesOverall: 30, // wrong emails from everywhere in an hour: tell us
-  videosPerMember: 30, // videos one person starts in an hour: pause them
+  videosPerMember: 30, // videos one person starts from one network in an hour: pause that network
+  tapsPerMember: 200, // other taps one person makes in an hour: stop counting them
   videosOverall: 100, // videos everyone starts in an hour: tell us
 };
 const METHODS = new Map([
@@ -95,9 +96,11 @@ function record(env, kind, { member = null, post = null, network = null } = {}, 
     .run();
 }
 
-async function countSince(env, kind, now, column, value) {
-  const extra = column ? ` AND ${column} = ?` : "";
-  const args = column ? [value] : [];
+async function countSince(env, kind, now, where = {}) {
+  const extra = Object.keys(where)
+    .map((column) => ` AND ${column} = ?`)
+    .join("");
+  const args = Object.values(where);
   const row = await env.CREW_DB.prepare(
     `SELECT COUNT(*) AS n FROM crew_events WHERE kind = ? AND created_at > ?${extra}`,
   )
@@ -174,9 +177,7 @@ async function signIn(request, env, ctx, now) {
   if (!email) return json({ ok: false, error: "Please enter your email." }, 400);
 
   const network = await networkHash(env, request);
-  if (
-    (await countSince(env, "miss", now, "network", network)) >= LIMITS.missesPerNetwork
-  )
+  if ((await countSince(env, "miss", now, { network })) >= LIMITS.missesPerNetwork)
     return json({ ok: false, error: SLOW_DOWN }, 429);
 
   const ip = request.headers.get("CF-Connecting-IP") || "";
@@ -297,12 +298,19 @@ async function tap(request, env, ctx, member, now) {
     if (!post) return json({ ok: false, error: "That video is no longer here." }, 404);
   }
   if (kind !== "video") {
-    await record(env, kind, { member: member.id, post: post?.id }, now);
+    if (
+      (await countSince(env, kind, now, { member_id: member.id })) <
+      LIMITS.tapsPerMember
+    )
+      await record(env, kind, { member: member.id, post: post?.id }, now);
     return json({ ok: true });
   }
 
+  // Someone else who knows a person's email must not be able to use up that
+  // person's videos, so the pause covers one network, not the person.
+  const network = await networkHash(env, request);
   if (
-    (await countSince(env, "video", now, "member_id", member.id)) >=
+    (await countSince(env, "video", now, { member_id: member.id, network })) >=
     LIMITS.videosPerMember
   ) {
     later(
@@ -310,7 +318,7 @@ async function tap(request, env, ctx, member, now) {
       alertOnce(
         env,
         `member-${member.id}`,
-        `${member.name}'s sign-in started ${LIMITS.videosPerMember} videos in an hour, so it is paused until the hour passes. If that was not them, turn the person off (docs/CREW-PORTAL.md).`,
+        `${member.name}'s sign-in started ${LIMITS.videosPerMember} videos in an hour, so that network is paused until the hour passes. If that was not them, turn the person off (docs/CREW-PORTAL.md).`,
         now,
       ),
     );
@@ -322,7 +330,7 @@ async function tap(request, env, ctx, member, now) {
       429,
     );
   }
-  await record(env, "video", { member: member.id, post: post.id }, now);
+  await record(env, "video", { member: member.id, post: post.id, network }, now);
   if ((await countSince(env, "video", now)) >= LIMITS.videosOverall)
     later(
       ctx,

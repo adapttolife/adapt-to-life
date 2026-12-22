@@ -18,6 +18,10 @@ import application from "./index.js";
 //   production's form tables. Reopening them needs the intake table on
 //   atl-intake-staging and is its own PR (docs/EMAIL.md, "Testing before it
 //   counts").
+// - /admin/api/sync: pulls real gifts from Givebutter into the database, with
+//   the read key staging holds for the fundraising total.
+// - /api/agent-mail/*: agents' real mail, sent through its own transport
+//   whatever MAIL_TRANSPORT says (src/index.js, agentMailEnv).
 const PRODUCTION_ONLY = new Set([
   "/api/givebutter-webhook",
   "/api/subscribe",
@@ -27,6 +31,7 @@ const PRODUCTION_ONLY = new Set([
   "/api/contact",
   "/api/apply",
   "/api/volunteer",
+  "/admin/api/sync",
 ]);
 
 export default {
@@ -36,7 +41,9 @@ export default {
     if (
       PRODUCTION_ONLY.has(trimmedPath) ||
       trimmedPath === "/gov" ||
-      trimmedPath.startsWith("/gov/")
+      trimmedPath.startsWith("/gov/") ||
+      trimmedPath === "/api/agent-mail" ||
+      trimmedPath.startsWith("/api/agent-mail/")
     ) {
       return new Response("Not found", {
         status: 404,
@@ -69,6 +76,7 @@ export default {
         /data-sitekey="[^"]*"/g,
         `data-sitekey="${env.TURNSTILE_SITE_KEY}"`,
       );
+      headers.delete("Content-Encoding"); // text() already decoded it
       headers.delete("Content-Length");
       headers.delete("ETag");
     }

@@ -152,14 +152,14 @@ three, builds their tables from the schema files and writes their ids into
 while an id is missing or belongs to production.
 
 It is a copy for looking, not for doing. It sends no mail (`MAIL_TRANSPORT` is
-`none`, and there is no `send_email` binding), and it checks Turnstile with
-Cloudflare's published test keys, which `src/staging.js` puts on the pages. Its
+`none`, and there is no `send_email` binding), and its Turnstile keys are
+Cloudflare's published test pair, which `src/staging.js` puts on the pages. Its
 secrets are the Givebutter read key that fills the fundraising total and the
 Google sign-in client (`docs/admin-google-sso.md`). It has no newsletter, agent
 mail, report link or Body Shop contact credentials, so those routes fail closed,
-and `src/staging.js` blocks the public forms, the Givebutter webhook, the
-newsletter sign-up and waiver signing outright; test them on production or
-locally. Its URL is public, so adding a secret needs the owner's yes.
+and `src/staging.js` blocks the public forms, the Givebutter webhook and gift
+sync, agent mail, the newsletter sign-up and waiver signing outright; test them
+on production or locally. Its URL is public, so adding a secret needs the owner's yes.
 
 Staging exports only the HTTP handler and has an empty cron list. Production
 continues to own scheduled jobs. Non-inherited Wrangler vars and bindings are

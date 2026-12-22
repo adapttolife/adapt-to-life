@@ -41,7 +41,12 @@ test("staging puts its Turnstile test sitekey on pages and leaves everything els
       fetch: async () =>
         new Response(widget("0x4AAAAAADrOxscajsf1zBC2") + html, {
           status,
-          headers: { "Content-Type": type, "Content-Length": "9", ETag: '"a"' },
+          headers: {
+            "Content-Type": type,
+            "Content-Length": "9",
+            "Content-Encoding": "br",
+            ETag: '"a"',
+          },
         }),
     },
   });
@@ -52,6 +57,7 @@ test("staging puts its Turnstile test sitekey on pages and leaves everything els
   );
   assert.equal(await page.text(), widget("1x00000000000000000000AA") + html);
   assert.equal(page.headers.get("Content-Length"), null);
+  assert.equal(page.headers.get("Content-Encoding"), null);
   assert.equal(page.headers.get("ETag"), null);
   const file = await worker.fetch(
     request("/data/x.json"),

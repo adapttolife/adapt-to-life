@@ -364,6 +364,22 @@ for (const route of [
   });
 }
 
+// The Givebutter key is really there (it fills the fundraising total), so only
+// the gate keeps a signed-in admin from copying real gifts into staging.
+test("staging closes the gift sync and agent mail, with no database or outside call", async () => {
+  for (const path of [
+    "/admin/api/sync",
+    "/admin/api/sync/",
+    "/api/agent-mail/reply",
+    "/api/agent-mail/threads",
+  ]) {
+    const { dbCalls, fetchCalls, statuses } = await probe(path, ["POST", "GET"], {});
+    assert.deepEqual(dbCalls, [], path);
+    assert.deepEqual(fetchCalls, [], path);
+    for (const [label, status] of statuses) assert.equal(status, 404, label);
+  }
+});
+
 // Regression guard only: at base, /api/subscribe/ never reached the handler
 // (src/index.js matches the exact path, so it fell through to static assets).
 test("/api/subscribe/ (trailing slash) is 404 on staging with no side effects (never reached the handler at base)", async () => {

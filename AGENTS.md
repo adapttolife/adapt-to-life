@@ -69,8 +69,8 @@ letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots
   `cfrun node scripts/check-d1-schema.mjs` passing after the migration is applied. Staging has its
   own databases (`atl-waivers-staging`, `agent-mail-staging`, `atl-intake-staging`): apply the
   migration there first, then to production. Production's runs `main` until the release, so a
-  migration must work with the code on `main` and on `staging` at once: add (columns with defaults, new tables) before the code that uses them,
-  remove only after no live code writes it. The release runs the same check and stops on any drift
+  migration must work with the code on `main` and on `staging` at once: add (columns with
+  defaults, new tables) before the code that uses them, remove only after no live code writes it. The release runs the same check and stops on any drift
   (the Nov 2026 waiver outage was a live column the schema file had dropped).
 - Generated pages are rebuilt from their sources, never hand-edited: guides and `/links`
   (`npm run guides`), events (`npm run events`), the blog, its feed, `/llms.txt` and the
@@ -90,7 +90,7 @@ letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots
   production name and never give staging a route or custom domain: on Nov 23 2026 a shared name
   let a production secret edit deploy the staging build to adapttolife.org.
 - Staging never binds a production database, sends no mail and verifies Turnstile with
-  Cloudflare's test keys (F-002; `scripts/branch-preview.mjs` and its test refuse anything else).
+  Cloudflare's test keys (F-002; `npm test`, which every build runs, refuses anything else).
   Its URL is public, so production credentials stay off it apart from the Givebutter read key for
   the fundraising total and Google admin sign-in (README, Staging). Adding one needs the owner's
   yes. Both Workers keep `preview_urls: false`: an old version keeps its old bindings.

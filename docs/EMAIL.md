@@ -313,15 +313,14 @@ in October, and the meter only writes to its own log.
 ## Testing before it counts
 
 A change to mail is done when a real message arrives, not when tests pass. For each row in the
-confirmation table: submit it once from a phone on production, using a team inbox, and on staging
-where staging serves that form (it blocks the newsletter, waiver and donation routes today), then
+confirmation table: submit it once from a phone on production, using a team inbox (staging sends no mail), then
 check the inbox (not spam), the From, Reply-To, the unsubscribe link and the Resend delivery event. Record the Resend message id in the PR.
 
 Staging (`adapt-to-life-staging`) has no Resend key and no mail transport, so it sends nothing, and since PR A it refuses
 `/unsubscribe`, `/api/subscribe`, `/api/waiver`, `/api/givebutter-webhook`, `/api/shop-contact` and
-the contact, apply and volunteer forms (`src/staging.js`), because they reach Resend, Drive or the
-CRM. Test those on production with a team inbox until a later PR
-reopens them.
+the contact, apply and volunteer forms (`src/staging.js`), so nothing
+there can reach a real person or outside system. Test those on production with a team inbox until
+a later PR reopens them.
 
 ## Order of work
 

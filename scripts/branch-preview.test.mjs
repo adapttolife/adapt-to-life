@@ -79,9 +79,10 @@ test("staging binds only -staging databases, each built from schema files here",
     "atl-waivers-staging",
     "agent-mail-staging",
     "atl-intake-staging",
+    "atl-crew-staging",
     "asnm-db-staging",
   ]);
-  assert.deepEqual(names.slice(0, 3).sort(), [...STAGING_D1S].sort());
+  assert.deepEqual(names.slice(0, -1).sort(), [...STAGING_D1S].sort());
 });
 
 // Runs in the Wrangler build hook too, so a bare `wrangler deploy --env staging`

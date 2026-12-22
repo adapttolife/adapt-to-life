@@ -143,11 +143,11 @@ the commit with the pushed commit.
 Review previews go through the playground, not staging (see `AGENTS.md`). Only
 the `staging` branch deploys, so one build at a time lands there.
 
-Staging has its own databases, `atl-waivers-staging`, `agent-mail-staging`,
+Staging has its own databases, `atl-waivers-staging`, `agent-mail-staging`, `atl-crew-staging`,
 `atl-intake-staging` and `asnm-db-staging`, and never binds a production one
 (F-002). They start empty: no real waiver, donor or applicant is ever copied
 there. `cfrun node scripts/setup-staging-d1.mjs --create` creates the first
-three, builds their tables from the schema files and writes their ids into
+four, builds their tables from the schema files and writes their ids into
 `wrangler.jsonc`; `npm run preview` and `npm run deploy:staging` refuse to run
 while an id is missing or belongs to production.
 

@@ -31,6 +31,7 @@ import {
   sweepWaiverEmails,
 } from "./waiver.js";
 import { handleGovernance, sweepGovernance } from "./governance.js";
+import { handleCrew, sweepCrew } from "./crew.js";
 import {
   sendContactReceipt,
   sendApplyReceipt,
@@ -1706,6 +1707,12 @@ export default {
       return handleGovernance(request, env, url, ctx);
     }
 
+    // The athlete portal behind /crew: sign in with an email on our list, get
+    // ready-to-post videos and captions (docs/CREW-PORTAL.md).
+    if (url.pathname.startsWith("/api/crew/")) {
+      return handleCrew(request, env, url, ctx);
+    }
+
     // Waiver e-signature: POST to sign, GET /api/waiver/:id to download the signed PDF.
     if (url.pathname === "/api/waiver") {
       if (request.method !== "POST") {
@@ -1846,6 +1853,11 @@ export default {
     ctx.waitUntil(
       sweepGovernance(env).catch((err) =>
         console.error("governance sweep failed:", err?.message || err),
+      ),
+    );
+    ctx.waitUntil(
+      sweepCrew(env).catch((err) =>
+        console.error("crew sweep failed:", err?.message || err),
       ),
     );
     // Newsletter signups with a step still to finish: contact, Topic, welcome

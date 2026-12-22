@@ -1,0 +1,144 @@
+// What goes into the athlete portal's database, checked before it is written.
+// Pure functions: scripts/crew.mjs runs the SQL these return.
+import { randomUUID } from "node:crypto";
+import { cleanEmail } from "../../src/crew.js";
+
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const URLS = /\b(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:org|com|net|is)(?:\/[^\s]*)?/gi;
+
+// The crew's caption rules (Alec, Dec 21 2026): one or two lines, 15 to 30
+// words, no emoji, no hashtags, no dashes outside a link. Returns what is
+// wrong, in words. Never saying who is talking in the video is the one rule a
+// person still has to check.
+export function captionProblems(caption) {
+  const text = String(caption || "").trim();
+  if (!text) return ["it is empty"];
+  const problems = [];
+  const words = text.split(/\s+/).length;
+  if (words < 15 || words > 30) problems.push(`it is ${words} words, not 15 to 30`);
+  if (text.split("\n").filter((l) => l.trim()).length > 2)
+    problems.push("it is more than two lines");
+  if (/\p{Extended_Pictographic}/u.test(text)) problems.push("it has an emoji");
+  if (/#\w/.test(text)) problems.push("it has a hashtag");
+  if (/[-\u2010-\u2015]/.test(text.replace(URLS, "")))
+    problems.push("it has a dash outside a link");
+  return problems;
+}
+
+const time = (value, field, problems, required) => {
+  if (!value && !required) return null;
+  // A time with no zone would silently mean something else on another machine.
+  if (!/T.*(Z|[+-]\d\d:\d\d)$/.test(String(value)) || Number.isNaN(Date.parse(value))) {
+    problems.push(
+      `${field} must be a time with a zone, like 2026-12-22T12:15:00-06:00`,
+    );
+    return null;
+  }
+  return new Date(value).toISOString();
+};
+
+// A pack or an update, from its JSON file, as a crew_posts row.
+export function postRow(input, now = new Date().toISOString()) {
+  const problems = [];
+  const p = input || {};
+  if (!SLUG.test(p.id || "")) problems.push("id must be lowercase words and hyphens");
+  if (!["pack", "update"].includes(p.kind))
+    problems.push("kind must be pack or update");
+  if (!p.title) problems.push("title is missing");
+  const row = {
+    id: p.id,
+    lane: "crew",
+    kind: p.kind,
+    title: p.title,
+    body: p.body || null,
+    link: p.link || null,
+    link_label: p.link_label || null,
+    video_slug: null,
+    video_bytes: null,
+    caption: null,
+    captions_json: null,
+    location_tip: null,
+    live_at: time(p.live_at, "live_at", problems, true),
+    ends_at: time(p.ends_at, "ends_at", problems, false),
+    active: 1,
+    created_at: now,
+  };
+  if (row.live_at && row.ends_at && row.ends_at <= row.live_at)
+    problems.push("ends_at is not after live_at");
+  if (p.kind === "pack") {
+    if (!SLUG.test(p.video_slug || ""))
+      problems.push("video_slug is missing or not a slug");
+    for (const m of captionProblems(p.caption)) problems.push(`caption: ${m}`);
+    for (const [who, own] of Object.entries(p.captions || {}))
+      for (const m of captionProblems(own)) problems.push(`caption for ${who}: ${m}`);
+    Object.assign(row, {
+      video_slug: p.video_slug,
+      caption: p.caption,
+      captions_json: p.captions ? JSON.stringify(p.captions) : null,
+      location_tip: p.location_tip || null,
+    });
+  }
+  if (p.link && !/^https:\/\//.test(p.link))
+    problems.push("link must start with https://");
+  if (p.link && !p.link_label) problems.push("link_label is missing");
+  return { row, problems };
+}
+
+export const sqlValue = (v) =>
+  v === null || v === undefined
+    ? "NULL"
+    : typeof v === "number"
+      ? String(v)
+      : `'${String(v).replace(/'/g, "''")}'`;
+
+export function postSql(row) {
+  const cols = Object.keys(row);
+  const update = cols.filter((c) => c !== "id" && c !== "created_at");
+  return `INSERT INTO crew_posts (${cols.join(", ")}) VALUES (${cols.map((c) => sqlValue(row[c])).join(", ")})
+ON CONFLICT(id) DO UPDATE SET ${update.map((c) => `${c} = excluded.${c}`).join(", ")};`;
+}
+
+// The crew, from a private JSON file: [{slug, name, ig_account, emails: []}].
+// Someone missing from the file is left as they are; removing a person is its
+// own command.
+export function membersSql(list, now = new Date().toISOString()) {
+  const problems = [];
+  const seen = new Map();
+  const sql = [];
+  for (const m of list || []) {
+    const who = m?.slug || "(no slug)";
+    if (!SLUG.test(m?.slug || ""))
+      problems.push(`${who}: slug is missing or not a slug`);
+    if (!m?.name) problems.push(`${who}: name is missing`);
+    if (m?.ig_account && !["public", "private"].includes(m.ig_account))
+      problems.push(`${who}: ig_account must be public, private or left out`);
+    const emails = (m?.emails || []).map(cleanEmail);
+    if (!emails.length) problems.push(`${who}: no email, so they could not sign in`);
+    if (emails.includes("")) problems.push(`${who}: one email is not valid`);
+    for (const e of emails) {
+      if (seen.has(e) && seen.get(e) !== m.slug)
+        problems.push(`${who} and ${seen.get(e)} share an email`);
+      seen.set(e, m.slug);
+    }
+    const id = `(SELECT id FROM crew_members WHERE slug = ${sqlValue(m?.slug)})`;
+    sql.push(
+      `INSERT INTO crew_members (id, slug, name, lane, ig_account, active, created_at) VALUES (${sqlValue(randomUUID())}, ${sqlValue(m?.slug)}, ${sqlValue(m?.name)}, 'crew', ${sqlValue(m?.ig_account)}, 1, ${sqlValue(now)}) ON CONFLICT(slug) DO UPDATE SET name = excluded.name, ig_account = excluded.ig_account, active = 1;`,
+      // The file is the whole truth about one person's addresses, and dropping
+      // one signs that person out.
+      `DELETE FROM crew_sessions WHERE member_id = ${id} AND EXISTS (SELECT 1 FROM crew_emails WHERE member_id = ${id} AND email NOT IN (${emails.map(sqlValue).join(", ") || "''"}));`,
+      `DELETE FROM crew_emails WHERE member_id = ${id};`,
+      ...emails.map(
+        (e) =>
+          `INSERT INTO crew_emails (email, member_id) VALUES (${sqlValue(e)}, ${id});`,
+      ),
+    );
+  }
+  if (!sql.length) problems.push("the file lists nobody");
+  return { sql: sql.join("\n"), problems };
+}
+
+export function removeSql(slug) {
+  const id = `(SELECT id FROM crew_members WHERE slug = ${sqlValue(slug)})`;
+  return `UPDATE crew_members SET active = 0 WHERE slug = ${sqlValue(slug)};
+DELETE FROM crew_sessions WHERE member_id = ${id};`;
+}

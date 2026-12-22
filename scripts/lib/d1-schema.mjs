@@ -41,11 +41,12 @@ export const D1_SCHEMAS = {
   ],
   "atl-intake": ["src/schema_intake_delivery.sql"],
   "atl-governance": ["schema/governance.sql"],
+  "atl-crew": ["schema/crew.sql"],
 };
 
 // Staging's own copies (F-002) are built from, and checked against, the same
 // files, so a migration has to reach both.
-export const STAGING_D1S = ["atl-waivers", "agent-mail", "atl-intake"].map(
+export const STAGING_D1S = ["atl-waivers", "agent-mail", "atl-intake", "atl-crew"].map(
   (name) => `${name}-staging`,
 );
 for (const name of STAGING_D1S)

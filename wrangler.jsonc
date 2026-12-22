@@ -160,6 +160,8 @@
     { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail", "database_id": "a280a0e4-96db-4b39-a1fb-99f57b8d27be" },
     { "binding": "INTAKE", "database_name": "atl-intake", "database_id": "5f9c4771-25ba-4e83-aadf-00bc698329bf" },
     { "binding": "ASNM_DB", "database_name": "asnm-db", "database_id": "055916fd-3e58-4599-b11e-ffaedabe0f0b" },
+    // The athlete portal, /crew (src/crew.js, docs/CREW-PORTAL.md).
+    { "binding": "CREW_DB", "database_name": "atl-crew", "database_id": "31fc3ab8-633e-4707-8ade-9fc1303adefc" },
     // Corporate Governance E-Signature Engine (production-only; intentionally absent from env.staging).
     { "binding": "GOV_DB", "database_name": "atl-governance", "database_id": "75b4c276-eb51-4b56-89d5-a71b26a8643d" }
   ],
@@ -261,6 +263,7 @@
         { "binding": "WAIVERS_DB", "database_name": "atl-waivers-staging", "database_id": "7a486de2-2470-4194-ae7a-2d1a1ded6432" },
         { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail-staging", "database_id": "e6239b46-8600-4dd9-91a5-a3cefee89e80" },
         { "binding": "INTAKE", "database_name": "atl-intake-staging", "database_id": "78a2cbc0-91eb-45a9-a085-3ad344aa0fb2" },
+        { "binding": "CREW_DB", "database_name": "atl-crew-staging", "database_id": "3b725c61-8e74-4dda-8729-51e4626885ff" },
         { "binding": "ASNM_DB", "database_name": "asnm-db-staging", "database_id": "d3f67da7-60a3-44b6-9215-28665492d3f9" }
       ],
       "r2_buckets": [],

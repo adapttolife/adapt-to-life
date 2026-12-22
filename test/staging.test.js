@@ -31,9 +31,37 @@ test("staging serves forms, widgets, scripts and outbound links unchanged", asyn
   }
 });
 
-test("staging closes the form routes until main filters the shared outbox by environment", async () => {
-  // Their rows go into tables production's sweep reads, and the code on main
-  // does not yet skip staging's rows (src/staging.js).
+test("staging puts its Turnstile test sitekey on pages and leaves everything else alone", async () => {
+  const widget = (key) =>
+    `<div class="cf-turnstile" data-sitekey="${key}" data-appearance="interaction-only"></div>`;
+  const reply = (type, status = 200) => ({
+    ...env,
+    TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
+    ASSETS: {
+      fetch: async () =>
+        new Response(widget("0x4AAAAAADrOxscajsf1zBC2") + html, {
+          status,
+          headers: { "Content-Type": type, "Content-Length": "9", ETag: '"a"' },
+        }),
+    },
+  });
+  const page = await worker.fetch(
+    request("/contact"),
+    reply("text/html; charset=utf-8"),
+    {},
+  );
+  assert.equal(await page.text(), widget("1x00000000000000000000AA") + html);
+  assert.equal(page.headers.get("Content-Length"), null);
+  assert.equal(page.headers.get("ETag"), null);
+  const file = await worker.fetch(
+    request("/data/x.json"),
+    reply("application/json"),
+    {},
+  );
+  assert.match(await file.text(), /0x4AAAAAADrOxscajsf1zBC2/);
+});
+
+test("staging closes the form routes", async () => {
   for (const path of ["/api/contact", "/api/apply", "/api/volunteer"]) {
     const response = await worker.fetch(request(path), env, {});
     assert.equal(response.status, 404, path);

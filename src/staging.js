@@ -1,26 +1,23 @@
-// Staging runs the same HTTP application with live production service bindings.
+// Staging runs the same HTTP application on its own databases (F-002).
 // Export fetch only: scheduled work and email events remain production-owned.
 import application from "./index.js";
 
-// Routes that must never run on staging, because staging shares production
-// data and Worker credentials and these reach real people or outside systems
-// directly from the request:
+// Routes that never run on staging, because they reach real people or outside
+// systems directly from the request. Staging has its own databases and no mail,
+// so this is a second wall, and it holds if a production binding or secret is
+// ever put back by mistake:
 // - /api/givebutter-webhook: a replayed signed payload would write a real donor
 //   row and send a real thank-you. Givebutter only posts to production.
 // - /api/subscribe: adds a real contact to the Resend segment and starts the
 //   welcome series to that address.
-// - /api/waiver: signing writes a real release into the production waiver
-//   record and uploads it to the production Google Shared Drive archive.
+// - /api/waiver: signing uploads the release to the production Google Shared
+//   Drive archive.
 // - /unsubscribe: changes the real contact in the production Resend team.
-// - /api/shop-contact: the storefront posts only to production; a staging row
-//   (message or footer sign-up) would be filed to the CRM sheet by production's
-//   cron, since the tables are shared.
-// - /api/contact, /api/apply, /api/volunteer: their outbox rows go into the
-//   shared form tables. This branch tags each row with its environment and
-//   sends only its own, but the code on main (production) sweeps every pending
-//   row, so a staging submission could be mailed and filed to the CRM by
-//   production. They stay closed here until main filters by env; reopen them
-//   in a later PR (docs/EMAIL.md, "Testing before it counts").
+// - /api/shop-contact: the storefront posts only to production.
+// - /api/contact, /api/apply, /api/volunteer: closed since staging shared
+//   production's form tables. Reopening them needs the intake table on
+//   atl-intake-staging and is its own PR (docs/EMAIL.md, "Testing before it
+//   counts").
 const PRODUCTION_ONLY = new Set([
   "/api/givebutter-webhook",
   "/api/subscribe",
@@ -59,7 +56,23 @@ export default {
     const headers = new Headers(response.headers);
     headers.set("Cache-Control", "no-store");
     headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
-    return new Response(response.body, {
+    let body = response.body;
+    // The committed pages carry production's Turnstile sitekey, which refuses
+    // this hostname and would not match the test secret staging verifies with.
+    if (
+      env.TURNSTILE_SITE_KEY &&
+      request.method === "GET" &&
+      response.status === 200 &&
+      /^text\/html\b/i.test(headers.get("Content-Type") || "")
+    ) {
+      body = (await response.text()).replace(
+        /data-sitekey="[^"]*"/g,
+        `data-sitekey="${env.TURNSTILE_SITE_KEY}"`,
+      );
+      headers.delete("Content-Length");
+      headers.delete("ETag");
+    }
+    return new Response(body, {
       status: response.status,
       statusText: response.statusText,
       headers,

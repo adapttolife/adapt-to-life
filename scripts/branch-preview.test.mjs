@@ -4,10 +4,13 @@ import {
   STAGING_URL,
   STAGING_WORKER,
   assertSeparateStagingWorker,
+  assertStagingData,
   readWranglerConfig,
   wranglerArgs,
 } from "./branch-preview.mjs";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { STAGING_D1S } from "./lib/d1-schema.mjs";
+import { writeIds } from "./setup-staging-d1.mjs";
 
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
@@ -38,8 +41,70 @@ test("staging has no routes or custom domains, so no production domain", () => {
   assert.equal(STAGING_URL, "https://adapt-to-life-staging.adapt-to-life.workers.dev");
 });
 
-test("production serves no preview URLs, so no old alias runs on production bindings", () => {
+test("neither Worker serves preview URLs, so no old version runs on production bindings", () => {
   assert.equal(readWranglerConfig().preview_urls, false);
+  assert.equal(readWranglerConfig().env.staging.preview_urls, false);
+});
+
+// F-002: staging and every branch build must never reach production data.
+test("the staging config contains no production D1 id, from any Worker's config", () => {
+  const root = new URL("../", import.meta.url);
+  const production = new Set();
+  for (const f of readdirSync(root).filter((n) => /^wrangler.*\.jsonc$/.test(n)))
+    for (const d of readWranglerConfig(readFileSync(new URL(f, root), "utf8"))
+      .d1_databases || [])
+      production.add(d.database_id);
+  // The three the finding names. If one is missing here the scan is broken.
+  for (const id of ["5f9c4771", "a1050703", "a280a0e4"])
+    assert.ok(
+      [...production].some((p) => p.startsWith(id)),
+      id,
+    );
+  const staging = JSON.stringify(readWranglerConfig().env.staging);
+  for (const id of production) assert.ok(!staging.includes(id), id);
+});
+
+test("staging binds only -staging databases, each built from schema files here", () => {
+  const names = readWranglerConfig().env.staging.d1_databases.map((d) => d.database_name);
+  assert.deepEqual(names, [
+    "atl-waivers-staging",
+    "agent-mail-staging",
+    "atl-intake-staging",
+    "asnm-db-staging",
+  ]);
+  assert.deepEqual(names.slice(0, 3).sort(), [...STAGING_D1S].sort());
+});
+
+test("the data guard refuses a production id, a production name and a missing id", () => {
+  const config = (d) => ({
+    d1_databases: [{ database_id: "prod" }],
+    env: { staging: { d1_databases: [{ binding: "DB", ...d }] } },
+  });
+  const check = (d) => () => assertStagingData(config(d));
+  assert.throws(
+    check({ database_name: "x-staging", database_id: "prod" }),
+    /production database/,
+  );
+  assert.throws(
+    check({ database_name: "x", database_id: "new" }),
+    /not a -staging database/,
+  );
+  assert.throws(check({ database_name: "x-staging" }), /no database_id for x-staging/);
+  assert.doesNotThrow(check({ database_name: "x-staging", database_id: "new" }));
+});
+
+test("setup writes each id beside its name and the guard then passes", () => {
+  const text = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+  const ids = Object.fromEntries(
+    STAGING_D1S.map((n, i) => [n, `00000000-0000-4000-8000-00000000000${i}`]),
+  );
+  const once = writeIds(text, ids);
+  const config = readWranglerConfig(once);
+  assert.doesNotThrow(() => assertStagingData(config));
+  for (const d of config.env.staging.d1_databases.slice(0, 3))
+    assert.equal(d.database_id, ids[d.database_name]);
+  assert.deepEqual(config.d1_databases, readWranglerConfig(text).d1_databases);
+  assert.equal(writeIds(once, ids), once);
 });
 
 test("only staging deploys; every other branch builds and tests without uploading", () => {

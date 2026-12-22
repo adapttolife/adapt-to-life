@@ -1,6 +1,6 @@
-// Staging is a version of the production Worker and shares the production
-// donor database and Worker secrets. These pin the two boundaries that keep a
-// staging preview from touching donors or sending mail of its own.
+// Staging has its own databases and sends no mail (F-002). These pin the
+// boundaries that keep it from touching donors or sending mail of its own, even
+// if production's secrets were put on it by mistake.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -57,8 +57,7 @@ const atl = parseJsonc(
 );
 const staging = atl.env.staging;
 
-// Worker secrets are shared by every version, so staging sees the same mail
-// credentials as production. Model that with placeholder values.
+// The worst case: production's credentials set on the staging Worker.
 const SHARED_SECRETS = {
   GMAIL_CLIENT_ID: "test-client",
   GMAIL_CLIENT_SECRET: "test-secret",
@@ -140,19 +139,19 @@ test("staging returns 404 for the Givebutter webhook and never touches the donor
   assert.deepEqual(mailCalls, []);
 });
 
-test("staging retains its team-restricted Resend mail transport", async () => {
-  assert.equal(staging.vars.MAIL_TRANSPORT, "resend");
-  assert.deepEqual(staging.send_email, [{ name: "SEND_EMAIL" }]);
+test("staging has no mail transport and no send_email binding", async () => {
+  assert.equal(staging.vars.MAIL_TRANSPORT, "none");
+  assert.deepEqual(staging.send_email, []);
   assert.equal(atl.vars.MAIL_TRANSPORT, "resend");
   assert.equal(staging.vars.MAIL_FROM_DOMAINS, atl.vars.MAIL_FROM_DOMAINS);
 });
 
-test("staging mail uses the configured Resend transport", async () => {
+test("staging cannot send even with production's mail credentials set on it", async () => {
   const env = { ...staging.vars, ...SHARED_SECRETS };
-  assert.equal(mailConfigured(env), true);
+  assert.equal(mailConfigured(env), false);
 });
 
-test("staging mails only the team allow list; production has none", async () => {
+test("code that names Resend itself still mails only the team from staging", async () => {
   assert.equal(staging.vars.ENV_NAME, "staging");
   assert.equal(atl.vars.ENV_NAME, "production");
   assert.equal(atl.vars.MAIL_ALLOW, undefined);
@@ -173,7 +172,8 @@ test("staging mails only the team allow list; production has none", async () => 
     return Response.json({ id: "staging-accepted" });
   };
   try {
-    const env = { ...staging.vars, ...SHARED_SECRETS };
+    // As src/newsletter-series.js and src/donor_journey.js do.
+    const env = { ...staging.vars, ...SHARED_SECRETS, MAIL_TRANSPORT: "resend" };
     const base = {
       from: "Adapt To Life <hello@mail.adapttolife.org>",
       subject: "s",

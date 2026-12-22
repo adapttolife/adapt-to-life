@@ -47,6 +47,30 @@ export function assertSeparateStagingWorker(config = readWranglerConfig()) {
   return name;
 }
 
+// Throws unless every database staging binds is its own (F-002, Nov 2026:
+// staging read and wrote production's waivers, intake and agent mail). An id is
+// required because wrangler would otherwise create or look up a database by
+// name during the deploy, and an empty one with no tables would go live.
+export function assertStagingData(config = readWranglerConfig()) {
+  const production = new Set(config.d1_databases.map((d) => d.database_id));
+  const missing = [];
+  for (const d of config.env.staging.d1_databases) {
+    if (production.has(d.database_id))
+      throw new Error(
+        `env.staging binds ${d.binding} to a production database (${d.database_id}). Refusing to build staging.`,
+      );
+    if (!d.database_name?.endsWith("-staging"))
+      throw new Error(
+        `env.staging binds ${d.binding} to "${d.database_name}", which is not a -staging database.`,
+      );
+    if (!d.database_id) missing.push(d.database_name);
+  }
+  if (missing.length)
+    throw new Error(
+      `env.staging has no database_id for ${missing.join(", ")}. Run \`cfrun node scripts/setup-staging-d1.mjs --create\` and commit the ids it writes to wrangler.jsonc.`,
+    );
+}
+
 export function wranglerArgs(branch, { deploy = false, dryRun = false } = {}) {
   if (deploy && !DEPLOYING_BRANCHES.has(branch))
     throw new Error(
@@ -68,6 +92,7 @@ export function runStaging({ deploy = process.argv.includes("--deploy") } = {}) 
     throw new Error("Only --deploy and --dry-run are supported.");
   const args = wranglerArgs(branch, { deploy, dryRun: extra.includes("--dry-run") });
   const worker = assertSeparateStagingWorker();
+  assertStagingData();
   console.log(
     args.includes("--dry-run")
       ? `Validating branch ${branch}: build and tests only, nothing uploaded (previews go through the playground)`

@@ -117,6 +117,8 @@ letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots
 - How the site looks and how it got here (real people first, then paper, oil and clay; the three
   section edges; the photo rule; scoped colors; a dated timeline): `docs/BRAND-UNIVERSE.md`.
 - Content standard, claims and page roles: `docs/CONTENT.md`.
+- The athlete portal (`/crew`, unlisted, email sign-in): `docs/CREW-PORTAL.md`. Nothing private goes
+  on it, and a video goes up only after our own post is live.
 - Money: `public/data/campaigns.json` (campaigns, goals, the road's stops), `src/fund.js` (how the
   bar fills), `docs/sponsor-letter.md` (named sponsorships).
 - No calculator needed: say what the money does, then one amount. Never make the reader add,

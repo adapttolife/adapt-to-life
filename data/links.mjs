@@ -32,6 +32,29 @@ export const HERO = {
   gift: 15,
 };
 
+// "Right now" cards at the top of /links (above #give) so a viewer tapping
+// "link in bio" from a live Reel lands straight on the active event page.
+// The primary item also appears as the first jump pill above the fold in the hero.
+export const FEATURED_NOW = [
+  {
+    key: "us-open-2027",
+    href: "/us-open-2027",
+    pill: "2027 US Open lottery",
+    tag: "Jan 13 to 19",
+    title: "2027 US Open Player Lottery",
+    line: "Free to enter. Every date, how to get ready and a calendar invite.",
+    primary: true,
+  },
+  {
+    key: "picklr-hybrid",
+    href: "/picklr#hybrid",
+    tag: "Sat, Jan 30",
+    title: "Learn to Play Hybrid at The Picklr",
+    line: "Free wheelchair and standing clinic in Mount Prospect, 1 to 3 p.m.",
+    primary: false,
+  },
+];
+
 // Mini Impact Studio scenes inside #give: every gift offered on /links covers
 // court nights, so every scene stays strictly on court-night play (zero
 // sidelines or tournament mismatch). Videos load lazily when visible and fall
@@ -253,7 +276,10 @@ export const FROM = {
   road: "give",
   "giving-tuesday": "give",
   gt: "give",
-  "us-open": "give",
+  now: "now",
+  lottery: "now",
+  "us-open": "now",
+  "us-open-2027": "now",
   give: "give",
   donate: "give",
   play: "play",
@@ -262,7 +288,8 @@ export const FROM = {
   brickhouse: "partners",
   picklr: "partners",
   ace: "partners",
-  hybrid: "stories",
+  hybrid: "now",
+  "picklr-hybrid": "now",
   classic: "stories",
   bob: "reels",
   reels: "reels",

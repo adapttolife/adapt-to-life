@@ -47,3 +47,15 @@ test("/links offers the picker's own gifts and lines", () => {
   assert.ok(main.includes(`href="/donate?amount=${def}&amp;frequency=monthly&amp;utm_source=link-in-bio`), "Donate starts at the picker's default");
   assert.match(main, /class="btn" href="\/donate[^"]*" data-give-link>Donate /, "the money button says Donate");
 });
+
+test("/links puts the 2027 US Open Player Lottery right at the top for bio visitors", () => {
+  const heroJump = main.match(/<nav class="lx-jump"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(heroJump, "hero jump bar is present");
+  assert.match(heroJump[1], /<a class="is-featured" href="\/us-open-2027\?utm_source=link-in-bio/, "US Open lottery is the first hero jump pill");
+  const flow = main.slice(main.indexOf('<div class="lx-flow">'));
+  const firstSec = flow.match(/<section class="lx-sec[^"]*" id="([^"]+)"/);
+  assert.equal(firstSec && firstSec[1], "now", "#now is the very first section in .lx-flow");
+  const nowSec = flow.slice(0, flow.indexOf("</section>"));
+  assert.ok(nowSec.includes('href="/us-open-2027?utm_source=link-in-bio'), "/us-open-2027 is in #now with bio UTMs");
+  assert.ok(nowSec.includes('href="/picklr?utm_source=link-in-bio') && nowSec.includes("#hybrid"), "/picklr#hybrid is paired in #now with bio UTMs");
+});

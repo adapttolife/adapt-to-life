@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   HERO,
+  FEATURED_NOW,
   GIVE_SCENES,
   REELS,
   VIDEO_HUB,
@@ -64,6 +65,11 @@ export function linksPage({ root, shell, metaBlock, esc, icon }) {
   const defMonthly = g.monthly.find((x) => x.a === g.def) || g.monthly[0];
   const defSceneKey = sceneKeyFor(defMonthly.a);
   const donateHref = (a, freq) => utm(`/donate?amount=${a}${freq === "monthly" ? "&amp;frequency=monthly" : ""}`, "give");
+
+  const featuredHero = FEATURED_NOW.find((x) => x.primary) || FEATURED_NOW[0];
+  const nowCards = FEATURED_NOW.map(
+    (item) => `      <li><a class="lx-now-card${item.primary ? " is-primary" : ""}" href="${utm(item.href, "now-" + item.key)}"><span class="lx-now-body"><span class="lx-now-tag">${esc(item.tag)}</span><b>${esc(item.title)}</b><span>${esc(item.line)}</span></span>${ARROW}</a></li>`,
+  ).join("\n");
 
   // Stage scenes inside #give: no poster= attribute (hero keeps the first
   // poster= in <main>), no autoplay attribute (script starts only the active
@@ -168,8 +174,24 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   /* quick jumps inside hero bottom */
   .lx-jump{ display:flex; gap:0.45rem; margin-top:0.85rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lx-jump::-webkit-scrollbar{ display:none; }
-  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:38px; padding:0 0.9rem; border-radius:999px; background:rgba(15,14,13,0.52); border:1px solid rgba(249,247,242,0.22); color:var(--cream); font-weight:700; font-size:0.86rem; text-decoration:none; white-space:nowrap; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; gap:0.35rem; min-height:38px; padding:0 0.9rem; border-radius:999px; background:rgba(15,14,13,0.52); border:1px solid rgba(249,247,242,0.22); color:var(--cream); font-weight:700; font-size:0.86rem; text-decoration:none; white-space:nowrap; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .lx-jump a:hover{ border-color:var(--orange); }
+  .lx-jump a.is-featured{ background:rgba(255,92,57,0.22); border-color:var(--orange); color:var(--cream); }
+  .lx-jump a.is-featured:hover{ background:rgba(255,92,57,0.34); }
+  .lx-jump .ix-svg{ width:0.9em; height:0.9em; flex:0 0 auto; }
+
+  /* 1b. #now: active bio-link destinations above #give */
+  .lx-now{ padding-top:1.55rem; padding-bottom:0.5rem; }
+  .lx-now-list{ list-style:none; margin:0.95rem 0 0; padding:0; display:grid; gap:0.7rem; }
+  .lx-now-card{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0.85rem; min-height:68px; padding:1rem 1.05rem; border-radius:18px; background:var(--photo-black); border:1px solid rgba(249,247,242,0.14); color:var(--cream); text-decoration:none; transition:border-color 180ms ease, background 180ms ease; }
+  .lx-now-card:hover{ border-color:var(--orange); }
+  .lx-now-card.is-primary{ border-color:rgba(255,92,57,0.62); background:linear-gradient(135deg, rgba(255,92,57,0.14) 0%, rgba(15,14,13,0.96) 62%); }
+  .lx-now-card.is-primary:hover{ border-color:var(--orange); background:linear-gradient(135deg, rgba(255,92,57,0.2) 0%, rgba(15,14,13,0.96) 62%); }
+  .lx-now-body{ display:block; min-width:0; }
+  .lx-now-tag{ display:inline-block; margin-bottom:0.35rem; font-family:var(--font-label); font-size:0.75rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
+  .lx-now-body b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.22rem; line-height:1.12; letter-spacing:-0.02em; color:var(--cream); text-wrap:balance; }
+  .lx-now-body > span:last-child{ display:block; margin-top:0.25rem; font-size:0.88rem; line-height:1.38; color:var(--cream-mute); }
+  .lx-now-card .ix-svg{ width:1.15em; height:1.15em; flex:0 0 auto; color:var(--orange); }
 
   /* sections: each owns its own background & symmetric padding for ?from= reorder */
   .lx-flow{ display:flex; flex-direction:column; }
@@ -362,8 +384,10 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
     .lx-h1{ font-size:clamp(2.5rem, 3.3vw, 3.25rem); }
     .lx-flow{ gap:1.5rem; min-width:0; }
     .lx-sec{ border-radius:26px; padding:2.25rem 2.25rem; }
+    .lx-now{ padding-top:2.25rem; padding-bottom:2.25rem; }
     .lx-give{ padding-top:2.25rem; }
     .lx-sec:not(.lx-sec--light):not(.lx-follow){ background:var(--night-raised); border:1px solid rgba(249,247,242,0.07); }
+    .lx-now-card{ background:var(--night); }
     .lx-giftcard{ background:var(--night); }
     .lx-rail{ margin-inline:-2.25rem; padding-inline:2.25rem; scroll-padding:0 2.25rem; }
     .lx-reels .lx-rail{ display:grid; grid-auto-flow:row; grid-template-columns:repeat(3, minmax(0,1fr)); margin-inline:0; padding-inline:0; overflow:visible; gap:1rem; }
@@ -377,7 +401,7 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
   }
 
   @media (prefers-reduced-motion: reduce){
-    .lx-vid, .lx-scene, .lx-scene video, .lx-seg-pill, .lx-amts button, .lx-reel-frame img, .lx-lead-media video, .lx-rules summary .ix-svg{ transition:none; }
+    .lx-vid, .lx-now-card, .lx-scene, .lx-scene video, .lx-seg-pill, .lx-amts button, .lx-reel-frame img, .lx-lead-media video, .lx-rules summary .ix-svg{ transition:none; }
     .lx-reel-item.is-active .lx-reel-frame img{ animation:none; }
   }
 </style>
@@ -400,6 +424,7 @@ ${shell.header}
           <a class="btn" href="${utm(`/donate?amount=${HERO.gift}`, "hero-donate")}" data-hero-give>Donate ${ARROW}</a>
         </div>
         <nav class="lx-jump" aria-label="On this page">
+          <a class="is-featured" href="${utm(featuredHero.href, "hero-" + featuredHero.key)}">${esc(featuredHero.pill || featuredHero.title)} ${ARROW}</a>
           <a href="#give">Give</a>
           <a href="#reels">Watch reels</a>
           <a href="#crew">Crew</a>
@@ -410,6 +435,14 @@ ${shell.header}
   </div>
 
   <div class="lx-flow">
+  <section class="lx-sec lx-now" id="now" data-key="now" aria-labelledby="lxNowH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxNowH">Right now</h2>
+    <ul class="lx-now-list" role="list">
+${nowCards}
+    </ul>
+  </section>
+
   <section class="lx-sec lx-give" id="give" data-key="give" aria-labelledby="lxGiveH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxGiveH">Cover a night on court</h2>

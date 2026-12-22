@@ -131,8 +131,9 @@ letters = the new version) with phone 390, iPad 768 and desktop 1440 screenshots
   cap block great media or animation; measure the page in a browser instead (`check-layout`).
   Page budgets catch accidents, they are not targets.
 - Standing copy rules: Adapt To Life funds and supports the crew and does not run it; the crew is
-  "Chicago Pickleball: Wheelie Big Dills" at first mention on a page and "the Wheelie Big Dills"
-  after; no absolutes in money or partner copy ("every week" is a campaign name); every money
+  "Chicago Pickleball: Wheelie Big Dills" at first mention on a website page and "the Wheelie Big
+  Dills" after (short social captions follow `adapt-to-life-brand-voice` and `adapt-to-life-instagram`
+  and use "the crew" or first names, with zero emojis by default); no absolutes in money or partner copy ("every week" is a campaign name); every money
   button says Donate; frame court-time donations as "A $15 donation covers an athlete's night on
   court" (never "puts an athlete on court", which reads like an entry fee); partner clubs are Open
   Court clubs, never a "home court"; the US Open picks players by lottery, so never promise a place;

@@ -53,8 +53,24 @@
   /* quick jumps inside hero bottom */
   .lx-jump{ display:flex; gap:0.45rem; margin-top:0.85rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lx-jump::-webkit-scrollbar{ display:none; }
-  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:38px; padding:0 0.9rem; border-radius:999px; background:rgba(15,14,13,0.52); border:1px solid rgba(249,247,242,0.22); color:var(--cream); font-weight:700; font-size:0.86rem; text-decoration:none; white-space:nowrap; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  .lx-jump a{ flex:0 0 auto; display:inline-flex; align-items:center; gap:0.35rem; min-height:38px; padding:0 0.9rem; border-radius:999px; background:rgba(15,14,13,0.52); border:1px solid rgba(249,247,242,0.22); color:var(--cream); font-weight:700; font-size:0.86rem; text-decoration:none; white-space:nowrap; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .lx-jump a:hover{ border-color:var(--orange); }
+  .lx-jump a.is-featured{ background:rgba(255,92,57,0.22); border-color:var(--orange); color:var(--cream); }
+  .lx-jump a.is-featured:hover{ background:rgba(255,92,57,0.34); }
+  .lx-jump .ix-svg{ width:0.9em; height:0.9em; flex:0 0 auto; }
+
+  /* 1b. #now: active bio-link destinations above #give */
+  .lx-now{ padding-top:1.55rem; padding-bottom:0.5rem; }
+  .lx-now-list{ list-style:none; margin:0.95rem 0 0; padding:0; display:grid; gap:0.7rem; }
+  .lx-now-card{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0.85rem; min-height:68px; padding:1rem 1.05rem; border-radius:18px; background:var(--photo-black); border:1px solid rgba(249,247,242,0.14); color:var(--cream); text-decoration:none; transition:border-color 180ms ease, background 180ms ease; }
+  .lx-now-card:hover{ border-color:var(--orange); }
+  .lx-now-card.is-primary{ border-color:rgba(255,92,57,0.62); background:linear-gradient(135deg, rgba(255,92,57,0.14) 0%, rgba(15,14,13,0.96) 62%); }
+  .lx-now-card.is-primary:hover{ border-color:var(--orange); background:linear-gradient(135deg, rgba(255,92,57,0.2) 0%, rgba(15,14,13,0.96) 62%); }
+  .lx-now-body{ display:block; min-width:0; }
+  .lx-now-tag{ display:inline-block; margin-bottom:0.35rem; font-family:var(--font-label); font-size:0.75rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
+  .lx-now-body b{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.22rem; line-height:1.12; letter-spacing:-0.02em; color:var(--cream); text-wrap:balance; }
+  .lx-now-body > span:last-child{ display:block; margin-top:0.25rem; font-size:0.88rem; line-height:1.38; color:var(--cream-mute); }
+  .lx-now-card .ix-svg{ width:1.15em; height:1.15em; flex:0 0 auto; color:var(--orange); }
 
   /* sections: each owns its own background & symmetric padding for ?from= reorder */
   .lx-flow{ display:flex; flex-direction:column; }
@@ -247,8 +263,10 @@
     .lx-h1{ font-size:clamp(2.5rem, 3.3vw, 3.25rem); }
     .lx-flow{ gap:1.5rem; min-width:0; }
     .lx-sec{ border-radius:26px; padding:2.25rem 2.25rem; }
+    .lx-now{ padding-top:2.25rem; padding-bottom:2.25rem; }
     .lx-give{ padding-top:2.25rem; }
     .lx-sec:not(.lx-sec--light):not(.lx-follow){ background:var(--night-raised); border:1px solid rgba(249,247,242,0.07); }
+    .lx-now-card{ background:var(--night); }
     .lx-giftcard{ background:var(--night); }
     .lx-rail{ margin-inline:-2.25rem; padding-inline:2.25rem; scroll-padding:0 2.25rem; }
     .lx-reels .lx-rail{ display:grid; grid-auto-flow:row; grid-template-columns:repeat(3, minmax(0,1fr)); margin-inline:0; padding-inline:0; overflow:visible; gap:1rem; }
@@ -262,7 +280,7 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .lx-vid, .lx-scene, .lx-scene video, .lx-seg-pill, .lx-amts button, .lx-reel-frame img, .lx-lead-media video, .lx-rules summary .ix-svg{ transition:none; }
+    .lx-vid, .lx-now-card, .lx-scene, .lx-scene video, .lx-seg-pill, .lx-amts button, .lx-reel-frame img, .lx-lead-media video, .lx-rules summary .ix-svg{ transition:none; }
     .lx-reel-item.is-active .lx-reel-frame img{ animation:none; }
   }
 </style>
@@ -364,6 +382,7 @@ fill="currentColor" stroke="none">
           <a class="btn" href="/donate?amount=15&amp;utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=hero-donate" data-hero-give>Donate <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
         </div>
         <nav class="lx-jump" aria-label="On this page">
+          <a class="is-featured" href="/us-open-2027?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=hero-us-open-2027">2027 US Open lottery <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
           <a href="#give">Give</a>
           <a href="#reels">Watch reels</a>
           <a href="#crew">Crew</a>
@@ -374,6 +393,15 @@ fill="currentColor" stroke="none">
   </div>
 
   <div class="lx-flow">
+  <section class="lx-sec lx-now" id="now" data-key="now" aria-labelledby="lxNowH">
+    <p class="lx-from-note">From the post you just saw</p>
+    <h2 id="lxNowH">Right now</h2>
+    <ul class="lx-now-list" role="list">
+      <li><a class="lx-now-card is-primary" href="/us-open-2027?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=now-us-open-2027"><span class="lx-now-body"><span class="lx-now-tag">Jan 13 to 19</span><b>2027 US Open Player Lottery</b><span>Free to enter. Every date, how to get ready and a calendar invite.</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+      <li><a class="lx-now-card" href="/picklr?utm_source=link-in-bio&amp;utm_medium=social&amp;utm_campaign=bio&amp;utm_content=now-picklr-hybrid#hybrid"><span class="lx-now-body"><span class="lx-now-tag">Sat, Jan 30</span><b>Learn to Play Hybrid at The Picklr</b><span>Free wheelchair and standing clinic in Mount Prospect, 1 to 3 p.m.</span></span><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a></li>
+    </ul>
+  </section>
+
   <section class="lx-sec lx-give" id="give" data-key="give" aria-labelledby="lxGiveH">
     <p class="lx-from-note">From the post you just saw</p>
     <h2 id="lxGiveH">Cover a night on court</h2>
@@ -809,7 +837,7 @@ fill="currentColor" stroke="none">
 <script>
 /* /links behaviour: hero loop, Mini Impact Studio, lead clip, reels motion, share, and ?from=<post>. */
 (function () {
-  var FROM = {"monster-smash":"medals","medals":"medals","crew":"crew","juan":"crew","app":"stories","bnb":"stories","bread-and-butter":"stories","road":"give","giving-tuesday":"give","gt":"give","us-open":"give","give":"give","donate":"give","play":"play","rules":"play","sponsor":"partners","brickhouse":"partners","picklr":"partners","ace":"partners","hybrid":"stories","classic":"stories","bob":"reels","reels":"reels","video":"reels"};
+  var FROM = {"monster-smash":"medals","medals":"medals","crew":"crew","juan":"crew","app":"stories","bnb":"stories","bread-and-butter":"stories","road":"give","giving-tuesday":"give","gt":"give","now":"now","lottery":"now","us-open":"now","us-open-2027":"now","give":"give","donate":"give","play":"play","rules":"play","sponsor":"partners","brickhouse":"partners","picklr":"partners","ace":"partners","hybrid":"now","picklr-hybrid":"now","classic":"stories","bob":"reels","reels":"reels","video":"reels"};
   var FROM_GIFT = {"giving-tuesday":15,"gt":15};
   var q = new URLSearchParams(location.search);
   var from = (q.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);

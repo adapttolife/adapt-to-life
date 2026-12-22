@@ -1516,7 +1516,7 @@ export default {
 
     // Site video needs byte ranges for iPhone Safari; see src/video_range.js.
     // Production routes /videos/* through the Worker (run_worker_first).
-    if (isVideoRequest(request, url)) return serveVideo(request, env);
+    if (isVideoRequest(request, url)) return serveVideo(request, env, ctx);
 
     // Signing hub: sign.adapttolife.org is the one place to sign the universal release.
     // Both site footers link here (?source=atl|asnm). Bare visits land on the release.

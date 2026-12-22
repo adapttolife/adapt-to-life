@@ -43,6 +43,14 @@ export const D1_SCHEMAS = {
   "atl-governance": ["schema/governance.sql"],
 };
 
+// Staging's own copies (F-002) are built from, and checked against, the same
+// files, so a migration has to reach both.
+export const STAGING_D1S = ["atl-waivers", "agent-mail", "atl-intake"].map(
+  (name) => `${name}-staging`,
+);
+for (const name of STAGING_D1S)
+  D1_SCHEMAS[name] = D1_SCHEMAS[name.replace(/-staging$/, "")];
+
 // Live tables no file here defines, on purpose, with the reason. Any other
 // live-only table fails the check: it is either a table this repo writes and
 // forgot to define, or debris someone should look at.

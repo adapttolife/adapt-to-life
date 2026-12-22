@@ -258,9 +258,9 @@
       // here by scripts/setup-staging-d1.mjs --create; until each one is set,
       // scripts/branch-preview.mjs refuses to build or deploy staging.
       "d1_databases": [
-        { "binding": "WAIVERS_DB", "database_name": "atl-waivers-staging" },
-        { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail-staging" },
-        { "binding": "INTAKE", "database_name": "atl-intake-staging" },
+        { "binding": "WAIVERS_DB", "database_name": "atl-waivers-staging", "database_id": "7a486de2-2470-4194-ae7a-2d1a1ded6432" },
+        { "binding": "AGENT_MAIL_DB", "database_name": "agent-mail-staging", "database_id": "e6239b46-8600-4dd9-91a5-a3cefee89e80" },
+        { "binding": "INTAKE", "database_name": "atl-intake-staging", "database_id": "78a2cbc0-91eb-45a9-a085-3ad344aa0fb2" },
         { "binding": "ASNM_DB", "database_name": "asnm-db-staging", "database_id": "d3f67da7-60a3-44b6-9215-28665492d3f9" }
       ],
       "r2_buckets": [],

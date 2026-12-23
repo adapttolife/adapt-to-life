@@ -17,6 +17,7 @@ import { mailConfigured } from "./mail-transport.js";
 import { overFormLimit } from "./turnstile.js";
 import { getGoogleAccessToken } from "./google.js";
 import { fetchWaiverPdfBytes } from "./waiver.js";
+import { withD1Retry } from "./d1_retry.js";
 
 const COOKIE_HTTPS = "__Host-gov";
 const COOKIE_LOCAL = "gov_sess";
@@ -3599,7 +3600,7 @@ async function dispatchCompletionEmails(env, envelopeId) {
 // Cron sweep: recover stuck emails, stranded next-step invites, stuck finalizations,
 // unqueued completion notices, and pending Drive uploads
 // ---------------------------------------------------------------------------
-export async function sweepGovernance(env) {
+export async function sweepGovernance(env, { retryOpts } = {}) {
   if (!env.GOV_DB) return { emails: 0, invited: 0, finalized: 0, archives: 0 };
   const db = env.GOV_DB;
   const at = new Date().toISOString();
@@ -3609,34 +3610,53 @@ export async function sweepGovernance(env) {
   const origin = String(env.GOV_BASE_URL || "https://adapttolife.org").replace(/\/+$/, "");
 
   // 1. Reclaim stuck 'running' emails (>15m) inside 20h window; fail & redact anything past cap/window.
-  await db
-    .prepare(
-      `UPDATE gov_email_outbox
-       SET status = CASE WHEN created_at > ? AND attempts < ? THEN 'pending' ELSE 'failed' END,
-           last_error = COALESCE(last_error, 'Reclaimed after interrupted send'),
-           next_attempt_at = CASE WHEN created_at > ? AND attempts < ? THEN ? ELSE NULL END
-       WHERE status = 'running' AND claimed_at < ?`,
-    )
-    .bind(windowCut, MAX_EMAIL_ATTEMPTS, windowCut, MAX_EMAIL_ATTEMPTS, at, staleEmailCut)
-    .run();
-  await db
-    .prepare(
-      `UPDATE gov_email_outbox
-       SET subject = CASE WHEN kind = 'code' THEN 'Verification code failed (redacted)' ELSE subject END,
-           text_body = '[redacted after failure]',
-           html_body = '[redacted after failure]'
-       WHERE status = 'failed' AND kind IN ('invite','code') AND text_body <> '[redacted after failure]'`,
-    )
-    .run();
+  await withD1Retry(
+    () =>
+      db
+        .prepare(
+          `UPDATE gov_email_outbox
+           SET status = CASE WHEN created_at > ? AND attempts < ? THEN 'pending' ELSE 'failed' END,
+               last_error = COALESCE(last_error, 'Reclaimed after interrupted send'),
+               next_attempt_at = CASE WHEN created_at > ? AND attempts < ? THEN ? ELSE NULL END
+           WHERE status = 'running' AND claimed_at < ?`,
+        )
+        .bind(
+          windowCut,
+          MAX_EMAIL_ATTEMPTS,
+          windowCut,
+          MAX_EMAIL_ATTEMPTS,
+          at,
+          staleEmailCut,
+        )
+        .run(),
+    retryOpts,
+  );
+  await withD1Retry(
+    () =>
+      db
+        .prepare(
+          `UPDATE gov_email_outbox
+           SET subject = CASE WHEN kind = 'code' THEN 'Verification code failed (redacted)' ELSE subject END,
+               text_body = '[redacted after failure]',
+               html_body = '[redacted after failure]'
+           WHERE status = 'failed' AND kind IN ('invite','code') AND text_body <> '[redacted after failure]'`,
+        )
+        .run(),
+    retryOpts,
+  );
 
   const dueEmails =
     (
-      await db
-        .prepare(
-          "SELECT id FROM gov_email_outbox WHERE status = 'pending' AND (next_attempt_at IS NULL OR next_attempt_at <= ?) ORDER BY created_at ASC LIMIT 20",
-        )
-        .bind(at)
-        .all()
+      await withD1Retry(
+        () =>
+          db
+            .prepare(
+              "SELECT id FROM gov_email_outbox WHERE status = 'pending' AND (next_attempt_at IS NULL OR next_attempt_at <= ?) ORDER BY created_at ASC LIMIT 20",
+            )
+            .bind(at)
+            .all(),
+        retryOpts,
+      )
     ).results || [];
   let emails = 0;
   for (const r of dueEmails) {
@@ -3647,24 +3667,32 @@ export async function sweepGovernance(env) {
   // 2. Rescue any stranded 'waiting' signers whose step is unlocked (e.g. request died right after commit).
   const strandedSteps =
     (
-      await db
-        .prepare(
-          `SELECT DISTINCT ge.id AS envelope_id, gs.step
-           FROM gov_envelopes ge
-           JOIN gov_signers gs ON gs.envelope_id = ge.id
-           WHERE ge.status IN ('sent','in_progress')
-             AND gs.status = 'waiting'
-             AND NOT EXISTS (
-               SELECT 1 FROM gov_signers prev
-               WHERE prev.envelope_id = ge.id AND prev.step < gs.step AND prev.status <> 'signed'
-             )
-           ORDER BY gs.step ASC LIMIT 5`,
-        )
-        .all()
+      await withD1Retry(
+        () =>
+          db
+            .prepare(
+              `SELECT DISTINCT ge.id AS envelope_id, gs.step
+               FROM gov_envelopes ge
+               JOIN gov_signers gs ON gs.envelope_id = ge.id
+               WHERE ge.status IN ('sent','in_progress')
+                 AND gs.status = 'waiting'
+                 AND NOT EXISTS (
+                   SELECT 1 FROM gov_signers prev
+                   WHERE prev.envelope_id = ge.id AND prev.step < gs.step AND prev.status <> 'signed'
+                 )
+               ORDER BY gs.step ASC LIMIT 5`,
+            )
+            .all(),
+        retryOpts,
+      )
     ).results || [];
   let invited = 0;
   for (const row of strandedSteps) {
-    const envRow = await db.prepare("SELECT * FROM gov_envelopes WHERE id = ?").bind(row.envelope_id).first();
+    const envRow = await withD1Retry(
+      () =>
+        db.prepare("SELECT * FROM gov_envelopes WHERE id = ?").bind(row.envelope_id).first(),
+      retryOpts,
+    );
     if (!envRow) continue;
     const issued = await sendInvitesForStep(env, origin, envRow, Number(row.step));
     invited += issued.length;
@@ -3674,19 +3702,23 @@ export async function sweepGovernance(env) {
   //    but finalization stalled, crashed, or waited for mail-provider retry.
   const stuckEnvs =
     (
-      await db
-        .prepare(
-          `SELECT ge.id FROM gov_envelopes ge
-           WHERE (ge.status IN ('sent','in_progress') OR (ge.status = 'finalizing' AND ge.finalizing_started_at < ?))
-             AND NOT EXISTS (SELECT 1 FROM gov_signers gs WHERE gs.envelope_id = ge.id AND gs.status <> 'signed')
-             AND EXISTS (SELECT 1 FROM gov_signers gs WHERE gs.envelope_id = ge.id)
-             AND (ge.gate <> 'after_part_b' OR NOT EXISTS (
-               SELECT 1 FROM gov_signers gs WHERE gs.envelope_id = ge.id AND gs.delivered_at IS NULL
-             ))
-           LIMIT 5`,
-        )
-        .bind(staleFinalizeCut)
-        .all()
+      await withD1Retry(
+        () =>
+          db
+            .prepare(
+              `SELECT ge.id FROM gov_envelopes ge
+               WHERE (ge.status IN ('sent','in_progress') OR (ge.status = 'finalizing' AND ge.finalizing_started_at < ?))
+                 AND NOT EXISTS (SELECT 1 FROM gov_signers gs WHERE gs.envelope_id = ge.id AND gs.status <> 'signed')
+                 AND EXISTS (SELECT 1 FROM gov_signers gs WHERE gs.envelope_id = ge.id)
+                 AND (ge.gate <> 'after_part_b' OR NOT EXISTS (
+                   SELECT 1 FROM gov_signers gs WHERE gs.envelope_id = ge.id AND gs.delivered_at IS NULL
+                 ))
+               LIMIT 5`,
+            )
+            .bind(staleFinalizeCut)
+            .all(),
+        retryOpts,
+      )
     ).results || [];
   let finalized = 0;
   for (const r of stuckEnvs) {
@@ -3701,14 +3733,18 @@ export async function sweepGovernance(env) {
   // 4. Rescue any completed envelope whose completion emails were not yet queued before a crash.
   const unemailed =
     (
-      await db
-        .prepare(
-          `SELECT ge.id FROM gov_envelopes ge
-           WHERE ge.status = 'completed'
-             AND NOT EXISTS (SELECT 1 FROM gov_email_outbox eo WHERE eo.envelope_id = ge.id AND eo.kind = 'executed')
-           LIMIT 5`,
-        )
-        .all()
+      await withD1Retry(
+        () =>
+          db
+            .prepare(
+              `SELECT ge.id FROM gov_envelopes ge
+               WHERE ge.status = 'completed'
+                 AND NOT EXISTS (SELECT 1 FROM gov_email_outbox eo WHERE eo.envelope_id = ge.id AND eo.kind = 'executed')
+               LIMIT 5`,
+            )
+            .all(),
+        retryOpts,
+      )
     ).results || [];
   for (const r of unemailed) {
     try {
@@ -3721,15 +3757,19 @@ export async function sweepGovernance(env) {
   // 5. Retry pending or stale 'uploading' Drive archives.
   const dueArchives =
     (
-      await db
-        .prepare(
-          `SELECT id FROM gov_envelopes
-           WHERE status = 'completed' AND drive_attempts < ?
-             AND (drive_status = 'pending' OR (drive_status = 'uploading' AND (drive_last_attempt_at IS NULL OR drive_last_attempt_at < ?)))
-           ORDER BY completed_at ASC LIMIT 5`,
-        )
-        .bind(MAX_DRIVE_ATTEMPTS, staleEmailCut)
-        .all()
+      await withD1Retry(
+        () =>
+          db
+            .prepare(
+              `SELECT id FROM gov_envelopes
+               WHERE status = 'completed' AND drive_attempts < ?
+                 AND (drive_status = 'pending' OR (drive_status = 'uploading' AND (drive_last_attempt_at IS NULL OR drive_last_attempt_at < ?)))
+               ORDER BY completed_at ASC LIMIT 5`,
+            )
+            .bind(MAX_DRIVE_ATTEMPTS, staleEmailCut)
+            .all(),
+        retryOpts,
+      )
     ).results || [];
   let archives = 0;
   for (const r of dueArchives) {

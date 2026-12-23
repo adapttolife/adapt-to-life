@@ -21,9 +21,11 @@ export function isTransientD1Error(err) {
 }
 
 export async function withD1Retry(fn, opts = {}) {
-  const maxAttempts = opts.maxAttempts ?? MAX_ATTEMPTS;
-  const sleep = opts.sleep || defaultSleep;
-  const random = opts.random || Math.random;
+  const {
+    maxAttempts = MAX_ATTEMPTS,
+    sleep = defaultSleep,
+    random = Math.random,
+  } = opts || {};
 
   for (let attempt = 1; ; attempt++) {
     try {

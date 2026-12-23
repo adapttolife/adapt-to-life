@@ -9,6 +9,7 @@
 // sent them. docs/CREW-PORTAL.md has the whole picture.
 import { overFormLimit, RATE_LIMITED, verifyTurnstile } from "./turnstile.js";
 import { sendMail } from "./mail-transport.js";
+import { withD1Retry } from "./d1_retry.js";
 
 const COOKIE = "__Host-atl_crew";
 const SESSION_DAYS = 90;
@@ -375,14 +376,18 @@ export async function handleCrew(request, env, url, ctx, now = Date.now()) {
 }
 
 // Cron: forget old activity, alerts and expired sign-ins.
-export async function sweepCrew(env, now = Date.now()) {
+export async function sweepCrew(env, now = Date.now(), retryOpts) {
   if (!env.CREW_DB) return;
   const old = iso(now - 30 * DAY);
-  await env.CREW_DB.batch([
-    env.CREW_DB.prepare("DELETE FROM crew_events WHERE created_at < ?").bind(old),
-    env.CREW_DB.prepare("DELETE FROM crew_alerts WHERE created_at < ?").bind(old),
-    env.CREW_DB.prepare("DELETE FROM crew_sessions WHERE expires_at < ?").bind(
-      iso(now),
-    ),
-  ]);
+  await withD1Retry(
+    () =>
+      env.CREW_DB.batch([
+        env.CREW_DB.prepare("DELETE FROM crew_events WHERE created_at < ?").bind(old),
+        env.CREW_DB.prepare("DELETE FROM crew_alerts WHERE created_at < ?").bind(old),
+        env.CREW_DB.prepare("DELETE FROM crew_sessions WHERE expires_at < ?").bind(
+          iso(now),
+        ),
+      ]),
+    retryOpts,
+  );
 }

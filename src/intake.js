@@ -1,5 +1,6 @@
 import { mailConfigured, sendMail } from "./mail-transport.js";
 import { windowOpen } from "./mail-window.js";
+import { withD1Retry } from "./d1_retry.js";
 // Intake — every form submission across every Adapt To Life property lands here,
 // and Alec gets an email about it.
 //
@@ -243,21 +244,29 @@ export async function notifyIntake(env, id) {
  * The cron's job: anything still unnotified gets another try. This is what makes
  * an email outage a delay instead of a loss.
  */
-export async function sweepIntake(env, limit = 25) {
+export async function sweepIntake(env, limit = 25, retryOpts) {
   const expired = new Date(Date.now() - 15 * 60_000).toISOString();
-  await env.INTAKE.prepare(
-    "UPDATE intake_delivery_claims SET state='review',error='Sender interrupted: verify provider acceptance before retry' WHERE state='sending' AND started_at<?",
-  )
-    .bind(expired)
-    .run();
-  const { results: rows } = await env.INTAKE.prepare(
-    `SELECT intake.* FROM intake
-    JOIN intake_delivery_claims c ON c.intake_id=intake.id
-    WHERE notified_at IS NULL AND COALESCE(is_canary,0)=0 AND c.state='pending'
-    ORDER BY received_at ASC LIMIT ?`,
-  )
-    .bind(limit)
-    .all();
+  await withD1Retry(
+    () =>
+      env.INTAKE.prepare(
+        "UPDATE intake_delivery_claims SET state='review',error='Sender interrupted: verify provider acceptance before retry' WHERE state='sending' AND started_at<?",
+      )
+        .bind(expired)
+        .run(),
+    retryOpts,
+  );
+  const { results: rows } = await withD1Retry(
+    () =>
+      env.INTAKE.prepare(
+        `SELECT intake.* FROM intake
+        JOIN intake_delivery_claims c ON c.intake_id=intake.id
+        WHERE notified_at IS NULL AND COALESCE(is_canary,0)=0 AND c.state='pending'
+        ORDER BY received_at ASC LIMIT ?`,
+      )
+        .bind(limit)
+        .all(),
+    retryOpts,
+  );
   let sent = 0;
   for (const row of rows) if (await notifyIntakeRow(env, row)) sent++;
   return { swept: rows.length, sent, failed: rows.length - sent };

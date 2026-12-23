@@ -1,5 +1,6 @@
 import { sendMail } from "./mail-transport.js";
 import { BRANDS, brandFor, topicIdFor } from "./newsletter-brands.js";
+import { withD1Retry } from "./d1_retry.js";
 // src/newsletter-series.js — the welcome email every new subscriber gets, the
 // unsubscribe link and page, for each brand this Worker keeps a list for
 // (src/newsletter-brands.js: Adapt To Life and Adapt Body Shop).
@@ -786,13 +787,20 @@ async function workRow(env, row, { now = Date.now(), assetOrigin } = {}) {
 
 // The cron: everything due, a handful at a time (Resend allows a few requests
 // a second, and each row is a few calls).
-export async function runWelcomeSeries(env, { now = Date.now(), limit = 20 } = {}) {
+export async function runWelcomeSeries(
+  env,
+  { now = Date.now(), limit = 20, retryOpts } = {},
+) {
   if (!seriesEnabled(env)) return { ok: true, skipped: "disabled" };
-  const { results = [] } = await env.AGENT_MAIL_DB.prepare(
-    "SELECT email FROM newsletter_journey WHERE status = 'active' AND next_at <= ? AND (claimed_until IS NULL OR claimed_until < ?) ORDER BY next_at LIMIT ?",
-  )
-    .bind(iso(now), iso(now), limit)
-    .all();
+  const { results = [] } = await withD1Retry(
+    () =>
+      env.AGENT_MAIL_DB.prepare(
+        "SELECT email FROM newsletter_journey WHERE status = 'active' AND next_at <= ? AND (claimed_until IS NULL OR claimed_until < ?) ORDER BY next_at LIMIT ?",
+      )
+        .bind(iso(now), iso(now), limit)
+        .all(),
+    retryOpts,
+  );
   let sent = 0;
   let failed = 0;
   for (const { email } of results) {

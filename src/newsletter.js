@@ -42,6 +42,7 @@ import {
   retryDelayMs,
   windowRefusal,
 } from "./mail-window.js";
+import { withD1Retry } from "./d1_retry.js";
 
 const fail = {
   ok: false,
@@ -198,19 +199,23 @@ async function optIn(env, brand, email, { justCreated = false } = {}) {
 
 // Writes to this Worker's row. `onlyRunning` keeps a late write from undoing a
 // state another path already settled (a finished send, an unsubscribe).
-async function save(db, key, fields, { onlyRunning = false } = {}) {
+async function save(db, key, fields, { onlyRunning = false, retryOpts } = {}) {
   const keys = Object.keys(fields);
-  await db
-    .prepare(
-      `UPDATE newsletter_signups SET ${keys.map((k) => `${k}=?`).join(",")} WHERE env=? AND brand=? AND email=?${onlyRunning ? " AND state='running'" : ""}`,
-    )
-    .bind(...keys.map((k) => fields[k]), key.env, key.brand, key.email)
-    .run();
+  await withD1Retry(
+    () =>
+      db
+        .prepare(
+          `UPDATE newsletter_signups SET ${keys.map((k) => `${k}=?`).join(",")} WHERE env=? AND brand=? AND email=?${onlyRunning ? " AND state='running'" : ""}`,
+        )
+        .bind(...keys.map((k) => fields[k]), key.env, key.brand, key.email)
+        .run(),
+    retryOpts,
+  );
 }
 
 // The welcome as it will go out on every attempt, and the start of its window,
 // written together before the first call to Resend and never changed after.
-async function frozenWelcome(env, db, brand, email, claim) {
+async function frozenWelcome(env, db, brand, email, claim, retryOpts) {
   const key = [ownEnv(env), brand.key, email];
   if (claim.welcome_rendered && claim.welcome_first_attempted_at)
     return {
@@ -219,18 +224,26 @@ async function frozenWelcome(env, db, brand, email, claim) {
       first: false,
     };
   const msg = await listMessage(env, email, WELCOME_FOR[brand.key]);
-  await db
-    .prepare(
-      "UPDATE newsletter_signups SET welcome_rendered=COALESCE(welcome_rendered,?),welcome_first_attempted_at=COALESCE(welcome_first_attempted_at,?) WHERE env=? AND brand=? AND email=?",
-    )
-    .bind(JSON.stringify(msg), nowIso(), ...key)
-    .run();
-  const saved = await db
-    .prepare(
-      "SELECT welcome_rendered,welcome_first_attempted_at FROM newsletter_signups WHERE env=? AND brand=? AND email=?",
-    )
-    .bind(...key)
-    .first();
+  await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "UPDATE newsletter_signups SET welcome_rendered=COALESCE(welcome_rendered,?),welcome_first_attempted_at=COALESCE(welcome_first_attempted_at,?) WHERE env=? AND brand=? AND email=?",
+        )
+        .bind(JSON.stringify(msg), nowIso(), ...key)
+        .run(),
+    retryOpts,
+  );
+  const saved = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT welcome_rendered,welcome_first_attempted_at FROM newsletter_signups WHERE env=? AND brand=? AND email=?",
+        )
+        .bind(...key)
+        .first(),
+    retryOpts,
+  );
   if (!saved?.welcome_rendered || !saved.welcome_first_attempted_at)
     throw new Error("Rendered welcome was not stored");
   return {
@@ -242,11 +255,12 @@ async function frozenWelcome(env, db, brand, email, claim) {
 
 // One pass over a signup's unfinished steps, if it is due and this Worker owns
 // it. The outcome is written to the row; it throws only if D1 itself fails.
-export async function processSignup(env, brandKey, input) {
+export async function processSignup(env, brandKey, input, { retryOpts } = {}) {
   const db = env.AGENT_MAIL_DB;
   const brand = brandFor(brandKey);
   const email = normalizeEmail(input);
   const at = nowIso();
+  // Lease claim increments attempts and returns the claimed row; keep unwrapped.
   const claim = await db
     .prepare(
       "UPDATE newsletter_signups SET state='running',attempts=attempts+1,started_at=?,error=NULL WHERE env=? AND brand=? AND email=? AND state='pending' AND (next_attempt_at IS NULL OR next_attempt_at<=?) RETURNING *",
@@ -256,19 +270,23 @@ export async function processSignup(env, brandKey, input) {
   if (!claim) return { state: "skipped" };
   const key = { env: ownEnv(env), brand: brandKey, email };
   const done = (fields = {}) =>
-    save(db, key, { state: "done", next_attempt_at: null, ...fields });
+    save(db, key, { state: "done", next_attempt_at: null, ...fields }, { retryOpts });
   // Whether they left this list while this pass was running (the row's
   // unsubscribed_at, set by unsubscribe()). Checked before any step that
   // would opt them in or mail them.
   const leftSince = async () =>
     Boolean(
       (
-        await db
-          .prepare(
-            "SELECT unsubscribed_at FROM newsletter_signups WHERE env=? AND brand=? AND email=?",
-          )
-          .bind(key.env, key.brand, key.email)
-          .first()
+        await withD1Retry(
+          () =>
+            db
+              .prepare(
+                "SELECT unsubscribed_at FROM newsletter_signups WHERE env=? AND brand=? AND email=?",
+              )
+              .bind(key.env, key.brand, key.email)
+              .first(),
+          retryOpts,
+        )
       )?.unsubscribed_at,
     );
 
@@ -297,7 +315,7 @@ export async function processSignup(env, brandKey, input) {
     let contact = { id: null, created: false };
     if (!claim.contact_at) {
       contact = await ensureContact(env, brand, email, claim.name);
-      await save(db, key, { contact_at: nowIso() });
+      await save(db, key, { contact_at: nowIso() }, { retryOpts });
     }
     step = "topic";
     if (!claim.topic_at) {
@@ -306,7 +324,7 @@ export async function processSignup(env, brandKey, input) {
         return { state: "done", unsubscribed: true };
       }
       await optIn(env, brand, email, { justCreated: contact.created });
-      await save(db, key, { topic_at: nowIso() });
+      await save(db, key, { topic_at: nowIso() }, { retryOpts });
     }
     step = "welcome";
     if (!claim.welcome_at) {
@@ -334,6 +352,7 @@ export async function processSignup(env, brandKey, input) {
         brand,
         email,
         claim,
+        retryOpts,
       ));
       const refusal = windowRefusal(firstAttemptedAt);
       if (refusal) {
@@ -380,7 +399,12 @@ export async function processSignup(env, brandKey, input) {
     else if (err?.retryable !== false && claim.attempts < MAX_SIGNUP_ATTEMPTS)
       next = new Date(Date.now() + retryDelayMs(claim.attempts)).toISOString();
     const state = next ? "pending" : "review";
-    await save(db, key, { state, next_attempt_at: next, error }, { onlyRunning: true });
+    await save(
+      db,
+      key,
+      { state, next_attempt_at: next, error },
+      { onlyRunning: true, retryOpts },
+    );
     console.error("newsletter signup step failed", {
       brand: brandKey,
       step,
@@ -406,45 +430,63 @@ export async function processSignup(env, brandKey, input) {
 
 // Cron: signups cut off mid step, then everything due, a few at a time (each
 // is several Resend calls, and Resend allows a few a second).
-export async function sweepSignups(env, { limit = 10 } = {}) {
+export async function sweepSignups(env, { limit = 10, retryOpts } = {}) {
   const db = env.AGENT_MAIL_DB;
   if (!db || !env.RESEND_API_KEY) return { processed: 0 };
   const cut = new Date(Date.now() - 15 * 60e3).toISOString();
   const windowStart = new Date(Date.now() - RETRY_WINDOW_MS).toISOString();
-  // Contact and Topic steps are safe to repeat. A welcome that may have been
-  // sent is safe to repeat only with its frozen copy inside the window.
-  const interrupted = await db
-    .prepare(
-      `UPDATE newsletter_signups SET state=CASE
-         WHEN unsubscribed_at IS NOT NULL THEN 'done'
-         WHEN welcome_at IS NOT NULL OR welcome_first_attempted_at IS NULL THEN 'pending'
-         WHEN welcome_rendered IS NOT NULL AND welcome_first_attempted_at>? THEN 'pending'
-         ELSE 'review' END,
-       error='Interrupted; finishing the remaining steps'
-       WHERE state='running' AND started_at<? AND env=?
-       RETURNING brand,email,state`,
-    )
-    .bind(windowStart, cut, ownEnv(env))
-    .all();
-  for (const r of interrupted.results || [])
-    if (r.state === "review")
-      await recordTransactionalFailure(
-        env,
-        `newsletter:${r.brand} welcome`,
-        r.email,
-        new Error(
-          "Interrupted welcome past its retry window; check Resend's log by tag before resending",
-        ),
-      );
-  const due = await db
-    .prepare(
-      "SELECT brand,email FROM newsletter_signups WHERE state='pending' AND env=? AND (next_attempt_at IS NULL OR next_attempt_at<=?) ORDER BY joined_at LIMIT ?",
-    )
-    .bind(ownEnv(env), nowIso(), limit)
-    .all();
+  // Steady-state ticks have no stuck 'running' rows; check with a retryable read
+  // before issuing the non-retryable UPDATE ... RETURNING.
+  const hasStuck = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT 1 FROM newsletter_signups WHERE state='running' AND started_at<? AND env=? LIMIT 1",
+        )
+        .bind(cut, ownEnv(env))
+        .first(),
+    retryOpts,
+  );
+  if (hasStuck) {
+    // Contact and Topic steps are safe to repeat. A welcome that may have been
+    // sent is safe to repeat only with its frozen copy inside the window.
+    const interrupted = await db
+      .prepare(
+        `UPDATE newsletter_signups SET state=CASE
+           WHEN unsubscribed_at IS NOT NULL THEN 'done'
+           WHEN welcome_at IS NOT NULL OR welcome_first_attempted_at IS NULL THEN 'pending'
+           WHEN welcome_rendered IS NOT NULL AND welcome_first_attempted_at>? THEN 'pending'
+           ELSE 'review' END,
+         error='Interrupted; finishing the remaining steps'
+         WHERE state='running' AND started_at<? AND env=?
+         RETURNING brand,email,state`,
+      )
+      .bind(windowStart, cut, ownEnv(env))
+      .all();
+    for (const r of interrupted.results || [])
+      if (r.state === "review")
+        await recordTransactionalFailure(
+          env,
+          `newsletter:${r.brand} welcome`,
+          r.email,
+          new Error(
+            "Interrupted welcome past its retry window; check Resend's log by tag before resending",
+          ),
+        );
+  }
+  const due = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT brand,email FROM newsletter_signups WHERE state='pending' AND env=? AND (next_attempt_at IS NULL OR next_attempt_at<=?) ORDER BY joined_at LIMIT ?",
+        )
+        .bind(ownEnv(env), nowIso(), limit)
+        .all(),
+    retryOpts,
+  );
   for (const r of due.results || []) {
     if (!signupConfigured(env, r.brand)) continue;
-    await processSignup(env, r.brand, r.email);
+    await processSignup(env, r.brand, r.email, { retryOpts });
   }
   return { processed: (due.results || []).length };
 }

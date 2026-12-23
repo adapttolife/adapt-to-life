@@ -15,6 +15,7 @@ import {
   recordTransactionalFailure,
 } from "./email.js";
 import { RETRY_WINDOW_MS, windowRefusal, nextAttemptAt } from "./mail-window.js";
+import { withD1Retry } from "./d1_retry.js";
 const now = () => new Date().toISOString();
 const ownEnv = (env) => env.ENV_NAME || "production";
 export function queueOriginal(db, id, payload, envName = "production") {
@@ -187,36 +188,56 @@ export async function processOriginal(env, id) {
   // Cross-DB projection can retry after success without ever re-sending mail.
   await reconcileOriginal(env, id);
 }
-export async function recoverOriginals(env) {
+export async function recoverOriginals(env, { retryOpts } = {}) {
   const db = env.WAIVERS_DB,
     cut = new Date(Date.now() - 15 * 60e3).toISOString();
-  // Resend collapses a repeat of the same key and body for 24 hours, so an
-  // interrupted Resend send inside the window can go again; others need review.
+  // Steady-state ticks have no stuck 'running' rows; check with a retryable read
+  // before issuing the non-retryable UPDATE ... RETURNING.
   const windowStart = new Date(Date.now() - RETRY_WINDOW_MS).toISOString();
-  const interrupted = await db
-    .prepare(
-      `UPDATE form_record_deliveries SET
-         state=CASE WHEN ?=1 AND first_attempted_at>? THEN 'pending' ELSE 'review' END,
-         error='Interrupted original send: verify provider before retry'
-       WHERE state='running' AND started_at<? AND env=?
-       RETURNING submission_id,state`,
-    )
-    .bind(env.MAIL_TRANSPORT === "resend" ? 1 : 0, windowStart, cut, ownEnv(env))
-    .all();
-  for (const r of interrupted.results || [])
-    if (r.state === "review")
-      await recordTransactionalFailure(
-        env,
-        "receipt:interrupted contact original",
-        HOUSE_INBOX,
-        Error(`Interrupted original copy for ${r.submission_id}; inspect before retry`),
-      );
-  const rows = await db
-    .prepare(
-      "SELECT submission_id FROM form_record_deliveries WHERE env=? AND ((state='pending' AND (next_attempt_at IS NULL OR next_attempt_at<=?)) OR (state='done' AND mirrored_at IS NULL)) ORDER BY submission_id LIMIT 25",
-    )
-    .bind(ownEnv(env), now())
-    .all();
+  const hasStuck = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT 1 FROM form_record_deliveries WHERE state='running' AND started_at<? AND env=? LIMIT 1",
+        )
+        .bind(cut, ownEnv(env))
+        .first(),
+    retryOpts,
+  );
+  if (hasStuck) {
+    // Resend collapses a repeat of the same key and body for 24 hours, so an
+    // interrupted Resend send inside the window can go again; others need review.
+    const interrupted = await db
+      .prepare(
+        `UPDATE form_record_deliveries SET
+           state=CASE WHEN ?=1 AND first_attempted_at>? THEN 'pending' ELSE 'review' END,
+           error='Interrupted original send: verify provider before retry'
+         WHERE state='running' AND started_at<? AND env=?
+         RETURNING submission_id,state`,
+      )
+      .bind(env.MAIL_TRANSPORT === "resend" ? 1 : 0, windowStart, cut, ownEnv(env))
+      .all();
+    for (const r of interrupted.results || [])
+      if (r.state === "review")
+        await recordTransactionalFailure(
+          env,
+          "receipt:interrupted contact original",
+          HOUSE_INBOX,
+          Error(
+            `Interrupted original copy for ${r.submission_id}; inspect before retry`,
+          ),
+        );
+  }
+  const rows = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT submission_id FROM form_record_deliveries WHERE env=? AND ((state='pending' AND (next_attempt_at IS NULL OR next_attempt_at<=?)) OR (state='done' AND mirrored_at IS NULL)) ORDER BY submission_id LIMIT 25",
+        )
+        .bind(ownEnv(env), now())
+        .all(),
+    retryOpts,
+  );
   await Promise.allSettled(
     (rows.results || []).map((r) => processOriginal(env, r.submission_id)),
   );

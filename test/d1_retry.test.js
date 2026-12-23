@@ -12,6 +12,15 @@ import {
   scheduleDonorFollowups,
 } from "../src/donor_journey.js";
 import { syncGifts } from "../src/qr_gifts.js";
+import { sweepSignups } from "../src/newsletter.js";
+import { runWelcomeSeries } from "../src/newsletter-series.js";
+import { sweepGovernance } from "../src/governance.js";
+import { sweepCrew } from "../src/crew.js";
+import { sweepForms } from "../src/forms.js";
+import { recoverOriginals } from "../src/form-records.js";
+import { sweepIntake } from "../src/intake.js";
+import { sweepWaiverEmails, runDriveBacklog } from "../src/waiver.js";
+import { runShopCrmBacklog, runShopNewsletterBacklog } from "../src/shop_contact.js";
 
 test("isTransientD1Error matches Cloudflare D1 platform blips and rejects SQL/schema errors", () => {
   for (const msg of [
@@ -392,4 +401,330 @@ test("refund lookup and followup scheduling retry transient D1 errors instead of
   );
   assert.equal(scheduled.scheduled, 2);
   assert.equal(followupAttempts, 3, "first step retried once, second step ran once");
+});
+
+const noSleep = { sleep: async () => {}, random: () => 0 };
+
+test("sweepSignups retries transient D1 network loss and skips UPDATE RETURNING in steady state", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  let stuckChecks = 0;
+  let dueChecks = 0;
+  let updates = 0;
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async first() {
+          if (/SELECT 1 FROM newsletter_signups/.test(sql)) {
+            stuckChecks++;
+            if (stuckChecks === 1)
+              throw new Error("D1_ERROR: Network connection lost.");
+            return null;
+          }
+          return null;
+        },
+        async all() {
+          if (/UPDATE newsletter_signups/.test(sql)) {
+            updates++;
+            return { results: [] };
+          }
+          if (/SELECT brand,email FROM newsletter_signups/.test(sql)) {
+            dueChecks++;
+            if (dueChecks === 1) throw new Error("D1_ERROR: Network connection lost.");
+            return { results: [] };
+          }
+          return { results: [] };
+        },
+      };
+    },
+  };
+
+  const out = await sweepSignups(
+    { AGENT_MAIL_DB: db, RESEND_API_KEY: "re_test" },
+    { retryOpts: noSleep },
+  );
+  assert.deepEqual(out, { processed: 0 });
+  assert.equal(stuckChecks, 2);
+  assert.equal(dueChecks, 2);
+  assert.equal(updates, 0, "idle tick skips UPDATE ... RETURNING");
+});
+
+test("sweepSignups does not blindly retry UPDATE RETURNING when a stuck running row exists", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  let updates = 0;
+  const db = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async first() {
+          if (/SELECT 1 FROM newsletter_signups/.test(sql)) return { 1: 1 };
+          return null;
+        },
+        async all() {
+          if (/UPDATE newsletter_signups/.test(sql)) {
+            updates++;
+            throw new Error("D1_ERROR: Network connection lost.");
+          }
+          return { results: [] };
+        },
+      };
+    },
+  };
+
+  await assert.rejects(
+    sweepSignups(
+      { AGENT_MAIL_DB: db, RESEND_API_KEY: "re_test" },
+      { retryOpts: noSleep },
+    ),
+    /Network connection lost/,
+  );
+  assert.equal(
+    updates,
+    1,
+    "UPDATE ... RETURNING runs once so review alerts are never lost",
+  );
+});
+
+test("sibling scheduled cron sweepers recover from transient D1 errors", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const failOnce = (msg = "D1_ERROR: Network connection lost.") => {
+    const counts = new Map();
+    return (key) => {
+      const n = (counts.get(key) || 0) + 1;
+      counts.set(key, n);
+      if (n === 1) throw new Error(msg);
+      return n;
+    };
+  };
+
+  // 1. runWelcomeSeries
+  const welcomeStep = failOnce();
+  const welcomeDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async all() {
+          welcomeStep(sql);
+          return { results: [] };
+        },
+      };
+    },
+  };
+  const welcomeOut = await runWelcomeSeries(
+    {
+      AGENT_MAIL_DB: welcomeDb,
+      RESEND_API_KEY: "re_test",
+      WELCOME_SERIES: "on",
+      NEWSLETTER_UNSUB_SECRET: "secret",
+    },
+    { retryOpts: noSleep },
+  );
+  assert.deepEqual(welcomeOut, { ok: true, due: 0, sent: 0, failed: 0 });
+
+  // 2. sweepGovernance
+  const govStep = failOnce("D1_ERROR: internal error; reference = e_gov");
+  const govDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async run() {
+          govStep(sql);
+          return { meta: { changes: 0 } };
+        },
+        async all() {
+          govStep(sql);
+          return { results: [] };
+        },
+      };
+    },
+  };
+  const govOut = await sweepGovernance({ GOV_DB: govDb }, { retryOpts: noSleep });
+  assert.deepEqual(govOut, { emails: 0, invited: 0, finalized: 0, archives: 0 });
+
+  // 3. sweepCrew
+  let crewBatches = 0;
+  const crewDb = {
+    prepare() {
+      return {
+        bind() {
+          return this;
+        },
+      };
+    },
+    async batch() {
+      crewBatches++;
+      if (crewBatches === 1) throw new Error("D1_ERROR: Network connection lost.");
+      return [];
+    },
+  };
+  await sweepCrew({ CREW_DB: crewDb }, Date.now(), noSleep);
+  assert.equal(crewBatches, 2);
+
+  // 4. sweepForms + recoverOriginals (called directly so Promise.allSettled cannot mask failure)
+  const formsCounts = new Map();
+  const formsStep = (sql) => {
+    const n = (formsCounts.get(sql) || 0) + 1;
+    formsCounts.set(sql, n);
+    if (n === 1) throw new Error("D1_ERROR: Network connection lost.");
+    return n;
+  };
+  let formReturningUpdates = 0;
+  const formsDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async run() {
+          formsStep(sql);
+          return { meta: { changes: 0 } };
+        },
+        async first() {
+          formsStep(sql);
+          return null;
+        },
+        async all() {
+          if (/RETURNING/.test(sql)) formReturningUpdates++;
+          formsStep(sql);
+          return { results: [] };
+        },
+      };
+    },
+  };
+  await sweepForms({ WAIVERS_DB: formsDb }, { retryOpts: noSleep });
+  assert.equal(formReturningUpdates, 0);
+  const origCounts = new Map();
+  const origDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async first() {
+          const n = (origCounts.get(sql) || 0) + 1;
+          origCounts.set(sql, n);
+          if (n === 1) throw new Error("D1_ERROR: Network connection lost.");
+          return null;
+        },
+        async all() {
+          if (/RETURNING/.test(sql)) formReturningUpdates++;
+          const n = (origCounts.get(sql) || 0) + 1;
+          origCounts.set(sql, n);
+          if (n === 1) throw new Error("D1_ERROR: Network connection lost.");
+          return { results: [] };
+        },
+      };
+    },
+  };
+  await recoverOriginals({ WAIVERS_DB: origDb }, { retryOpts: noSleep });
+  assert.equal(formReturningUpdates, 0);
+  assert.equal(origCounts.size, 2, "recoverOriginals ran stuck check + due select");
+  for (const count of origCounts.values()) assert.equal(count, 2);
+
+  // 5. sweepIntake
+  const intakeStep = failOnce();
+  const intakeDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async run() {
+          intakeStep(sql);
+          return { meta: { changes: 0 } };
+        },
+        async all() {
+          intakeStep(sql);
+          return { results: [] };
+        },
+      };
+    },
+  };
+  const intakeOut = await sweepIntake({ INTAKE: intakeDb }, 25, noSleep);
+  assert.deepEqual(intakeOut, { swept: 0, sent: 0, failed: 0 });
+
+  // 6. sweepWaiverEmails & runDriveBacklog (including retention DELETE)
+  const waiverCounts = new Map();
+  const waiverStep = (sql) => {
+    const n = (waiverCounts.get(sql) || 0) + 1;
+    waiverCounts.set(sql, n);
+    if (n === 1) throw new Error("D1_ERROR: Network connection lost.");
+    return n;
+  };
+  let waiverReturningUpdates = 0;
+  let retentionDeletes = 0;
+  const waiverDb = {
+    prepare(sql) {
+      return {
+        bind() {
+          return this;
+        },
+        async run() {
+          if (/DELETE FROM waiver_documents/.test(sql)) retentionDeletes++;
+          waiverStep(sql);
+          return { meta: { changes: 0 } };
+        },
+        async first() {
+          waiverStep(sql);
+          return null;
+        },
+        async all() {
+          if (/RETURNING/.test(sql)) waiverReturningUpdates++;
+          waiverStep(sql);
+          return { results: [] };
+        },
+      };
+    },
+  };
+  const waiverOut = await sweepWaiverEmails(
+    { WAIVERS_DB: waiverDb },
+    { retryOpts: noSleep },
+  );
+  assert.deepEqual(waiverOut, { processed: 0 });
+  assert.equal(waiverReturningUpdates, 0);
+
+  const driveOut = await runDriveBacklog(
+    { WAIVERS_DB: waiverDb, GOOGLE_SA_JSON: "{}", WAIVERS_DRIVE_ID: "drive-1" },
+    { retryOpts: noSleep },
+  );
+  assert.deepEqual(driveOut, { retried: 0 });
+  assert.equal(
+    retentionDeletes,
+    2,
+    "retention DELETE retried once on transient D1 error",
+  );
+
+  // 7. runShopCrmBacklog & runShopNewsletterBacklog
+  const shopStep = failOnce();
+  let shopErrors = 0;
+  t.mock.method(console, "error", () => {
+    shopErrors++;
+  });
+  const shopDb = {
+    prepare(sql) {
+      return {
+        async all() {
+          shopStep(sql);
+          return { results: [] };
+        },
+      };
+    },
+  };
+  await runShopCrmBacklog(
+    { WAIVERS_DB: shopDb, GOOGLE_SA_JSON: "{}" },
+    { retryOpts: noSleep },
+  );
+  await runShopNewsletterBacklog(
+    { WAIVERS_DB: shopDb, GOOGLE_SA_JSON: "{}" },
+    { retryOpts: noSleep },
+  );
+  assert.equal(shopErrors, 0, "transient D1 errors in shop backlogs are absorbed");
 });

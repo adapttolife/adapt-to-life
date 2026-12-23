@@ -19,6 +19,7 @@
 // the sync is idempotent and re-running it can never double-count.
 
 import { givebutterFetch, GivebutterHttpError } from "./givebutter_fetch.js";
+import { withD1Retry } from "./d1_retry.js";
 
 const API = "https://api.givebutter.com/v1/transactions";
 const WATERMARK = "givebutter_synced_through";
@@ -57,31 +58,40 @@ export function markerFrom(transaction) {
   return found[0] || null;
 }
 
-async function knownSlugs(env) {
-  const { results } = await env.WAIVERS_DB.prepare(`SELECT slug FROM qr_codes`).all();
+async function knownSlugs(env, retryOpts) {
+  const { results } = await withD1Retry(
+    () => env.WAIVERS_DB.prepare(`SELECT slug FROM qr_codes`).all(),
+    retryOpts,
+  );
   return new Set((results || []).map((r) => r.slug));
 }
 
-async function readWatermark(env) {
+async function readWatermark(env, retryOpts) {
   try {
-    const row = await env.WAIVERS_DB.prepare(
-      `SELECT value FROM qr_sync_state WHERE key = ?`,
-    )
-      .bind(WATERMARK)
-      .first();
+    const row = await withD1Retry(
+      () =>
+        env.WAIVERS_DB.prepare(`SELECT value FROM qr_sync_state WHERE key = ?`)
+          .bind(WATERMARK)
+          .first(),
+      retryOpts,
+    );
     return row && row.value ? row.value : null;
   } catch {
     return null;
   }
 }
 
-async function writeWatermark(env, iso) {
-  await env.WAIVERS_DB.prepare(
-    `INSERT INTO qr_sync_state (key, value, updated_at) VALUES (?, ?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
-  )
-    .bind(WATERMARK, iso, new Date().toISOString())
-    .run();
+async function writeWatermark(env, iso, retryOpts) {
+  await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `INSERT INTO qr_sync_state (key, value, updated_at) VALUES (?, ?, ?)
+         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+      )
+        .bind(WATERMARK, iso, new Date().toISOString())
+        .run(),
+    retryOpts,
+  );
 }
 
 // Returns a summary rather than throwing, so the caller (a cron that also does
@@ -105,9 +115,10 @@ export async function syncGifts(env, opts = {}) {
     return out;
   }
 
+  const retryOpts = opts.sleep ? { sleep: opts.sleep } : undefined;
   try {
-    const slugs = await knownSlugs(env);
-    const mark = opts.since || (await readWatermark(env));
+    const slugs = await knownSlugs(env, retryOpts);
+    const mark = opts.since || (await readWatermark(env, retryOpts));
     const floor = mark ? new Date(new Date(mark).getTime() - LOOKBACK_MS) : null;
     let newest = mark ? new Date(mark) : null;
 
@@ -153,27 +164,31 @@ export async function syncGifts(env, opts = {}) {
         if (!slug || !slugs.has(slug)) continue;
         out.attributed++;
 
-        await env.WAIVERS_DB.prepare(
-          `INSERT INTO qr_gifts (transaction_id, slug, amount, donated, status, transacted_at, attribution, synced_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-           ON CONFLICT(transaction_id) DO UPDATE SET
-             slug = excluded.slug, amount = excluded.amount, donated = excluded.donated,
-             status = excluded.status, attribution = excluded.attribution, synced_at = excluded.synced_at`,
-        )
-          .bind(
-            String(t.id),
-            slug,
-            Number(t.amount) || 0,
-            Number(t.donated) || 0,
-            t.status || "unknown",
-            t.transacted_at,
-            JSON.stringify({
-              utm: t.utm_parameters ?? null,
-              attribution: t.attribution_data ?? null,
-            }),
-            new Date().toISOString(),
-          )
-          .run();
+        await withD1Retry(
+          () =>
+            env.WAIVERS_DB.prepare(
+              `INSERT INTO qr_gifts (transaction_id, slug, amount, donated, status, transacted_at, attribution, synced_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT(transaction_id) DO UPDATE SET
+                 slug = excluded.slug, amount = excluded.amount, donated = excluded.donated,
+                 status = excluded.status, attribution = excluded.attribution, synced_at = excluded.synced_at`,
+            )
+              .bind(
+                String(t.id),
+                slug,
+                Number(t.amount) || 0,
+                Number(t.donated) || 0,
+                t.status || "unknown",
+                t.transacted_at,
+                JSON.stringify({
+                  utm: t.utm_parameters ?? null,
+                  attribution: t.attribution_data ?? null,
+                }),
+                new Date().toISOString(),
+              )
+              .run(),
+          retryOpts,
+        );
         out.written++;
       }
 
@@ -186,7 +201,8 @@ export async function syncGifts(env, opts = {}) {
     // Only move the watermark after a clean read. If a later page failed (a 429
     // that outlasted the retries, or any other bad status), the pages never read
     // could hold gifts older than the lookback from the new mark.
-    if (newest && !out.error) await writeWatermark(env, newest.toISOString());
+    if (newest && !out.error)
+      await writeWatermark(env, newest.toISOString(), retryOpts);
     out.ok = !out.error;
     return out;
   } catch (err) {

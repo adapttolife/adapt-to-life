@@ -31,6 +31,7 @@ import {
   stewardshipSubject,
 } from "./donor_journey.js";
 import { usd } from "./fund.js";
+import { withD1Retry } from "./d1_retry.js";
 
 const MAX_EMAIL_ATTEMPTS = 4;
 const MAX_WEBHOOK_BYTES = 64 * 1024;
@@ -148,58 +149,76 @@ export async function handleGivebutterWebhook(request, env, ctx) {
   return json({ ok: true });
 }
 
-export async function recordGift(env, transaction) {
+export async function recordGift(env, transaction, opts = {}) {
   if (!env.WAIVERS_DB) throw new Error("WAIVERS_DB binding not configured");
 
   const gift = normalizeGift(transaction);
   if (!gift.transactionId) throw new Error("missing transaction id");
+  const retryOpts = opts.sleep ? { sleep: opts.sleep } : undefined;
   const now = new Date().toISOString();
   // A monthly gift is thanked once, on its first charge. Givebutter receipts
   // every charge itself, and the same thank-you from us every month reads like
   // a machine. A later charge is still recorded (Givebutter is the money
   // record), as "no_email": no ATL email is owed for it.
   const earlier =
-    gift.email && gift.recurring ? await monthlyAlreadyThanked(env, gift) : null;
-  const alreadyRefunded = await hasRefundForTransaction(env, gift.transactionId);
+    gift.email && gift.recurring
+      ? await withD1Retry(() => monthlyAlreadyThanked(env, gift), retryOpts)
+      : null;
+  const alreadyRefunded = await hasRefundForTransaction(
+    env,
+    gift.transactionId,
+    retryOpts,
+  );
   const giftStatus = alreadyRefunded ? "refunded" : "succeeded";
-  const initialStatus = !gift.email || earlier || alreadyRefunded ? "no_email" : "pending";
+  const initialStatus =
+    !gift.email || earlier || alreadyRefunded ? "no_email" : "pending";
   const sponsorTier = detectSponsorTier(gift) || null;
-  const result = await env.WAIVERS_DB.prepare(
-    `INSERT INTO donor_gifts
-      (transaction_id, contact_id, first_name, last_name, email, amount, donated,
-       campaign_id, campaign_title, communication_opt_in, recurring, transacted_at,
-       email_status, created_at, updated_at, status, plan_id, sponsor_tier)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(transaction_id) DO NOTHING`,
-  )
-    .bind(
-      gift.transactionId,
-      gift.contactId,
-      gift.firstName,
-      gift.lastName,
-      gift.email,
-      gift.amount,
-      gift.donated,
-      gift.campaignId,
-      gift.campaignTitle,
-      gift.communicationOptIn ? 1 : 0,
-      gift.recurring ? 1 : 0,
-      gift.transactedAt,
-      initialStatus,
-      now,
-      now,
-      giftStatus,
-      gift.planId || null,
-      sponsorTier,
-    )
-    .run();
+  const result = await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `INSERT INTO donor_gifts
+          (transaction_id, contact_id, first_name, last_name, email, amount, donated,
+           campaign_id, campaign_title, communication_opt_in, recurring, transacted_at,
+           email_status, created_at, updated_at, status, plan_id, sponsor_tier)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(transaction_id) DO NOTHING`,
+      )
+        .bind(
+          gift.transactionId,
+          gift.contactId,
+          gift.firstName,
+          gift.lastName,
+          gift.email,
+          gift.amount,
+          gift.donated,
+          gift.campaignId,
+          gift.campaignTitle,
+          gift.communicationOptIn ? 1 : 0,
+          gift.recurring ? 1 : 0,
+          gift.transactedAt,
+          initialStatus,
+          now,
+          now,
+          giftStatus,
+          gift.planId || null,
+          sponsorTier,
+        )
+        .run(),
+    retryOpts,
+  );
   const inserted = Boolean(result?.meta?.changes);
   if (inserted && !alreadyRefunded) {
-    if (gift.planId) await reactivatePlanOnCharge(env, gift);
+    if (gift.planId) await reactivatePlanOnCharge(env, gift, retryOpts);
     if (gift.communicationOptIn && gift.email) {
-      await scheduleDonorFollowups(env, gift);
+      await scheduleDonorFollowups(env, gift, retryOpts);
       if (gift.planId) {
-        await schedulePlanTouches(env, gift.planId, gift.email, gift.transactedAt);
+        await schedulePlanTouches(
+          env,
+          gift.planId,
+          gift.email,
+          gift.transactedAt,
+          retryOpts,
+        );
       }
     }
   }
@@ -375,7 +394,7 @@ export async function claimAndThank(env, gift) {
 // (src/mail-window.js), so a reclaim cannot email twice. Rows outside that
 // rule are closed as failed with a "Review" note, since this table has no
 // review state.
-export async function recoverDonorEmails(env) {
+export async function recoverDonorEmails(env, opts = {}) {
   if (!env.WAIVERS_DB)
     return {
       ok: false,
@@ -394,36 +413,45 @@ export async function recoverDonorEmails(env) {
       failed: 0,
       error: "SEND_EMAIL binding not configured",
     };
+  const retryOpts = opts.sleep ? { sleep: opts.sleep } : undefined;
   const staleBefore = new Date(Date.now() - 15 * 60 * 1000).toISOString();
   const now = new Date().toISOString();
   // Gmail has no caller idempotency key. Never inherit uncertain legacy retries
   // or reclaim a post-send crash as permission to send again.
   if (env.MAIL_TRANSPORT === "gmail") {
-    await env.WAIVERS_DB.prepare(
-      `UPDATE donor_gifts SET email_status='failed',
-      lease_token=NULL, last_error='Gmail cutover: ambiguous prior attempt requires review', updated_at=?
-      WHERE (email_status='sending' AND email_attempted_at < ?)
-         OR email_status='retry' OR (email_status='pending' AND attempt_count > 0)`,
-    )
-      .bind(now, staleBefore)
-      .run();
+    await withD1Retry(
+      () =>
+        env.WAIVERS_DB.prepare(
+          `UPDATE donor_gifts SET email_status='failed',
+          lease_token=NULL, last_error='Gmail cutover: ambiguous prior attempt requires review', updated_at=?
+          WHERE (email_status='sending' AND email_attempted_at < ?)
+             OR email_status='retry' OR (email_status='pending' AND attempt_count > 0)`,
+        )
+          .bind(now, staleBefore)
+          .run(),
+      retryOpts,
+    );
   }
   // Attempted before the retry clock existed, or past the window: a person
   // checks Resend's log (or hello@'s Sent mail) before anything is resent.
   const windowStart = new Date(Date.now() - RETRY_WINDOW_MS).toISOString();
-  const parked = await env.WAIVERS_DB.prepare(
-    `UPDATE donor_gifts SET email_status = 'failed', lease_token = NULL, updated_at = ?,
-        last_error = CASE WHEN first_attempted_at IS NULL
-          THEN 'Review before resending: attempted before the Resend move'
-          ELSE 'Review before resending: retry window (23 hours) closed' END
-      WHERE (email_status IN ('pending', 'retry')
-             OR (email_status = 'sending' AND email_attempted_at < ?))
-        AND attempt_count > 0
-        AND (first_attempted_at IS NULL OR first_attempted_at <= ?)
-      RETURNING transaction_id, email`,
-  )
-    .bind(now, staleBefore, windowStart)
-    .all();
+  const parked = await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `UPDATE donor_gifts SET email_status = 'failed', lease_token = NULL, updated_at = ?,
+            last_error = CASE WHEN first_attempted_at IS NULL
+              THEN 'Review before resending: attempted before the Resend move'
+              ELSE 'Review before resending: retry window (23 hours) closed' END
+          WHERE (email_status IN ('pending', 'retry')
+                 OR (email_status = 'sending' AND email_attempted_at < ?))
+            AND attempt_count > 0
+            AND (first_attempted_at IS NULL OR first_attempted_at <= ?)
+          RETURNING transaction_id, email`,
+      )
+        .bind(now, staleBefore, windowStart)
+        .all(),
+    retryOpts,
+  );
   for (const row of parked?.results || [])
     await recordTransactionalFailure(
       env,
@@ -431,39 +459,51 @@ export async function recoverDonorEmails(env) {
       row.email,
       new Error(`Thank you for ${row.transaction_id} needs review before any resend`),
     );
-  await env.WAIVERS_DB.prepare(
-    `UPDATE donor_gifts
-        SET email_status = 'failed', lease_token = NULL,
-            last_error = 'delivery lease exhausted', updated_at = ?
-      WHERE email_status = 'sending' AND email_attempted_at < ?
-        AND attempt_count >= ?`,
-  )
-    .bind(now, staleBefore, MAX_EMAIL_ATTEMPTS)
-    .run();
-  const result = await env.WAIVERS_DB.prepare(
-    `SELECT transaction_id, contact_id, first_name, last_name, email, amount, donated,
-            campaign_id, campaign_title, communication_opt_in, recurring, transacted_at,
-            attempt_count, plan_id, sponsor_tier
-       FROM donor_gifts
-      WHERE attempt_count < ?
-        AND COALESCE(status, 'succeeded') = 'succeeded'
-        AND (
-            email_status = 'pending'
-         OR (email_status = 'sending' AND email_attempted_at < ?)
-         OR (email_status = 'retry' AND next_attempt_at <= ?))
-      ORDER BY transacted_at
-      LIMIT 50`,
-  )
-    .bind(MAX_EMAIL_ATTEMPTS, staleBefore, now)
-    .all();
+  await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `UPDATE donor_gifts
+            SET email_status = 'failed', lease_token = NULL,
+                last_error = 'delivery lease exhausted', updated_at = ?
+          WHERE email_status = 'sending' AND email_attempted_at < ?
+            AND attempt_count >= ?`,
+      )
+        .bind(now, staleBefore, MAX_EMAIL_ATTEMPTS)
+        .run(),
+    retryOpts,
+  );
+  const result = await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `SELECT transaction_id, contact_id, first_name, last_name, email, amount, donated,
+                campaign_id, campaign_title, communication_opt_in, recurring, transacted_at,
+                attempt_count, plan_id, sponsor_tier
+           FROM donor_gifts
+          WHERE attempt_count < ?
+            AND COALESCE(status, 'succeeded') = 'succeeded'
+            AND (
+                email_status = 'pending'
+             OR (email_status = 'sending' AND email_attempted_at < ?)
+             OR (email_status = 'retry' AND next_attempt_at <= ?))
+          ORDER BY transacted_at
+          LIMIT 50`,
+      )
+        .bind(MAX_EMAIL_ATTEMPTS, staleBefore, now)
+        .all(),
+    retryOpts,
+  );
   const gifts = (result?.results || []).map(giftFromRow);
   const outcomes = await Promise.all(gifts.map((gift) => claimAndThank(env, gift)));
-  const remaining = await env.WAIVERS_DB.prepare(
-    `SELECT
-       COALESCE(SUM(CASE WHEN email_status IN ('pending','sending','retry') THEN 1 ELSE 0 END), 0) AS queued,
-       COALESCE(SUM(CASE WHEN email_status = 'failed' THEN 1 ELSE 0 END), 0) AS failed
-       FROM donor_gifts`,
-  ).first();
+  const remaining = await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `SELECT
+           COALESCE(SUM(CASE WHEN email_status IN ('pending','sending','retry') THEN 1 ELSE 0 END), 0) AS queued,
+           COALESCE(SUM(CASE WHEN email_status = 'failed' THEN 1 ELSE 0 END), 0) AS failed
+           FROM donor_gifts`,
+      ).first(),
+    retryOpts,
+  );
   const queued = number(remaining?.queued);
   const failed = number(remaining?.failed);
   return {

@@ -1,5 +1,6 @@
 import { recordGift, recoverDonorEmails } from "./givebutter_webhook.js";
 import { givebutterFetch } from "./givebutter_fetch.js";
+import { withD1Retry } from "./d1_retry.js";
 
 const TRANSACTIONS_API = "https://api.givebutter.com/v1/transactions";
 const MAX_STABILIZATION_PASSES = 3;
@@ -45,9 +46,11 @@ export async function reconcileGivebutterTransactions(env, opts = {}) {
 
   const fetcher = opts.fetch || fetch;
   const sleep = opts.sleep;
+  const retryOpts = sleep ? { sleep } : undefined;
   const providerAfter = new Date(cutoff.getTime() - 1).toISOString();
   const providerBefore = before.toISOString();
   const ensured = new Set();
+  const state = { knownIds: null };
   let priorSignature = null;
 
   try {
@@ -57,11 +60,13 @@ export async function reconcileGivebutterTransactions(env, opts = {}) {
         env,
         fetcher,
         sleep,
+        retryOpts,
         cutoff,
         before,
         providerAfter,
         providerBefore,
         ensured,
+        state,
         out,
       });
       const signature = [...ids].sort().join("\n");
@@ -79,15 +84,29 @@ export async function reconcileGivebutterTransactions(env, opts = {}) {
   }
 }
 
+async function loadKnownTransactionIds(env, retryOpts) {
+  const res = await withD1Retry(
+    () => env.WAIVERS_DB.prepare("SELECT transaction_id FROM donor_gifts").all(),
+    retryOpts,
+  );
+  return new Set(
+    (res?.results || [])
+      .map((row) => String(row?.transaction_id ?? "").trim())
+      .filter(Boolean),
+  );
+}
+
 async function scanStableRange({
   env,
   fetcher,
   sleep,
+  retryOpts,
   cutoff,
   before,
   providerAfter,
   providerBefore,
   ensured,
+  state,
   out,
 }) {
   const ids = new Set();
@@ -136,9 +155,17 @@ async function scanStableRange({
       ids.add(id);
       if (ensured.has(id)) continue;
       out.eligible++;
-      const gift = await recordGift(env, transaction);
+      if (state.knownIds === null) {
+        state.knownIds = await loadKnownTransactionIds(env, retryOpts);
+      }
+      // Safe to skip: recordGift is a no-op for existing transaction_id rows
+      // (ON CONFLICT DO NOTHING, with all side effects gated on inserted).
+      if (!state.knownIds.has(id)) {
+        const gift = await recordGift(env, transaction, retryOpts);
+        state.knownIds.add(id);
+        if (gift.inserted) out.written++;
+      }
       ensured.add(id);
-      if (gift.inserted) out.written++;
     }
 
     if (page >= body.meta.last_page) return ids;
@@ -150,9 +177,12 @@ async function scanStableRange({
 // D1: email recovery still runs. The Google Sheet CRM reads donor_gifts directly,
 // so there is no second projection to close (ClickUp was retired 2026-10-02).
 export async function reconcileDonorJourney(env, opts = {}) {
-  const reconcile = opts.reconcile || reconcileGivebutterTransactions;
-  const recoverEmails = opts.recoverEmails || recoverDonorEmails;
-  const writeReceipt = opts.writeReceipt || persistDonorJourneyReceipt;
+  const retryOpts = opts.sleep ? { sleep: opts.sleep } : undefined;
+  const reconcile =
+    opts.reconcile || ((e) => reconcileGivebutterTransactions(e, retryOpts));
+  const recoverEmails = opts.recoverEmails || ((e) => recoverDonorEmails(e, retryOpts));
+  const writeReceipt =
+    opts.writeReceipt || ((e, r) => persistDonorJourneyReceipt(e, r, retryOpts));
 
   const reconciliation = await outcome(() => reconcile(env));
   const email = await outcome(() => recoverEmails(env));
@@ -166,19 +196,24 @@ export async function reconcileDonorJourney(env, opts = {}) {
   return { ...base, ok: base.ok && receipt.ok === true, receipt };
 }
 
-export async function persistDonorJourneyReceipt(env, receipt) {
+export async function persistDonorJourneyReceipt(env, receipt, opts = {}) {
   if (!env.WAIVERS_DB) return { ok: false, error: "no D1 binding" };
-  await env.WAIVERS_DB.prepare(
-    `INSERT INTO qr_sync_state (key, value, updated_at) VALUES (?, ?, ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
-     WHERE qr_sync_state.updated_at IS NULL OR excluded.updated_at >= qr_sync_state.updated_at`,
-  )
-    .bind(
-      "givebutter_donor_journey_last_receipt",
-      JSON.stringify(receipt),
-      receipt.completedAt,
-    )
-    .run();
+  const retryOpts = opts.sleep ? { sleep: opts.sleep } : undefined;
+  await withD1Retry(
+    () =>
+      env.WAIVERS_DB.prepare(
+        `INSERT INTO qr_sync_state (key, value, updated_at) VALUES (?, ?, ?)
+         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+         WHERE qr_sync_state.updated_at IS NULL OR excluded.updated_at >= qr_sync_state.updated_at`,
+      )
+        .bind(
+          "givebutter_donor_journey_last_receipt",
+          JSON.stringify(receipt),
+          receipt.completedAt,
+        )
+        .run(),
+    retryOpts,
+  );
   return { ok: true, completedAt: receipt.completedAt };
 }
 

@@ -15,8 +15,15 @@ import {
 } from "./newsletter-series.js";
 import { mailAllowed, mailConfigured, sendMail } from "./mail-transport.js";
 import { INTAKE_FROM, intakeInbox } from "./intake.js";
-import { esc, houseSignoff, recordTransactionalFailure, HOUSE_INBOX, HOUSE_BRAND } from "./email.js";
+import {
+  esc,
+  houseSignoff,
+  recordTransactionalFailure,
+  HOUSE_INBOX,
+  HOUSE_BRAND,
+} from "./email.js";
 import { RETRY_WINDOW_MS, nextAttemptAt, windowRefusal } from "./mail-window.js";
+import { withD1Retry } from "./d1_retry.js";
 
 export const HUSTLE_HEART_CAMPAIGN_ID = "683765";
 export const HUSTLE_HEART_CAMPAIGN_CODE = "IXM5DR";
@@ -28,12 +35,16 @@ export const COURT_REEL_URL =
   "https://videos.adapttolife.org/watch/crew-hype-15s?utm_source=donor-email&utm_medium=email&utm_campaign=thank-you";
 
 export function isHustleHeartCampaign(gift) {
-  const id = String(gift?.campaignId || "").trim().toUpperCase();
+  const id = String(gift?.campaignId || "")
+    .trim()
+    .toUpperCase();
   return id === HUSTLE_HEART_CAMPAIGN_ID || id === HUSTLE_HEART_CAMPAIGN_CODE;
 }
 
 export function isSponsorsCampaign(gift) {
-  const id = String(gift?.campaignId || "").trim().toUpperCase();
+  const id = String(gift?.campaignId || "")
+    .trim()
+    .toUpperCase();
   return id === SPONSORS_CAMPAIGN_ID || id === SPONSORS_CAMPAIGN_CODE;
 }
 
@@ -43,21 +54,25 @@ const SPONSOR_TIERS = {
     minAmount: 225,
     subject: "Thank you for sponsoring a night on court",
     opener: "Thank you for sponsoring a night on court for the crew.",
-    checklist: "Confirm business name and send a photo/thank you from the night they covered.",
+    checklist:
+      "Confirm business name and send a photo/thank you from the night they covered.",
   },
   "athlete-sponsor": {
     name: "Athlete sponsor",
     minAmount: 1548,
     subject: "Thank you for sponsoring an athlete",
-    opener: "Thank you for sponsoring an athlete’s year of training with Adapt To Life.",
-    checklist: "Confirm recognition preferences and share training updates for the year ahead.",
+    opener:
+      "Thank you for sponsoring an athlete’s year of training with Adapt To Life.",
+    checklist:
+      "Confirm recognition preferences and share training updates for the year ahead.",
   },
   "train-to-compete": {
     name: "Train to Compete",
     minAmount: 15480,
     subject: "Thank you for backing Train to Compete",
     opener: "Thank you for backing the Train to Compete program with Adapt To Life.",
-    checklist: "Schedule 48-hour call, confirm program naming exclusivity, and add logo to site.",
+    checklist:
+      "Schedule 48-hour call, confirm program naming exclusivity, and add logo to site.",
   },
   teammate: {
     name: "Teammate",
@@ -71,28 +86,32 @@ const SPONSOR_TIERS = {
     minAmount: 3500,
     subject: "Welcome, Coach (Adapt To Life)",
     opener: "Thank you for joining Adapt To Life as a Coach.",
-    checklist: "Collect logo for /donate partner grid, supporters wall, and social thank you.",
+    checklist:
+      "Collect logo for /donate partner grid, supporters wall, and social thank you.",
   },
   captain: {
     name: "Captain",
     minAmount: 11700,
     subject: "Welcome, Captain (Adapt To Life)",
     opener: "Thank you for joining Adapt To Life as a Captain.",
-    checklist: "Call within 24 hours; confirm 52-night naming exclusivity, logo on /donate, and spotlight.",
+    checklist:
+      "Call within 24 hours; confirm 52-night naming exclusivity, logo on /donate, and spotlight.",
   },
   champion: {
     name: "Champion",
     minAmount: 21000,
     subject: "Welcome, Champion (Adapt To Life)",
     opener: "Thank you for joining Adapt To Life as a Champion.",
-    checklist: "Call within 24 hours; confirm Road to the US Open naming exclusivity and /road logo.",
+    checklist:
+      "Call within 24 hours; confirm Road to the US Open naming exclusivity and /road logo.",
   },
   "founding-partner": {
     name: "Founding Partner",
     minAmount: 50000,
     subject: "Welcome, Founding Partner (Adapt To Life)",
     opener: "Thank you for joining Adapt To Life as a Founding Partner.",
-    checklist: "Call today; confirm full-year naming, homepage/goal logo, and multi-season plan.",
+    checklist:
+      "Call today; confirm full-year naming, homepage/goal logo, and multi-season plan.",
   },
 };
 
@@ -111,7 +130,9 @@ export function detectSponsorTier(gift) {
     if (!def || amt >= def.minAmount) return explicit;
     return "";
   }
-  const utmCamp = String(gift?.utmCampaign || "").trim().toLowerCase();
+  const utmCamp = String(gift?.utmCampaign || "")
+    .trim()
+    .toLowerCase();
   if (utmCamp.startsWith("sponsor-")) {
     const slug = utmCamp.slice("sponsor-".length);
     const def = SPONSOR_TIERS[slug];
@@ -149,21 +170,26 @@ export function sponsorChecklistFor(tierName) {
 }
 
 export function stewardshipSubject(gift) {
-  const who = [gift.firstName, gift.lastName].filter(Boolean).join(" ") || gift.email || "Donor";
+  const who =
+    [gift.firstName, gift.lastName].filter(Boolean).join(" ") || gift.email || "Donor";
   const amount = gift.amount != null ? usd(gift.amount) : "";
   const tier = detectSponsorTier(gift);
   const n = Number(gift.amount) || 0;
   if (tier) return `Sponsor gift (${tier}): ${who} (${amount})`;
   if (n >= 5000) return `Major gift ($5,000+): ${who} (${amount}), call today`;
   if (n >= 1000) return `Major gift: ${who} (${amount}), follow up within 24 hours`;
-  if (n >= 250) return `Leadership gift: ${who} (${amount}), personal thank you within 48 hours`;
+  if (n >= 250)
+    return `Leadership gift: ${who} (${amount}), personal thank you within 48 hours`;
   return `New donation: ${who}${amount ? ` (${amount})` : ""}`;
 }
 
 // Unified Adapt To Life donor-letter shell shared by Day-0 Thank-You, Day-14
 // Impact Proof, and Day-45 Monthly Invite so every donor email looks and feels
 // like one consistent, warm personal note from Alec (in both light & dark mode).
-export function donorEmailShell(bodyHtml, { footerNote = "", unsubUrl = "", postal = "" } = {}) {
+export function donorEmailShell(
+  bodyHtml,
+  { footerNote = "", unsubUrl = "", postal = "" } = {},
+) {
   const unsubHtml = unsubUrl
     ? `<p style="margin:10px 0 0;color:#6b6b70;font-size:12.5px;line-height:1.5">` +
       `${esc(footerNote || "You chose updates when you gave at adapttolife.org.")} ` +
@@ -264,8 +290,10 @@ export function giftImpactLine(gift) {
       return `Your ${money} monthly gift covers four nights on court every month for up to 15 athletes.`;
     return `Your ${money} monthly gift helps cover nights on court for the crew every month.`;
   }
-  if (amount === 15) return `Your ${money} gift covers a night on court for one athlete.`;
-  if (amount === 60) return `Your ${money} gift covers four nights on court for one athlete.`;
+  if (amount === 15)
+    return `Your ${money} gift covers a night on court for one athlete.`;
+  if (amount === 60)
+    return `Your ${money} gift covers four nights on court for one athlete.`;
   if (amount === 129)
     return `Your ${money} gift covers a month of unlimited sessions for one athlete training to compete.`;
   if (amount === 225)
@@ -343,9 +371,13 @@ export function buildStewardshipPayload(gift, history = {}, live = null) {
   } else if (n >= 5000) {
     cues.push("Major gift ($5,000+): personal call from Alec today.");
   } else if (n >= 1000) {
-    cues.push("Major gift ($1,000+): personal call or video from Alec within 24 hours.");
+    cues.push(
+      "Major gift ($1,000+): personal call or video from Alec within 24 hours.",
+    );
   } else if (n >= 250) {
-    cues.push("Leadership gift ($250+): 30 second personal thank you video from Alec or Juan within 48 hours.");
+    cues.push(
+      "Leadership gift ($250+): 30 second personal thank you video from Alec or Juan within 48 hours.",
+    );
   } else if (n >= 100 || priorCount > 0) {
     cues.push(
       "Worth a 30 second personal thank you video or note from Alec or Juan within 48 hours.",
@@ -387,20 +419,30 @@ export function buildStewardshipPayload(gift, history = {}, live = null) {
 // Schedule opted-in retention steps right after a gift is recorded. Strictly
 // skipped when communication_opt_in is false or when the gift predates
 // DONOR_FOLLOWUP_CUTOFF. Fail-open if the table is not yet migrated in a mock.
-export async function scheduleDonorFollowups(env, gift) {
-  if (!env?.WAIVERS_DB || !gift?.communicationOptIn || !gift?.email || !gift?.transactionId)
+export async function scheduleDonorFollowups(env, gift, opts = {}) {
+  if (
+    !env?.WAIVERS_DB ||
+    !gift?.communicationOptIn ||
+    !gift?.email ||
+    !gift?.transactionId
+  )
     return { scheduled: 0 };
   const transacted = new Date(gift.transactedAt || Date.now());
   if (!Number.isFinite(transacted.getTime())) return { scheduled: 0 };
   if (env.DONOR_FOLLOWUP_CUTOFF) {
     const cutoff = new Date(env.DONOR_FOLLOWUP_CUTOFF);
-    if (Number.isFinite(cutoff.getTime()) && transacted < cutoff) return { scheduled: 0 };
+    if (Number.isFinite(cutoff.getTime()) && transacted < cutoff)
+      return { scheduled: 0 };
   }
+  const retryOpts = opts?.sleep ? { sleep: opts.sleep } : undefined;
   const now = new Date().toISOString();
   const email = normalizeEmail(gift.email);
   const steps = [
     { step: "resend_sync", dueAt: now },
-    { step: "day14_impact", dueAt: new Date(transacted.getTime() + 14 * DAY_MS).toISOString() },
+    {
+      step: "day14_impact",
+      dueAt: new Date(transacted.getTime() + 14 * DAY_MS).toISOString(),
+    },
   ];
   if (!gift.recurring) {
     steps.push({
@@ -411,14 +453,18 @@ export async function scheduleDonorFollowups(env, gift) {
   let scheduled = 0;
   try {
     for (const s of steps) {
-      const r = await env.WAIVERS_DB.prepare(
-        `INSERT INTO donor_followups
-          (transaction_id, step, email, due_at, status, created_at, updated_at)
-         VALUES (?, ?, ?, ?, 'pending', ?, ?)
-         ON CONFLICT(transaction_id, step) DO NOTHING`,
-      )
-        .bind(gift.transactionId, s.step, email, s.dueAt, now, now)
-        .run();
+      const r = await withD1Retry(
+        () =>
+          env.WAIVERS_DB.prepare(
+            `INSERT INTO donor_followups
+              (transaction_id, step, email, due_at, status, created_at, updated_at)
+             VALUES (?, ?, ?, ?, 'pending', ?, ?)
+             ON CONFLICT(transaction_id, step) DO NOTHING`,
+          )
+            .bind(gift.transactionId, s.step, email, s.dueAt, now, now)
+            .run(),
+        retryOpts,
+      );
       if (r?.meta?.changes) scheduled++;
     }
   } catch (err) {
@@ -443,14 +489,18 @@ export async function syncOptedInDonorToResend(env, email, firstName = "") {
     const body = { email: clean, unsubscribed: false, segments: [{ id: segment }] };
     if (firstName) body.first_name = String(firstName).trim().slice(0, 60);
     const made = await resendCall(env, "POST", "/contacts", body);
-    if (!made.ok && made.status !== 409) throw await refused(made, "create donor contact");
+    if (!made.ok && made.status !== 409)
+      throw await refused(made, "create donor contact");
   } else if (found.ok) {
     const existing = await found.json().catch(() => null);
     // Respect a prior global opt-out: never re-enroll someone who left everything.
     if (existing?.unsubscribed) return { ok: true, skipped: "unsubscribed" };
     const status = await brandStatus(env, clean, "atl");
     if (status === "opted_out" || status === "unsubscribed")
-      return { ok: true, skipped: status === "opted_out" ? "topic_opted_out" : "unsubscribed" };
+      return {
+        ok: true,
+        skipped: status === "opted_out" ? "topic_opted_out" : "unsubscribed",
+      };
     const joined = await resendCall(
       env,
       "POST",
@@ -568,7 +618,11 @@ export function donorFollowupStep(step, gift) {
         "Two weeks ago you backed Chicago Pickleball: Wheelie Big Dills through the Hustle & Heart Fund. I wanted to send a quick note with nothing to ask for, just a look at the community you helped keep on court.",
         {
           text: "Every week, 10 to 15 wheelchair pickleball athletes show up, drill together and push each other toward the tournaments ahead. You can watch a 15 second clip from the court or meet the crew on the site.",
-          link: { label: "watch a 15 second clip from the court", href: COURT_REEL_URL, external: true },
+          link: {
+            label: "watch a 15 second clip from the court",
+            href: COURT_REEL_URL,
+            external: true,
+          },
         },
         {
           text: "Thank you for being part of it. You can follow the crew anytime at adapttolife.org/pickleball.",
@@ -670,7 +724,17 @@ export async function runDonorFollowups(env, opts = {}) {
                 next_attempt_at = ?, last_error = ?, lease_token = NULL, updated_at = ?
           WHERE transaction_id = ? AND step = ? AND lease_token = ?`,
       )
-        .bind(status, status, now, nextAt, lastError, now, row.transaction_id, row.step, lease)
+        .bind(
+          status,
+          status,
+          now,
+          nextAt,
+          lastError,
+          now,
+          row.transaction_id,
+          row.step,
+          lease,
+        )
         .run();
 
     try {
@@ -812,17 +876,41 @@ export async function runDonorFollowups(env, opts = {}) {
 // Automated milestone alerts sent once to hello@adapttolife.org when the live
 // campaign bar crosses a celebration mark, with ready-to-post copy in ATL voice.
 export const FUND_MILESTONES = [
-  { key: "total_12500", label: "$12,500 (25% of our $50,000 goal)", test: (w) => w.total >= 12500 },
-  { key: "total_15000", label: "$15,000 toward our $50,000 goal", test: (w) => w.total >= 15000 },
-  { key: "total_20000", label: "$20,000 toward our $50,000 goal", test: (w) => w.total >= 20000 },
-  { key: "total_25000", label: "$25,000 (halfway to $50,000)", test: (w) => w.total >= 25000 },
+  {
+    key: "total_12500",
+    label: "$12,500 (25% of our $50,000 goal)",
+    test: (w) => w.total >= 12500,
+  },
+  {
+    key: "total_15000",
+    label: "$15,000 toward our $50,000 goal",
+    test: (w) => w.total >= 15000,
+  },
+  {
+    key: "total_20000",
+    label: "$20,000 toward our $50,000 goal",
+    test: (w) => w.total >= 20000,
+  },
+  {
+    key: "total_25000",
+    label: "$25,000 (halfway to $50,000)",
+    test: (w) => w.total >= 25000,
+  },
   {
     key: "year_funded",
     label: "Every week funded ($27,180 covered)",
     test: (w) => w.yearRaised >= w.yearGoal,
   },
-  { key: "total_35000", label: "$35,000 toward our $50,000 goal", test: (w) => w.total >= 35000 },
-  { key: "total_40000", label: "$40,000 toward our $50,000 goal", test: (w) => w.total >= 40000 },
+  {
+    key: "total_35000",
+    label: "$35,000 toward our $50,000 goal",
+    test: (w) => w.total >= 35000,
+  },
+  {
+    key: "total_40000",
+    label: "$40,000 toward our $50,000 goal",
+    test: (w) => w.total >= 40000,
+  },
   { key: "total_50000", label: "$50,000 goal reached", test: (w) => w.total >= 50000 },
 ];
 
@@ -896,14 +984,19 @@ export async function checkFundMilestones(env, opts = {}) {
 // monthly plan state (created, updated, paused, resumed, canceled, failed).
 // ---------------------------------------------------------------------------
 
-export async function hasRefundForTransaction(env, transactionId) {
+export async function hasRefundForTransaction(env, transactionId, opts = {}) {
   if (!env?.WAIVERS_DB || !transactionId) return false;
+  const retryOpts = opts?.sleep ? { sleep: opts.sleep } : undefined;
   try {
-    const row = await env.WAIVERS_DB.prepare(
-      `SELECT 1 AS yes FROM donor_refunds WHERE transaction_id = ? LIMIT 1`,
-    )
-      .bind(String(transactionId))
-      .first();
+    const row = await withD1Retry(
+      () =>
+        env.WAIVERS_DB.prepare(
+          `SELECT 1 AS yes FROM donor_refunds WHERE transaction_id = ? LIMIT 1`,
+        )
+          .bind(String(transactionId))
+          .first(),
+      retryOpts,
+    );
     return Boolean(row?.yes);
   } catch {
     return false;
@@ -986,7 +1079,9 @@ function normalizePlanStatus(eventType, rawStatus) {
   if (ev === "plan.paused") return "paused";
   if (ev === "plan.failed") return "failed";
   if (ev === "plan.resumed" || ev === "plan.created") return "active";
-  const st = String(rawStatus || "").toLowerCase().trim();
+  const st = String(rawStatus || "")
+    .toLowerCase()
+    .trim();
   if (!st) return null; // preserve existing status on plan.updated with no status
   if (st.includes("cancel")) return "canceled";
   if (st.includes("pause")) return "paused";
@@ -995,27 +1090,35 @@ function normalizePlanStatus(eventType, rawStatus) {
   return null;
 }
 
-export async function schedulePlanTouches(env, planId, email, startedAt) {
+export async function schedulePlanTouches(env, planId, email, startedAt, opts = {}) {
   if (!env?.WAIVERS_DB || !planId || !email) return { scheduled: 0 };
+  const retryOpts = opts?.sleep ? { sleep: opts.sleep } : undefined;
   const now = new Date().toISOString();
   const clean = normalizeEmail(email);
   const startMs = Date.parse(startedAt || now) || Date.now();
   const milestones = [
     { step: "month1_impact", dueAt: new Date(startMs + 30 * DAY_MS).toISOString() },
     { step: "month6_stepup", dueAt: new Date(startMs + 180 * DAY_MS).toISOString() },
-    { step: "month12_anniversary", dueAt: new Date(startMs + 365 * DAY_MS).toISOString() },
+    {
+      step: "month12_anniversary",
+      dueAt: new Date(startMs + 365 * DAY_MS).toISOString(),
+    },
   ];
   let scheduled = 0;
   try {
     for (const m of milestones) {
-      const r = await env.WAIVERS_DB.prepare(
-        `INSERT INTO donor_plan_touches
-          (plan_id, step, email, due_at, status, created_at, updated_at)
-         VALUES (?, ?, ?, ?, 'pending', ?, ?)
-         ON CONFLICT(plan_id, step) DO NOTHING`,
-      )
-        .bind(String(planId), m.step, clean, m.dueAt, now, now)
-        .run();
+      const r = await withD1Retry(
+        () =>
+          env.WAIVERS_DB.prepare(
+            `INSERT INTO donor_plan_touches
+              (plan_id, step, email, due_at, status, created_at, updated_at)
+             VALUES (?, ?, ?, ?, 'pending', ?, ?)
+             ON CONFLICT(plan_id, step) DO NOTHING`,
+          )
+            .bind(String(planId), m.step, clean, m.dueAt, now, now)
+            .run(),
+        retryOpts,
+      );
       if (r?.meta?.changes) scheduled++;
     }
   } catch (err) {
@@ -1024,33 +1127,38 @@ export async function schedulePlanTouches(env, planId, email, startedAt) {
   return { scheduled };
 }
 
-export async function reactivatePlanOnCharge(env, gift) {
+export async function reactivatePlanOnCharge(env, gift, opts = {}) {
   if (!env?.WAIVERS_DB || !gift?.planId) return;
+  const retryOpts = opts?.sleep ? { sleep: opts.sleep } : undefined;
   const now = new Date().toISOString();
   const clean = normalizeEmail(gift.email || "");
   try {
-    await env.WAIVERS_DB.prepare(
-      `INSERT INTO donor_plans
-        (plan_id, contact_id, email, first_name, last_name, amount, frequency, status,
-         started_at, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'monthly', 'active', ?, ?, ?)
-       ON CONFLICT(plan_id) DO UPDATE SET
-         status = CASE WHEN donor_plans.status = 'failed' THEN 'active' ELSE donor_plans.status END,
-         amount = CASE WHEN excluded.amount > 0 THEN excluded.amount ELSE donor_plans.amount END,
-         updated_at = excluded.updated_at`,
-    )
-      .bind(
-        gift.planId,
-        gift.contactId || "",
-        clean,
-        gift.firstName || "",
-        gift.lastName || "",
-        Number(gift.amount) || 0,
-        gift.transactedAt || now,
-        now,
-        now,
-      )
-      .run();
+    await withD1Retry(
+      () =>
+        env.WAIVERS_DB.prepare(
+          `INSERT INTO donor_plans
+            (plan_id, contact_id, email, first_name, last_name, amount, frequency, status,
+             started_at, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, 'monthly', 'active', ?, ?, ?)
+           ON CONFLICT(plan_id) DO UPDATE SET
+             status = CASE WHEN donor_plans.status = 'failed' THEN 'active' ELSE donor_plans.status END,
+             amount = CASE WHEN excluded.amount > 0 THEN excluded.amount ELSE donor_plans.amount END,
+             updated_at = excluded.updated_at`,
+        )
+          .bind(
+            gift.planId,
+            gift.contactId || "",
+            clean,
+            gift.firstName || "",
+            gift.lastName || "",
+            Number(gift.amount) || 0,
+            gift.transactedAt || now,
+            now,
+            now,
+          )
+          .run(),
+      retryOpts,
+    );
   } catch (err) {
     console.error("donor_plans sync on charge skipped:", err?.message || err);
   }
@@ -1064,11 +1172,17 @@ export async function recordPlanEvent(env, eventType, planData = {}) {
 
   const status = normalizePlanStatus(eventType, planData.status);
   const insertStatus = status || "active";
-  const firstName = String(planData.first_name || "").trim().slice(0, 120);
-  const lastName = String(planData.last_name || "").trim().slice(0, 120);
+  const firstName = String(planData.first_name || "")
+    .trim()
+    .slice(0, 120);
+  const lastName = String(planData.last_name || "")
+    .trim()
+    .slice(0, 120);
   const contactId = String(planData.contact_id || "").trim();
   const amount = Number(planData.amount) || 0;
-  const frequency = String(planData.frequency || planData.interval || "monthly").toLowerCase();
+  const frequency = String(
+    planData.frequency || planData.interval || "monthly",
+  ).toLowerCase();
   const now = new Date().toISOString();
   const startedAt = String(planData.start_at || planData.created_at || now);
   const canceledAt = status === "canceled" ? String(planData.canceled_at || now) : null;
@@ -1158,7 +1272,9 @@ export async function recordPlanEvent(env, eventType, planData = {}) {
         html: `<p><strong>${esc(who)}</strong> (${esc(email)}) canceled their ${esc(usd(amount))}/mo plan (${esc(planId)}).</p>${contactLink ? `<p><a href="${esc(contactLink)}">Open in Givebutter</a></p>` : ""}`,
         idempotencyKey: `donor-plan-canceled-${planId}`,
         tags: { brand: HOUSE_BRAND, kind: "notice-plan-canceled" },
-      }).catch((err) => console.error("plan canceled notice failed:", err?.message || err));
+      }).catch((err) =>
+        console.error("plan canceled notice failed:", err?.message || err),
+      );
     }
   }
 
@@ -1392,7 +1508,17 @@ export async function runDonorPlanTouches(env, opts = {}) {
             OR (status = 'sending' AND attempted_at < ?)
             OR (status = 'retry' AND next_attempt_at <= ?))`,
     )
-      .bind(now, now, lease, now, row.plan_id, row.step, MAX_FOLLOWUP_ATTEMPTS, staleBefore, now)
+      .bind(
+        now,
+        now,
+        lease,
+        now,
+        row.plan_id,
+        row.step,
+        MAX_FOLLOWUP_ATTEMPTS,
+        staleBefore,
+        now,
+      )
       .run();
     if (!claim?.meta?.changes) continue;
 

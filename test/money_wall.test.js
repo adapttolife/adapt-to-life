@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { stamp } from "../scripts/build-module.mjs";
+import { PRICES, renderMoneyWall } from "../scripts/lib/money-wall.mjs";
+
+const url = (f) => new URL("../" + f, import.meta.url);
+const read = (f) => readFileSync(url(f), "utf8");
+const wall = renderMoneyWall({ id: "where", title: "Where your money goes." });
+
+test("the money wall: equipment, training, travel, gear, then the Classic", () => {
+  const at = [
+    "</svg>Equipment<",
+    "</svg>Training<",
+    "</svg>Travel<",
+    ">Give gear, too.<",
+    ">The Chicago Classic<",
+  ].map((w) => wall.indexOf(w));
+  assert.ok(
+    at.every((i, k) => i > 0 && (k === 0 || i > at[k - 1])),
+    String(at),
+  );
+});
+
+test("its amounts are the ones on /donate, /numbers and /sport-wheelchair-cost", () => {
+  const donate = read("public/donate.html");
+  const list = donate.slice(donate.indexOf('id="impact"'));
+  for (const k of ["dropIn", "membership", "trip", "usOpen"])
+    assert.ok(list.includes(`<b>${PRICES[k]}<small>`), PRICES[k]);
+  for (const f of ["numbers", "sport-wheelchair-cost"])
+    assert.ok(read(`public/${f}.html`).includes(PRICES.chair), f);
+  for (const p of Object.values(PRICES))
+    assert.equal(wall.split(p).length, 2, `${p} once`);
+});
+
+test("short lines, no plain lists, and every clip and photo exists", () => {
+  for (const [, line] of wall.matchAll(/<p class="mw-(?:what|line)">(.*?)<\/p>/g))
+    assert.ok(line.replace(/<[^>]+>/g, "").length <= 90, line);
+  for (const [, f] of wall.matchAll(/(?:src|poster)="(\/[^"]+)"/g))
+    assert.ok(existsSync(url("public" + f)), f);
+  assert.ok(!/controls/.test(wall), "no play or pause buttons");
+});
+
+test("the pages that carry it are stamped", () => {
+  for (const f of ["donate", "selkirk", "sponsorship"]) {
+    const page = read(`public/${f}.html`);
+    assert.ok(page.includes("<!-- money-wall "), f);
+    assert.ok(page.includes("/js/clips.js"), `${f} loads the clips`);
+    assert.equal(stamp(page).html, page, `${f}: run \`npm run module\``);
+  }
+});

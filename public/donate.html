@@ -33,6 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=a5947963">
+<link rel="stylesheet" href="/css/money-wall.css?v=61ec9b73">
 <link rel="stylesheet" href="/css/page-header.css?v=58d2788e">
 <!-- band:vars --><style data-band-vars>:root{--pg-band-wide:url('/images/hero/panels/pg-band-4-wide.4c52877e.webp');--pg-band-tall:url('/images/hero/panels/pg-band-4-tall.f6e94afc.webp');--pg-give-wide:url('/images/hero/panels/pg-give-wide.b46beed5.webp');--pg-give-tall:url('/images/hero/panels/pg-give-tall.5cece3a5.webp');}</style>
 <link rel="stylesheet" href="/css/roll-band.css?v=1ef355f0">
@@ -126,44 +127,7 @@
   .gp-note{ text-align:center; font-family:var(--font-body); font-size:0.82rem; color:var(--muted); margin:0.65rem 0 0; line-height:1.45; }
   .gp-note a{ color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--orange-ink); text-underline-offset:3px; }
 
-  /* See what your gift builds: asymmetric real-media showcase (Equipment,
-     Training, Travel) directly beneath the hero so donors see the chair, the
-     weekly court, and tournament travel before choosing an amount. */
-  .see{ padding-top:clamp(3.2rem,7vw,5.4rem); padding-bottom:0; }
   #impact{ padding-top:clamp(3.2rem,6vw,4.8rem); }
-  .see-h{ margin:0; max-width:20ch; text-wrap:balance; }
-  .see-row{ list-style:none; margin:clamp(1.6rem,3.2vw,2.4rem) 0 0; padding:0;
-    display:grid; grid-template-columns:30fr 17fr 13fr; grid-template-rows:auto auto auto;
-    column-gap:clamp(1rem,2.2vw,1.5rem); }
-  .see-item{ display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0; min-width:0; }
-  .see-shot, .see-clip{ align-self:end; margin:0; }
-  .see-shot{ aspect-ratio:6/5; overflow:hidden; border-radius:16px; background:#171513;
-    box-shadow:0 24px 50px -32px rgba(15,14,13,0.7); }
-  .see-shot img{ display:block; width:100%; height:100%; object-fit:cover; }
-  .see-t{ margin:1rem 0 0; font-family:var(--font-display); font-weight:800;
-    font-size:clamp(1.2rem,1.7vw,1.45rem); letter-spacing:-0.015em; color:var(--ink); }
-  .see-d{ margin:0.35rem 0 0; max-width:34ch; color:var(--ink-soft); line-height:1.5; }
-  @media (max-width:760px){
-    .see-row{ grid-template-columns:1fr 1fr; grid-template-rows:none; row-gap:1.5rem; column-gap:0.85rem; }
-    .see-item{ display:block; }
-    .see-item:first-child{ grid-column:1 / -1; }
-    .see-d{ font-size:0.94rem; }
-  }
-  /* Progressive CSS-only scroll-driven depth for .see (always visible by default). */
-  @media (prefers-reduced-motion: no-preference){
-    @supports (animation-timeline: view()){
-      @keyframes see-rise{ from{ transform:translate3d(0,var(--rise,40px),0) scale(0.94); } to{ transform:none; } }
-      @keyframes see-crop{ from{ transform:scale(1.16) translateY(-2.5%); } to{ transform:scale(1.06) translateY(2%); } }
-      .see-row.reveal{ transform:none; }
-      .see-item{ transform-origin:50% 100%; animation:see-rise linear both; animation-timeline:view(); animation-range:entry 0% cover 30%; }
-      .see-item:nth-child(2){ --rise:64px; animation-range:entry 8% cover 36%; }
-      .see-item:nth-child(3){ --rise:88px; animation-range:entry 16% cover 42%; }
-      .see-shot img{ animation:see-crop linear both; animation-timeline:view(); animation-range:cover 0% cover 100%; }
-      @media (max-width:760px){
-        .see-item:nth-child(n){ --rise:28px; animation-range:entry 0% cover 24%; }
-      }
-    }
-  }
   /* More ways to give: a ledger of the four ways, and the advisor's card
      beside it (below it on a phone). Hairline rows like the facts, no icons. */
   .gm-head .h2{ margin-top:0; }
@@ -450,37 +414,88 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- SEE WHAT YOUR GIFT BUILDS — real athlete photo + two muted court clips
-       (Equipment, Training, Travel) so donors see the sport chair, weekly
-       Open Court nights, and tournament play before scrolling to numbers. -->
-  <section class="see" aria-labelledby="seeTitle">
-    <div class="wrap">
-      <h2 class="serif h2 see-h reveal" id="seeTitle">See what your gift builds.</h2>
-      <ul class="see-row reveal">
-        <li class="see-item">
-          <figure class="see-shot"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s PER4MAX sport wheelchair mid serve: green spokes, white frame, red rims, and orange casters" width="1600" height="1345" loading="lazy" decoding="async"></figure>
-          <h3 class="see-t">Equipment</h3>
-          <p class="see-d">This is Juan&rsquo;s sport chair, built for the game. Insurance doesn&rsquo;t cover one.</p>
-        </li>
-        <li class="see-item">
-          <figure class="clip see-clip" data-clip data-clip-nolink>
-            <video autoplay muted loop playsinline preload="none" poster="/videos/crew/full-house.298ca1a8.webp" data-src="/videos/crew/full-house.3c1fb1b0.mp4" width="720" height="1280" aria-hidden="true"></video>
-            <figcaption class="clip-cap"><b>A practice night</b><span>Brick House, Lake Forest</span></figcaption>
-          </figure>
-          <h3 class="see-t">Training</h3>
-          <p class="see-d">Court time at our partner clubs, so the Wheelie Big Dills play week after week.</p>
-        </li>
-        <li class="see-item">
-          <figure class="clip see-clip" data-clip data-clip-nolink>
-            <video autoplay muted loop playsinline preload="none" poster="/videos/road/app-court.0625e898.webp" data-src="/videos/road/app-court.ccb1dddd.mp4" width="540" height="960" aria-hidden="true"></video>
-            <figcaption class="clip-cap"><b>Court 29</b><span>APP Tour, Highland Park</span></figcaption>
-          </figure>
-          <h3 class="see-t">Travel</h3>
-          <p class="see-d">Entry, travel and a room at tournaments on the road to the US Open.</p>
-        </li>
-      </ul>
+  <!-- WHERE YOUR MONEY GOES: real footage, one amount a card (npm run module). -->
+  <!-- money-wall {"id":"where","title":"Where your money goes.","line":"Equipment. Training. Travel.","parts":["pillars"],"order":true} -->
+  <section class="band mw" id="where" aria-labelledby="where-title">
+  <div class="wrap">
+  <div class="mw-top reveal"><h2 class="serif statement" id="where-title">Where your money goes.</h2><p class="mw-lead">Equipment. Training. Travel.</p></div>
+  <article class="mw-row mw-row--equipment reveal">
+  <header class="mw-head"><h3 class="mw-pillar"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="equipment" data-style="duotone"><g fill="currentColor"><path d="M232 120v72a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8v-72Z" opacity=".2"/><path d="M224 64h-48v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16M96 56a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96ZM32 80h192v32h-32v-8a8 8 0 0 0-16 0v8H80v-8a8 8 0 0 0-16 0v8H32Zm192 112H32v-64h32v8a8 8 0 0 0 16 0v-8h96v8a8 8 0 0 0 16 0v-8h32z"/></g></svg>Equipment</h3><p class="mw-line">A chair built for the game.</p></header>
+  <div class="mw-hero">
+    <figure class="mw-media mw-photo"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s sport wheelchair mid serve: green spokes, white frame, red rims, and orange casters" width="1600" height="1345" loading="lazy" decoding="async" style="object-position:50% 60%"></figure>
+    <div class="mw-body">
+      <h4 class="mw-name">One sport chair</h4>
+      <p class="mw-sum">$4,000 to $6,000</p>
+      <p class="mw-what">Insurance doesn&rsquo;t cover it. We raise for one athlete at a time.</p>
+      <p class="mw-go"><a class="textlink" href="/sport-wheelchair-cost">What a sport chair costs</a></p>
     </div>
+  </div>
+  </article>
+  <article class="mw-row reveal">
+  <header class="mw-head"><h3 class="mw-pillar"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="training" data-style="duotone"><g fill="currentColor"><path d="M176 128a48 48 0 1 1-48-48a48 48 0 0 1 48 48" opacity=".2"/><path d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></g></svg>Training</h3><p class="mw-line">Time on court.</p><span class="tag tag--good">Gifts start here</span></header>
+  <div class="mw-week">
+    <div class="mw-crowd"><p class="mw-figs mw-figs--a" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg></p><p class="mw-count"><b>10 to 15</b> wheelchair athletes</p></div>
+    <div class="mw-crowd"><p class="mw-figs mw-figs--s" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg></p><p class="mw-count"><b>About 5</b> standing players</p></div>
+    <div class="mw-crowd mw-crowd--year"><p class="mw-months" aria-hidden="true"><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i><i>S</i><i>O</i><i>N</i><i>D</i></p><p class="mw-count"><b>Weekly,</b> all year</p></div>
+  </div>
+  <ul class="mw-cards mw-cards--2">
+  <li class="mw-card">
+    <figure class="clip mw-media" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/ace/portrait-bob.40e7d9e3.webp" data-src="/videos/ace/portrait-bob.2779a160.mp4" width="1080" height="1350" aria-hidden="true"></video></figure>
+    <div class="mw-body">
+      <h4 class="mw-name">Drop-in</h4>
+      <p class="mw-sum">$15<small>a night, for one athlete</small></p>
+      <p class="mw-what">3 to 4 hours of pickleball a week.</p>
+    </div>
+  </li>
+  <li class="mw-card">
+    <figure class="clip mw-media" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/crew/full-house.298ca1a8.webp" data-src="/videos/crew/full-house.3c1fb1b0.mp4" width="720" height="1280" aria-hidden="true"></video></figure>
+    <div class="mw-body">
+      <h4 class="mw-name">Membership</h4>
+      <p class="mw-sum">$129<small>a month, for one athlete</small></p>
+      <p class="mw-what">Unlimited play at the club.</p>
+    </div>
+  </li>
+  </ul>
+  <p class="mw-with"><span>Growing with</span><a href="/picklr"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a><a href="/ace"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club" width="280" height="132" loading="lazy" decoding="async"></a></p>
+  </article>
+  <article class="mw-row reveal">
+  <header class="mw-head"><h3 class="mw-pillar"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="travel" data-style="duotone"><g fill="currentColor"><path d="m209 81l-33 31l32 88l-24 24l-48-72l-24 24v24l-24 24l-16-40l-40-16l24-24h24l24-24l-72-48l24-24l88 32l31-33a24 24 0 0 1 34 34" opacity=".2"/><path d="m185.33 114.21l29.14-27.43l.17-.16a32 32 0 0 0-45.26-45.26l-.16.17l-27.43 29.14l-83-30.2a8 8 0 0 0-8.39 1.86l-24 24a8 8 0 0 0 1.22 12.31l63.89 42.59L76.69 136H56a8 8 0 0 0-5.65 2.34l-24 24A8 8 0 0 0 29 175.42l36.82 14.73l14.7 36.75l.06.16a8 8 0 0 0 13.18 2.47l23.87-23.88A8 8 0 0 0 120 200v-20.69l14.76-14.76l42.59 63.89a8 8 0 0 0 12.31 1.22l24-24a8 8 0 0 0 1.86-8.39Zm-.07 97.23l-42.59-63.89a8 8 0 0 0-5.87-3.55a7 7 0 0 0-.79 0a8 8 0 0 0-5.66 2.34l-24 24A8 8 0 0 0 104 176v20.69l-13.07 13.07L79.43 181a8 8 0 0 0-4.43-4.43l-28.74-11.5L59.32 152H80a8 8 0 0 0 5.66-2.34l24-24a8 8 0 0 0-1.22-12.32l-63.88-42.6l13.5-13.49l83.22 30.26a8 8 0 0 0 8.56-2l30.94-32.88a16 16 0 0 1 22.62 22.59l-32.87 30.94a8 8 0 0 0-2 8.56l30.26 83.22Z"/></g></svg>Travel</h3><p class="mw-line">The road to the US Open.</p><span class="tag tag--neutral">Then here</span></header>
+  <ol class="mw-cards mw-cards--path">
+  <li class="mw-card">
+    <figure class="clip mw-media" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/road/arrival.57a7e4af.webp" data-src="/videos/road/arrival.8d4d5d39.mp4" width="720" height="1280" aria-hidden="true"></video></figure>
+    <div class="mw-body">
+      <h4 class="mw-name"><span class="mw-step">1</span>Tournaments</h4>
+      <p class="mw-sum">$1,000<small>about one trip</small></p>
+      <p class="mw-what">Registration, travel and hotel.</p>
+    </div>
+  </li>
+  <li class="mw-card">
+    <figure class="clip mw-media" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video></figure>
+    <div class="mw-body">
+      <h4 class="mw-name"><span class="mw-step">2</span>A ranking</h4>
+      <p class="mw-what">Built match by match.</p>
+    </div>
+  </li>
+  <li class="mw-card">
+    <figure class="clip mw-media" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/road/naples-banner.82f5cfa7.webp" data-src="/videos/road/naples-banner.18c520d9.mp4" width="720" height="1280" aria-hidden="true"></video></figure>
+    <div class="mw-body">
+      <h4 class="mw-name"><span class="mw-step">3</span>The lottery</h4>
+      <p class="mw-what">Free to enter in January. Names are drawn.</p>
+    </div>
+  </li>
+  <li class="mw-card">
+    <figure class="mw-media mw-photo"><img src="/images/selkirk/pete-us-open.webp" alt="Pete Petersen and a wheelchair athlete smiling at the US Open in Naples, holding up medals" width="582" height="660" loading="lazy" decoding="async" style="object-position:center 22%"></figure>
+    <div class="mw-body">
+      <h4 class="mw-name"><span class="mw-step">4</span>The US Open</h4>
+      <p class="mw-sum">$3,500<small>about one athlete</small></p>
+      <p class="mw-what">Naples, April 2027.</p>
+    </div>
+  </li>
+  </ol>
+  </article>
+  </div>
   </section>
+  <!-- /money-wall -->
 
   <!-- IMPACT — Impact Studio: what each gift does beside a live visual stage
        showing the athletes and courts it funds. Monthly first because the form
@@ -537,7 +552,7 @@ fill="currentColor" stroke="none">
       <figure class="dn-jar">
         <img src="/images/clay/donate-jar-1100.436c3988.webp" srcset="/images/clay/donate-jar-640.e286de59.webp 640w, /images/clay/donate-jar-1100.436c3988.webp 1100w" sizes="(min-width: 422px) 380px, 90vw" width="1100" height="730" loading="lazy" decoding="async" alt="A painted glass jar with a coin slot lid, packed full of orange and yellow pickleballs, on a ledge inside a green painted frame">
       </figure>
-      <p class="impact-any reveal">Any amount helps. <a href="/numbers#gifts" class="textlink" style="font:inherit;letter-spacing:inherit;">See the numbers breakdown</a></p>
+      <p class="impact-any reveal">Every gift goes to one fund: every week first, then the road to the US Open. Any amount helps. <a href="/numbers#gifts" class="textlink" style="font:inherit;letter-spacing:inherit;">See the numbers breakdown</a></p>
     </div>
   </section>
 
@@ -622,6 +637,33 @@ fill="currentColor" stroke="none">
       </div>
     </div>
   </section>
+
+  <!-- money-wall {"id":"more-ways","parts":["kind","classic"]} -->
+  <section class="band mw" id="more-ways" aria-label="Other ways to help">
+  <div class="wrap">
+  <article class="mw-row mw-row--kind reveal">
+  <header class="mw-head"><h3 class="mw-pillar">Give gear, too.</h3><p class="mw-line">Brands and shops can stock the crew.</p></header>
+  <ul class="mw-kind">
+  <li><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pickleball" data-style="regular"><path fill="currentColor" d="M9.377 16.721q-.846 0-1.64-.312T6.31 15.47l-3.608-3.62q-.348-.348-.525-.785T2 10.169t.177-.907t.525-.816l3.783-3.802q.348-.348.785-.525t.896-.177t.907.177t.816.545L13.47 8.27q.635.639.952 1.437q.318.798.318 1.65q0 .887-.351 1.761t-1.02 1.562l5.251 5.252q.146.146.156.347t-.156.366t-.354.165t-.353-.165l-5.253-5.252q-.686.67-1.548.998q-.862.33-1.736.33m9.754-7.953q-1.197 0-2.029-.845q-.833-.846-.833-2.043t.833-2.039T19.131 3t2.043.846t.845 2.042t-.845 2.039t-2.043.842"/></svg><span>Paddles</span></li>
+  <li><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="clothing" data-style="duotone"><g fill="currentColor"><path d="m247.11 78.77l-19.27 36.81a8.44 8.44 0 0 1-7.5 4.42H192V40l51.78 28.25a7.81 7.81 0 0 1 3.33 10.52m-238.22 0l19.27 36.81a8.44 8.44 0 0 0 7.5 4.42H64V40L12.22 68.25a7.81 7.81 0 0 0-3.33 10.52" opacity=".2"/><path d="M247.59 61.22L195.83 33a8 8 0 0 0-3.83-1h-32a8 8 0 0 0-8 8a24 24 0 0 1-48 0a8 8 0 0 0-8-8H64a8 8 0 0 0-3.84 1L8.41 61.22a15.76 15.76 0 0 0-6.59 21.26l19.27 36.81A16.37 16.37 0 0 0 35.67 128H56v80a16 16 0 0 0 16 16h112a16 16 0 0 0 16-16v-80h20.34a16.37 16.37 0 0 0 14.58-8.71l19.27-36.81a15.76 15.76 0 0 0-6.6-21.26M35.67 112a.62.62 0 0 1-.41-.13L16.09 75.26L56 53.48V112ZM184 208H72V48h16.8a40 40 0 0 0 78.38 0H184Zm36.75-96.14a.55.55 0 0 1-.41.14H200V53.48l39.92 21.78Z"/></g></svg><span>Clothing</span></li>
+  <li><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="equipment" data-style="duotone"><g fill="currentColor"><path d="M232 120v72a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8v-72Z" opacity=".2"/><path d="M224 64h-48v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16M96 56a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96ZM32 80h192v32h-32v-8a8 8 0 0 0-16 0v8H80v-8a8 8 0 0 0-16 0v8H32Zm192 112H32v-64h32v8a8 8 0 0 0 16 0v-8h96v8a8 8 0 0 0 16 0v-8h32z"/></g></svg><span>Gear</span></li>
+  <li><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="nutrition" data-style="duotone"><g fill="currentColor"><path d="M208 104v80H48v-80Z" opacity=".2"/><path d="M184 48.81V32a16 16 0 0 0-16-16H88a16 16 0 0 0-16 16v16.81A40.05 40.05 0 0 0 40 88v112a40 40 0 0 0 40 40h96a40 40 0 0 0 40-40V88a40.05 40.05 0 0 0-32-39.19M56 112h144v64H56Zm112-64h-16V32h16Zm-48 0V32h16v16Zm-16-16v16H88V32ZM80 64h96a24 24 0 0 1 24 24v8H56v-8a24 24 0 0 1 24-24m96 160H80a24 24 0 0 1-24-24v-8h144v8a24 24 0 0 1-24 24"/></g></svg><span>Protein shakes</span></li>
+  </ul>
+  <p class="mw-go"><a class="btn ghost" href="/contact?rsn=sponsor">Offer gear</a></p>
+  </article>
+  <article class="mw-classic dark reveal">
+  <figure class="clip mw-media mw-media--classic" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/classic/classic-short.b221801f.webp" data-src="/videos/classic/classic-short.a941fd6e.mp4" width="720" height="900" aria-hidden="true"></video></figure>
+  <div class="mw-classic-text">
+    <h3 class="mw-pillar">The Chicago Classic</h3>
+    <p class="mw-goal"><span>Free registration.</span> <span>Free hotels.</span></p>
+    <p class="mw-line">Our goal for every athlete, on accessible courts. Now looking for sponsors.</p>
+    <p class="mw-at"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"><span>Date to come</span></p>
+    <p class="mw-go"><a class="btn" href="/chicago-classic#sponsor">Sponsor the Classic</a></p>
+  </div>
+  </article>
+  </div>
+  </section>
+  <!-- /money-wall -->
 
   <!-- PARTNER LOGOS: the Coach level benefit ("Logo on our donate page").
        One <li> per partner, each linking to its own page. -->

@@ -129,6 +129,12 @@ export const MEANINGS = {
     css: true,
   },
 
+  // The people on court, and what a company can give besides money (the money
+  // wall, scripts/lib/money-wall.mjs).
+  standing: { src: "ph", icon: "person-simple", means: "One standing player" },
+  clothing: { src: "ph", icon: "t-shirt", means: "Clothing: shirts and team wear" },
+  nutrition: { src: "ph", icon: "jar-label", means: "Protein shakes and nutrition" },
+
   // How a grant works, from application to money (/apply), and money arriving.
   apply: {
     src: "ph",
@@ -248,7 +254,11 @@ export const MEANINGS = {
   time: { src: "ph", icon: "clock", means: "How much time something takes", css: true },
   place: { src: "ph", icon: "map-pin", means: "A city or venue", css: true },
   arrow: { src: "ph", icon: "arrow-right", means: "Go to a page on this site" },
-  share: { src: "ph", icon: "export", means: "Share this page or person with someone (the phone share sheet)" },
+  share: {
+    src: "ph",
+    icon: "export",
+    means: "Share this page or person with someone (the phone share sheet)",
+  },
   external: { src: "ph", icon: "arrow-up-right", means: "Opens another site" },
   back: {
     src: "ph",

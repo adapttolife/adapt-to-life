@@ -1,0 +1,235 @@
+// scripts/lib/money-wall.mjs: where the money goes, shown instead of told.
+//
+// Alec, Dec 23 2026: "Do not write long paragraphs or bullet lists. Show
+// donors where money goes using existing videos and content. Equipment,
+// training, travel is the order." and "Do not hide costs. Show each level
+// visually." So this is real footage, one amount per card and one short line.
+// scripts/build-module.mjs stamps it into a page between
+//   <!-- money-wall {"id":"where","title":"..."} -->  <!-- /money-wall -->
+//
+// Options:
+//   id     the section id. Required.
+//   title  the heading of the pillars. Required with "pillars".
+//   line   one short line under it.
+//   parts  which rows to show, always in this order: "pillars" (equipment,
+//          training, travel), "kind" (gifts besides money), "classic" (the
+//          Chicago Classic, last). Default: all three.
+//   order  true tags training and travel with where gifts start, the order
+//          every page and Givebutter state. A sponsor picks a part, so
+//          /selkirk leaves it off.
+//   part   the data-part a page's own contents list follows (/selkirk).
+//
+// The amounts are the gift lines on /donate and the chair range on
+// /numbers; test/money_wall.test.js holds them together. Nothing here adds,
+// multiplies or converts.
+import { icon } from "./icons.mjs";
+
+export const PRICES = {
+  chair: "$4,000 to $6,000", // Alec, Nov 5 2026
+  dropIn: "$15", // the club's public drop-in rate
+  membership: "$129",
+  trip: "$1,000",
+  usOpen: "$3,500",
+};
+
+const clip = (poster, src, w, h, cls = "") =>
+  `<figure class="clip mw-media${cls}" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/${poster}.webp" data-src="/videos/${src}.mp4" width="${w}" height="${h}" aria-hidden="true"></video></figure>`;
+const photo = (src, alt, w, h, pos = "") =>
+  `<figure class="mw-media mw-photo"><img src="/images/${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ""}></figure>`;
+const head = (key, name, line, tag) =>
+  `<header class="mw-head"><h3 class="mw-pillar">${icon(key, "duotone")}${name}</h3><p class="mw-line">${line}</p>${tag || ""}</header>`;
+const card = ({ media, step, name, sum, per, line }) =>
+  [
+    `<li class="mw-card">`,
+    `  ${media}`,
+    `  <div class="mw-body">`,
+    `    <h4 class="mw-name">${step ? `<span class="mw-step">${step}</span>` : ""}${name}</h4>`,
+    ...(sum
+      ? [`    <p class="mw-sum">${sum}${per ? `<small>${per}</small>` : ""}</p>`]
+      : []),
+    `    <p class="mw-what">${line}</p>`,
+    `  </div>`,
+    `</li>`,
+  ].join("\n");
+
+// 10 to 15 athletes and about five standing players (Alec, Dec 23 2026), drawn
+// one figure each. The last five athletes are lighter: the "to 15".
+function people() {
+  const draw = (key, n, cls = "ix-svg") => icon(key, "fill", cls).repeat(n);
+  return [
+    `<div class="mw-week">`,
+    `  <div class="mw-crowd"><p class="mw-figs mw-figs--a" aria-hidden="true">${draw("participation", 10)}${draw("participation", 5, "ix-svg is-maybe")}</p><p class="mw-count"><b>10 to 15</b> wheelchair athletes</p></div>`,
+    `  <div class="mw-crowd"><p class="mw-figs mw-figs--s" aria-hidden="true">${draw("standing", 5)}</p><p class="mw-count"><b>About 5</b> standing players</p></div>`,
+    `  <div class="mw-crowd mw-crowd--year"><p class="mw-months" aria-hidden="true">${[..."JFMAMJJASOND"].map((m) => `<i>${m}</i>`).join("")}</p><p class="mw-count"><b>Weekly,</b> all year</p></div>`,
+    `</div>`,
+  ].join("\n");
+}
+
+const EQUIPMENT = () =>
+  [
+    `<article class="mw-row mw-row--equipment reveal">`,
+    head("equipment", "Equipment", "A chair built for the game."),
+    `<div class="mw-hero">`,
+    `  ${photo("athletes/juan-chair.webp", "Juan&rsquo;s sport wheelchair mid serve: green spokes, white frame, red rims, and orange casters", 1600, 1345, "50% 60%")}`,
+    `  <div class="mw-body">`,
+    `    <h4 class="mw-name">One sport chair</h4>`,
+    `    <p class="mw-sum">${PRICES.chair}</p>`,
+    `    <p class="mw-what">Insurance doesn&rsquo;t cover it. We raise for one athlete at a time.</p>`,
+    `    <p class="mw-go"><a class="textlink" href="/sport-wheelchair-cost">What a sport chair costs</a></p>`,
+    `  </div>`,
+    `</div>`,
+    `</article>`,
+  ].join("\n");
+
+const TRAINING = (o) =>
+  [
+    `<article class="mw-row reveal">`,
+    head(
+      "training",
+      "Training",
+      "Time on court.",
+      o.order ? `<span class="tag tag--good">Gifts start here</span>` : "",
+    ),
+    people(),
+    `<ul class="mw-cards mw-cards--2">`,
+    card({
+      media: clip("ace/portrait-bob.40e7d9e3", "ace/portrait-bob.2779a160", 1080, 1350),
+      name: "Drop-in",
+      sum: PRICES.dropIn,
+      per: "a night, for one athlete",
+      line: "3 to 4 hours of pickleball a week.",
+    }),
+    card({
+      media: clip("crew/full-house.298ca1a8", "crew/full-house.3c1fb1b0", 720, 1280),
+      name: "Membership",
+      sum: PRICES.membership,
+      per: "a month, for one athlete",
+      line: "Unlimited play at the club.",
+    }),
+    `</ul>`,
+    `<p class="mw-with"><span>Growing with</span><a href="/picklr"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a><a href="/ace"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club" width="280" height="132" loading="lazy" decoding="async"></a></p>`,
+    `</article>`,
+  ].join("\n");
+
+// The path to Naples. The US Open's Player Lottery Guide (read Dec 23 2026)
+// places players by DUPR rating and picks them by lottery, so the path says
+// both and never promises a place.
+const TRAVEL = (o) =>
+  [
+    `<article class="mw-row reveal">`,
+    head(
+      "travel",
+      "Travel",
+      "The road to the US Open.",
+      o.order ? `<span class="tag tag--neutral">Then here</span>` : "",
+    ),
+    `<ol class="mw-cards mw-cards--path">`,
+    card({
+      media: clip("road/arrival.57a7e4af", "road/arrival.8d4d5d39", 720, 1280),
+      step: 1,
+      name: "Tournaments",
+      sum: PRICES.trip,
+      per: "about one trip",
+      line: "Registration, travel and hotel.",
+    }),
+    card({
+      media: clip("road/juan-gold.bb6b50eb", "road/juan-gold.111a9886", 540, 960),
+      step: 2,
+      name: "A ranking",
+      line: "Built match by match.",
+    }),
+    card({
+      media: clip(
+        "road/naples-banner.82f5cfa7",
+        "road/naples-banner.18c520d9",
+        720,
+        1280,
+      ),
+      step: 3,
+      name: "The lottery",
+      line: "Free to enter in January. Names are drawn.",
+    }),
+    card({
+      media: photo(
+        "selkirk/pete-us-open.webp",
+        "Pete Petersen and a wheelchair athlete smiling at the US Open in Naples, holding up medals",
+        582,
+        660,
+        "center 22%",
+      ),
+      step: 4,
+      name: "The US Open",
+      sum: PRICES.usOpen,
+      per: "about one athlete",
+      line: "Naples, April 2027.",
+    }),
+    `</ol>`,
+    `</article>`,
+  ].join("\n");
+
+const KIND = () =>
+  [
+    `<article class="mw-row mw-row--kind reveal">`,
+    `<header class="mw-head"><h3 class="mw-pillar">Give gear, too.</h3><p class="mw-line">Brands and shops can stock the crew.</p></header>`,
+    `<ul class="mw-kind">`,
+    ...[
+      ["pickleball", "Paddles"],
+      ["clothing", "Clothing"],
+      ["equipment", "Gear"],
+      ["nutrition", "Protein shakes"],
+    ].map(([k, n]) => `<li>${icon(k, "duotone")}<span>${n}</span></li>`),
+    `</ul>`,
+    `<p class="mw-go"><a class="btn ghost" href="/contact?rsn=sponsor">Offer gear</a></p>`,
+    `</article>`,
+  ].join("\n");
+
+const CLASSIC = () =>
+  [
+    `<article class="mw-classic dark reveal">`,
+    clip(
+      "classic/classic-short.b221801f",
+      "classic/classic-short.a941fd6e",
+      720,
+      900,
+      " mw-media--classic",
+    ),
+    `<div class="mw-classic-text">`,
+    `  <h3 class="mw-pillar">The Chicago Classic</h3>`,
+    `  <p class="mw-goal"><span>Free registration.</span> <span>Free hotels.</span></p>`,
+    `  <p class="mw-line">Our goal for every athlete, on accessible courts. Now looking for sponsors.</p>`,
+    `  <p class="mw-at"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"><span>Date to come</span></p>`,
+    `  <p class="mw-go"><a class="btn" href="/chicago-classic#sponsor">Sponsor the Classic</a></p>`,
+    `</div>`,
+    `</article>`,
+  ].join("\n");
+
+const PARTS = ["pillars", "kind", "classic"];
+
+export function renderMoneyWall(opts, where = "page") {
+  const o = { parts: PARTS, order: false, ...opts };
+  if (!/^[a-z][a-z0-9-]*$/.test(o.id || ""))
+    throw new Error(`${where}: money-wall needs an id`);
+  for (const p of o.parts)
+    if (!PARTS.includes(p)) throw new Error(`${where}: money-wall has no part "${p}"`);
+  const has = (p) => o.parts.includes(p);
+  if (has("pillars") && !o.title) throw new Error(`${where}: money-wall needs a title`);
+  const label = has("pillars")
+    ? `aria-labelledby="${o.id}-title"`
+    : `aria-label="${has("kind") ? "Other ways to help" : "The Chicago Classic"}"`;
+  return [
+    `<section${o.part ? ` data-part="${o.part}"` : ""} class="band mw" id="${o.id}" ${label}>`,
+    `<div class="wrap">`,
+    ...(has("pillars")
+      ? [
+          `<div class="mw-top reveal"><h2 class="serif statement" id="${o.id}-title">${o.title}</h2>${o.line ? `<p class="mw-lead">${o.line}</p>` : ""}</div>`,
+          EQUIPMENT(),
+          TRAINING(o),
+          TRAVEL(o),
+        ]
+      : []),
+    ...(has("kind") ? [KIND()] : []),
+    ...(has("classic") ? [CLASSIC()] : []),
+    `</div>`,
+    `</section>`,
+  ].join("\n");
+}

@@ -274,6 +274,7 @@ const groups = [
     ["pickleball", "courts", "community", "cheering", "play", "event", "tournament"],
   ],
   ["How the fund spends", ["equipment", "training", "travel"]],
+  ["Who plays, and gifts besides money", ["standing", "clothing", "nutrition"]],
   ["How a grant works", ["apply", "review", "decision", "funding"]],
   [
     "Ways to give",

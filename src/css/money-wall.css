@@ -1,0 +1,397 @@
+/* money-wall.css: where the money goes (scripts/lib/money-wall.mjs). Real
+ * footage, one amount a card, one short line. Equipment is one wide frame,
+ * training is who plays and two levels, travel is a road with four stops, then
+ * gifts besides money and the Chicago Classic. */
+.mw .wrap {
+  display: grid;
+  row-gap: clamp(3.4rem, 7vw, 5.6rem);
+}
+.mw .wrap > * {
+  min-width: 0;
+}
+.mw-top .statement {
+  margin: 0;
+}
+.mw-lead {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+  color: var(--ink-soft);
+}
+.mw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+.mw-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.mw-pillar svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--orange-ink);
+}
+.mw-line {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.mw-head .tag {
+  margin-left: auto;
+}
+.mw-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--photo-black);
+}
+.mw-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mw-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.mw-sum {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.3rem, 4.4vw, 3.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--orange-ink);
+}
+.mw-sum small {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.mw-what {
+  margin: 0.5rem 0 0;
+  max-width: 30ch;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.mw-go {
+  margin: 0.9rem 0 0;
+}
+
+/* Equipment: the chair, wide, with its price beside it. */
+.mw-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+  align-items: center;
+}
+.mw-hero .mw-media {
+  aspect-ratio: 3 / 2;
+}
+
+/* Training: who plays, drawn one figure each, and the twelve months. */
+.mw-week {
+  display: grid;
+  grid-template-columns: minmax(0, 15fr) minmax(0, 6fr) minmax(0, 11fr);
+  gap: 1.4rem clamp(1.2rem, 3vw, 2.4rem);
+  align-items: end;
+  margin-bottom: clamp(1.4rem, 3vw, 2.1rem);
+  padding: clamp(1.1rem, 2.4vw, 1.5rem) 0;
+  border-block: 1px solid var(--rule-strong);
+}
+.mw-figs {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  max-width: none;
+  color: var(--orange-ink);
+}
+.mw-figs--a {
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+}
+.mw-figs--s {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  color: var(--ink);
+}
+.mw-figs svg {
+  display: block;
+  width: 100%;
+  max-width: 34px;
+  aspect-ratio: 1;
+  fill: currentColor;
+}
+.mw-figs .is-maybe {
+  opacity: 0.42;
+}
+.mw-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  max-width: none;
+}
+.mw-months i {
+  padding: 0.42em 0;
+  border-radius: 4px;
+  background: var(--orange-ink);
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-style: normal;
+  font-weight: 800;
+  font-size: var(--fs-label);
+  line-height: 1;
+  text-align: center;
+}
+.mw-count {
+  margin: 0.6rem 0 0;
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.mw-count b {
+  color: var(--ink);
+}
+
+/* The levels. */
+.mw-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+}
+.mw-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mw-cards--2 .mw-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: center;
+}
+.mw-cards .mw-media {
+  aspect-ratio: 4 / 5;
+}
+.mw-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+  margin: clamp(1.4rem, 3vw, 2rem) 0 0;
+  max-width: none;
+  color: var(--muted);
+}
+.mw-with img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+
+/* Travel: four stops on one dashed road. */
+.mw-cards--path {
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+.mw-cards--path .mw-body {
+  position: relative;
+  margin-top: 1.1rem;
+  padding-top: 1.35rem;
+}
+.mw-cards--path .mw-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: calc(-1 * clamp(0.9rem, 1.8vw, 1.4rem));
+  border-top: 3px dashed var(--orange-ink);
+}
+.mw-cards--path .mw-card:last-child .mw-body::before {
+  right: 0;
+}
+.mw-cards--path .mw-sum {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+}
+.mw-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--orange-ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* Gifts besides money. */
+.mw-kind {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+}
+.mw-kind li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  min-height: clamp(9.5rem, 16vw, 12rem);
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  text-align: center;
+}
+.mw-kind svg {
+  width: clamp(3rem, 5vw, 4rem);
+  height: clamp(3rem, 5vw, 4rem);
+  color: var(--orange);
+}
+.mw-row--kind .mw-go {
+  margin-top: 1.3rem;
+}
+
+/* The Chicago Classic, last. */
+.mw-classic {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--night);
+  color: var(--cream);
+}
+.mw-classic .mw-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+  box-shadow: none;
+}
+.mw-classic-text {
+  align-self: center;
+  padding: clamp(1.6rem, 4.5vw, 3.6rem);
+}
+.mw-classic .mw-pillar {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.mw-goal {
+  margin: 0.7rem 0 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--orange);
+}
+.mw-goal span {
+  display: block;
+}
+.mw-classic .mw-line {
+  margin-top: 1rem;
+  max-width: 34ch;
+  color: var(--cream-mute);
+}
+.mw-at {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+  margin: 1.4rem 0 0;
+  color: var(--cream-mute);
+}
+.mw-at img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+.mw-classic .mw-go {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 1000px) {
+  .mw-cards--2 .mw-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+}
+@media (max-width: 760px) {
+  .mw-head {
+    align-items: baseline;
+  }
+  .mw-head .mw-line {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .mw-head .tag {
+    align-self: center;
+  }
+  .mw-hero,
+  .mw-classic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mw-week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mw-figs--s {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+  }
+  .mw-cards {
+    gap: 1.6rem 0.9rem;
+  }
+  .mw-cards--path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mw-cards--path .mw-body::before {
+    right: -0.9rem;
+  }
+  .mw-cards--path .mw-card:nth-child(2n) .mw-body::before {
+    right: 0;
+  }
+  .mw-kind {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mw-kind li {
+    min-height: 8rem;
+  }
+  .mw-classic .mw-media {
+    aspect-ratio: 1;
+  }
+}

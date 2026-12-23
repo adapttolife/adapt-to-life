@@ -43,6 +43,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { smarten } from "./smart-quotes.mjs";
 import { icon } from "./lib/icons.mjs";
+import { renderMoneyWall } from "./lib/money-wall.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = join(ROOT, "public");
@@ -124,6 +125,10 @@ const NUMBERS =
 // The season's stops on the road (/road) opt in the same way:
 //   <!-- campaign-stops --> ... <!-- /campaign-stops -->
 const STOP_LIST = /([ \t]*)<!-- campaign-stops -->\n[\s\S]*?<!-- \/campaign-stops -->/g;
+// Where the money goes, in footage and one amount a card (lib/money-wall.mjs):
+//   <!-- money-wall {"id":"where","title":"..."} --> ... <!-- /money-wall -->
+const MONEY_WALL =
+  /([ \t]*)<!-- money-wall (\{.*?\}) -->\n[\s\S]*?<!-- \/money-wall -->/g;
 
 function mathLines(part) {
   return (part.math || [])
@@ -144,6 +149,8 @@ function mathLines(part) {
 // fund's cost cards use (data/icons.mjs): every week is training, the road is
 // travel, the Classic is a tournament.
 const PART_SYMBOL = { year: "training", "send-6": "travel", next: "tournament" };
+// The pillar a part pays for, named beside its number on /numbers.
+const PILLAR = { year: "Training", "send-6": "Travel" };
 const flag = `<i class="sym sym--finished nb-flag" aria-hidden="true"></i>`;
 // The road is the crew's tournaments through the year, ending at the US Open
 // (Alec, Nov 11 2026: "it's not sending six people to the U.S. Open, it's the
@@ -244,7 +251,7 @@ export function renderNumbers() {
       `  <li class="nb-stop${i === 0 ? " nb-stop--now" : ""}">`,
       `    ${station(p.key)}`,
       `    <div class="nb-part">`,
-      `    <div class="nb-part-top"><span class="nb-n">${n2(i)}</span><h3>${esc(p.label)}</h3>` +
+      `    <div class="nb-part-top"><span class="nb-n">${n2(i)} &middot; ${PILLAR[p.key]}</span><h3>${esc(p.label)}</h3>` +
         `<b class="nb-sum">${usd(p.goal)}${p.key === "year" ? "<small> a year</small>" : ""}</b></div>`,
       `    <p class="nb-detail">${p.detail || ""}${link}</p>`,
       `    <div class="nb-prog" data-nb-row="${p.key}" hidden>` +
@@ -395,9 +402,23 @@ export function stamp(page, name = "page") {
       .join("\n");
     return `${indent}<!-- campaign-stops -->\n${body}\n${indent}<!-- /campaign-stops -->`;
   });
+  const withWall = withStops.replace(MONEY_WALL, (m, indent, json) => {
+    found++;
+    let opts;
+    try {
+      opts = JSON.parse(json);
+    } catch {
+      throw new Error(`${name}: money-wall options are not JSON: ${json}`);
+    }
+    const body = smarten(renderMoneyWall(opts, name))
+      .split("\n")
+      .map((l) => (l ? indent + l : l))
+      .join("\n");
+    return `${indent}<!-- money-wall ${json} -->\n${body}\n${indent}<!-- /money-wall -->`;
+  });
   if (!found) return { html: page, found };
   // The look lives in site.css, so a page needs nothing more than the markup.
-  const html = withStops.replace(
+  const html = withWall.replace(
     /\n<link rel="stylesheet" href="\/css\/campaign-module\.css[^"]*">/g,
     "",
   );

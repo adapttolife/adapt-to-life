@@ -7,6 +7,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import worker from "../src/index.js";
 import { parseRange, serveVideo, isVideoRequest } from "../src/video_range.js";
+import { VIDEO_SIZES } from "../src/video_sizes.js";
+import { collectVideoSizes } from "../scripts/build-video-sizes.mjs";
 
 const bytes = new Uint8Array(1000).map((_, i) => i % 256);
 const env = {
@@ -338,37 +340,133 @@ function midStreamDropEnv({
   };
 }
 
-test("resumes open full-file range (bytes=0-) when ASSETS drops mid-stream", async () => {
-  const { env: dropEnv, stats } = midStreamDropEnv({
-    chunkSize: 200,
-    dropAtChunkByCall: { 1: 2 },
-  });
-  const bg = [];
-  const ctx = { waitUntil: (p) => bg.push(p) };
-  const res = await serveVideo(req("bytes=0-"), dropEnv, ctx);
-  assert.equal(res.status, 206);
-  assert.equal(res.headers.get("Content-Range"), "bytes 0-999/1000");
-  assert.equal(res.headers.get("Content-Length"), "1000");
-  const out = new Uint8Array(await res.arrayBuffer());
-  await Promise.all(bg);
-  assert.equal(stats().calls, 2);
-  assert.deepEqual([...out], [...bytes]);
+test("VIDEO_SIZES matches every shipped video under public/videos/", () => {
+  assert.deepEqual(
+    VIDEO_SIZES,
+    collectVideoSizes(),
+    "src/video_sizes.js is out of date; run node scripts/build-video-sizes.mjs",
+  );
 });
 
-test("resumes full-file 200 (no Range) when ASSETS drops mid-stream", async () => {
-  const { env: dropEnv, stats } = midStreamDropEnv({
-    chunkSize: 250,
-    dropAtChunkByCall: { 1: 1, 2: 3 },
-  });
+test("real ASSETS responses (ETag without Content-Length) stream full-file 200 and bytes=0- natively without arrayBuffer()", async () => {
+  const realPath = "/videos/road/arrival.8d4d5d39.mp4";
+  const realSize = VIDEO_SIZES[realPath];
+  assert.ok(Number.isInteger(realSize) && realSize > 0);
+
+  for (const rangeHeader of [null, "bytes=0-", `bytes=0-${realSize - 1}`]) {
+    let upstreamStream;
+    const realLikeEnv = {
+      ASSETS: {
+        fetch: async () => {
+          upstreamStream = new ReadableStream({
+            start(controller) {
+              controller.enqueue(new Uint8Array([1, 2, 3, 4]));
+              controller.close();
+            },
+          });
+          const res = new Response(upstreamStream, {
+            headers: {
+              "Content-Type": "video/mp4",
+              ETag: '"abdae4f0eaffad3ba4d45a40b1e77e92"',
+              "CF-Cache-Status": "HIT",
+            },
+          });
+          res.arrayBuffer = () => {
+            throw new Error(
+              "arrayBuffer should not be called for manifest-sized ASSETS",
+            );
+          };
+          return res;
+        },
+      },
+    };
+    const bg = [];
+    const ctx = { waitUntil: (p) => bg.push(p) };
+    const res = await serveVideo(
+      req(rangeHeader, "GET", `https://adapttolife.org${realPath}`),
+      realLikeEnv,
+      ctx,
+    );
+    assert.equal(res.status, rangeHeader ? 206 : 200);
+    assert.equal(res.headers.get("Content-Length"), String(realSize));
+    if (rangeHeader) {
+      assert.equal(
+        res.headers.get("Content-Range"),
+        `bytes 0-${realSize - 1}/${realSize}`,
+      );
+    }
+    assert.equal(
+      res.body,
+      upstreamStream,
+      "full-file response must pass untouched native ASSETS stream for workerd DeferredProxy",
+    );
+    assert.equal(bg.length, 0, "full-file passthrough needs no background pump");
+    await res.body.cancel();
+  }
+});
+
+test("real ASSETS responses (ETag without Content-Length) slice partial probes and answer HEAD without arrayBuffer()", async () => {
+  const realPath = "/videos/road/arrival.8d4d5d39.mp4";
+  const realSize = VIDEO_SIZES[realPath];
+  let canceled = 0;
+  let pulled = 0;
+  const realLikeEnv = {
+    ASSETS: {
+      fetch: async () => {
+        let offset = 0;
+        const stream = new ReadableStream(
+          {
+            pull(controller) {
+              pulled += 1;
+              const next = Math.min(offset + 100, bytes.byteLength);
+              controller.enqueue(bytes.slice(offset, next));
+              offset = next;
+              if (offset >= bytes.byteLength) controller.close();
+            },
+            cancel() {
+              canceled += 1;
+            },
+          },
+          { highWaterMark: 0 },
+        );
+        const res = new Response(stream, {
+          headers: {
+            "Content-Type": "video/mp4",
+            ETag: '"abdae4f0eaffad3ba4d45a40b1e77e92"',
+          },
+        });
+        res.arrayBuffer = () => {
+          throw new Error("arrayBuffer should not be called");
+        };
+        return res;
+      },
+    },
+  };
+
   const bg = [];
   const ctx = { waitUntil: (p) => bg.push(p) };
-  const res = await serveVideo(req(null), dropEnv, ctx);
-  assert.equal(res.status, 200);
-  assert.equal(res.headers.get("Content-Length"), "1000");
-  const out = new Uint8Array(await res.arrayBuffer());
+  const probe = await serveVideo(
+    req("bytes=0-1", "GET", `https://adapttolife.org${realPath}`),
+    realLikeEnv,
+    ctx,
+  );
+  assert.equal(probe.status, 206);
+  assert.equal(probe.headers.get("Content-Range"), `bytes 0-1/${realSize}`);
+  assert.equal(probe.headers.get("Content-Length"), "2");
+  assert.deepEqual([...new Uint8Array(await probe.arrayBuffer())], [0, 1]);
   await Promise.all(bg);
-  assert.equal(stats().calls, 3);
-  assert.deepEqual([...out], [...bytes]);
+  assert.equal(pulled, 1);
+  assert.ok(canceled >= 1);
+
+  const prevPulled = pulled;
+  const headRes = await serveVideo(
+    req("bytes=0-", "HEAD", `https://adapttolife.org${realPath}`),
+    realLikeEnv,
+    ctx,
+  );
+  assert.equal(headRes.status, 206);
+  assert.equal(headRes.headers.get("Content-Length"), String(realSize));
+  assert.equal(pulled, prevPulled);
 });
 
 test("resumes partial range across chunk boundary when ASSETS drops mid-stream", async () => {
@@ -388,14 +486,14 @@ test("resumes partial range across chunk boundary when ASSETS drops mid-stream",
   assert.deepEqual([...out], [...bytes.slice(250, 550)]);
 });
 
-test("client disconnect mid-stream cancels upstream cleanly without retrying or rejecting", async () => {
+test("client disconnect mid-stream on partial range cancels upstream cleanly without retrying or rejecting", async () => {
   const { env: slowEnv, stats } = midStreamDropEnv({
     chunkSize: 100,
     dropAtChunkByCall: {},
   });
   const bg = [];
   const ctx = { waitUntil: (p) => bg.push(p) };
-  const res = await serveVideo(req("bytes=0-"), slowEnv, ctx);
+  const res = await serveVideo(req("bytes=0-499"), slowEnv, ctx);
   const reader = res.body.getReader();
   const first = await reader.read();
   assert.equal(first.done, false);
@@ -406,7 +504,7 @@ test("client disconnect mid-stream cancels upstream cleanly without retrying or 
   assert.ok(stats().canceledCount >= 1);
 });
 
-test("aborts stream rather than truncating if mid-stream retries all fail", async () => {
+test("aborts partial-range stream rather than truncating if mid-stream retries all fail", async () => {
   const { env: brokenStreamEnv, stats } = midStreamDropEnv({
     chunkSize: 200,
     dropAtChunkByCall: { 1: 1, 2: 1, 3: 1 },
@@ -416,7 +514,7 @@ test("aborts stream rather than truncating if mid-stream retries all fail", asyn
   const origError = console.error;
   console.error = () => {};
   try {
-    const res = await serveVideo(req("bytes=0-"), brokenStreamEnv, ctx);
+    const res = await serveVideo(req("bytes=0-599"), brokenStreamEnv, ctx);
     await assert.rejects(() => res.arrayBuffer(), /Network connection lost/);
     await Promise.all(bg);
     assert.equal(stats().calls, 3);
@@ -436,7 +534,7 @@ test("refuses to stitch mid-stream retry if ETag changed", async () => {
   const origError = console.error;
   console.error = () => {};
   try {
-    const res = await serveVideo(req("bytes=0-"), changedEnv, ctx);
+    const res = await serveVideo(req("bytes=0-599"), changedEnv, ctx);
     await assert.rejects(() => res.arrayBuffer(), /video asset retry/);
     await Promise.all(bg);
     assert.equal(stats().calls, 2);

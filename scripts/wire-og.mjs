@@ -62,8 +62,7 @@ const ALT = {
     "Adapt To Life. Your place in adaptive sports. A wall of black and white photographs of wheelchair pickleball players, smiling and playing on indoor courts.",
   donate:
     "Put an athlete in the game. Adapt To Life. A wheelchair pickleball player swings, the ball in the air beside her.",
-  road:
-    "The Road to the US Open. Adapt To Life. A wheelchair pickleball player drives across an indoor court.",
+  road: "The Road to the US Open. Adapt To Life. A wheelchair pickleball player drives across an indoor court.",
   popcorn:
     "Popcorn that helps athletes play. Adapt To Life. A wheelchair pickleball player drives across an indoor court.",
   "hustle-and-heart":
@@ -74,12 +73,14 @@ const ALT = {
   // name and then the man, in that order.
   brickhouse:
     "Brick House keeps the court open. Adapt To Life. An athlete in a sport wheelchair and a Brick House Pickleball shirt rolls across the Brick House courts.",
-  picklr: "Open play, open doors. Adapt To Life. A player in a sport wheelchair stretches wide for a backhand.",
-  "chicago-adaptive-sports": "Push. Play. Persist. Adapt To Life. Juan Ortiz in a Chicago Adaptive Sports shirt.",
+  picklr:
+    "Open play, open doors. Adapt To Life. A player in a sport wheelchair stretches wide for a backhand.",
+  "chicago-adaptive-sports":
+    "Push. Play. Persist. Adapt To Life. Juan Ortiz in a Chicago Adaptive Sports shirt.",
   per4max:
-    "The chair is half the game. Adapt To Life. Juan Ortiz's PER4MAX sport wheelchair, with green spokes and orange casters, mid serve.",
+    "The chair is half the game. PER4MAX and Adapt To Life logos beside a 3D model of a PER4MAX Thunder Pickleball wheelchair: polished aluminum frame, wheels that lean in at the top, a pickleball paddle and yellow ball on the floor, and a glowing orange ring around it.",
   "per4max-catalog":
-    "Every chair here comes apart. Adapt To Life. A 3D drawing of a wheelchair basketball chair in pieces: wheels, handrims, frame, seat and back floating apart.",
+    "What is a sports chair? PER4MAX and Adapt To Life logos beside a 3D model of a PER4MAX basketball wheelchair in pieces: an orange frame with the wheels, handrims, seat, back and casters floating apart, over a glowing orange ring.",
   amp: "Active. Mobile. Proud. Adapt To Life. Karen Atkinson water skiing in a sit-ski, a jet ski behind her.",
   "chicago-classic":
     "The Chicago Classic, first annual wheelchair pickleball tournament. Wheelie Big Dills badge, The Picklr Mount Prospect and APA Tournaments partner logos beside Juan Ortiz in his sport wheelchair, paddle up, in black and white.",
@@ -88,14 +89,19 @@ const ALT = {
   ace: "Something Chicago hasn't seen. Adapt To Life. A player in a sport wheelchair bumps fists with a player across the net.",
   pickleball:
     "Chicago Pickleball: Wheelie Big Dills. Adapt To Life. Juan Ortiz, a wheelchair pickleball player in glasses, tosses the ball to serve from his sport wheelchair.",
-  "guide-sport-wheelchair-cost": "What a sport wheelchair really costs. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
-  "guide-sponsor-adaptive-athletes": "Sponsor an athlete in Chicago. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
-  "guide-corporate-matching": "Double your gift with an employer match. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
+  "guide-sport-wheelchair-cost":
+    "What a sport wheelchair really costs. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
+  "guide-sponsor-adaptive-athletes":
+    "Sponsor an athlete in Chicago. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
+  "guide-corporate-matching":
+    "Double your gift with an employer match. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
   blog: "Building adaptive sports, in public. Adapt To Life. A wheelchair pickleball athlete on an indoor court.",
-  karen: "Karen Atkinson. Adapt To Life. Karen water skiing in a sit-ski, spray behind her.",
+  karen:
+    "Karen Atkinson. Adapt To Life. Karen water skiing in a sit-ski, spray behind her.",
   "bread-and-butter":
     "Three Locos. Four medals. Adapt To Life. Juan Ortiz in his sport wheelchair, paddle up, on a dark indoor court.",
-  selkirk: "Adapt To Life and Selkirk. The two logos, one above the other, with a yellow X between them, on a dark background.",
+  selkirk:
+    "Adapt To Life and Selkirk. The two logos, one above the other, with a yellow X between them, on a dark background.",
   "spooky-spokes":
     "Spooky Spokes set the standard. Adapt To Life. A wheelchair pickleball player drives across an indoor court.",
   "spooky-spokes-proposal":
@@ -134,8 +140,8 @@ const FILE = {
   picklr: "picklr-v1-partner.jpg",
   "chicago-adaptive-sports": "chicago-adaptive-sports-v1-partner.jpg",
   amp: "amp-v1-partner.jpg",
-  per4max: "per4max-v1-partner.jpg",
-  "per4max-catalog": "per4max-catalog-v1-apart.jpg",
+  per4max: "per4max-v2-3d.jpg",
+  "per4max-catalog": "per4max-catalog-v2-3d.jpg",
   popcorn: "popcorn-v4-content.jpg",
   "hustle-and-heart": "hustle-and-heart-v5-check.jpg",
   asnm: "asnm-v3-lineup.jpg",

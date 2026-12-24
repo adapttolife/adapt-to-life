@@ -82,8 +82,6 @@ const jobs = [
     { model: m.handle },
   ]),
   ...COMPARE.map(([n, ...rest]) => [`compare/${n}`, ...rest]),
-  // The share card's chair, not a picture on the page (scripts/make-og.mjs).
-  ["card", 1320, 1386, { model: "thunder-basketball", paint: "royal-blue", t: 1 }],
 ];
 mkdirSync(join(OUT, "compare"), { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), "p4x-shoot-"));
@@ -127,11 +125,6 @@ const worker = async () => {
         "webp:method=6",
         join(OUT, `${file}.webp`),
       ]);
-    if (name === "card") {
-      const card = "../../../../assets/3d/per4max-catalog/card";
-      save(card, "-quality", "90");
-      continue;
-    }
     save(name, "-quality", "82");
     if (!name.includes("/")) save(`${name}-sm`, "-resize", "320x240", "-quality", "80");
     console.log(name);

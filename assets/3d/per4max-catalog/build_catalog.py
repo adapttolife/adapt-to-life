@@ -29,9 +29,13 @@ from shapes import (  # noqa: E402
     MATS, Piece, V, around, bent, block, bolt, drum, even, globe, lathe, lerp, mark, on_tube, pad, pipe, plate,
     post_bvh, ribbon, ring, rounded, skin, smooth, spline, strap, sweep, tube, weld)
 
-ARGS = sys.argv[sys.argv.index("--") + 1:]
-HANDLE, OUT = ARGS[:2]
-DRAFT = "--draft" in ARGS  # no baked shading: quick, for checking shapes
+if "--" in sys.argv:
+    ARGS = sys.argv[sys.argv.index("--") + 1:]
+    HANDLE = ARGS[0] if len(ARGS) > 0 else ""
+    OUT = ARGS[1] if len(ARGS) > 1 else ""
+    DRAFT = "--draft" in ARGS  # no baked shading: quick, for checking shapes
+else:
+    ARGS, HANDLE, OUT, DRAFT = [], "", "", False
 INCH = 0.0254
 SIDES = ((-1, "r"), (1, "l"))
 pieces = []
@@ -1348,6 +1352,7 @@ def chair(**kw):    # remember the last chair's own colors for the export
     return c
 
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-BUILDS[HANDLE]()
-export(COLORS)
+if __name__ == "__main__":
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    BUILDS[HANDLE]()
+    export(COLORS)

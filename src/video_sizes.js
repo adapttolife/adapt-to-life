@@ -51,6 +51,7 @@ export const VIDEO_SIZES = {
   "/videos/lessons/hybrid-poach.329dfb85.mp4": 1665272,
   "/videos/lessons/hybrid-practice.f66c2feb.mp4": 1919934,
   "/videos/lessons/hybrid-reset.4a516e04.mp4": 1735710,
+  "/videos/lessons/hybrid-return.1700e220.mp4": 2827708,
   "/videos/lessons/hybrid-return.1ec43b08.mp4": 2435041,
   "/videos/lessons/hybrid-space.208fe182.mp4": 1829215,
   "/videos/lessons/hybrid-speedup.932ac8f0.mp4": 1427594,

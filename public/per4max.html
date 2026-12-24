@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#0f0e0d">
 <meta name="color-scheme" content="light only">
 <title>Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life</title>
-<meta name="description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.">
+<meta name="description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what one costs, ways to pay for one, and how to care for it.">
 <link rel="canonical" href="https://adapttolife.org/per4max">
 <link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life">
-<meta property="og:description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.">
+<meta property="og:description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what one costs, ways to pay for one, and how to care for it.">
 <meta property="og:image" content="https://adapttolife.org/images/og/per4max-v1-partner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://adapttolife.org/per4max">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life">
-<meta name="twitter:description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.">
+<meta name="twitter:description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what one costs, ways to pay for one, and how to care for it.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/per4max-v1-partner.jpg">
 <meta name="twitter:image:alt" content="The chair is half the game. Adapt To Life. Juan Ortiz's PER4MAX sport wheelchair, with green spokes and orange casters, mid serve.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,11 +31,13 @@
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
-<script type="module" src="/js/chair-stage.js?v=f2e4ff56"></script>
+<script type="module" src="/js/chair-stage.js?v=438057e7"></script>
 <style>
   /* PER4MAX, our partner wheelchair maker, and a plain guide to the pickleball
-     wheelchair. Facts and prices come from per4max.com and the October 2026
-     Thunder order form, read December 23, 2026. Neither Adapt To Life nor Juan
+     wheelchair. Facts come from per4max.com and the October 2026 Thunder order
+     form, read December 23, 2026. No PER4MAX chair price, weight, lead time or
+     warranty is on this page: their Thunder Pickleball listing still says in its
+     own source that those are not confirmed. Add them once PER4MAX confirms. Neither Adapt To Life nor Juan
      was on PER4MAX's Team PER4MAX pages that day, so the page never says so. */
 
   /* 1. Hero: Juan in his own PER4MAX. */
@@ -75,7 +77,7 @@
   .cb.is-fallback .cb-poster{ display:block; -webkit-mask-image:radial-gradient(closest-side, #000 72%, transparent); mask-image:radial-gradient(closest-side, #000 72%, transparent); }
   .cb-if-scroll{ display:none; } html.ace-motion .cb:not(.is-fallback) .cb-if-scroll{ display:inline; }
   .cb.is-fallback .cb-if-3d{ display:none; }
-  .cb.is-fallback canvas, .cb.is-fallback .cb-pins, .cb.is-fallback .cb-bar, .cb.is-fallback .cb-leader, .cb.is-fallback .cb-ab, .cb.is-fallback .cb-tag{ display:none; }
+  .cb.is-fallback canvas, .cb.is-fallback .cb-pins, .cb.is-fallback .cb-bar, .cb.is-fallback .cb-leader, .cb.is-fallback .cb-paint{ display:none; }
   .cb-leader{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
   .cb-leader path{ fill:none; stroke:var(--cream); stroke-width:1.25; opacity:0.75; }
   .cb-pins{ position:absolute; inset:0; pointer-events:none; visibility:hidden; opacity:0; transition:opacity .5s ease .3s; }
@@ -180,19 +182,21 @@
     .cb.is-fallback .cb-step{ display:none; }
   }
 
-  /* /per4max?compare: two versions of the chair, for choosing one. */
-  .cb-ab{ position:absolute; z-index:3; top:1rem; right:max(var(--gutter), calc((100vw - 1320px) / 2)); display:flex; padding:3px; border-radius:999px; background:rgba(15,14,13,0.72); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.18); }
-  .cb-ab button{ min-height:44px; padding:0 1.05rem; border:0; border-radius:999px; background:none; color:var(--cream); font:700 0.95rem/1 var(--font-body); white-space:nowrap; cursor:pointer; }
-  .cb-ab button[aria-pressed="true"]{ background:var(--cream); color:var(--photo-black); }
-  .cb-ab button:disabled{ opacity:0.45; cursor:default; }
-  .cb-ab button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; }
-  .cb-tag{ position:absolute; left:0; top:5.2rem; margin:0; padding-left:1rem; font:800 1.15rem/1.1 var(--font-display); color:var(--cream); pointer-events:none; }
-  .cb-tag[hidden]{ display:none; }
-  .cb.is-split .cb-pins, .cb.is-split .cb-leader, .cb.is-split .cb-angle{ display:none; }
+  /* Once it is built and no part is open: the frame in PER4MAX's colors. */
+  .cb-paint{ position:absolute; left:0; bottom:0; margin:0; padding:0; border:0; min-width:0; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s .35s; }
+  .cb.is-built:not(.has-active) .cb-paint{ opacity:1; visibility:visible; transition:opacity .35s ease; }
+  .cb-paint legend{ padding:0; font-size:1rem; color:var(--cream-mute); }
+  .cb-paint legend b{ color:var(--cream); }
+  .cb-swatches{ display:flex; margin:0.1rem 0 0 -9px; }
+  .cb-swatches button{ width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:pointer; }
+  .cb-swatches i{ width:26px; height:26px; border-radius:50%; background:var(--c, linear-gradient(135deg, var(--paper), var(--muted) 58%, var(--sand))); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.3); transition:box-shadow .2s ease; }
+  .cb-swatches button[aria-pressed="true"] i{ box-shadow:0 0 0 3px var(--photo-black), 0 0 0 5px var(--cream); }
+  .cb-swatches button:focus-visible{ outline:none; } .cb-swatches button:focus-visible i{ outline:2px solid var(--orange-hot); outline-offset:6px; }
+  .cb-paint a{ display:inline-flex; align-items:center; min-height:44px; color:var(--cream); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
   @media (max-width:960px){
-    .cb-ab{ top:0.6rem; right:var(--gutter); left:var(--gutter); }
-    .cb-ab button{ flex:1; padding:0 0.6rem; } .cb-ab button span{ display:none; }
-    .cb-tag{ top:0.5rem; padding-left:var(--gutter); font-size:1rem; }
+    .cb-paint{ left:var(--gutter); right:var(--gutter); bottom:auto; top:0; }
+    .cb.is-built:not(.has-active) .cb-intro{ visibility:hidden; }
+    .cb-paint a{ font-size:1.05rem; }
   }
   .p4-care p, .p4-cost p, .cb-parts p{ text-wrap:pretty; }
   @media (max-width:360px){ .p4-hero h1{ font-size:2.6rem; } .cb-panel{ height:11rem; } }
@@ -201,7 +205,7 @@
   .cb.is-capture .cb-panel, .cb.is-capture .cb-bar, .cb.is-capture .cb-note, .cb.is-capture .cb-pins{ display:none; }
   .cb.is-capture{ --shift:0; --lift:0; } .cb.is-capture canvas{ transition:none; }
 
-  /* 3. The lineup: four chairs drawn by the same code, on one floor. */
+  /* 3. The lineup: our own pictures of four chairs, on one floor. */
   .p4-lineup{ background:var(--photo-black); color:var(--cream); }
   .p4-lineup .prose{ color:var(--cream-mute); max-width:54ch; margin-top:1rem; }
   .p4-four{ list-style:none; margin:clamp(1.6rem,4vw,2.8rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.6rem,3.6vw,3rem); }
@@ -241,7 +245,7 @@
   .p4-rows b a{ color:inherit; text-decoration:underline; text-decoration-color:var(--orange-ink); text-decoration-thickness:2px; text-underline-offset:4px; }
   .p4-rows b a:hover{ color:var(--orange-ink); }
   .p4-rows .p4-amt{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2.2vw,1.7rem); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; text-align:right; }
-  .p4-rows .is-first .p4-amt{ font-size:clamp(2.2rem,4.6vw,3.4rem); line-height:0.95; color:var(--orange-ink); }
+  .p4-rows .is-first .p4-amt{ font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:0.95; color:var(--orange-ink); }
   .p4-rows span.p4-d{ grid-column:1; color:var(--ink-soft); line-height:1.45; max-width:44ch; }
   .p4-checked{ margin-top:0.9rem; font-size:0.92rem; color:var(--muted); }
   .p4-pay{ margin-top:clamp(2.6rem,6vw,4.4rem); }
@@ -288,7 +292,7 @@
       "@id": "https://adapttolife.org/per4max",
       "url": "https://adapttolife.org/per4max",
       "name": "Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life",
-      "description": "See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.",
+      "description": "See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what one costs, ways to pay for one, and how to care for it.",
       "isPartOf": { "@id": "https://adapttolife.org/#website" },
       "about": [
         { "@type": "Organization", "name": "PER4MAX", "url": "https://per4max.com/" },
@@ -425,31 +429,44 @@ fill="currentColor" stroke="none">
       <p class="lead">PER4MAX builds custom sport wheelchairs by hand in Dallas. Juan Ortiz, our first ambassador, plays pickleball in one. Here&rsquo;s how a pickleball chair works, what it costs, and how to keep it rolling.</p>
       <div class="p4-actions">
         <a class="btn" href="#chair">See how it works</a>
-        <a class="btn ghost" href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=hero" target="_blank" rel="noopener" data-out="per4max-chair-hero">See the PER4MAX pickleball chair</a>
+        <a class="btn ghost" href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=hero" target="_blank" rel="noopener" data-out="per4max-chair-hero">See the Thunder Pickleball</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. THE BLUEPRINT. Our own drawing, labeled as one. Everything a visitor
+  <!-- 2. THE BLUEPRINT. PER4MAX's Thunder Pickleball, as our own 3D model,
+       labeled as one. Everything a visitor
        can read is here in HTML; js/chair-stage.js only draws and points. -->
   <section class="cb on-dark" id="chair" data-chair aria-labelledby="cbTitle">
     <div class="cb-view" data-chair-view>
       <div class="cb-panel">
         <div class="cb-intro">
           <h2 class="serif" id="cbTitle">Build a pickleball wheelchair.</h2>
-          <p><span class="cb-if-scroll">Scroll and it comes together. </span>Pick any part to see why it&rsquo;s there<span class="cb-if-3d">, or drag to look around</span>.</p>
+          <p>This is PER4MAX&rsquo;s Thunder Pickleball. <span class="cb-if-scroll">Scroll and it comes together. </span>Pick any part to see why it&rsquo;s there<span class="cb-if-3d">, or drag to look around</span>.</p>
         </div>
         <ol class="cb-parts">
-          <li data-part="frame"><button type="button" aria-expanded="false" aria-controls="cb-frame">Frame</button><p id="cb-frame">One rigid piece. It doesn&rsquo;t fold, so your push goes into the floor and not into the hinges. Aluminum keeps the whole chair near 20 pounds.</p></li>
-          <li data-part="wheels"><button type="button" aria-expanded="false" aria-controls="cb-wheels">Big wheels, tilted in</button><p id="cb-wheels">The tops lean toward you and the bottoms spread out. It&rsquo;s called camber, 18 degrees of it here. It makes the chair hard to tip and quick to turn.</p></li>
+          <li data-part="frame"><button type="button" aria-expanded="false" aria-controls="cb-frame">Frame</button><p id="cb-frame">One rigid piece. It doesn&rsquo;t fold, so your push goes into the floor and not into the hinges. It&rsquo;s 7000 series aluminum, the light, strong kind used in aircraft.</p></li>
+          <li data-part="wheels"><button type="button" aria-expanded="false" aria-controls="cb-wheels">Big wheels, tilted in</button><p id="cb-wheels">The tops lean toward you and the bottoms spread out. It&rsquo;s called camber, 15 degrees of it here. It makes the chair hard to tip and quick to turn.</p></li>
           <li data-part="rims"><button type="button" aria-expanded="false" aria-controls="cb-rims">Handrims</button><p id="cb-rims">The gas, the brakes and the steering. Players push these with a paddle still in one hand.</p></li>
-          <li data-part="casters"><button type="button" aria-expanded="false" aria-controls="cb-casters">Front casters</button><p id="cb-casters">Small, hard wheels, about three inches across. They swivel and roll easily, so the chair can spin in place.</p></li>
-          <li data-part="foot"><button type="button" aria-expanded="false" aria-controls="cb-foot">Footrest</button><p id="cb-foot">Tucks your feet in under your knees. A shorter chair turns in less room. A strap can hold your feet in place.</p></li>
-          <li data-part="seat"><button type="button" aria-expanded="false" aria-controls="cb-seat">Seat and cushion</button><p id="cb-seat">Made to your width and depth. A firm cushion keeps your hips from sliding, so you move and the chair moves with you.</p></li>
-          <li data-part="guards"><button type="button" aria-expanded="false" aria-controls="cb-guards">Side guards</button><p id="cb-guards">Thin plates between your hips and the tires. They keep your clothes out of the wheels and steady your hips when you reach wide.</p></li>
-          <li data-part="back"><button type="button" aria-expanded="false" aria-controls="cb-back">Backrest</button><p id="cb-back">Low, to free your shoulders to swing. Athletes who want more support order it taller. Straps behind it set the fit.</p></li>
-          <li data-part="fifth"><button type="button" aria-expanded="false" aria-controls="cb-fifth">Fifth wheel</button><p id="cb-fifth">One more small wheel behind you. Lean back for an overhead and it catches the chair before it tips.</p></li>
+          <li data-part="casters"><button type="button" aria-expanded="false" aria-controls="cb-casters">Front casters</button><p id="cb-casters">Small, hard wheels, about three inches across. They swivel and roll easily, so the chair can change direction the moment you do.</p></li>
+          <li data-part="foot"><button type="button" aria-expanded="false" aria-controls="cb-foot">Footrest</button><p id="cb-foot">One tube with a loop for your feet, tucked in under your knees. It slides up or down to fit. A shorter chair turns in less room.</p></li>
+          <li data-part="seat"><button type="button" aria-expanded="false" aria-controls="cb-seat">Seat and cushion</button><p id="cb-seat">Made to your width and depth. A firm cushion keeps your hips from sliding, so you move and the chair moves with you. Foam covers the ends of the rails.</p></li>
+          <li data-part="guards"><button type="button" aria-expanded="false" aria-controls="cb-guards">Side guards</button><p id="cb-guards">Thin aluminum plates between your hips and the tires. They keep your clothes out of the wheels and steady your hips when you reach wide.</p></li>
+          <li data-part="back"><button type="button" aria-expanded="false" aria-controls="cb-back">Backrest</button><p id="cb-back">Low, to free your shoulders to swing. Athletes who want more support order it taller. The bag behind it holds spare balls.</p></li>
+          <li data-part="fifth"><button type="button" aria-expanded="false" aria-controls="cb-fifth">Fifth wheel</button><p id="cb-fifth">One more small wheel behind you. Lean back for an overhead and it catches the chair before it tips. A clamp sets its height.</p></li>
         </ol>
+        <fieldset class="cb-paint" data-chair-paint>
+          <legend>Frame color: <b data-chair-color>Brushed aluminum</b></legend>
+          <div class="cb-swatches">
+            <button type="button" data-paint="brushed" aria-pressed="true" aria-label="Brushed aluminum"><i></i></button>
+            <button type="button" data-paint="royal-blue" aria-pressed="false" aria-label="Royal Blue"><i></i></button>
+            <button type="button" data-paint="ruby-red" aria-pressed="false" aria-label="Ruby Red"><i></i></button>
+            <button type="button" data-paint="safety-orange" aria-pressed="false" aria-label="Safety Orange"><i></i></button>
+            <button type="button" data-paint="hunter-green" aria-pressed="false" aria-label="Hunter Green"><i></i></button>
+            <button type="button" data-paint="black" aria-pressed="false" aria-label="Black"><i></i></button>
+          </div>
+          <a href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=model" target="_blank" rel="noopener" data-out="per4max-chair-model">See the real one at PER4MAX</a>
+        </fieldset>
         <p class="cb-say" aria-live="polite" data-chair-say></p>
         <div class="cb-step">
           <button type="button" data-chair-step="-1" aria-label="Previous part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
@@ -457,10 +474,10 @@ fill="currentColor" stroke="none">
         </div>
       </div>
       <div class="cb-scene">
-        <canvas role="img" aria-label="A drawing of a pickleball wheelchair in nine parts: two big wheels that lean in at the top, a rigid frame, small wheels in front, and one more small wheel behind."></canvas>
-        <img class="cb-poster" src="/images/per4max/chair-poster.webp" alt="A drawing of a pickleball wheelchair: two big wheels that lean in at the top, a rigid frame, small wheels in front, and one more small wheel behind" width="1400" height="1050" loading="lazy" decoding="async">
+        <canvas role="img" aria-label="A 3D model of the PER4MAX Thunder Pickleball wheelchair in nine parts: two big wheels that lean in at the top, a rigid aluminum frame, a loop for the feet, small wheels in front, and one more small wheel behind"></canvas>
+        <img class="cb-poster" src="/images/per4max/chair-poster.webp" alt="A 3D model of the PER4MAX Thunder Pickleball wheelchair: two big wheels that lean in at the top, a rigid aluminum frame, a loop for the feet, small wheels in front, and one more small wheel behind" width="1400" height="1050" loading="lazy" decoding="async">
         <svg class="cb-leader" data-chair-leader aria-hidden="true" focusable="false"><path d=""/></svg>
-        <span class="cb-angle" data-chair-angle aria-hidden="true">18&deg;</span>
+        <span class="cb-angle" data-chair-angle aria-hidden="true">15&deg;</span>
         <div class="cb-pins">
           <button type="button" class="cb-pin" data-pin="frame" aria-pressed="false" aria-label="Frame"><i>1</i></button>
           <button type="button" class="cb-pin" data-pin="wheels" aria-pressed="false" aria-label="Big wheels, tilted in"><i>2</i></button>
@@ -478,7 +495,7 @@ fill="currentColor" stroke="none">
         <input class="cb-range" type="range" min="0" max="100" value="0" step="1" data-chair-range aria-label="How far together the chair is, in percent">
         <button type="button" class="cb-btn" data-chair-reset>Reset view</button>
       </div>
-      <p class="cb-note">Our own illustration of a court chair, not a PER4MAX drawing.</p>
+      <p class="cb-note">Our own 3D model, measured from photos. Not a PER4MAX drawing.</p>
     </div>
   </section>
 
@@ -490,10 +507,10 @@ fill="currentColor" stroke="none">
       <ul class="p4-four">
         <li class="reveal"><img src="/images/per4max/chair-everyday.webp" alt="Everyday chair, wheels nearly straight up and down" width="720" height="720" loading="lazy" decoding="async"><div><h3>Everyday</h3><p>Made for doorways, cars and a full day of sitting. The wheels stand nearly straight, so the chair stays narrow.</p></div></li>
         <li class="reveal"><img src="/images/per4max/chair-basketball.webp" alt="Basketball chair, angled wheels and a bar across the front" width="720" height="720" loading="lazy" decoding="async"><div><h3>Basketball</h3><p>Made for contact. A bar across the front takes the hits. Juan plays pickleball in one of these, and it does double duty.</p></div></li>
-        <li class="reveal is-ours"><img src="/images/per4max/chair-court.webp" alt="Pickleball chair, wide angled wheels, open front and a fifth wheel behind" width="720" height="720" loading="lazy" decoding="async"><div><h3>Pickleball and tennis</h3><p>Made to turn. No one runs into you, so there&rsquo;s no bumper to carry. Quick feet, in chair form.</p></div></li>
+        <li class="reveal is-ours"><img src="/images/per4max/chair-court.webp" alt="Pickleball chair, wide angled wheels, open front and a fifth wheel behind" width="720" height="720" loading="lazy" decoding="async"><div><h3>Pickleball and tennis</h3><p>Made to react. Quick turns, sudden stops and fast trips between the baseline and the kitchen line. No one runs into you, so there&rsquo;s no bumper to carry.</p></div></li>
         <li class="reveal"><img src="/images/per4max/chair-rugby.webp" alt="Rugby chair, metal wings around the front and solid covers on the wheels" width="720" height="720" loading="lazy" decoding="async"><div><h3>Rugby</h3><p>Made to hit and be hit. Metal wings wrap the front, and solid covers keep other chairs out of the spokes.</p></div></li>
       </ul>
-      <p class="p4-src reveal">The wheels on our pickleball chair lean 18 degrees. Researchers timed 14 trained court athletes at 15, 18, 20 and 24 degrees, and <a href="https://pubmed.ncbi.nlm.nih.gov/22187387/" target="_blank" rel="noopener">18 did best overall</a>. PER4MAX offers 15, 17, 18 and 20 on its order form. All four chairs here are our own illustrations.</p>
+      <p class="p4-src reveal">The wheels on the pickleball chair here lean 15 degrees. Some athletes want more: researchers timed 14 trained court athletes at 15, 18, 20 and 24 degrees, and <a href="https://pubmed.ncbi.nlm.nih.gov/22187387/" target="_blank" rel="noopener">18 did best overall</a>. PER4MAX offers 15, 17, 18 and 20 on its order form. All four pictures here are our own.</p>
     </div>
   </section>
 
@@ -511,25 +528,24 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
-  <!-- 5. COST. Prices as listed on per4max.com and its October 2026 Thunder
-       order form, read Dec 23 2026. Check them again before each release that
-       touches this page. -->
+  <!-- 5. COST. The range is our own guide's (/sport-wheelchair-cost). PER4MAX's
+       price, weight, lead time and warranty wait for their confirmation. -->
   <section class="band p4-cost" id="cost" aria-labelledby="p4Cost">
     <div class="wrap">
       <div class="p4-cols">
         <div class="reveal">
           <h2 class="serif statement" id="p4Cost">What one costs.</h2>
-          <p class="prose">Every chair is made to order, so the final price depends on the athlete. PER4MAX says its chairs average about $4,000 to $5,000 and take about four to seven months to build.</p>
+          <p class="prose">Every chair is made to order, so the final price depends on the athlete. PER4MAX confirms the price, the options and the wait for each one.</p>
           <p class="prose"><a href="/sport-wheelchair-cost">Why insurance doesn&rsquo;t pay for one</a></p>
         </div>
         <div class="reveal">
           <ul class="p4-rows">
-            <li class="is-first"><b><a href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-chair-price">Thunder Pickleball</a></b><span class="p4-amt">$3,895</span><span class="p4-d">Made for pickleball. About 19 to 21 pounds.</span></li>
-            <li><b><a href="https://per4max.com/products/thunder-adjustable?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-adjustable-price">Thunder Adjustable</a></b><span class="p4-amt">$4,595</span><span class="p4-d">The seat, back and leg length all adjust. Good for a first chair, a growing athlete or a club that shares.</span></li>
-            <li><b><a href="https://per4max.com/products/thunder-basketball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-basketball-price">Thunder Basketball</a></b><span class="p4-amt">$3,895</span><span class="p4-d">The kind Juan plays in now.</span></li>
-            <li><b>Wheels, a pair</b><span class="p4-amt">$350 and up</span><span class="p4-d">A separate line on the order form. Lighter Spinergy wheels cost more.</span></li>
+            <li class="is-first"><b><a href="/sport-wheelchair-cost">A sport wheelchair</a></b><span class="p4-amt">$4,000 to $6,000</span><span class="p4-d">What to plan for. Here&rsquo;s what moves it up or down.</span></li>
+            <li><b>The fit</b><span class="p4-d">Seat width, back height and leg length are cut to one athlete. An adjustable frame costs more, and suits a first chair or a growing athlete.</span></li>
+            <li><b>The wheels</b><span class="p4-d">Lighter wheels cost more. So do coated handrims and higher grade tires.</span></li>
+            <li><b>The extras</b><span class="p4-d">Straps, a firmer cushion, side guards and a custom color all add up.</span></li>
           </ul>
-          <p class="p4-checked">PER4MAX&rsquo;s own prices, checked December 23, 2026. Options and shipping are extra.</p>
+          <div class="p4-actions"><a class="btn" href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-chair-price">Ask PER4MAX about the Thunder Pickleball</a></div>
         </div>
       </div>
       <div class="p4-cols p4-pay" id="pay">
@@ -575,7 +591,7 @@ fill="currentColor" stroke="none">
       <h2 class="serif display reveal">Get a player moving.</h2>
       <p class="prose reveal">Shopping for a chair? Start with PER4MAX. Want to help an athlete get equipped? Give to the Hustle &amp; Heart Fund.</p>
       <div class="p4-actions reveal">
-        <a class="btn" href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=close" target="_blank" rel="noopener" data-out="per4max-chair-close">See the PER4MAX pickleball chair</a>
+        <a class="btn" href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=close" target="_blank" rel="noopener" data-out="per4max-chair-close">See the Thunder Pickleball</a>
         <a class="btn ghost" href="/donate">Donate</a>
       </div>
       <p class="p4-back reveal"><a class="textlink" href="/sponsorship" style="color:inherit;">See all our partners</a></p>

@@ -120,6 +120,7 @@ Scoped colors, each allowed in one place only:
 | Ember deep `#C2330F`, ember hot `#FF9A2E`, ember glow `#FFC94D` | The burned edge: sparks and glow. Never text, buttons or fills | `FILE_ART["paper-edge.css"]` |
 | Newsprint `#F3EEE2`, its folded underside `#E4DCCB` | The blog's sheet | `FILE_ART["paper-news.css"]` |
 | Cork `#B88A5A` and `#8F6238`, post-it `#F7DF7A`, print border `#F4F0E6` | The `/events` board | The art list, commented as board only |
+| PER4MAX's frame paints (Royal Blue, Ruby Red and the rest of its order form) | The 3D chair on `/per4max` and the swatches that repaint it, nothing else | `PAINTS` in `public/js/chair-stage.js`, never in CSS |
 | A partner's own brand colors | That partner's page only (`/ace`, `/brickhouse`, `/picklr`, the Spooky Spokes pages) | The art list, one comment per partner |
 
 `scripts/check-palette.mjs` fails on any color outside the system and on any near white that is

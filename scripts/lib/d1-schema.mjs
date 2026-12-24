@@ -30,6 +30,7 @@ export const D1_SCHEMAS = {
     "schema/donor_clickup_projection.sql",
     "schema/donor_gift_clickup_projection.sql",
     "schema/shop_messages.sql",
+    "schema/outbound.sql",
     "src/schema_forms.sql",
   ],
   // The welcome-series table is defined only by its (idempotent) migration.

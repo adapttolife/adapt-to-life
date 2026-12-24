@@ -7,6 +7,9 @@
 //   cfrun npm run traffic              the last 30 days
 //   cfrun npm run traffic -- --days 7
 //
+// It ends with the clicks we sent to partners' sites (src/outbound.js): every
+// click, not a sample, and visits sent, not sales.
+//
 // Needs CLOUDFLARE_API_TOKEN, which cfrun provides. Prints views and visits for
 // the top pages and for every page the blog lists, then where visitors came
 // from and their countries. Web Analytics samples, so small counts come out
@@ -64,3 +67,18 @@ console.log(`\n${row("views", "", "came from")}`);
 for (const r of refs) console.log(row(r.count, "", r.dimensions.refererHost || "(direct, an app, or no referrer)"));
 console.log(`\n${row("views", "", "countries")}`);
 for (const c of countries) console.log(row(c.count, "", c.dimensions.countryName));
+
+// Partner links (a[data-out]) on production, from the site's own D1.
+const dbs = await api(`/accounts/${zone.account.id}/d1/database?name=atl-waivers`);
+const db = dbs.result?.find((d) => d.name === "atl-waivers");
+const out =
+  db &&
+  (await api(`/accounts/${zone.account.id}/d1/database/${db.uuid}/query`, {
+    sql: "SELECT link, page, COUNT(*) AS n FROM outbound_clicks WHERE clicked_at >= ? GROUP BY link, page ORDER BY n DESC, link LIMIT 40",
+    params: [since],
+  }));
+console.log(`\n${row("clicks", "", "sent to partners' sites (every click counted)")}`);
+const sent = out?.success && out.result?.[0]?.results;
+if (!sent) console.log(`  not available: ${out?.errors?.[0]?.message || "no atl-waivers database with this token"}`);
+else if (!sent.length) console.log("  none yet");
+else for (const r of sent) console.log(row(r.n, "", `${r.link}  from ${r.page}`));

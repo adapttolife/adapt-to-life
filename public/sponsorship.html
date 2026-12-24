@@ -471,7 +471,23 @@ fill="currentColor" stroke="none">
       <div class="sec-head reveal">
         <h2 class="serif h2" style="margin-top:0.8rem;">With thanks to our partners.</h2>
       </div>
+      <!-- PER4MAX first, then the nonprofits, then the clubs (Alec, Dec 23
+           2026). To change the order, move a whole <article>, and move the
+           same partner in the home strip, the donate tiles and the fund row:
+           test/partners.test.js keeps all four alike. -->
       <div class="partner-list">
+        <article class="partner on-dark reveal">
+          <a class="partner-photo" href="/per4max" tabindex="-1" aria-hidden="true">
+            <img src="/images/athletes/juan-chair.webp" alt="" width="1600" height="1345" loading="lazy" decoding="async">
+          </a>
+          <div class="partner-body">
+            <img class="partner-logo" src="/images/partners/per4max-white.webp" alt="PER4MAX" width="301" height="69">
+            <h3 class="serif h3">PER4MAX</h3>
+            <p class="partner-line">Custom sport wheelchairs, built by hand in Dallas. Juan Ortiz, our first ambassador, plays pickleball in one. Take a pickleball chair apart and see how it works.</p>
+            <p class="partner-when"><span>Partner wheelchair maker</span> Dallas, TX</p>
+            <div class="partner-links"><a class="partner-more" href="/per4max">See inside the chair <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a><a class="partner-site" href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=partners_page" target="_blank" rel="noopener" data-out="per4max-site-partners" aria-label="per4max.com, PER4MAX website, opens in a new tab">per4max.com</a></div>
+          </div>
+        </article>
         <article class="partner on-dark reveal">
           <a class="partner-photo" href="/chicago-adaptive-sports" tabindex="-1" aria-hidden="true">
             <img src="/images/athletes/juan-portrait.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async" style="object-position:50% 3%;">
@@ -751,6 +767,7 @@ fill="currentColor" stroke="none">
     <div class="brand-group brand-group--partners">
       <h2 class="brand-group-h">Open Court clubs and partners</h2>
       <ul class="brand-logos">
+        <li><a href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=logo_band" target="_blank" rel="noopener" style="--lh:29px"><img src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy" decoding="async"></a></li>
         <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
         <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
         <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
@@ -967,5 +984,6 @@ fill="currentColor" stroke="none">
 <script src="/js/form-submission.js?v=8dbf21a7" defer></script>
 <script src="/js/sponsor-sheet.js?v=5f6de4b9" defer></script>
 <script src="/js/clips.js?v=6b7d88aa" defer></script>
+<script src="/js/outbound.js?v=ffa00689" defer></script>
 </body>
 </html>

@@ -39,13 +39,26 @@
 //
 //   node scripts/build-blog.mjs          write everything
 //   node scripts/build-blog.mjs --check  fail if anything is stale
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import {
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  unlinkSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { SECTIONS, AUTHORS, LISTED, POSTS } from "../data/blog.mjs";
-import { blogIndex, photoName, moreFromBlog, MORE_START, MORE_END } from "./lib/blog-index.mjs";
+import {
+  blogIndex,
+  photoName,
+  moreFromBlog,
+  MORE_START,
+  MORE_END,
+} from "./lib/blog-index.mjs";
 import { icon } from "./lib/icons.mjs";
 import { pageShell, metaBlock, esc, text } from "./lib/page-shell.mjs";
 import { versionHtml } from "./version-assets.mjs";
@@ -60,7 +73,20 @@ const ARROW = `<span class="arrow">${icon("arrow", "bold")}</span>`;
 const EXT = `<span class="arrow">${icon("external", "bold")}</span>`;
 const FEED = "/blog/feed.xml";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 const MONTHS_FULL = [
   "January",
   "February",
@@ -84,14 +110,16 @@ const dayFull = (iso) => {
   return `${MONTHS_FULL[m - 1]} ${d}, ${y}`;
 };
 // RFC 822 for RSS, at noon Chicago time so the day never slips.
-const rfc822 = (iso) => new Date(`${iso}T18:00:00Z`).toUTCString().replace("GMT", "+0000");
+const rfc822 = (iso) =>
+  new Date(`${iso}T18:00:00Z`).toUTCString().replace("GMT", "+0000");
 const words = (html) => text(html).split(/\s+/).filter(Boolean).length;
 const minutes = (html) => Math.max(1, Math.round(words(html) / 230));
 
 // The main text of a page already on the site, for its reading time.
 function pageMain(href) {
   const file = join(ROOT, "public", href.replace(/^\//, "") + ".html");
-  if (!existsSync(file)) throw new Error(`blog lists ${href}, but ${file} does not exist`);
+  if (!existsSync(file))
+    throw new Error(`blog lists ${href}, but ${file} does not exist`);
   const html = readFileSync(file, "utf8");
   const main = html.match(/<main>([\s\S]*?)<\/main>/);
   if (!main) throw new Error(`${href} has no <main>`);
@@ -112,7 +140,8 @@ const wanted = new Set();
 async function photoOf(key, spec, widths) {
   if (!spec?.src) throw new Error(`${key}: every entry needs a photo (data/blog.mjs)`);
   const { src, x, y, w, h } = spec;
-  if (Math.abs(w / h - 1.5) > 0.01) throw new Error(`${key}: photo region ${w}x${h} is not 3:2`);
+  if (Math.abs(w / h - 1.5) > 0.01)
+    throw new Error(`${key}: photo region ${w}x${h} is not 3:2`);
   const out = {};
   for (const width of widths.filter((wd, i) => i === 0 || wd <= w * 1.15)) {
     const name = photoName(key, spec, width);
@@ -122,7 +151,10 @@ async function photoOf(key, spec, widths) {
     if (check) throw new Error(`${key}: ${name} is missing; run npm run blog`);
     mkdirSync(IMG_DIR, { recursive: true });
     const meta = await sharp(join(ROOT, src)).metadata();
-    if (x + w > meta.width || y + h > meta.height) throw new Error(`${key}: crop runs outside ${src} (${meta.width}x${meta.height})`);
+    if (x + w > meta.width || y + h > meta.height)
+      throw new Error(
+        `${key}: crop runs outside ${src} (${meta.width}x${meta.height})`,
+      );
     await sharp(join(ROOT, src))
       .extract({ left: x, top: y, width: w, height: h })
       .resize(width, Math.round((width * 2) / 3))
@@ -138,15 +170,25 @@ async function avatarOf(key, spec) {
   const { src, x, y, w, h } = spec || {};
   if (!src) throw new Error(`author ${key}: needs a photo (data/blog.mjs AUTHORS)`);
   if (w !== h) throw new Error(`author ${key}: photo region ${w}x${h} is not square`);
-  const tag = createHash("sha256").update(JSON.stringify({ src, x, y, w, h, width: 160, q: 80 })).digest("hex").slice(0, 8);
+  const tag = createHash("sha256")
+    .update(JSON.stringify({ src, x, y, w, h, width: 160, q: 80 }))
+    .digest("hex")
+    .slice(0, 8);
   const name = `author-${key}-160.${tag}.webp`;
   wanted.add(name);
   if (!existsSync(join(IMG_DIR, name))) {
     if (check) throw new Error(`author ${key}: ${name} is missing; run npm run blog`);
     mkdirSync(IMG_DIR, { recursive: true });
     const meta = await sharp(join(ROOT, src)).metadata();
-    if (x + w > meta.width || y + h > meta.height) throw new Error(`author ${key}: crop runs outside ${src} (${meta.width}x${meta.height})`);
-    await sharp(join(ROOT, src)).extract({ left: x, top: y, width: w, height: h }).resize(160, 160).webp({ quality: 80 }).toFile(join(IMG_DIR, name));
+    if (x + w > meta.width || y + h > meta.height)
+      throw new Error(
+        `author ${key}: crop runs outside ${src} (${meta.width}x${meta.height})`,
+      );
+    await sharp(join(ROOT, src))
+      .extract({ left: x, top: y, width: w, height: h })
+      .resize(160, 160)
+      .webp({ quality: 80 })
+      .toFile(join(IMG_DIR, name));
     console.log(`public/images/blog/${name}`);
   }
   return `/images/blog/${name}`;
@@ -154,12 +196,24 @@ async function avatarOf(key, spec) {
 // "Instagram", "LinkedIn": the name of the site a profile link points to.
 const profileName = (u) => {
   const host = new URL(u).hostname.replace(/^www\./, "");
-  return { "instagram.com": "Instagram", "linkedin.com": "LinkedIn", "x.com": "X", "twitter.com": "X", "facebook.com": "Facebook", "youtube.com": "YouTube", "tiktok.com": "TikTok" }[host] || host;
+  return (
+    {
+      "instagram.com": "Instagram",
+      "linkedin.com": "LinkedIn",
+      "x.com": "X",
+      "twitter.com": "X",
+      "facebook.com": "Facebook",
+      "youtube.com": "YouTube",
+      "tiktok.com": "TikTok",
+    }[host] || host
+  );
 };
 const PEOPLE = {};
-for (const [k, a] of Object.entries(AUTHORS)) PEOPLE[k] = { ...a, key: k, avatar: await avatarOf(k, a.photo) };
+for (const [k, a] of Object.entries(AUTHORS))
+  PEOPLE[k] = { ...a, key: k, avatar: await avatarOf(k, a.photo) };
 const authorOf = (slug, p) => {
-  if (!PEOPLE[p.author]) throw new Error(`${slug}: author ${p.author} is not in AUTHORS (data/blog.mjs)`);
+  if (!PEOPLE[p.author])
+    throw new Error(`${slug}: author ${p.author} is not in AUTHORS (data/blog.mjs)`);
   return PEOPLE[p.author];
 };
 
@@ -432,10 +486,17 @@ function head({ title, desc, url, og, ogAlt, type, published, ld, extra = "" }) 
 <link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="Adapt To Life blog" href="${SITE}${FEED}">
 ${shell.head
-  .replace('<link rel="preconnect"', metaBlock({ title: esc(title), desc, url, og, ogAlt, type, published }) + '\n<link rel="preconnect"')
+  .replace(
+    '<link rel="preconnect"',
+    metaBlock({ title: esc(title), desc, url, og, ogAlt, type, published }) +
+      '\n<link rel="preconnect"',
+  )
   // The paper's headlines and nameplate: Sofia Sans Extra Condensed, already
   // the display face on /adaptive-sports-near-me. One request with the rest.
-  .replace("family=Sofia+Sans+Condensed:", "family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Sofia+Sans+Condensed:")}
+  .replace(
+    "family=Sofia+Sans+Condensed:",
+    "family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Sofia+Sans+Condensed:",
+  )}
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
 </script>
@@ -472,7 +533,10 @@ const cover = (e, { eager = false, sizes, alt = true }) => {
   return `<span class="bp-ph-wrap"><img class="bp-ph" src="${ph[800] || ph[480]}" srcset="${ws.map((w) => `${ph[w]} ${w}w`).join(", ")}" sizes="${sizes}" alt="${alt ? esc(e.photo.alt) : ""}" width="1200" height="800"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></span>`;
 };
 
-const item = (e, { h = "h2", lead = false } = {}) => `          <li class="bp-item${lead ? " is-lead" : ""}" data-section="${e.section}">
+const item = (
+  e,
+  { h = "h2", lead = false } = {},
+) => `          <li class="bp-item${lead ? " is-lead" : ""}" data-section="${e.section}">
             <div class="bp-card-body">
               ${meta(e)}
               <${h} class="bp-t"><a href="${e.href}">${e.title}</a></${h}>
@@ -481,7 +545,11 @@ const item = (e, { h = "h2", lead = false } = {}) => `          <li class="bp-it
             ${thumb(e)}
           </li>`;
 
-const signup = (source, id, { label = "", intentOnly = false } = {}) => `<form class="js-subscribe bp-sub" data-source="${source}" novalidate>
+const signup = (
+  source,
+  id,
+  { label = "", intentOnly = false } = {},
+) => `<form class="js-subscribe bp-sub" data-source="${source}" novalidate>
         ${label ? `<label class="bp-sub-label" for="${id}">${label}</label>\n        ` : ""}<div class="bp-sub-row">
           <input id="${id}" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="${id}Msg" required>
           <button class="btn" type="submit">Subscribe</button>
@@ -510,7 +578,10 @@ const nameplate = (tag) =>
 // A story's last line: date (or role) and reading time.
 const byline = (e) =>
   `<p class="np-line">${e.showDate ? `<time datetime="${e.published}">${day(e.published)}</time>` : e.label} &middot; ${e.mins} min read</p>`;
-const story = (e, { h = "h2", photo = false } = {}) => `          <article class="np-story" data-section="${e.section}">
+const story = (
+  e,
+  { h = "h2", photo = false } = {},
+) => `          <article class="np-story" data-section="${e.section}">
             ${photo ? `<figure class="np-fig">${thumb(e)}</figure>` : ""}
             <p class="np-kicker">${SECTIONS[e.section].name}</p>
             <${h} class="np-hed"><a href="${e.href}">${e.title}</a></${h}>
@@ -526,10 +597,13 @@ function hub(all) {
     "Stories from the adaptive sports community, tournament recaps, guides to what it costs, and the real numbers behind the athletes Adapt To Life supports.",
   );
   const og = `${SITE}/images/og/blog-v1-card.jpg`;
-  const ogAlt = "Building adaptive sports, in public. Adapt To Life. A wheelchair pickleball athlete on an indoor court.";
+  const ogAlt =
+    "Building adaptive sports, in public. Adapt To Life. A wheelchair pickleball athlete on an indoor court.";
   const lead = all[0];
   const posts = all.filter((e) => e.post);
-  const blurbs = Object.fromEntries(Object.entries(SECTIONS).map(([k, s]) => [k, s.blurb]));
+  const blurbs = Object.fromEntries(
+    Object.entries(SECTIONS).map(([k, s]) => [k, s.blurb]),
+  );
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -543,7 +617,15 @@ function hub(all) {
         publisher: { "@id": SITE + "/#org" },
         isPartOf: { "@id": SITE + "/#website" },
         ...(posts.length
-          ? { blogPost: posts.map((e) => ({ "@type": "BlogPosting", "@id": SITE + e.href + "#post", headline: e.seoTitle, url: SITE + e.href, datePublished: e.published })) }
+          ? {
+              blogPost: posts.map((e) => ({
+                "@type": "BlogPosting",
+                "@id": SITE + e.href + "#post",
+                headline: e.seoTitle,
+                url: SITE + e.href,
+                datePublished: e.published,
+              })),
+            }
           : {}),
       },
       {
@@ -554,7 +636,12 @@ function hub(all) {
         isPartOf: { "@id": SITE + "/#website" },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: all.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + e.href, name: e.seoTitle })),
+          itemListElement: all.map((e, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: SITE + e.href,
+            name: e.seoTitle,
+          })),
         },
       },
       {
@@ -644,7 +731,10 @@ function hub(all) {
     <div class="bp-tabs-row">
       <a class="bp-tab" href="/blog" data-tab="all" aria-current="true">All</a>
 ${Object.entries(SECTIONS)
-  .map(([k, s]) => `      <a class="bp-tab" href="#${k}" data-tab="${k}" aria-current="false">${s.name}</a>`)
+  .map(
+    ([k, s]) =>
+      `      <a class="bp-tab" href="#${k}" data-tab="${k}" aria-current="false">${s.name}</a>`,
+  )
   .join("\n")}
     </div>
     <p class="bp-sr bp-filter-status" role="status" aria-live="polite"></p>
@@ -677,11 +767,15 @@ ${second.map((e) => story(e, { h: "h2", photo: true })).join("\n")}
         <section class="np-briefs" aria-labelledby="npBriefs">
           <h2 class="np-sechead" id="npBriefs">In brief</h2>
           <ul>
-${briefs.map((e) => `            <li class="np-brief" data-section="${e.section}">
+${briefs
+  .map(
+    (e) => `            <li class="np-brief" data-section="${e.section}">
               <p class="np-kicker">${SECTIONS[e.section].name}</p>
               <h3 class="np-hed"><a href="${e.href}">${e.title}</a></h3>
               ${byline(e)}
-            </li>`).join("\n")}
+            </li>`,
+  )
+  .join("\n")}
           </ul>
         </section>
         <section class="np-box" aria-labelledby="npTell">
@@ -732,7 +826,9 @@ function post(e, all) {
   const og = `${SITE}/images/og/${p.og.file}`;
   if (!existsSync(join(ROOT, "public/images/og", p.og.file))) {
     if (check) throw new Error(`${e.slug}: card ${p.og.file} missing`);
-    console.warn(`${e.slug}: card ${p.og.file} missing; run node scripts/make-og.mjs blog-${e.slug}, then this again`);
+    console.warn(
+      `${e.slug}: card ${p.og.file} missing; run node scripts/make-og.mjs blog-${e.slug}, then this again`,
+    );
   }
   const a = authorOf(e.slug, p);
   // The same Person as on their bio page (@id), so search engines and AI
@@ -748,7 +844,10 @@ function post(e, all) {
     ...(a.sameAs?.length ? { sameAs: a.sameAs } : {}),
   };
   const others = all.filter((x) => x.href !== e.href);
-  const related = [...others.filter((x) => x.section === e.section), ...others.filter((x) => x.section !== e.section)].slice(0, 3);
+  const related = [
+    ...others.filter((x) => x.section === e.section),
+    ...others.filter((x) => x.section !== e.section),
+  ].slice(0, 3);
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -768,7 +867,9 @@ function post(e, all) {
         wordCount: words(p.body),
         inLanguage: "en-US",
         isPartOf: { "@id": SITE + "/blog#blog" },
-        ...(p.sources?.length ? { citation: p.sources.map(([, , h]) => (h.startsWith("/") ? SITE + h : h)) } : {}),
+        ...(p.sources?.length
+          ? { citation: p.sources.map(([, , h]) => (h.startsWith("/") ? SITE + h : h)) }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -786,7 +887,9 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
       </ul>`
     : "";
   const hasClip = p.body.includes("data-clip");
-  const clipsTag = hasClip ? versionHtml('<script src="/js/clips.js" defer></script>\n') : "";
+  const clipsTag = hasClip
+    ? versionHtml('<script src="/js/clips.js" defer></script>\n')
+    : "";
   // Share + reading progress: native share sheet or copy with fallback & live status.
   const script = `${clipsTag}<script>
   (function(){
@@ -878,7 +981,16 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
       ? `    <p class="bp-athlete-door"><strong>Looking to get on court or need equipment support?</strong> Find a program on <a href="/adaptive-sports-near-me">Adaptive Sports Near Me</a> or <a href="/apply">apply to the Hustle &amp; Heart Fund</a>.</p>\n`
       : "";
   return (
-    head({ title, desc, url, og, ogAlt: p.og.alt, type: "article", published: p.published, ld }) +
+    head({
+      title,
+      desc,
+      url,
+      og,
+      ogAlt: p.og.alt,
+      type: "article",
+      published: p.published,
+      ld,
+    }) +
     `
 <main>
 <!-- Generated by scripts/build-blog.mjs from data/blog.mjs. Edit that, then
@@ -924,8 +1036,8 @@ ${p.body.trim().replace("{{stats}}", stats)}
       <button class="bp-share" type="button">${icon("share")} <span>Share</span></button>
     </div>
 ${ctaBlock}${athleteDoor}${
-  p.sources?.length
-    ? `    <section class="bp-sources" aria-labelledby="bpSourcesHead">
+      p.sources?.length
+        ? `    <section class="bp-sources" aria-labelledby="bpSourcesHead">
       <h2 id="bpSourcesHead">Sources</h2>
       <ul>
 ${p.sources
@@ -938,8 +1050,8 @@ ${p.sources
       </ul>${p.sourceNote ? `\n      <p class="bp-note">${p.sourceNote}</p>` : ""}
     </section>
 `
-    : ""
-}    <p class="bp-fix">Spot a mistake? <a href="/contact?rsn=correction&amp;page=${e.href}">Tell us</a>.</p>
+        : ""
+    }    <p class="bp-fix">Spot a mistake? <a href="/contact?rsn=correction&amp;page=${e.href}">Tell us</a>.</p>
     <section class="bp-author" id="author" aria-labelledby="authorName">
       <div class="bp-author-top">
         <img class="bp-author-ph" src="${a.avatar}" alt="" width="68" height="68" loading="lazy" decoding="async">
@@ -980,7 +1092,8 @@ ${related.map((r) => item(r, { h: "h3" })).join("\n")}
 }
 
 // ---- the feed and the AI map -----------------------------------------------
-const xml = (s) => text(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const xml = (s) =>
+  text(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function feed(all) {
   const newest = all.reduce((m, e) => (e.modified > m ? e.modified : m), "0000-00-00");
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -1013,25 +1126,98 @@ ${all
 // llms.txt (llmstxt.org): a plain map an AI system can read in one request.
 // The key pages are fixed here; the blog section follows data/blog.mjs.
 const KEY_PAGES = [
-  ["/", "Adapt To Life", "Chicago adaptive sports nonprofit. We expand access to adaptive sports so athletes can find their place."],
-  ["/hustle-and-heart", "Hustle & Heart Fund", "Our athlete deployment fund: equipment, training, and travel for adaptive athletes. It works through ambassadors, and any athlete can apply."],
-  ["/pickleball", "Chicago Pickleball: Wheelie Big Dills", "The wheelchair pickleball crew Adapt To Life funds and supports."],
-  ["/road", "The Road to the US Open", "A season of tournament travel for the crew, ending at the US Open, where players are picked by lottery."],
-  ["/us-open-2027", "2027 US Open Player Lottery", "How a wheelchair pickleball player enters the free 2027 US Open Player Lottery, with the dates. The US Open picks players by lottery, so nothing is guaranteed."],
-  ["/numbers", "The numbers", "Our goal for the year ahead and what each part pays for."],
-  ["/donate", "Donate", "Give to the Hustle & Heart Fund. Donations are tax deductible to the extent allowed by law."],
-  ["/sponsorship", "Partners", "Our partner clubs and nonprofits, and how sponsorship works."],
-  ["/picklr", "The Picklr Mount Prospect", "An Open Court partner club with wide accessible gates, hosting Learn to Play Hybrid Pickleball (January 30, 2027, 1:00 to 3:00 p.m., free), 18 free Play Together hybrid lessons, and the first annual Chicago Classic Wheelchair Pickleball Tournament (date to come)."],
-  ["/ace", "ACE Pickleball Club Des Plaines", "An Open Court partner club where Adapt To Life funds court time and memberships for athletes who train to compete, with Try Adaptive Night (date to come) and 18 free Play Together hybrid lessons."],
-  ["/brickhouse", "Brick House Pickleball Lake Forest", "An Open Court partner club open 24/7/365 with a weekly coached wheelchair pickleball night led by Pete Petersen."],
-  ["/chicago-classic", "The Chicago Classic, Wheelchair Pickleball Tournament", "The first annual Chicago Classic, presented by Adapt To Life and hosted by partner club The Picklr Mount Prospect with APA Tournaments (date to come). Goal: free registration, transportation, and hotels for every athlete."],
-  ["/ambassadors", "Ambassadors", "Juan Ortiz and Karen Atkinson. Ambassadors grow adaptive sports where they live, each in their own lane: some champion crews and the Hustle & Heart Fund, some build free tools, and many join what is already working."],
+  [
+    "/",
+    "Adapt To Life",
+    "Chicago adaptive sports nonprofit. We expand access to adaptive sports so athletes can find their place.",
+  ],
+  [
+    "/hustle-and-heart",
+    "Hustle & Heart Fund",
+    "Our athlete deployment fund: equipment, training, and travel for adaptive athletes. It works through ambassadors, and any athlete can apply.",
+  ],
+  [
+    "/pickleball",
+    "Chicago Pickleball: Wheelie Big Dills",
+    "The wheelchair pickleball crew Adapt To Life funds and supports.",
+  ],
+  [
+    "/road",
+    "The Road to the US Open",
+    "A season of tournament travel for the crew, ending at the US Open, where players are picked by lottery.",
+  ],
+  [
+    "/us-open-2027",
+    "2027 US Open Player Lottery",
+    "How a wheelchair pickleball player enters the free 2027 US Open Player Lottery, with the dates. The US Open picks players by lottery, so nothing is guaranteed.",
+  ],
+  [
+    "/numbers",
+    "The numbers",
+    "Our goal for the year ahead and what each part pays for.",
+  ],
+  [
+    "/donate",
+    "Donate",
+    "Give to the Hustle & Heart Fund. Donations are tax deductible to the extent allowed by law.",
+  ],
+  [
+    "/sponsorship",
+    "Partners",
+    "Our partner clubs and nonprofits, and how sponsorship works.",
+  ],
+  [
+    "/per4max",
+    "PER4MAX",
+    "Our partner wheelchair maker in Dallas, and a plain guide to a pickleball wheelchair: every part explained, how it differs from an everyday, basketball or rugby chair, what one costs, ways to pay for one, and how to look after it.",
+  ],
+  [
+    "/picklr",
+    "The Picklr Mount Prospect",
+    "An Open Court partner club with wide accessible gates, hosting Learn to Play Hybrid Pickleball (January 30, 2027, 1:00 to 3:00 p.m., free), 18 free Play Together hybrid lessons, and the first annual Chicago Classic Wheelchair Pickleball Tournament (date to come).",
+  ],
+  [
+    "/ace",
+    "ACE Pickleball Club Des Plaines",
+    "An Open Court partner club where Adapt To Life funds court time and memberships for athletes who train to compete, with Try Adaptive Night (date to come) and 18 free Play Together hybrid lessons.",
+  ],
+  [
+    "/brickhouse",
+    "Brick House Pickleball Lake Forest",
+    "An Open Court partner club open 24/7/365 with a weekly coached wheelchair pickleball night led by Pete Petersen.",
+  ],
+  [
+    "/chicago-classic",
+    "The Chicago Classic, Wheelchair Pickleball Tournament",
+    "The first annual Chicago Classic, presented by Adapt To Life and hosted by partner club The Picklr Mount Prospect with APA Tournaments (date to come). Goal: free registration, transportation, and hotels for every athlete.",
+  ],
+  [
+    "/ambassadors",
+    "Ambassadors",
+    "Juan Ortiz and Karen Atkinson. Ambassadors grow adaptive sports where they live, each in their own lane: some champion crews and the Hustle & Heart Fund, some build free tools, and many join what is already working.",
+  ],
   ["/events", "Events", "Tournaments and fundraisers, upcoming and past."],
   ["/apply", "Apply for support", "How athletes apply to the Hustle & Heart Fund."],
-  ["/about", "Our Team", "The board of directors, leadership team, ambassadors, and admin behind Adapt To Life, and how it started."],
-  ["/roadmap", "Roadmap", "What is live now, what we are building with RCOS and our community, and where we are headed."],
-  ["/rcos", "Rensselaer Center for Open Source", "Our technology partner: students at Rensselaer Polytechnic Institute help build Adaptive Sports Near Me as open source work."],
-  ["/adaptive-sports-near-me", "Adaptive Sports Near Me", "Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in early access beta and always free: anyone can try the live preview, and beta testers search every listing."],
+  [
+    "/about",
+    "Our Team",
+    "The board of directors, leadership team, ambassadors, and admin behind Adapt To Life, and how it started.",
+  ],
+  [
+    "/roadmap",
+    "Roadmap",
+    "What is live now, what we are building with RCOS and our community, and where we are headed.",
+  ],
+  [
+    "/rcos",
+    "Rensselaer Center for Open Source",
+    "Our technology partner: students at Rensselaer Polytechnic Institute help build Adaptive Sports Near Me as open source work.",
+  ],
+  [
+    "/adaptive-sports-near-me",
+    "Adaptive Sports Near Me",
+    "Our free directory of 2,231 adaptive sports programs across 50 states and D.C., gathered from 96 sources, at adaptivesportsnearme.com. It is in early access beta and always free: anyone can try the live preview, and beta testers search every listing.",
+  ],
 ];
 // Facts AI answers get wrong, stated once in plain words. Results come from
 // data/event-stories.mjs, the same list the event pages are built from.
@@ -1040,8 +1226,10 @@ function facts() {
     .filter(([, s]) => s.results)
     .map(([slug, s]) => {
       const name = text(s.title).split(":")[0];
-      return `- [${name}](${SITE}/events/${slug}) results for the athletes we support:\n` +
-        s.results.map((r) => `  - ${r.name}: ${resultLine(r)}`).join("\n");
+      return (
+        `- [${name}](${SITE}/events/${slug}) results for the athletes we support:\n` +
+        s.results.map((r) => `  - ${r.name}: ${resultLine(r)}`).join("\n")
+      );
     });
   return `## Facts
 
@@ -1117,8 +1305,12 @@ for (const e of all.filter((x) => !x.post)) {
   const html = readFileSync(join(ROOT, rel), "utf8");
   const at = html.indexOf(MORE_START);
   const end = html.indexOf(MORE_END);
-  if (at < 0 || end < at) throw new Error(`${rel}: add ${MORE_START} and ${MORE_END} just before </main>; the blog keeps "More from the blog" there`);
-  const next = html.slice(0, at) + moreFromBlog(e.href) + html.slice(end + MORE_END.length);
+  if (at < 0 || end < at)
+    throw new Error(
+      `${rel}: add ${MORE_START} and ${MORE_END} just before </main>; the blog keeps "More from the blog" there`,
+    );
+  const next =
+    html.slice(0, at) + moreFromBlog(e.href) + html.slice(end + MORE_END.length);
   if (next === html) continue;
   if (check) {
     console.error(`${rel}: "More from the blog" is stale: run npm run blog`);

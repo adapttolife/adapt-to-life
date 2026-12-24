@@ -32,6 +32,7 @@ const PER_PAGE = {
   "picklr.html": "picklr",
   "chicago-adaptive-sports.html": "chicago-adaptive-sports",
   "amp.html": "amp",
+  "per4max.html": "per4max",
   "bread-and-butter.html": "bread-and-butter",
   "selkirk.html": "selkirk",
   "spooky-spokes.html": "spooky-spokes",
@@ -73,6 +74,8 @@ const ALT = {
     "Brick House keeps the court open. Adapt To Life. An athlete in a sport wheelchair and a Brick House Pickleball shirt rolls across the Brick House courts.",
   picklr: "Open play, open doors. Adapt To Life. A player in a sport wheelchair stretches wide for a backhand.",
   "chicago-adaptive-sports": "Push. Play. Persist. Adapt To Life. Juan Ortiz in a Chicago Adaptive Sports shirt.",
+  per4max:
+    "The chair is half the game. Adapt To Life. Juan Ortiz's PER4MAX sport wheelchair, with green spokes and orange casters, mid serve.",
   amp: "Active. Mobile. Proud. Adapt To Life. Karen Atkinson water skiing in a sit-ski, a jet ski behind her.",
   "chicago-classic":
     "The Chicago Classic, first annual wheelchair pickleball tournament. Wheelie Big Dills badge, The Picklr Mount Prospect and APA Tournaments partner logos beside Juan Ortiz in his sport wheelchair, paddle up, in black and white.",
@@ -127,6 +130,7 @@ const FILE = {
   picklr: "picklr-v1-partner.jpg",
   "chicago-adaptive-sports": "chicago-adaptive-sports-v1-partner.jpg",
   amp: "amp-v1-partner.jpg",
+  per4max: "per4max-v1-partner.jpg",
   popcorn: "popcorn-v4-content.jpg",
   "hustle-and-heart": "hustle-and-heart-v5-check.jpg",
   asnm: "asnm-v3-lineup.jpg",

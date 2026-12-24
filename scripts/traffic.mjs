@@ -78,6 +78,7 @@ const out =
     params: [since],
   }));
 console.log(`\n${row("clicks", "", "sent to partners' sites (every click counted)")}`);
-if (!out?.success) console.log("  not available: this token can't read outbound_clicks in atl-waivers");
-else if (!out.result[0].results.length) console.log("  none yet");
-else for (const r of out.result[0].results) console.log(row(r.n, "", `${r.link}  from ${r.page}`));
+const sent = out?.success && out.result?.[0]?.results;
+if (!sent) console.log(`  not available: ${out?.errors?.[0]?.message || "no atl-waivers database with this token"}`);
+else if (!sent.length) console.log("  none yet");
+else for (const r of sent) console.log(row(r.n, "", `${r.link}  from ${r.page}`));

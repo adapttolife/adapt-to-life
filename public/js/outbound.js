@@ -8,7 +8,8 @@
   function count(e) {
     // A middle click opens a tab too; a right click opens a menu.
     if (e.type === "auxclick" && e.button !== 1) return;
-    var a = e.target.closest && e.target.closest("a[data-out]");
+    var el = e.target.closest ? e.target : e.target.parentElement;
+    var a = el && el.closest("a[data-out]");
     if (!a) return;
     var body = JSON.stringify({
       link: a.getAttribute("data-out"),

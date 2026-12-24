@@ -31,7 +31,7 @@
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
-<script type="module" src="/js/chair-stage.js?v=5fcea31a"></script>
+<script type="module" src="/js/chair-stage.js?v=eefc9718"></script>
 <style>
   /* PER4MAX, our partner wheelchair maker, and a plain guide to the pickleball
      wheelchair. Facts and prices come from per4max.com and the October 2026
@@ -69,7 +69,8 @@
   .cb-scene{ position:absolute; inset:0; }
   .cb-scene canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s ease; touch-action:pan-y; cursor:grab; }
   .cb.is-live canvas{ opacity:1; }
-  .cb.is-dragging canvas{ cursor:grabbing; }
+  .cb.is-dragging{ user-select:none; -webkit-user-select:none; } .cb.is-dragging canvas{ cursor:grabbing; }
+  .cb-say{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .cb-poster{ display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
   .cb.is-fallback .cb-poster{ display:block; -webkit-mask-image:radial-gradient(closest-side, #000 72%, transparent); mask-image:radial-gradient(closest-side, #000 72%, transparent); }
   .cb-if-scroll{ display:none; } html.ace-motion .cb:not(.is-fallback) .cb-if-scroll{ display:inline; }
@@ -77,8 +78,8 @@
   .cb.is-fallback canvas, .cb.is-fallback .cb-pins, .cb.is-fallback .cb-bar, .cb.is-fallback .cb-leader{ display:none; }
   .cb-leader{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
   .cb-leader path{ fill:none; stroke:var(--cream); stroke-width:1.25; opacity:0.75; }
-  .cb-pins{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s ease .3s; }
-  .cb.is-live .cb-pins{ opacity:1; }
+  .cb-pins{ position:absolute; inset:0; pointer-events:none; visibility:hidden; opacity:0; transition:opacity .5s ease .3s; }
+  .cb.is-live .cb-pins{ visibility:visible; opacity:1; }
   .cb-pin{ position:absolute; left:-22px; top:-22px; width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; pointer-events:auto; cursor:pointer; color:var(--cream); }
   .cb-pin i{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:700 0.75rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:rgba(15,14,13,0.82); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.55); transition:transform .2s var(--ease), background .2s ease, color .2s ease; }
   .cb-pin:hover i{ background:var(--cream); color:var(--photo-black); }
@@ -125,22 +126,22 @@
     .cb-parts p{ position:absolute; left:0; right:0; bottom:0; height:6.6rem; font-size:1rem; }
     .cb-bar{ right:max(var(--gutter), calc((100vw - 1320px) / 2)); bottom:clamp(1.2rem,3vh,2rem); width:min(520px,44vw); }
     .cb-note{ left:max(var(--gutter), calc((100vw - 1320px) / 2)); bottom:clamp(1.3rem,3.4vh,2.3rem); max-width:44ch; }
-    .cb-pin i{ width:18px; height:18px; font-size:0.72rem; }
+    .cb-pin i{ width:18px; height:18px; }
   }
-  @media (min-width:961px) and (max-height:760px){
+  @media (min-width:961px) and (max-height:860px){
     .cb-intro h2{ font-size:1.8rem; max-width:none; } .cb-intro p{ display:none; }
     .cb-parts button{ padding:0.3rem 0; font-size:0.96rem; } .cb-parts{ padding-bottom:6.6rem; } .cb-parts p{ height:6rem; font-size:0.94rem; line-height:1.4; }
   }
   @media (max-width:960px){
     .cb-view{ display:flex; flex-direction:column; background:radial-gradient(ellipse 90% 44% at 50% 30%, var(--night-raised) 0%, #171513 55%, var(--photo-black) 100%); }
-    .cb-scene{ position:relative; inset:auto; flex:1 1 auto; min-height:0; }
+    .cb-scene{ position:relative; inset:auto; flex:1 1 auto; min-height:0; order:-1; }
     .cb-scene canvas{ -webkit-mask-image:linear-gradient(#000 86%, transparent); mask-image:linear-gradient(#000 86%, transparent); }
     .cb-panel{ position:relative; flex:none; height:11.6rem; padding:0 var(--gutter); }
     .cb-intro p{ max-width:40ch; }
     .cb.has-active .cb-intro{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
     .cb-parts li{ display:none; }
     .cb-parts li.is-on{ display:block; }
-    .cb-parts .is-on button{ padding:0; font-size:1.35rem; line-height:1.15; font-family:var(--font-display); pointer-events:none; }
+    .cb-parts .is-on button{ padding:0; font-size:1.35rem; line-height:1.15; font-family:var(--font-display); }
     .cb-parts .is-on button::before{ font-size:1.05rem; min-width:0; }
     .cb-parts p{ margin-top:0.5rem; font-size:1rem; max-width:56ch; }
     .cb-parts li:nth-child(1) button::before{ content:"1"; } .cb-parts li:nth-child(2) button::before{ content:"2"; } .cb-parts li:nth-child(3) button::before{ content:"3"; }
@@ -158,6 +159,33 @@
     .cb-pin i{ width:22px; height:22px; }
   }
   @media (max-width:960px) and (max-height:640px){ .cb-panel{ height:10rem; } .cb-parts p{ font-size:0.94rem; } }
+  @media (max-width:420px){ .cb-bar{ gap:0.5rem; } .cb-btn{ padding:0 0.8rem; font-size:0.9rem; } .cb-btn--main{ min-width:7.9rem; } .cb-range{ min-width:56px; } }
+  /* Without the 3D there are no dots to tap, so a phone gets the whole list. */
+  @media (max-width:960px){
+    .cb.is-fallback .cb-view{ height:auto; max-height:none; min-height:0; }
+    .cb.is-fallback .cb-scene{ flex:none; aspect-ratio:4/3; }
+    .cb.is-fallback .cb-panel{ height:auto; }
+    .cb.is-fallback .cb-intro{ position:static; width:auto; height:auto; clip-path:none; }
+    .cb.is-fallback .cb-parts{ margin-top:0.9rem; }
+    .cb.is-fallback .cb-parts li{ display:block; }
+    .cb.is-fallback .cb-parts button{ min-height:44px; padding:0.5rem 0; align-items:center; }
+    .cb.is-fallback .cb-parts p{ margin:0 0 0.8rem; }
+    .cb.is-fallback .cb-step{ display:none; }
+  }
+
+  /* /per4max?compare: two versions of the chair, for choosing one. */
+  .cb-ab{ position:absolute; z-index:3; top:1rem; right:max(var(--gutter), calc((100vw - 1320px) / 2)); display:flex; padding:3px; border-radius:999px; background:rgba(15,14,13,0.72); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.18); }
+  .cb-ab button{ min-height:44px; padding:0 1.05rem; border:0; border-radius:999px; background:none; color:var(--cream); font:700 0.95rem/1 var(--font-body); white-space:nowrap; cursor:pointer; }
+  .cb-ab button[aria-pressed="true"]{ background:var(--cream); color:var(--photo-black); }
+  .cb-ab button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; }
+  .cb-tag{ position:absolute; left:0; top:5.2rem; margin:0; padding-left:1rem; font:800 1.15rem/1.1 var(--font-display); color:var(--cream); pointer-events:none; }
+  .cb-tag[hidden]{ display:none; }
+  .cb.is-split .cb-pins, .cb.is-split .cb-leader, .cb.is-split .cb-angle{ display:none; }
+  @media (max-width:960px){
+    .cb-ab{ top:0.6rem; right:var(--gutter); left:var(--gutter); }
+    .cb-ab button{ flex:1; padding:0 0.6rem; } .cb-ab button span{ display:none; }
+    .cb-tag{ top:0.5rem; padding-left:var(--gutter); font-size:1rem; }
+  }
   .p4-care p, .p4-cost p, .cb-parts p{ text-wrap:pretty; }
   @media (max-width:360px){ .p4-hero h1{ font-size:2.6rem; } .cb-panel{ height:13.4rem; } }
   .cb.is-capture .cb-panel, .cb.is-capture .cb-bar, .cb.is-capture .cb-note, .cb.is-capture .cb-pins{ display:none; }
@@ -194,7 +222,7 @@
   @media (max-width:860px){ .p4-story{ grid-template-columns:1fr; } }
 
   /* 5. Cost and paying for it. */
-  .p4-cost{ background:var(--paper); }
+  .p4-cost{ background:var(--canvas); }
   .p4-cols{ display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:clamp(1.8rem,5vw,4.4rem); align-items:start; }
   .p4-cols .prose{ margin-top:1rem; }
   .p4-rows{ list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); }
@@ -396,6 +424,28 @@ fill="currentColor" stroke="none">
        can read is here in HTML; js/chair-stage.js only draws and points. -->
   <section class="cb on-dark" id="chair" data-chair aria-labelledby="cbTitle">
     <div class="cb-view" data-chair-view>
+      <div class="cb-panel">
+        <div class="cb-intro">
+          <h2 class="serif" id="cbTitle">Build a pickleball wheelchair.</h2>
+          <p><span class="cb-if-scroll">Scroll and it comes together. </span>Pick any part to see why it&rsquo;s there<span class="cb-if-3d">, or drag to look around</span>.</p>
+        </div>
+        <ol class="cb-parts">
+          <li data-part="frame"><button type="button" aria-expanded="false" aria-controls="cb-frame">Frame</button><p id="cb-frame">One rigid piece. It doesn&rsquo;t fold, so your push goes into the floor and not into the hinges. Aluminum keeps the whole chair near 20 pounds.</p></li>
+          <li data-part="wheels"><button type="button" aria-expanded="false" aria-controls="cb-wheels">Big wheels, tilted in</button><p id="cb-wheels">The tops lean toward you and the bottoms spread out. It&rsquo;s called camber, 18 degrees of it here. It makes the chair hard to tip and quick to turn.</p></li>
+          <li data-part="rims"><button type="button" aria-expanded="false" aria-controls="cb-rims">Handrims</button><p id="cb-rims">The gas, the brakes and the steering. Players push these with a paddle still in one hand.</p></li>
+          <li data-part="casters"><button type="button" aria-expanded="false" aria-controls="cb-casters">Front casters</button><p id="cb-casters">Small, hard wheels, about three inches across. They swivel, so the chair can spin in place.</p></li>
+          <li data-part="fifth"><button type="button" aria-expanded="false" aria-controls="cb-fifth">Fifth wheel</button><p id="cb-fifth">One more small wheel behind you. Lean back for an overhead and it catches the chair before it tips.</p></li>
+          <li data-part="seat"><button type="button" aria-expanded="false" aria-controls="cb-seat">Seat and cushion</button><p id="cb-seat">Made to your width and depth. A firm cushion keeps your hips from sliding, so you move and the chair moves with you.</p></li>
+          <li data-part="back"><button type="button" aria-expanded="false" aria-controls="cb-back">Backrest</button><p id="cb-back">Low, to free your shoulders to swing. Athletes who want more support order it taller. Straps behind it set the fit.</p></li>
+          <li data-part="foot"><button type="button" aria-expanded="false" aria-controls="cb-foot">Footrest</button><p id="cb-foot">Tucks your feet in under your knees. A shorter chair turns in less room. A strap can hold your feet in place.</p></li>
+          <li data-part="guards"><button type="button" aria-expanded="false" aria-controls="cb-guards">Side guards</button><p id="cb-guards">Thin plates between your hips and the tires. They keep your shirt and your skin out of the wheels.</p></li>
+        </ol>
+        <p class="cb-say" aria-live="polite" data-chair-say></p>
+        <div class="cb-step">
+          <button type="button" data-chair-step="-1" aria-label="Previous part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+          <button type="button" data-chair-step="1" aria-label="Next part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+        </div>
+      </div>
       <div class="cb-scene">
         <canvas role="img" aria-label="A drawing of a pickleball wheelchair in nine parts: two big wheels that lean in at the top, a rigid frame, small wheels in front, and one more small wheel behind."></canvas>
         <img class="cb-poster" src="/images/per4max/chair-poster.webp" alt="A drawing of a pickleball wheelchair: two big wheels that lean in at the top, a rigid frame, small wheels in front, and one more small wheel behind" width="1400" height="1050" loading="lazy" decoding="async">
@@ -411,27 +461,6 @@ fill="currentColor" stroke="none">
           <button type="button" class="cb-pin" data-pin="back" aria-pressed="false" aria-label="Backrest"><i>7</i></button>
           <button type="button" class="cb-pin" data-pin="foot" aria-pressed="false" aria-label="Footrest"><i>8</i></button>
           <button type="button" class="cb-pin" data-pin="guards" aria-pressed="false" aria-label="Side guards"><i>9</i></button>
-        </div>
-      </div>
-      <div class="cb-panel">
-        <div class="cb-intro">
-          <h2 class="serif" id="cbTitle">Build a pickleball wheelchair.</h2>
-          <p><span class="cb-if-scroll">Scroll and it comes together. </span>Pick any part to see why it&rsquo;s there<span class="cb-if-3d">, or drag to look around</span>.</p>
-        </div>
-        <ol class="cb-parts">
-          <li data-part="frame"><button type="button" aria-expanded="false" aria-controls="cb-frame">Frame</button><p id="cb-frame">One rigid piece. It doesn&rsquo;t fold, so your push goes into the floor and not into the hinges. Aluminum keeps the whole chair near 20 pounds.</p></li>
-          <li data-part="wheels"><button type="button" aria-expanded="false" aria-controls="cb-wheels">Big wheels, tilted in</button><p id="cb-wheels">The tops lean toward you and the bottoms spread out. It&rsquo;s called camber. It makes the chair hard to tip and quick to turn.</p></li>
-          <li data-part="rims"><button type="button" aria-expanded="false" aria-controls="cb-rims">Handrims</button><p id="cb-rims">The gas, the brakes and the steering. Players push these with a paddle still in one hand.</p></li>
-          <li data-part="casters"><button type="button" aria-expanded="false" aria-controls="cb-casters">Front casters</button><p id="cb-casters">Small, hard wheels, about three inches across. They swivel, so the chair can spin in place.</p></li>
-          <li data-part="fifth"><button type="button" aria-expanded="false" aria-controls="cb-fifth">Fifth wheel</button><p id="cb-fifth">One more small wheel behind you. Lean back for an overhead and it catches the chair before it tips.</p></li>
-          <li data-part="seat"><button type="button" aria-expanded="false" aria-controls="cb-seat">Seat and cushion</button><p id="cb-seat">Made to your width and depth. A firm cushion keeps your hips from sliding, so you move and the chair moves with you.</p></li>
-          <li data-part="back"><button type="button" aria-expanded="false" aria-controls="cb-back">Backrest</button><p id="cb-back">Low, to free your shoulders to swing. Athletes who want more support order it taller. Straps behind it set the fit.</p></li>
-          <li data-part="foot"><button type="button" aria-expanded="false" aria-controls="cb-foot">Footrest</button><p id="cb-foot">Tucks your feet in under your knees. A shorter chair turns in less room. A strap can hold your feet in place.</p></li>
-          <li data-part="guards"><button type="button" aria-expanded="false" aria-controls="cb-guards">Side guards</button><p id="cb-guards">Thin plates between your hips and the tires. They keep your shirt and your skin out of the wheels.</p></li>
-        </ol>
-        <div class="cb-step">
-          <button type="button" data-chair-step="-1" aria-label="Previous part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
-          <button type="button" data-chair-step="1" aria-label="Next part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
         </div>
       </div>
       <div class="cb-bar">
@@ -454,7 +483,7 @@ fill="currentColor" stroke="none">
         <li class="reveal is-ours"><img src="/images/per4max/chair-court.webp" alt="Pickleball chair, wide angled wheels, open front and a fifth wheel behind" width="720" height="720" loading="lazy" decoding="async"><div><h3>Pickleball and tennis</h3><p>Made to turn. No one runs into you, so there&rsquo;s no bumper to carry. Quick feet, in chair form.</p></div></li>
         <li class="reveal"><img src="/images/per4max/chair-rugby.webp" alt="Rugby chair, metal wings around the front and solid covers on the wheels" width="720" height="720" loading="lazy" decoding="async"><div><h3>Rugby</h3><p>Made to hit and be hit. Metal wings wrap the front, and solid covers keep other chairs out of the spokes.</p></div></li>
       </ul>
-      <p class="p4-src reveal">Why 18 degrees? Researchers timed 14 trained court athletes with their wheels set at 15, 18, 20 and 24 degrees, and <a href="https://pubmed.ncbi.nlm.nih.gov/22187387/" target="_blank" rel="noopener">18 did best overall</a>. PER4MAX offers 15, 17, 18 and 20 on its order form. All four chairs here are our own illustrations.</p>
+      <p class="p4-src reveal">The wheels on our pickleball chair lean 18 degrees. Researchers timed 14 trained court athletes at 15, 18, 20 and 24 degrees, and <a href="https://pubmed.ncbi.nlm.nih.gov/22187387/" target="_blank" rel="noopener">18 did best overall</a>. PER4MAX offers 15, 17, 18 and 20 on its order form. All four chairs here are our own illustrations.</p>
     </div>
   </section>
 
@@ -497,7 +526,7 @@ fill="currentColor" stroke="none">
         <h2 class="serif statement reveal">How people pay for one.</h2>
         <dl class="reveal">
           <div><dt>Borrow first</dt><dd>Some programs keep sport chairs to try. <a href="/adaptive-sports-near-me">Find one near you</a> and ask before you buy.</dd></div>
-          <div><dt>Challenged Athletes Foundation</dt><dd>Equipment grants for people with a permanent physical disability. PER4MAX is one of its preferred vendors, and the foundation pays the vendor directly. This year&rsquo;s applications are closed and <a href="https://www.challengedathletes.org/grants/adaptive-sports-equipment-grants/" target="_blank" rel="noopener">open again in fall 2027</a>.</dd></div>
+          <div><dt>Challenged Athletes Foundation</dt><dd>Equipment grants for people with a permanent physical disability. PER4MAX is one of its preferred vendors, and the foundation pays the vendor directly. Applications are closed and <a href="https://www.challengedathletes.org/grants/adaptive-sports-equipment-grants/" target="_blank" rel="noopener">open again in fall 2027</a>.</dd></div>
           <div><dt>Veterans Affairs</dt><dd>PER4MAX works with VA hospitals. Veterans can ask the prosthetics office at their VA medical center about sports equipment.</dd></div>
           <div><dt>The Hustle &amp; Heart Fund</dt><dd>Our own fund helps athletes with equipment, training and travel. <a href="/apply">Apply for support</a>.</dd></div>
         </dl>
@@ -711,7 +740,7 @@ fill="currentColor" stroke="none">
   })();
 </script>
 
-<script src="/js/outbound.js?v=4b47a764" defer></script>
+<script src="/js/outbound.js?v=ffa00689" defer></script>
 <script src="/js/subscribe.js?v=9bba84b4" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>

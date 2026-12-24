@@ -125,17 +125,18 @@ export function linksPage({ root, shell, metaBlock, esc, icon }) {
         </a></li>`,
   ).join("\n");
 
-  // Nonprofit partners on row 1 (2-up), Open Court clubs on row 2 (3-up).
+  // Three to a row. To move a partner, move its line.
   const partners = [
-    ["/chicago-adaptive-sports", "/images/partners/cas-mark.png", 240, 193, "Chicago Adaptive Sports", "is-cas", "is-wide"],
-    ["/amp", "/images/partners/amp-logo-white.png", 340, 159, "AMP Adaptive Sports", "is-amp", "is-wide"],
-    ["/ace", "/images/ace/ace-logo-white.png", 760, 105, "ACE Pickleball Club", "", "is-club"],
-    ["/brickhouse", "/images/brickhouse/brick-house-logo-2026.png", 179, 125, "Brick House Pickleball", "is-bh", "is-club"],
-    ["/picklr", "/images/partners/picklr-mount-prospect-white.png", 723, 236, "The Picklr Mount Prospect", "", "is-club"],
+    ["/per4max", "/images/partners/per4max-white.webp", 301, 69, "PER4MAX", ""],
+    ["/chicago-adaptive-sports", "/images/partners/cas-mark.png", 240, 193, "Chicago Adaptive Sports", "is-cas"],
+    ["/amp", "/images/partners/amp-logo-white.png", 340, 159, "AMP Adaptive Sports", "is-amp"],
+    ["/ace", "/images/ace/ace-logo-white.png", 760, 105, "ACE Pickleball Club", ""],
+    ["/brickhouse", "/images/brickhouse/brick-house-logo-2026.png", 179, 125, "Brick House Pickleball", "is-bh"],
+    ["/picklr", "/images/partners/picklr-mount-prospect-white.png", 723, 236, "The Picklr Mount Prospect", ""],
   ]
     .map(
-      ([href, src, w, h, name, cls, liCls]) =>
-        `        <li class="${liCls}"><a class="${cls}" href="${utm(href, "partner")}"><img src="${src}" alt="${esc(name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a></li>`,
+      ([href, src, w, h, name, cls]) =>
+        `        <li><a class="${cls}" href="${utm(href, "partner")}"><img src="${src}" alt="${esc(name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a></li>`,
     )
     .join("\n");
 
@@ -349,9 +350,7 @@ ${shell.head.replace('<link rel="preconnect"', metaBlock({ title, desc, url, og,
 
   /* 9. #partners: dark band flowing into footer */
   .lx-partners{ padding-bottom:3rem; }
-  .lx-logos{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0.55rem; }
-  .lx-logos .is-wide{ grid-column:span 3; }
-  .lx-logos .is-club{ grid-column:span 2; }
+  .lx-logos{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0.55rem; }
   .lx-logos a{ display:grid; place-items:center; height:4.8rem; padding:0.7rem 0.75rem; border-radius:16px; background:var(--night-raised); border:1px solid rgba(249,247,242,0.08); }
   .lx-logos a:hover{ border-color:rgba(255,92,57,0.55); }
   .lx-logos img{ max-width:100%; max-height:2.2rem; width:auto; height:auto; object-fit:contain; }

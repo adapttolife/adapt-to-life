@@ -81,6 +81,10 @@
 /videos/*.webp
   Cache-Control: public, max-age=2592000
 
+# 3D models (/per4max). Rename to replace, like the images.
+/models/*
+  Cache-Control: public, max-age=2592000
+
 /qr/*
   Cache-Control: public, max-age=2592000
 

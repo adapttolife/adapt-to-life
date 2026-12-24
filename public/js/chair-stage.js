@@ -14,6 +14,12 @@
 // take on paint and light. Nothing is loaded but three.js: no model file, no
 // textures. Drawing stops when nothing moves or the stage is off screen.
 //
+// There are two chairs. A is the one below, drawn by this file. B is modeled in
+// Blender (assets/3d/pickleball-chair) and takes A's place piece for piece, so
+// it shares the pins, the camera and the exploded view. B is only fetched on
+// /per4max?compare, which adds a switch: A, B or side by side. To make B the
+// chair everyone sees, set CHAIR to "b"; then the compare code can go.
+//
 // One number runs it: `a`, 0 taken apart, 1 built. Scrolling sets it, and so do
 // the button and the slider; the next scroll takes over again.
 //
@@ -26,6 +32,9 @@
 const root = document.querySelector("[data-chair]");
 const CAPTURE = new URLSearchParams(location.search).has("capture");
 const REDUCED = !CAPTURE && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CHAIR = "a";
+const COMPARE = new URLSearchParams(location.search).has("compare");
+const MODEL_B = "/models/pickleball-chair-v1.glb";
 const SAVE_DATA = Boolean(navigator.connection && navigator.connection.saveData);
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -484,8 +493,12 @@ function buildChair(THREE, spec) {
   };
   // 4. Front casters.
   for (const s of [-1, 1]) {
-    const p = piece("casters", { off: V(s * 5, -1, 15), rot: [0, s * 1.6, 0] });
-    caster(p, s * c.casterX, c.casterZ, c.casterR, 2.86 + c.casterR * 1.55);
+    const p = piece("casters", {
+      at: V(s * c.casterX, 0, c.casterZ),
+      off: V(s * 5, -1, 15),
+      rot: [0, s * 1.6, 0],
+    });
+    caster(p, 0, 0, c.casterR, 2.86 + c.casterR * 1.55);
   }
   // 5. Fifth wheel: one tube from the middle of the axle, back and down.
   if (c.fifth) {
@@ -634,24 +647,25 @@ function buildChair(THREE, spec) {
     } else {
       const y = 3.1,
         z = c.footZ;
-      const stub = [9.4, 12.6];
+      // The loop hangs off the front legs, so it starts where they are.
+      const stub = [9.4, 11.5];
       tube(
         p,
         [
-          V(-6.9, stub[0], stub[1]),
-          V(-5.5, y, stub[1] + 0.5),
+          V(-7.9, stub[0], stub[1]),
+          V(-5.6, y, stub[1] + 1.6),
           V(-4.6, y, z),
           V(4.6, y, z),
-          V(5.5, y, stub[1] + 0.5),
-          V(6.9, stub[0], stub[1]),
+          V(5.6, y, stub[1] + 1.6),
+          V(7.9, stub[0], stub[1]),
         ],
         0.5,
         TONE.frame,
         { bend: 2.2, rings: 7 },
       );
-      tube(p, [V(-5.2, y, stub[1] + 1.2), V(5.2, y, stub[1] + 1.2)], 0.42, TONE.frame);
+      tube(p, [V(-5.2, y, stub[1] + 2.3), V(5.2, y, stub[1] + 2.3)], 0.42, TONE.frame);
       for (const s of [-1, 1]) {
-        cyl(p, "y", V(s * 6.95, stub[0] + 0.3, stub[1]), 0.72, 2.2, TONE.metal, {
+        cyl(p, "y", V(s * 7.92, stub[0] + 0.3, stub[1]), 0.72, 2.2, TONE.metal, {
           n: 18,
         });
       }
@@ -746,7 +760,10 @@ async function start() {
           if (dot(n, v) < 0.0) n = -n;
           float f = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.4);
           vec3 hot = vec3(1.0, 0.36, 0.22);
-          vec3 base = uTone[int(vTone + 0.5)];
+          vec3 base = mix(uTone[0], uTone[1], step(0.5, vTone));
+          base = mix(base, uTone[2], step(1.5, vTone));
+          base = mix(base, uTone[3], step(2.5, vTone));
+          base = mix(base, uTone[4], step(3.5, vTone));
           vec3 holo = vec3(0.082, 0.074, 0.067) + hot * f * 0.3;
           vec3 l1 = normalize(vec3(-0.45, 0.8, 0.5)), l2 = normalize(vec3(0.8, 0.15, 0.35));
           float d = 0.2 + 0.85 * max(dot(n, l1), 0.0) + 0.26 * max(dot(n, l2), 0.0);
@@ -881,10 +898,6 @@ async function start() {
   floor.renderOrder = -2;
   scene.add(floor);
 
-  let chair, groups;
-  const chairGroup = new THREE.Group();
-  scene.add(chairGroup);
-
   const LOOK = {
     frame: ["#ff5c39", 0.62],
     wheels: ["#efe4d6", 0.4],
@@ -898,51 +911,223 @@ async function start() {
   };
   const leadSegs = [];
   for (let i = 0; i < 17; i++) leadSegs.push(i / 17, 0, 0, (i + 0.52) / 17, 0, 0);
+  const Z = new THREE.Vector3(0, 0, 1);
 
-  function load(name) {
-    chairGroup.clear();
-    chair = buildChair(THREE, VARIANTS[name] || {});
-    groups = chair.pieces.map((p) => {
+  // One chair on the stage. `body(p, i)` gives a piece's solid, its lines and
+  // the center of its box, all in the piece's own frame.
+  function mount(chair, body) {
+    const root3 = new THREE.Group();
+    scene.add(root3);
+    const groups = chair.pieces.map((p, i) => {
       const outer = new THREE.Group(),
         tilt = new THREE.Group(),
         spin = new THREE.Group();
       outer.add(tilt);
       tilt.add(spin);
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(p.pos, 3));
-      g.setAttribute("normal", new THREE.Float32BufferAttribute(p.nor, 3));
-      g.setAttribute("tone", new THREE.Float32BufferAttribute(p.tone, 1));
-      g.computeBoundingBox();
-      const fill = new THREE.Mesh(g, fillMat());
+      const { fill, segs, mid } = body(p, i);
       const [col, alpha] = LOOK[p.part];
-      const vis = lineMesh(p.segs, lineMat(false)),
-        hid = lineMesh(p.segs, lineMat(true));
+      const vis = lineMesh(segs, lineMat(false)),
+        hid = lineMesh(segs, lineMat(true));
       for (const m of [vis, hid]) m.material.uniforms.uCol.value = vec(col);
       vis.renderOrder = 2;
       hid.renderOrder = 1;
-      spin.add(fill, vis, hid);
-      chairGroup.add(outer);
       const lead = lineMesh(leadSegs, lineMat(false, { LEAD: 1 }));
       lead.renderOrder = 3;
-      scene.add(lead);
-      chairGroup.userData.leads = (chairGroup.userData.leads || []).concat(lead);
-      const mid = g.boundingBox.getCenter(new THREE.Vector3());
+      spin.add(fill, vis, hid);
+      root3.add(outer, lead);
+      const looks = [];
+      fill.traverse(
+        (m) => m.isMesh && looks.push(m.material.uniforms || m.userData.look),
+      );
       return {
         p,
         outer,
         tilt,
         spin,
-        fill,
+        looks,
         vis,
         hid,
         lead,
         alpha,
         mid,
+        // Where the middle of the piece ends up once it is home.
+        home: mid.clone().applyAxisAngle(Z, p.tilt).add(p.at),
         i: PARTS.indexOf(p.part),
-        e: 1,
         pulse: 0,
       };
     });
+    return { chair, root3, groups };
+  }
+
+  // Chair A, from the shapes in this file.
+  function drawn(name) {
+    return mount(buildChair(THREE, VARIANTS[name] || {}), (p) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(p.pos, 3));
+      g.setAttribute("normal", new THREE.Float32BufferAttribute(p.nor, 3));
+      g.setAttribute("tone", new THREE.Float32BufferAttribute(p.tone, 1));
+      g.computeBoundingBox();
+      return {
+        fill: new THREE.Mesh(g, fillMat()),
+        segs: p.segs,
+        mid: g.boundingBox.getCenter(new THREE.Vector3()),
+      };
+    });
+  }
+
+  // Chair B, from Blender. The file is the finished chair, in meters, with one
+  // object per piece and a "<piece>__lines" object beside it. A's list of
+  // pieces says where each one belongs and how it flies in.
+  const NAMES_B =
+    "frame wheel_r pin_r rim_r wheel_l pin_l rim_l caster_r caster_l fifth seat back foot guard_r guard_l".split(
+      " ",
+    );
+  async function modeled() {
+    const { GLTFLoader, MeshoptDecoder } =
+      await import("/js/vendor/three-0.170.0/gltf-loader.min.js");
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const file = (await loader.loadAsync(MODEL_B)).scene;
+    file.updateMatrixWorld(true);
+    scene.environment ||= studio();
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    const v = new THREE.Vector3(),
+      toInches = new THREE.Matrix4().makeScale(39.3701, 39.3701, 39.3701);
+    const set = mount(buildChair(THREE, {}), (p, i) => {
+      // The file's own place for the piece, undone, leaves its own frame.
+      const home = new THREE.Matrix4()
+        .makeRotationZ(p.tilt)
+        .setPosition(p.at)
+        .invert()
+        .multiply(toInches);
+      const flat = (node) => {
+        // Sizes are packed small in the file; open them up to plain numbers.
+        const m = home.clone().multiply(node.matrixWorld),
+          src = node.geometry.attributes.position,
+          out = new Float32Array(src.count * 3);
+        for (let k = 0; k < src.count; k++)
+          v.fromBufferAttribute(src, k)
+            .applyMatrix4(m)
+            .toArray(out, k * 3);
+        return [out, m];
+      };
+      const fill = new THREE.Group(),
+        box = new THREE.Box3(),
+        segs = [];
+      const each = (name, fn) =>
+        file.getObjectByName(name).traverse((n) => n.geometry && fn(n));
+      each(NAMES_B[i], (n) => {
+        const [pos, m] = flat(n),
+          g = n.geometry.clone(),
+          turn = new THREE.Matrix3().getNormalMatrix(m),
+          src = n.geometry.attributes.normal,
+          nor = new Float32Array(src.count * 3);
+        for (let k = 0; k < src.count; k++)
+          v.fromBufferAttribute(src, k)
+            .applyMatrix3(turn)
+            .normalize()
+            .toArray(nor, k * 3);
+        g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        g.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+        g.computeBoundingBox();
+        g.computeBoundingSphere();
+        box.union(g.boundingBox);
+        const mesh = new THREE.Mesh(g, n.material.clone());
+        mesh.userData.look = blueprint(mesh.material);
+        fill.add(mesh);
+      });
+      each(`${NAMES_B[i]}__lines`, (n) => {
+        const [pos] = flat(n),
+          ix = n.geometry.index;
+        const count = ix ? ix.count : pos.length / 3;
+        for (let k = 0; k < count; k++) {
+          const at = (ix ? ix.getX(k) : k) * 3;
+          segs.push(pos[at], pos[at + 1], pos[at + 2]);
+        }
+      });
+      return { fill, segs, mid: box.getCenter(new THREE.Vector3()) };
+    });
+    set.real = true;
+    return set;
+  }
+
+  // Real paint, metal and cloth need something to reflect: a dark studio with
+  // a big soft light overhead, a warm one behind and a cool strip to the side.
+  function studio() {
+    const room = new THREE.Scene(),
+      box = new THREE.BoxGeometry(1, 1, 1);
+    const put = (hex, power, at, size) => {
+      const m = new THREE.Mesh(
+        box,
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(hex).multiplyScalar(power),
+          side: THREE.DoubleSide,
+        }),
+      );
+      m.position.set(...at);
+      m.scale.set(...size);
+      room.add(m);
+    };
+    put("#5c5a59", 1.7, [0, 0, 0], [40, 24, 40]);
+    put("#171513", 1, [0, -9, 0], [38, 1, 38]);
+    put("#ffffff", 8.5, [-4, 11, 5], [13, 0.4, 8]);
+    put("#ffffff", 7, [-17, 3, 6], [0.4, 11, 7]);
+    put("#ffffff", 5, [5, 3, 18], [9, 8, 0.4]);
+    put("#efe4d6", 6, [16, 4, 9], [0.4, 12, 2.4]);
+    put("#ff5c39", 6, [9, 5, -17], [12, 6, 0.4]);
+    const maker = new THREE.PMREMGenerator(renderer),
+      map = maker.fromScene(room, 0.03).texture;
+    maker.dispose();
+    return map;
+  }
+
+  // A B material draws like A's while the chair is apart, and turns into the
+  // real thing with the same `uSolid` the rest of the stage runs on.
+  function blueprint(mat) {
+    const own = { uGlow: { value: 0 }, uDim: { value: 1 } };
+    mat.polygonOffset = true;
+    mat.polygonOffsetFactor = 1.4;
+    mat.polygonOffsetUnits = 2;
+    mat.envMapIntensity = 1.15;
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, shared, own);
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying float vUp;")
+        .replace(
+          "#include <project_vertex>",
+          "#include <project_vertex>\nvUp = (modelMatrix * vec4(transformed, 1.0)).y;",
+        );
+      sh.fragmentShader = sh.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nvarying float vUp; uniform float uSolid, uScan, uGlow, uDim;",
+        )
+        .replace("#include <clipping_planes_fragment>", "if (vUp > uScan) discard;")
+        .replace(
+          "#include <dithering_fragment>",
+          /* glsl */ `
+          float f = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.4);
+          vec3 hot = vec3(1.0, 0.36, 0.22);
+          vec3 c = mix(vec3(0.082, 0.074, 0.067) + hot * f * 0.3, gl_FragColor.rgb, uSolid);
+          c += hot * uGlow * (0.1 + f * 0.75);
+          c += hot * (1.0 - smoothstep(0.0, 1.6, uScan - vUp)) * step(uScan, 80.0);
+          gl_FragColor = vec4(mix(vec3(0.075, 0.068, 0.062), c, uDim), 1.0);`,
+        );
+    };
+    return own;
+  }
+
+  // Which chairs are on stage: one, or both side by side.
+  const sets = {};
+  let mode = CHAIR,
+    showing = [];
+  function show(next) {
+    mode = next;
+    showing = (mode === "both" ? ["a", "b"] : [mode])
+      .map((k) => sets[k])
+      .filter(Boolean);
+    if (!showing.length) showing = Object.values(sets).slice(0, 1);
+    for (const k in sets) sets[k].root3.visible = showing.includes(sets[k]);
   }
 
   // The camber callout: a plumb line, the wheel's own lean, and the arc between.
@@ -996,7 +1181,7 @@ async function start() {
     frame: ["frame", new THREE.Vector3(8.6, 7.8, 11.6)],
     wheels: ["wheels", new THREE.Vector3(0, 9.3, 8.7), 1],
     rims: ["rims", new THREE.Vector3(1.9, 4.6, 10.2), 1],
-    casters: ["casters", new THREE.Vector3(10.4, 1.7, 16.6), 1],
+    casters: ["casters", new THREE.Vector3(0, 1.7, -0.4), 1],
     fifth: ["fifth", new THREE.Vector3(0, 5.2, -12.6)],
     seat: ["seat", new THREE.Vector3(1, 22.4, 8)],
     back: ["back", new THREE.Vector3(-3.4, 27.4, -6.2)],
@@ -1060,12 +1245,11 @@ async function start() {
   function pose(a) {
     let touch = 0;
     const tmp = new THREE.Vector3();
-    for (const g of groups) {
+    for (const g of showing.flatMap((set) => set.groups)) {
       const [s, e] = windowOf(g.i);
       const w = g.i === 0 ? 1 : seg(a, s + (e - s) * g.p.lag * 0.6, e);
       const k = g.i === 0 ? 1 : inOut(w),
         out = 1 - (w >= 1 ? 1 : lerp(k, outBack(clamp01(w)), 0.18));
-      g.e = w;
       g.outer.position.copy(g.p.at).addScaledVector(g.p.off, out);
       g.outer.rotation.set(
         g.p.rot[0] * (1 - k),
@@ -1083,13 +1267,14 @@ async function start() {
         tmp.copy(g.mid);
         g.spin.localToWorld(tmp);
         g.lead.material.uniforms.uA.value.copy(tmp);
-        g.lead.material.uniforms.uB.value.copy(tmp).addScaledVector(g.p.off, -out);
+        g.lead.material.uniforms.uB.value.copy(g.home);
         g.lead.material.uniforms.uA0.value = 0.42 * (1 - k * 0.8);
         g.lead.material.uniforms.uHalo.value = 0.08;
       }
     }
     shared.uSolid.value = inOut(seg(a, 0.9, 1));
     floor.material.uniforms.uTouch.value.w = touch * (0.35 + 0.65 * seg(a, 0.85, 1));
+    const { chair } = showing[0];
     floor.material.uniforms.uTouch.value.x =
       chair.spec.hubX + chair.spec.wheelR * Math.sin(chair.th);
     floor.material.uniforms.uTurn.value = a * 1.1;
@@ -1098,31 +1283,40 @@ async function start() {
   function shade(dt) {
     const act = state.active,
       solid = shared.uSolid.value;
-    for (const g of groups) {
-      const mine = act === g.p.part;
-      const land =
-        g.i > 0 ? Math.exp(-Math.pow((state.a - windowOf(g.i)[1]) / 0.018, 2)) : 0;
-      const want = Math.max(mine ? 0.55 : 0, land);
-      g.pulse = dt ? lerp(g.pulse, want, 1 - Math.exp(-dt * 9)) : want;
-      const dim = act && !mine ? lerp(0.62, 0.8, solid) : 1;
-      g.dim = dt ? lerp(g.dim ?? 1, dim, 1 - Math.exp(-dt * 6)) : dim;
-      g.fill.material.uniforms.uGlow.value = g.pulse * 0.5;
-      g.fill.material.uniforms.uDim.value = lerp(1, g.dim, 0.75);
-      const v = g.vis.material.uniforms,
-        h = g.hid.material.uniforms;
-      v.uA0.value =
-        g.alpha *
-        g.dim *
-        (1 + g.pulse * 0.9) *
-        lerp(1, g.p.part === "wheels" ? 1.1 : 0.5, solid);
-      v.uW.value = 1.12 + g.pulse * 0.45;
-      v.uHalo.value = lerp(0.24, 0.08, solid) + g.pulse * 0.32;
-      h.uA0.value = g.alpha * 0.17 * g.dim * (1 - solid * 0.92);
-      h.uHalo.value = 0;
-    }
+    const ease = (rate) => (dt && !REDUCED ? 1 - Math.exp(-dt * rate) : 1);
+    for (const { groups, real } of showing)
+      for (const g of groups) {
+        const mine = act === g.p.part;
+        const land =
+          g.i > 0 ? Math.exp(-Math.pow((state.a - windowOf(g.i)[1]) / 0.018, 2)) : 0;
+        const want = Math.max(mine ? 0.55 : 0, land);
+        g.pulse = lerp(g.pulse, want, ease(9));
+        const dim = act && !mine ? lerp(0.74, 0.8, solid) : 1;
+        g.dim = lerp(g.dim ?? 1, dim, ease(6));
+        for (const u of g.looks) {
+          u.uGlow.value = g.pulse * (real ? lerp(0.5, 0.3, solid) : 0.5);
+          u.uDim.value = lerp(1, g.dim, 0.75);
+        }
+        const v = g.vis.material.uniforms,
+          h = g.hid.material.uniforms;
+        v.uA0.value =
+          g.alpha *
+          g.dim *
+          (1 + g.pulse * 0.9) *
+          // Once it is solid, B has edges of its own, so its drawn ones go.
+          lerp(
+            1,
+            real ? 0.06 + g.pulse * 0.2 : g.p.part === "wheels" ? 1.1 : 0.5,
+            solid,
+          );
+        v.uW.value = 1.12 + g.pulse * 0.45;
+        v.uHalo.value = lerp(0.24, 0.08, solid) + g.pulse * 0.32;
+        h.uA0.value = g.alpha * 0.17 * g.dim * (1 - solid * 0.92);
+        h.uHalo.value = 0;
+      }
     const cam =
       act === "wheels" ? seg(state.a, windowOf(1)[0] + LEN * 0.7, windowOf(1)[1]) : 0;
-    camber.v = dt ? lerp(camber.v || 0, cam, 1 - Math.exp(-dt * 7)) : cam;
+    camber.v = lerp(camber.v || 0, cam, ease(7));
     camber.m.visible = camber.v > 0.01;
     camber.m.material.uniforms.uA0.value = camber.v * 0.8;
   }
@@ -1130,6 +1324,7 @@ async function start() {
   const tmpV = new THREE.Vector3();
   function pinWorld(name, target) {
     const [part, local, side] = PIN[name];
+    const { groups } = showing[0];
     const g = side
       ? groups.filter((q) => q.p.part === part).find((q) => (q.p.at.x || q.mid.x) > 0)
       : groups.find((q) => q.p.part === part);
@@ -1141,7 +1336,7 @@ async function start() {
   function aim(dt) {
     const act = state.active,
       v = VIEWS[act] || VIEWS.all;
-    const k = dt ? 1 - Math.exp(-dt * 3.4) : 1;
+    const k = dt && !REDUCED ? 1 - Math.exp(-dt * 3.4) : 1;
     // Taken apart, the chair needs more room; each part closes the gap.
     const apart = Math.pow(1 - seg(state.a, START, START + STEP * 9.2), 0.7);
     // A phone is narrow and has nothing beside the chair, so it comes closer.
@@ -1187,7 +1382,7 @@ async function start() {
   }
   const at = new THREE.Vector3();
   function overlay() {
-    if (!pins.size) return;
+    if (!pins.size || panes.length > 1) return;
     let tip = null;
     for (const [name, el] of pins) {
       const xy = place(el, pinWorld(name, at));
@@ -1237,35 +1432,83 @@ async function start() {
     root.classList.toggle("is-built", state.a > 0.985);
   }
 
+  // The canvas is cut into one pane per chair. Two chairs share the room beside
+  // the parts list on a wide screen, and stack on a phone.
+  let panes = [],
+    sharp = 2, // the most pixels per point; less on a device that can't keep up
+    pace = 16;
   function size() {
     W = canvas.clientWidth;
     H = canvas.clientHeight;
     if (!W || !H) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, sharp);
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
-    res.set(W * dpr, H * dpr);
     shared.uPx.value = dpr;
-    camera.aspect = W / H;
+    const css = getComputedStyle(root),
+      read = (name) => parseFloat(css.getPropertyValue(name)) || 0;
     // On wide screens the parts list sits over the left of the canvas, so the
     // chair moves right of centre to clear it.
-    const shift = parseFloat(getComputedStyle(root).getPropertyValue("--shift")) || 0;
+    let shift = read("--shift");
     // The same for the controls along the bottom, which need it to sit higher.
-    const lift = parseFloat(getComputedStyle(root).getPropertyValue("--lift")) || 0;
-    camera.setViewOffset(W, H, -W * shift, H * lift, W, H);
+    const lift = read("--lift");
+    if (showing.length > 1) {
+      const wide = shift > 0;
+      const x = wide
+        ? Math.round(
+            root.querySelector(".cb-panel").getBoundingClientRect().right -
+              canvas.getBoundingClientRect().left,
+          )
+        : 0;
+      const w = wide ? Math.floor((W - x) / 2) : W,
+        // On a phone the switch sits across the top, so the chairs start under it.
+        top = wide ? 0 : 58,
+        h = Math.floor(wide ? H : (H - top) / 2);
+      panes = showing.map((set, i) => ({
+        set,
+        x: x + (wide ? i * w : 0),
+        y: wide ? 0 : top + i * h,
+        w,
+        h,
+      }));
+      shift = 0;
+    } else panes = showing.map((set) => ({ set, x: 0, y: 0, w: W, h: H }));
+    const { w, h } = panes[0];
+    res.set(w * dpr, h * dpr);
+    camera.aspect = w / h;
+    camera.setViewOffset(w, h, -w * shift, h * lift, w, h);
     camera.updateProjectionMatrix();
+    for (const tag of root.querySelectorAll("[data-ab-tag]")) {
+      const pane = panes.find((p) => p.set === sets[tag.dataset.abTag]);
+      tag.hidden = panes.length < 2 || !pane;
+      if (pane) tag.style.transform = `translate(${pane.x}px, ${pane.y}px)`;
+    }
     wake();
   }
 
   function draw() {
-    renderer.render(scene, camera);
+    renderer.setScissorTest(panes.length > 1);
+    for (const { set, x, y, w, h } of panes) {
+      for (const other of showing) other.root3.visible = other === set;
+      renderer.setViewport(x, H - y - h, w, h);
+      renderer.setScissor(x, H - y - h, w, h);
+      renderer.render(scene, camera);
+    }
     overlay();
     sync();
   }
   function frame(now) {
     state.raf = 0;
     if (!state.on) return;
-    const dt = Math.min(0.05, (now - (state.last || now)) / 1000);
+    const gap = state.last ? now - state.last : 16;
+    const dt = state.last ? Math.min(0.05, gap / 1000) : 0;
+    // Slow for a good while, not one hiccup: draw fewer pixels, keep the motion.
+    if (gap < 250) pace = lerp(pace, gap, 0.04);
+    if (pace > 34 && sharp > 1) {
+      sharp = Math.max(1, Math.min(sharp, devicePixelRatio || 1) - 0.5);
+      pace = 16;
+      size();
+    }
     state.last = now;
     if (!state.held) state.target = scrollProgress();
     const before = state.a;
@@ -1279,12 +1522,12 @@ async function start() {
     }
     shared.uScan.value = state.scan;
     if (!drag && Math.abs(state.vYaw) > 0.02) {
-      state.dragYaw += state.vYaw;
+      state.dragYaw += state.vYaw * dt * 60;
       state.vYaw *= Math.pow(0.02, dt);
     }
-    if (!state.picked) setActive(partAt(state.a));
+    if (!state.picked) setActive(state.hush ? null : partAt(state.a));
     pose(state.a);
-    chairGroup.updateMatrixWorld(true);
+    scene.updateMatrixWorld(true);
     shade(dt || 0.016);
     aim(dt || 0.016);
     draw();
@@ -1304,93 +1547,180 @@ async function start() {
   }
 
   // Input ----------------------------------------------------------------------
-  let drag = null;
-  canvas.addEventListener("pointerdown", (e) => {
-    if (e.button) return;
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: 0 };
-    state.vYaw = 0;
-  });
-  addEventListener("pointermove", (e) => {
+  let drag = null,
+    lastY = scrollY,
+    turning = 0;
+  // Everything the stage listens to, so it can all be let go at once.
+  const ears = new AbortController(),
+    on = { signal: ears.signal };
+  canvas.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button || drag) return;
+      cancelAnimationFrame(turning);
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: 0 };
+      state.vYaw = 0;
+      // A mouse let go outside the window still ends the drag.
+      if (e.pointerType === "mouse") canvas.setPointerCapture(e.pointerId);
+    },
+    on,
+  );
+  addEventListener(
+    "pointermove",
+    (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x,
+        dy = e.clientY - drag.y;
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      if (drag.moved > 4) root.classList.add("is-dragging");
+      state.dragYaw -= dx * 0.42;
+      state.vYaw = REDUCED ? 0 : -dx * 0.2;
+      // On touch the page keeps vertical swipes, so only a mouse tilts the view.
+      if (e.pointerType === "mouse")
+        state.dragPitch = Math.max(-26, Math.min(56, state.dragPitch + dy * 0.28));
+      wake();
+    },
+    on,
+  );
+  const drop = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x,
-      dy = e.clientY - drag.y;
-    drag.moved += Math.abs(dx) + Math.abs(dy);
-    drag.x = e.clientX;
-    drag.y = e.clientY;
-    if (drag.moved > 4) root.classList.add("is-dragging");
-    state.dragYaw -= dx * 0.42;
-    state.vYaw = REDUCED ? 0 : -dx * 0.2;
-    // On touch the page keeps vertical swipes, so only a mouse tilts the view.
-    if (e.pointerType === "mouse")
-      state.dragPitch = Math.max(-26, Math.min(56, state.dragPitch + dy * 0.28));
-    wake();
-  });
-  const drop = () => {
+    // The page took the swipe for a scroll: the chair should not spin with it.
+    if (e.type === "pointercancel") state.vYaw = 0;
     drag = null;
     root.classList.remove("is-dragging");
   };
-  addEventListener("pointerup", drop);
-  addEventListener("pointercancel", drop);
+  addEventListener("pointerup", drop, on);
+  addEventListener("pointercancel", drop, on);
 
+  // A button, the slider or a picked part is in charge until the next real scroll.
+  const hold = () => {
+    lastY = scrollY;
+    state.hush = false;
+    wake();
+  };
   root.addEventListener("chair:pick", (e) => {
     state.picked = e.detail;
+    hold();
     if (e.detail) {
+      cancelAnimationFrame(turning);
       state.dragYaw = state.dragPitch = state.vYaw = 0;
       setActive(e.detail);
+    } else {
+      // Closed on purpose, so the scroll does not open it straight away again.
+      state.hush = true;
+      state.active = null;
     }
-    wake();
   });
-  range?.addEventListener("input", () => {
+  const take = (target) => {
+    if (state.picked) root.dispatchEvent(new CustomEvent("chair:clear"));
     state.held = true;
-    state.picked = null;
-    state.target = range.value / 100;
-    wake();
-  });
-  toggle?.addEventListener("click", () => {
-    state.held = true;
-    state.picked = null;
-    state.target = state.target > 0.5 ? 0 : 1;
-    wake();
-  });
+    state.target = target;
+    hold();
+  };
+  range?.addEventListener("input", () => take(range.value / 100));
+  toggle?.addEventListener("click", () => take(state.target > 0.5 ? 0 : 1));
   resetBtn?.addEventListener("click", () => {
+    cancelAnimationFrame(turning);
     state.dragYaw = ((((state.dragYaw + 180) % 360) + 360) % 360) - 180;
     const from = [state.dragYaw, state.dragPitch],
       t0 = performance.now();
     state.vYaw = 0;
     root.dispatchEvent(new CustomEvent("chair:clear"));
+    hold();
     const back = (now) => {
       const k = REDUCED ? 1 : clamp01((now - t0) / 600);
       state.dragYaw = lerp(from[0], 0, inOut(k));
       state.dragPitch = lerp(from[1], 0, inOut(k));
       wake();
-      if (k < 1) requestAnimationFrame(back);
+      if (k < 1) turning = requestAnimationFrame(back);
     };
-    requestAnimationFrame(back);
+    turning = requestAnimationFrame(back);
   });
-  let lastY = scrollY;
   addEventListener(
     "scroll",
     () => {
       if (!REDUCED && Math.abs(scrollY - lastY) > 24) {
         lastY = scrollY;
-        if (state.held || state.picked) {
-          state.held = false;
-          if (state.picked) root.dispatchEvent(new CustomEvent("chair:clear"));
-        }
+        state.held = false;
+        if (state.picked) root.dispatchEvent(new CustomEvent("chair:clear"));
+        state.hush = false;
       }
       wake();
     },
-    { passive: true },
+    { passive: true, ...on },
   );
-  canvas.addEventListener("webglcontextlost", (e) => {
-    e.preventDefault();
+
+  const fit = new ResizeObserver(size);
+  let near = null;
+  canvas.addEventListener("webglcontextlost", () => {
+    // Phones take the GPU back at times. The poster and the list carry on.
+    ears.abort();
+    fit.disconnect();
+    near?.disconnect();
+    cancelAnimationFrame(state.raf);
+    cancelAnimationFrame(turning);
     state.on = false;
+    setActive(null);
     fallback();
   });
 
-  load("court");
+  if (!COMPARE && !CAPTURE && CHAIR === "b") sets.b = await modeled();
+  else sets.a = drawn("court");
+  show(CHAIR);
   size();
-  new ResizeObserver(size).observe(canvas);
+  fit.observe(canvas);
+
+  if (COMPARE && !CAPTURE) {
+    // A switch for choosing between the two: A, B, or both with one camera.
+    const bar = document.createElement("div");
+    bar.className = "cb-ab";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Which chair to show");
+    const choose = (next) => {
+      for (const b of bar.children)
+        b.setAttribute("aria-pressed", String(b.dataset.ab === next));
+      root.classList.toggle("is-split", next === "both" && Boolean(sets.b));
+      show(next);
+      size();
+      state.quiet = 0;
+    };
+    for (const [key, words] of [
+      ["both", "Side by side"],
+      ["a", "A<span>: drawn in code</span>"],
+      ["b", "B<span>: built in Blender</span>"],
+    ]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.ab = key;
+      b.innerHTML = words;
+      b.addEventListener("click", () => choose(key));
+      bar.append(b);
+    }
+    view.append(bar);
+    for (const [key, words] of [
+      ["a", "A: drawn in code"],
+      ["b", "B: built in Blender"],
+    ]) {
+      const tag = document.createElement("p");
+      tag.className = "cb-tag";
+      tag.dataset.abTag = key;
+      tag.textContent = words;
+      tag.hidden = true;
+      canvas.parentElement.append(tag);
+    }
+    choose("a");
+    modeled()
+      .then((b) => {
+        sets.b = b;
+        choose("both");
+      })
+      .catch((err) => {
+        console.error("chair B:", err);
+        bar.remove();
+      });
+  }
 
   if (CAPTURE) {
     root.classList.add("is-live", "is-capture");
@@ -1398,7 +1728,8 @@ async function start() {
       parts: PARTS,
       variants: Object.keys(VARIANTS),
       // One exact frame: which chair, how built, from where.
-      shot({
+      async shot({
+        chair = "a",
         name = "court",
         a = 1,
         part = null,
@@ -1409,9 +1740,11 @@ async function start() {
         solid,
         grid = 1,
       } = {}) {
-        for (const l of chairGroup.userData.leads || []) scene.remove(l);
-        chairGroup.userData.leads = [];
-        load(name);
+        if (chair !== "a") sets.b ||= await modeled();
+        if (sets.a) scene.remove(sets.a.root3);
+        sets.a = drawn(name);
+        show(chair);
+        size();
         state.a = state.target = a;
         state.picked = part;
         state.active = part;
@@ -1419,7 +1752,7 @@ async function start() {
         shared.uScan.value = 999;
         pose(a);
         if (solid != null) shared.uSolid.value = solid;
-        chairGroup.updateMatrixWorld(true);
+        scene.updateMatrixWorld(true);
         shade(0);
         aim(0);
         floor.material.uniforms.uGrid.value = grid;
@@ -1442,7 +1775,7 @@ async function start() {
     return;
   }
 
-  new IntersectionObserver(
+  near = new IntersectionObserver(
     (es) => {
       state.on = es[es.length - 1].isIntersecting;
       if (state.on && !state.seen) {
@@ -1454,7 +1787,8 @@ async function start() {
       wake();
     },
     { rootMargin: "10% 0px" },
-  ).observe(view);
+  );
+  near.observe(view);
 }
 
 function fallback() {
@@ -1466,7 +1800,7 @@ function fallback() {
 function parts() {
   const items = [...root.querySelectorAll("[data-part]")];
   const pins = [...root.querySelectorAll("[data-pin]")];
-  const intro = root.querySelector("[data-chair-intro]");
+  const say = root.querySelector("[data-chair-say]");
   let current = null;
   const show = (name) => {
     current = name;
@@ -1478,34 +1812,43 @@ function parts() {
     }
     for (const p of pins)
       p.setAttribute("aria-pressed", String(p.dataset.pin === name));
-    if (intro) intro.hidden = false;
   };
   const pick = (name) => {
     show(name);
     root.dispatchEvent(new CustomEvent("chair:pick", { detail: name }));
   };
+  // The words are not beside a dot or an arrow, so read them out. Only for a
+  // choice someone made: the scroll would talk without stopping.
+  const tell = (name) => {
+    const li = items.find((el) => el.dataset.part === name);
+    if (say)
+      say.textContent = li
+        ? `${li.querySelector("button").textContent}. ${li.querySelector("p").textContent}`
+        : "";
+  };
   for (const li of items) {
     li.querySelector("button").addEventListener("click", () =>
-      pick(
-        current === li.dataset.part && !root.classList.contains("is-live")
-          ? null
-          : li.dataset.part,
-      ),
+      pick(current === li.dataset.part ? null : li.dataset.part),
     );
   }
-  for (const p of pins) p.addEventListener("click", () => pick(p.dataset.pin));
+  for (const p of pins)
+    p.addEventListener("click", () => {
+      const next = current === p.dataset.pin ? null : p.dataset.pin;
+      pick(next);
+      tell(next);
+    });
   for (const b of root.querySelectorAll("[data-chair-step]")) {
     b.addEventListener("click", () => {
       const n = PARTS.length,
         i = PARTS.indexOf(current);
       const step = Number(b.dataset.chairStep);
-      pick(PARTS[i < 0 ? (step > 0 ? 0 : n - 1) : (i + step + n) % n]);
+      const next = PARTS[i < 0 ? (step > 0 ? 0 : n - 1) : (i + step + n) % n];
+      pick(next);
+      tell(next);
     });
   }
   root.addEventListener("chair:active", (e) => show(e.detail));
-  root.addEventListener("chair:clear", () => {
-    root.dispatchEvent(new CustomEvent("chair:pick", { detail: null }));
-  });
+  root.addEventListener("chair:clear", () => pick(null));
   root.classList.add("is-ready");
 }
 

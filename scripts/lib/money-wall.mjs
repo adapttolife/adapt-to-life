@@ -9,7 +9,7 @@
 //
 // Options:
 //   id     the section id. Required.
-//   title  the heading of the pillars. Required with "pillars".
+//   title  the section heading. Required with "pillars" and "reach".
 //   line   one short line under it.
 //   parts  which rows to show, always in this order: "pillars" (equipment,
 //          training, travel), "kind" (gifts besides money), "classic" (the
@@ -237,15 +237,15 @@ const CLASSIC = (h, o) =>
   ].join("\n");
 
 // Who the work reaches past the weekly crew (Alec, Dec 23 2026: "show that ...
-// we're bringing people along with us"). It is the crew's time and coaching,
+// we're bringing people along with us"). It is coaching, clinics and players,
 // so nothing here says a gift pays for it. Each line is a fact another page
 // already states, except the last, which is Alec's word on Dec 23. The map is
 // public/images/reach/midwest.svg (state outlines: US Census Bureau).
 const REACH_PLACES = [
   ["Minnesota", 17.5, 28, "mid"],
   ["Michigan", 70.7, 47.5, "mid"],
-  ["Wisconsin", 44.5, 41.5, "mid"],
-  ["Chicago", 48.5, 66, "end"],
+  ["Wisconsin", 43.5, 46.8, "mid"],
+  ["Chicago", 49.5, 69.5, "end"],
   ["Cincinnati", 71.5, 87.5, "end"],
 ];
 const REACH_ROWS = [
@@ -258,25 +258,25 @@ const REACH_ROWS = [
   {
     img: ["partners/wasa.webp", "logo"],
     name: "Wisconsin Adaptive Sports Association",
-    line: "Our coaching helped it start pickleball.",
+    line: "Coaching helped it start pickleball.",
     href: "https://www.wasa.org/",
   },
   {
     img: ["partners/lwsra.webp", "logo"],
     name: "Lincolnway Special Recreation Association",
-    line: "Clinics are scheduled.",
+    line: "Clinics are scheduled in the south suburbs.",
     href: "https://lwsra.org/",
   },
   {
     img: ["spooky-spokes/lunken-gold-podium.webp", "photo", "20% 40%"],
     name: "Monster Smash, Cincinnati",
-    line: "Six athletes made the trip. Six medals.",
+    line: "Six athletes played, and our posts about it drew 34,000+ views.",
     href: "/events/monster-smash-2026",
   },
   {
     img: ["events/app-vlasic-classic-2026/court-29.webp", "photo", "50% 66%"],
     name: "APP Tour, Highland Park",
-    line: "Juan asked, and it ran its first wheelchair division.",
+    line: "Juan asked. Five full teams played its first wheelchair division.",
     href: "/events/app-vlasic-classic-2026",
   },
   {
@@ -296,7 +296,7 @@ const REACH = () => {
       : x.name;
   return [
     `<div class="mw-reach reveal">`,
-    `<div class="mw-map"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async">${REACH_PLACES.map(([n, x, y, a]) => `<span class="mw-place mw-place--${a}${n === "Chicago" ? " is-home" : ""}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}</span>`).join("")}</div>`,
+    `<div class="mw-map"><div class="mw-ground"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async">${REACH_PLACES.map(([n, x, y, a]) => `<span class="mw-place mw-place--${a}${n === "Chicago" ? " is-home" : ""}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}</span>`).join("")}</div><p class="mw-key"><span>Where we help</span><span class="is-in">Where players come from</span></p></div>`,
     `<ul class="mw-orgs">`,
     ...REACH_ROWS.map(
       (x) =>
@@ -320,7 +320,7 @@ export function renderMoneyWall(opts, where = "page") {
   if (has("reach") && o.parts.length > 1)
     throw new Error(`${where}: money-wall "reach" is a section of its own`);
   if (has("reach") && !o.title) throw new Error(`${where}: money-wall needs a title`);
-  const h = has("pillars") ? "h3" : "h2";
+  const h = o.title ? "h3" : "h2";
   const label = o.title
     ? `aria-labelledby="${o.id}-title"`
     : `aria-label="${has("kind") ? "Other ways to help" : "The Chicago Classic"}"`;

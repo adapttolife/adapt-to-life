@@ -484,8 +484,10 @@
   gap: clamp(1.4rem, 4vw, 3.4rem);
   align-items: center;
 }
-.mw-map {
+.mw-ground {
   position: relative;
+}
+.mw-map {
   overflow: hidden;
   border-radius: 20px;
   background: var(--night);
@@ -513,8 +515,31 @@
 }
 .mw-place.is-home {
   font-weight: 900;
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
   color: var(--orange);
+}
+.mw-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--cream);
+}
+.mw-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.mw-key span::before {
+  content: "";
+  width: 1.8rem;
+  border-top: 3px solid var(--orange);
+}
+.mw-key .is-in::before {
+  border-top: 3px dotted var(--cream);
 }
 .mw-orgs {
   list-style: none;
@@ -535,6 +560,23 @@
 .mw-orgs .mw-what {
   margin-top: 0.25rem;
   max-width: none;
+}
+.mw-orgs li {
+  position: relative;
+}
+/* The name is the row's one link, stretched over the row. */
+.mw-orgs a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.mw-orgs a:focus-visible {
+  outline: none;
+}
+.mw-orgs a:focus-visible::after {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 .mw-orgs a {
   color: inherit;
@@ -579,6 +621,6 @@
     font-size: clamp(0.88rem, 2.5vw, 1.3rem);
   }
   .mw-place.is-home {
-    font-size: clamp(1.1rem, 3.2vw, 1.7rem);
+    font-size: clamp(1.25rem, 3.2vw, 1.7rem);
   }
 }

@@ -50,12 +50,16 @@ test("the pages that carry it are stamped", () => {
   }
 });
 
-test("who it reaches: named, stated on another page, never tied to a gift", () => {
-  const reach = renderMoneyWall({
-    id: "along",
-    title: "We bring people along.",
-    parts: ["reach"],
+test("who it reaches: the same section on each page, never tied to a gift", () => {
+  const sections = ["donate", "selkirk", "sponsorship"].map((f) => {
+    const [, html] =
+      read(`public/${f}.html`).match(/(<section[^>]*id="along"[\s\S]*?<\/section>)/) ||
+      [];
+    assert.ok(html, f);
+    return html.replace(/ data-part="\d+"/, "").replace(/\n\s+/g, "\n");
   });
+  const [reach] = sections;
+  assert.equal(new Set(sections).size, 1, "every page says the same");
   for (const n of [
     "Chicago Park District",
     "Wisconsin Adaptive Sports Association",
@@ -64,16 +68,20 @@ test("who it reaches: named, stated on another page, never tied to a gift", () =
     "Minnesota and Michigan",
   ])
     assert.ok(reach.includes(n), n);
-  assert.ok(
-    read("public/juan.html").includes("Chicago Park District start a free adaptive"),
-  );
   const words = reach.replace(/<[^>]+>/g, " ");
   assert.ok(
     !/\$|gift|donat|biggest|partner/i.test(words),
     "no money, partner or biggest claim",
   );
+  for (const [, line] of reach.matchAll(/<p class="mw-(?:what|lead)">(.*?)<\/p>/g))
+    assert.ok(line.length <= 90, line);
   for (const [, f] of reach.matchAll(/src="(\/[^"]+)"/g))
     assert.ok(existsSync(url("public" + f)), f);
-  for (const f of ["donate", "selkirk", "sponsorship"])
-    assert.ok(read(`public/${f}.html`).includes('id="along"'), f);
+  for (const [, f] of reach.matchAll(/href="(\/[^"]+)"/g))
+    assert.ok(existsSync(url(`public${f}.html`)), f);
+  assert.throws(() => renderMoneyWall({ id: "along", parts: ["reach"] }), /title/);
+  assert.throws(
+    () => renderMoneyWall({ id: "a", title: "A", parts: ["reach", "kind"] }),
+    /its own/,
+  );
 });

@@ -8,6 +8,7 @@ import {
   UPCOMING_QUEUE,
 } from "../data/selkirk-gallery.mjs";
 import { renderSelkirkGallery } from "../scripts/build-selkirk.mjs";
+import { selkirkStageSection } from "../scripts/lib/selkirk-stage.mjs";
 
 const url = (f) => new URL("../" + f, import.meta.url);
 const read = (f) => readFileSync(url(f), "utf8");
@@ -15,6 +16,40 @@ const read = (f) => readFileSync(url(f), "utf8");
 test("public/selkirk.html is up to date with data/selkirk-gallery.mjs", () => {
   const page = read("public/selkirk.html");
   assert.equal(page, renderSelkirkGallery(), "Run `npm run selkirk`");
+});
+
+test("/selkirk and /selkirk-proposal share the animated Center Court hero component", () => {
+  const gallery = read("public/selkirk.html");
+  const proposal = read("public/selkirk-proposal.html");
+
+  for (const [name, page] of [
+    ["/selkirk", gallery],
+    ["/selkirk-proposal", proposal],
+  ]) {
+    assert.match(page, /href="\/css\/selkirk-stage\.css\?v=[0-9a-f]+"/, `${name} loads shared selkirk-stage.css`);
+    assert.match(page, /src="\/js\/selkirk-stage\.js\?v=[0-9a-f]+"/, `${name} loads shared selkirk-stage.js`);
+    assert.ok(
+      page.includes('{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}'),
+      `${name} maps vendored three.js`,
+    );
+  }
+
+  assert.ok(
+    gallery.includes(selkirkStageSection({ scrollHref: "#skgStart" })),
+    "/selkirk embeds the shared court hero targeting #skgStart",
+  );
+  assert.ok(
+    proposal.includes(selkirkStageSection({ scrollHref: "#skStart" })),
+    "/selkirk-proposal embeds the exact same shared court hero targeting #skStart",
+  );
+  assert.ok(
+    gallery.indexOf('class="sk-stage"') < gallery.indexOf('id="skgStart"'),
+    "court hero opens above the gallery header",
+  );
+  assert.ok(
+    !proposal.includes(".sk-stage{"),
+    "/selkirk-proposal uses shared /css/selkirk-stage.css rather than inline .sk-stage rules",
+  );
 });
 
 test("/selkirk leads with the partnership proposal link and Juan-voiced H01 sample", () => {

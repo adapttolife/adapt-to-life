@@ -8,8 +8,10 @@
 .skg-hero {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(5.2rem, 10vh, 7.2rem);
+  background: linear-gradient(to bottom, #000000 0%, var(--photo-black) 28px, var(--night) 96px);
+  padding-top: clamp(2.4rem, 5vw, 3.8rem);
   padding-bottom: clamp(2.8rem, 5.5vw, 4.2rem);
+  scroll-margin-top: 70px;
 }
 
 .skg-hero::before {
@@ -28,39 +30,7 @@
 .skg-hero-inner {
   position: relative;
   display: grid;
-  gap: clamp(1.35rem, 2.8vw, 2rem);
-}
-
-.skg-lockup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9rem 1.25rem;
-}
-
-.skg-lockup img {
-  display: block;
-  height: clamp(26px, 4.2vw, 38px);
-  width: auto;
-}
-
-.skg-lockup .skg-sel-logo {
-  height: clamp(20px, 3.2vw, 28px);
-}
-
-.sk-x {
-  display: inline-block;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: none;
-  overflow: visible;
-}
-
-.sk-x path {
-  fill: none;
-  stroke: var(--yellow);
-  stroke-width: 12;
-  stroke-linecap: round;
+  gap: clamp(1.2rem, 2.4vw, 1.8rem);
 }
 
 .skg-hero h1 {

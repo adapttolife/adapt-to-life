@@ -17,6 +17,7 @@ import {
   UPCOMING_QUEUE,
 } from "../data/selkirk-gallery.mjs";
 import { pageShell, metaBlock } from "./lib/page-shell.mjs";
+import { selkirkStageHead, selkirkStageSection } from "./lib/selkirk-stage.mjs";
 import { icon } from "./lib/icons.mjs";
 import { smarten } from "./smart-quotes.mjs";
 
@@ -96,13 +97,24 @@ export function renderSelkirkGallery() {
 
   // Pull existing versioned asset tags if present so re-runs stay idempotent.
   let galleryCssHref = "/css/selkirk-gallery.css";
+  let stageCssHref = "/css/selkirk-stage.css";
+  let stageJsSrc = "/js/selkirk-stage.js";
   let clipsJsSrc = "/js/clips.js";
   if (existsSync(OUT)) {
     const prev = readFileSync(OUT, "utf8");
     const m = prev.match(/href="(\/css\/selkirk-gallery\.css(?:\?v=[a-f0-9]+)?)"/);
     if (m) galleryCssHref = m[1];
+    const sm = prev.match(/href="(\/css\/selkirk-stage\.css(?:\?v=[a-f0-9]+)?)"/);
+    if (sm) stageCssHref = sm[1];
+    const jm = prev.match(/src="(\/js\/selkirk-stage\.js(?:\?v=[a-f0-9]+)?)"/);
+    if (jm) stageJsSrc = jm[1];
     const cm = prev.match(/src="(\/js\/clips\.js(?:\?v=[a-f0-9]+)?)"/);
     if (cm) clipsJsSrc = cm[1];
+  }
+  if (stageJsSrc === "/js/selkirk-stage.js") {
+    const proposalHtml = readFileSync(join(ROOT, "public/selkirk-proposal.html"), "utf8");
+    const stageMatch = proposalHtml.match(/src="(\/js\/selkirk-stage\.js(?:\?v=[a-f0-9]+)?)"/);
+    if (stageMatch) stageJsSrc = stageMatch[1];
   }
   if (clipsJsSrc === "/js/clips.js") {
     const donateHtml = readFileSync(join(ROOT, "public/donate.html"), "utf8");
@@ -187,19 +199,17 @@ export function renderSelkirkGallery() {
 ${meta}
 ${shell.head}
 <link rel="stylesheet" href="${galleryCssHref}">
+${selkirkStageHead({ stageCssHref, stageJsSrc })}
 </head>
 <body>
 
 ${headerDark}
 
+${selkirkStageSection({ scrollHref: "#skgStart" })}
+
 <main id="main">
-  <section class="dark skg-hero" aria-labelledby="skgHeroTitle">
+  <section class="dark skg-hero" id="skgStart" aria-labelledby="skgHeroTitle">
     <div class="wrap skg-hero-inner">
-      <div class="skg-lockup" aria-label="Adapt To Life and Selkirk Sport">
-        <img src="/images/selkirk/stage/atl-primary-light.svg" alt="Adapt To Life" width="638" height="216">
-        <svg class="sk-x" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M17 15 Q48 46 84 86"/><path d="M83 14 Q52 47 15 85"/></svg>
-        <img class="skg-sel-logo" src="/images/selkirk/stage/selkirk-lockup.svg" alt="Selkirk Sport" width="946" height="125">
-      </div>
       <h1 class="serif" id="skgHeroTitle">${esc(PARTNERSHIP.headlinePrefix)}<em>${esc(PARTNERSHIP.headlineAccent)}</em></h1>
       <p class="skg-hero-sub">${esc(PARTNERSHIP.subhead)}</p>
       <div class="skg-proposal-bar">

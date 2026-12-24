@@ -29,7 +29,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
-<link rel="stylesheet" href="/css/selkirk-gallery.css?v=cb5fa797">
+<link rel="stylesheet" href="/css/selkirk-gallery.css?v=c2e4fb19">
+<link rel="stylesheet" href="/css/selkirk-stage.css?v=0d037b52">
+<script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
+<link rel="modulepreload" href="/js/vendor/three-0.170.0/three.module.min.js">
+<script type="module" src="/js/selkirk-stage.js?v=1b3cbf8e"></script>
+<noscript><style>.sk-stage-poster,.sk-stage-copy{ opacity:1 !important; transform:none !important; }</style></noscript>
 </head>
 <body>
 
@@ -114,14 +119,28 @@ fill="currentColor" stroke="none">
   </div>
 </header>
 
+<!-- ======================= TITLE SEQUENCE ======================= -->
+<section class="sk-stage" data-stage data-sound="/audio/selkirk-stage.e3c49299.m4a" aria-label="Adapt To Life and Selkirk Sport">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sk-stage-poster" aria-hidden="true">
+    <img class="p-atl" src="/images/selkirk/stage/atl-primary-light.svg" alt="" width="638" height="216">
+    <svg class="sk-x p-x" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg>
+    <img class="p-sel" src="/images/selkirk/stage/selkirk-lockup.svg" alt="" width="946" height="125">
+  </div>
+  <div class="sk-stage-copy">
+    <p class="sk-stage-kicker">Adapt To Life <svg class="sk-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg> Selkirk Sport</p>
+    <a class="sk-stage-cue" href="#skgStart"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg><span>Scroll</span></a>
+  </div>
+</section>
+<script>
+  // If the title sequence hasn't started within 8 seconds (a slow or blocked
+  // script), show the flat lockup instead of an empty dark screen.
+  setTimeout(function () { var s = document.querySelector("[data-stage]"); if (s && !s.dataset.started) s.classList.add("is-fallback"); }, 8000);
+</script>
+
 <main id="main">
-  <section class="dark skg-hero" aria-labelledby="skgHeroTitle">
+  <section class="dark skg-hero" id="skgStart" aria-labelledby="skgHeroTitle">
     <div class="wrap skg-hero-inner">
-      <div class="skg-lockup" aria-label="Adapt To Life and Selkirk Sport">
-        <img src="/images/selkirk/stage/atl-primary-light.svg" alt="Adapt To Life" width="638" height="216">
-        <svg class="sk-x" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M17 15 Q48 46 84 86"/><path d="M83 14 Q52 47 15 85"/></svg>
-        <img class="skg-sel-logo" src="/images/selkirk/stage/selkirk-lockup.svg" alt="Selkirk Sport" width="946" height="125">
-      </div>
       <h1 class="serif" id="skgHeroTitle">Play <em>together.</em></h1>
       <p class="skg-hero-sub">Thirty five adaptive pickleball lessons and real court stories from Adapt To Life and Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.</p>
       <div class="skg-proposal-bar">

@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
 <link rel="stylesheet" href="/css/money-wall.css?v=57bcf0d7">
+<link rel="stylesheet" href="/css/selkirk-stage.css?v=0d037b52">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
 <link rel="modulepreload" href="/js/vendor/three-0.170.0/three.module.min.js">
@@ -439,41 +440,10 @@
   .sk-reach-ic{ width:1.6rem; height:1.6rem; color:var(--orange-ink); }
   .sk-step-when .sym{ margin-right:0.4em; color:var(--orange-ink); }
   .sk-price-ic{ width:1.1em; height:1.1em; margin-right:0.35em; vertical-align:-0.15em; }
-  /* ---- The title sequence: a full-screen court under the header, then the proposal.
-     The canvas fades in once it draws; the copy shows when the sequence settles;
-     the flat lockup (poster) stands in when 3D can't run. js/selkirk-stage.js */
-  .sk-stage{ position:relative; height:calc(100svh - 70px); min-height:520px; max-height:1000px; background:var(--photo-black); overflow:hidden; isolation:isolate; color:var(--cream); }
-  .sk-stage canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .8s ease; touch-action:pan-y; }
-  .sk-stage.is-live canvas{ opacity:1; }
-  .sk-stage.is-capture canvas{ transition:none; }
-  .sk-stage.is-fallback canvas{ display:none; }
-  .sk-stage-poster{ position:absolute; inset:0; display:grid; place-items:center; align-content:center; gap:clamp(1rem,3vh,1.6rem); padding:0 8vw; opacity:0; transition:opacity .8s ease; }
-  .sk-stage-poster img{ display:block; height:auto; }
-  .sk-stage-poster .p-atl{ width:min(62vw,420px); }
-  .sk-stage-poster .p-sel{ width:min(84vw,640px); }
-  .sk-stage-poster .p-x{ width:clamp(40px,10vw,56px); height:clamp(40px,10vw,56px); margin:0; vertical-align:0; }
-  .sk-stage.is-fallback .sk-stage-poster{ opacity:1; }
-  .sk-stage-copy{ position:absolute; left:0; right:0; bottom:clamp(1.2rem,4.5vh,2.6rem); display:grid; justify-items:center; gap:1rem; text-align:center; padding:0 1rem; opacity:0; transform:translateY(12px); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
-  .sk-stage.is-settled .sk-stage-copy, .sk-stage.is-fallback .sk-stage-copy{ opacity:1; transform:none; pointer-events:auto; }
-  .sk-stage-kicker{ margin:0; font-family:var(--font-label); font-weight:700; font-size:0.72rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--cream-mute); }
-  /* The x between the names is the partner mark from /brickhouse: optic yellow,
-     the ball's own colour, glowing like a lit court line. It paints itself in
-     two strokes as the line comes in, then holds. Its right margin matches the
-     letter spacing the last letter before it carries, so it sits centred. */
-  .sk-x{ display:inline-block; width:1.4em; height:1.4em; margin:0 0.32em 0 0; vertical-align:-0.36em; overflow:visible; filter:drop-shadow(0 0 2px rgba(223,242,61,0.55)) drop-shadow(0 0 8px rgba(223,242,61,0.35)); }
-  .sk-x path{ fill:none; stroke:#DFF23D; stroke-width:12; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; }
-  @media (prefers-reduced-motion: no-preference){
-    .sk-stage.is-settled .sk-x path, .sk-stage.is-fallback .sk-x path{ animation:skPaint .36s cubic-bezier(.6,.05,.3,1) .5s both; }
-    .sk-stage.is-settled .sk-x path + path, .sk-stage.is-fallback .sk-x path + path{ animation-delay:.8s; }
-  }
-  @keyframes skPaint{ from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
-  .sk-stage-cue{ display:inline-grid; justify-items:center; gap:0.3rem; color:var(--cream-faint); font-family:var(--font-label); font-weight:700; font-size:0.62rem; letter-spacing:0.3em; text-transform:uppercase; text-decoration:none; padding:0.4rem 0.8rem; }
-  .sk-stage-cue svg{ width:1.2rem; height:1.2rem; color:var(--orange); animation:skCue 1.8s ease-in-out infinite; }
-  .sk-stage-cue:hover, .sk-stage-cue:focus-visible{ color:var(--cream); }
-  .sk-stage-cue:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; border-radius:8px; }
   /* ---- The closing: at the ask the court lights up again and the last ball
      rolls to a stop on Selkirk's emblem, then "Your serve." js/selkirk-stage.js
-     builds it once the band is well on screen. Without 3D, the line stands alone. */
+     builds it once the band is well on screen. Without 3D, the line stands alone.
+     (The opening title sequence styles live in shared /css/selkirk-stage.css.) */
   .sk-serve{ position:relative; margin:calc(-1 * var(--pad-lg)) 0 clamp(2.2rem,5vw,3.6rem); height:min(125vw, 74svh); min-height:420px; max-height:760px; overflow:hidden; background:var(--photo-black); isolation:isolate; }
   .sk-serve::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(to bottom, rgba(23,21,19,0), rgba(23,21,19,0.82) 62%, var(--night)); pointer-events:none; }
   .sk-serve canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .8s ease; }
@@ -512,10 +482,7 @@
   .sk-serve.is-fallback .sk-serve-line{ position:static; text-shadow:none; }
   @media (min-width:900px){ .sk-serve{ height:min(64vh, 700px); } }
   /* Once a scene has settled, a tap or click on it plays it again, with sound. */
-  .sk-stage.is-live.is-settled, .sk-serve.is-live.is-settled{ cursor:pointer; }
-  @keyframes skCue{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(5px); } }
-  @media (prefers-reduced-motion: reduce){ .sk-stage-cue svg{ animation:none; } }
-  @media (min-width:900px){ .sk-stage-poster{ grid-auto-flow:column; } .sk-stage-poster .p-atl{ width:min(30vw,420px); } .sk-stage-poster .p-sel{ width:min(40vw,600px); } }
+  .sk-serve.is-live.is-settled{ cursor:pointer; }
 </style>
 <noscript><style>.sk-stage-poster,.sk-stage-copy{ opacity:1 !important; transform:none !important; }</style></noscript>
 </head>

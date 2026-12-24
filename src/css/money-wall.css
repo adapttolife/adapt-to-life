@@ -109,7 +109,7 @@
 .mw-go {
   margin: 0.6rem 0 0;
 }
-.mw-go .textlink,
+.mw-row p.mw-go > a.textlink,
 .mw-with a {
   display: inline-flex;
   align-items: center;
@@ -329,6 +329,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.2;
   text-align: center;
 }
 .mw-kind svg {
@@ -468,5 +469,10 @@
   }
   .mw-classic .mw-media {
     aspect-ratio: 1;
+  }
+}
+@media (max-width: 360px) {
+  .mw-head .tag {
+    margin-left: 0;
   }
 }

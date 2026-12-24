@@ -34,8 +34,9 @@ export const PRICES = {
   usOpen: "$3,500",
 };
 
-const clip = (poster, src, w, h, { cls = "", pos = "" } = {}) =>
-  `<figure class="clip mw-media${cls}" data-clip data-clip-nolink aria-hidden="true"><video muted loop playsinline preload="none" poster="/videos/${poster}.webp" data-src="/videos/${src}.mp4" width="${w}" height="${h}"${pos ? ` style="object-position:${pos}"` : ""}></video></figure>`;
+// The poster is painted on the figure (public/js/clips.js), so the crop goes on both.
+const clip = (poster, src, w, h, pos = "50% 50%") =>
+  `<figure class="clip mw-media" data-clip data-clip-nolink aria-hidden="true" style="background-position:${pos}"><video muted loop playsinline preload="none" poster="/videos/${poster}.webp" data-src="/videos/${src}.mp4" width="${w}" height="${h}" style="object-position:${pos}"></video></figure>`;
 const photo = (src, alt, w, h, pos = "") =>
   `<figure class="mw-media mw-photo"><img src="/images/${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ""}></figure>`;
 const head = (key, name, line, tag) =>
@@ -104,9 +105,13 @@ const TRAINING = (o) =>
     people(),
     `<ul class="mw-cards mw-cards--2">`,
     card({
-      media: clip("crew/full-house.298ca1a8", "crew/full-house.3c1fb1b0", 720, 1280, {
-        pos: "50% 60%",
-      }),
+      media: clip(
+        "crew/full-house.298ca1a8",
+        "crew/full-house.3c1fb1b0",
+        720,
+        1280,
+        "50% 60%",
+      ),
       lvl: 1,
       name: "Drop-in",
       sum: PRICES.dropIn,
@@ -153,16 +158,20 @@ const TRAVEL = (o) =>
         "road/amanda-bronze.c7643370",
         540,
         960,
-        { pos: "50% 30%" },
+        "50% 58%",
       ),
       step: 2,
       name: "A ranking",
       line: "Built match by match.",
     }),
     card({
-      media: clip("road/naples-tent.1fdbd597", "road/naples-tent.0911e3d2", 540, 960, {
-        pos: "50% 70%",
-      }),
+      media: clip(
+        "road/naples-tent.1fdbd597",
+        "road/naples-tent.0911e3d2",
+        540,
+        960,
+        "50% 70%",
+      ),
       step: 3,
       name: "The lottery",
       line: "Free to enter. Names are drawn, so no place is promised.",
@@ -204,9 +213,14 @@ const KIND = (h) =>
 const CLASSIC = (h, o) =>
   [
     `<article class="mw-classic dark reveal">`,
-    clip("classic/classic-short.a35e98f9", "classic/classic-short.6878da85", 720, 900, {
-      cls: " mw-media--classic",
-    }),
+    // A photo with no other club's sign in it: The Picklr hosts the Classic.
+    photo(
+      "crew/dave.webp",
+      "A wheelchair athlete reaching a paddle low as the ball comes in",
+      720,
+      900,
+      "50% 35%",
+    ),
     `<div class="mw-classic-text">`,
     `  <${h} class="mw-pillar">The Chicago Classic</${h}>`,
     `  <p class="mw-goal">Our goal: free registration and free hotels.</p>`,

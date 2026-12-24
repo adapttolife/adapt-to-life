@@ -597,6 +597,7 @@ async function start() {
           vec3 c = mix(vec3(0.082, 0.074, 0.067) + hot * f * 0.3, gl_FragColor.rgb, painted) + hot * wet * 0.5;
           c += hot * uGlow * (mix(0.1, 0.02, painted) + f * mix(0.75, 0.3, painted));
           c += hot * (1.0 - smoothstep(0.0, 1.6, uScan - vUp)) * step(uScan, 80.0);
+          ${name === "ball" ? "// The seat shades the front of the balls in the bag.\n c *= 1.0 - 0.55 * smoothstep(-9.6, -8.2, vAt.z) * step(12.0, vAt.y);" : ""}
           gl_FragColor = vec4(mix(vec3(0.075, 0.068, 0.062), c, uDim), ${net ? "netting(vNet)" : "1.0"});`,
         );
     };

@@ -853,7 +853,7 @@ def buckle(w):
 
 
 strap(q, spline([buckle(V(1.3, 0, 0)), buckle(V(1.75, -0.04, 0)), V(2.4, 22.68, 1.0), V(3.5, 22.63, 0.5), V(5.3, 22.63, -0.45), V(7.1, 22.69, -1.8)], 6), V(0, 0.45, -1), 0.72, 0.1, "net")
-strap(q, spline([buckle(V(-1.3, 0, 0)), buckle(V(-1.75, -0.02, 0)), V(-3.0, 23.32, 1.42), V(-4.1, 23.0, 1.0), V(-5.0, 22.86, 0.52), V(-6.2, 22.82, -0.53), V(-7.4, 22.82, -2.2)], 6), b_w * -1 + V(0, 0.8, 0), 0.72, 0.1, "net")
+strap(q, spline([buckle(V(-1.3, 0, 0)), buckle(V(-1.75, -0.02, 0)), V(-3.0, 23.18, 1.42), V(-4.1, 22.88, 1.0), V(-5.0, 22.86, 0.52), V(-6.2, 22.82, -0.53), V(-7.4, 22.82, -2.2)], 6), b_w * -1 + V(0, 0.8, 0), 0.72, 0.1, "net")
 pad(q, (1.12, 0.21, 0.84), 0.16, "cap", buckle, (10, 5, 10))
 for k in (-1, 1):       # side rails and end bars: one frame round the body
     pad(q, (1.5, 0.17, 0.13), 0.11, "cap", lambda w, k=k: buckle(w + V(0, 0.02, k * 0.88)), (10, 4, 4))
@@ -925,7 +925,7 @@ def drape(x, z, y, t):
 ribbon(r, [tuple(k) for k in flap], [lerp(-7.75, 7.75, i / 34) for i in range(35)], 0.16, "fabric", drape, 0.4, marks=(0, 17, 34))
 for s in (-1, 1):   # the flap's straps: a flat webbing loop hanging just inside each rail, buckled to its bend
     path = even(rail_lines[s], 0.1)
-    at = min(range(len(path)), key=lambda i: abs(path[i].y - 19.05) + (path[i].z > 0) * 99)
+    at = min(range(len(path)), key=lambda i: abs(path[i].y - 19.35) + (path[i].z > 0) * 99)
     ring_at, along = path[at], (path[at + 1] - path[at - 1]).normalized()
     tube(r, [ring_at - along * 0.24, ring_at + along * 0.24], 0.55, "black", n=26, step=1)
     # The webbing is folded flat on itself, with a round end.
@@ -956,9 +956,9 @@ def bag(t, a):
     cx = math.copysign(abs(c_) ** square, c_)
     cz = math.copysign(abs(n_) ** square, n_)
     front = (1 - cz) / 2
-    wide = lerp(6.1, 4.95, smooth(t * 1.3))
+    wide = lerp(6.1, 4.8, smooth(t * 1.3))
     near, far = lerp(-10.62, -8.0, smooth(t * 1.1)), lerp(-13.1, -11.3, smooth(t))
-    y0 = lerp(24.95, 22.55, front)
+    y0 = lerp(24.45, 22.55, front)
     y = lerp(y0, 14.6 + 0.2 * math.cos(a * 2) + 0.12 * math.sin(a * 5), t)
     p_ = V(wide * cx, y, lerp(near, far, front))
     for b in BALLS:     # it wraps the balls instead of cutting through them
@@ -968,7 +968,7 @@ def bag(t, a):
     return p_
 
 
-COLLAR = 0.23
+COLLAR = 0.29
 for off in (0,):
     rows = []
     for i in range(7):

@@ -180,6 +180,7 @@ const PHOTOS = {
   "asnm-phone": { compose: "asnmPhone", pos: "50% 50%" },
   // Juan's own PER4MAX, mid serve, for the /per4max card.
   "per4max-chair": { file: "public/images/athletes/juan-chair.webp", pos: "62% 60%" },
+  "per4max-apart": { compose: "per4maxApart", pos: "50% 50%" },
   "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
   "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
   "ryan-forehand-graded": { compose: "ryanForehandGraded", pos: "50% 50%" },
@@ -239,6 +240,15 @@ const COMPOSERS = {
     placeRounded(out, "public/images/asnm-directory-tall.37f6e7ecfb.webp", 600, 46, out, {
       frame: { color: "#1f1d1b", px: 14 },
     });
+  },
+  // /per4max-catalog: a chair in pieces, on the sand its stage has. The render
+  // comes from scripts/shoot-per4max-catalog.mjs.
+  per4maxApart(out) {
+    im([
+      "-size", `${PANEL.w}x${PANEL.h}`, "radial-gradient:#F8F4EA-#D9CBB4",
+      join(ROOT, "assets/3d/per4max-catalog/card.webp"),
+      "-compose", "over", "-composite", "-quality", "94", out,
+    ]);
   },
   // /rcos: the directory the students build, as a desktop window.
   rcosDesktop(out) {
@@ -690,6 +700,16 @@ const CARDS = {
     out: "public/images/og/per4max-v1-partner.jpg",
     page: "per4max.html",
     headline: "The chair is half <em>the game</em>.",
+  },
+  // The 3D catalog (Dec 2026): one chair from the page's own stage, in pieces.
+  "per4max-catalog": {
+    variant: "split",
+    photo: "per4max-apart",
+    size: 76,
+    measure: "8ch",
+    out: "public/images/og/per4max-catalog-v1-apart.jpg",
+    page: "per4max-catalog.html",
+    headline: "Every chair here comes <em>apart.</em>",
   },
   // Rensselaer Center for Open Source, our technology partner (Dec 2026).
   // The line is the page's h1. The panel is the directory the students build,

@@ -1172,6 +1172,11 @@ const KEY_PAGES = [
     "Our partner wheelchair maker in Dallas, and a plain guide to a pickleball wheelchair: every part explained, how it differs from an everyday, basketball or rugby chair, what one costs, ways to pay for one, and how to look after it.",
   ],
   [
+    "/per4max-catalog",
+    "PER4MAX in 3D",
+    "Turn and take apart 14 PER4MAX wheelchairs and 3 Batec handbikes in 3D: sport, everyday and youth chairs, what each part does, how the builds differ, and PER4MAX's starting prices.",
+  ],
+  [
     "/picklr",
     "The Picklr Mount Prospect",
     "An Open Court partner club with wide accessible gates, hosting Learn to Play Hybrid Pickleball (January 30, 2027, 1:00 to 3:00 p.m., free), 18 free Play Together hybrid lessons, and the first annual Chicago Classic Wheelchair Pickleball Tournament (date to come).",

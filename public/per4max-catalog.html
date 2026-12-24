@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0e0d">
+<meta name="color-scheme" content="light only">
+<title>PER4MAX Wheelchairs in 3D: 14 Chairs, 3 Handbikes, Taken Apart</title>
+<meta name="description" content="Turn and take apart 14 PER4MAX wheelchairs and 3 Batec handbikes in 3D. See what changes between a court chair, an everyday chair and a chair for a child.">
+<link rel="canonical" href="https://adapttolife.org/per4max-catalog">
+<link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PER4MAX Wheelchairs in 3D: 14 Chairs, 3 Handbikes, Taken Apart">
+<meta property="og:description" content="Turn and take apart 14 PER4MAX wheelchairs and 3 Batec handbikes in 3D. See what changes between a court chair, an everyday chair and a chair for a child.">
+<meta property="og:image" content="https://adapttolife.org/images/og/per4max-catalog-v1-apart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every chair here comes apart. Adapt To Life. A 3D drawing of a wheelchair basketball chair in pieces: wheels, handrims, frame, seat and back floating apart.">
+<meta property="og:url" content="https://adapttolife.org/per4max-catalog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PER4MAX Wheelchairs in 3D: 14 Chairs, 3 Handbikes, Taken Apart">
+<meta name="twitter:description" content="Turn and take apart 14 PER4MAX wheelchairs and 3 Batec handbikes in 3D. See what changes between a court chair, an everyday chair and a chair for a child.">
+<meta name="twitter:image" content="https://adapttolife.org/images/og/per4max-catalog-v1-apart.jpg">
+<meta name="twitter:image:alt" content="Every chair here comes apart. Adapt To Life. A 3D drawing of a wheelchair basketball chair in pieces: wheels, handrims, frame, seat and back floating apart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=a5947963">
+<script src="/js/attribution.js?v=27f3106f" defer></script>
+<script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
+<script type="module" src="/js/per4max-catalog-stage.js?v=e7be715e"></script>
+<style>
+  /* PER4MAX's line, one chair at a time, in 3D. The rail, the words beside the
+     stage, the index and the JSON are written from data/per4max-catalog.mjs by
+     scripts/build-per4max-catalog.mjs; js/per4max-catalog-stage.js runs it.
+     Facts are from per4max.com and its October 2026 order forms, read December
+     24, 2026. Thunder Pickleball and Xplorer show no price: PER4MAX's own pages
+     for those two still say their numbers are not confirmed. */
+  .cat-wrap{ width:min(1360px, 100%); margin-inline:auto; padding-inline:var(--gutter); }
+
+  /* 1. Masthead */
+  .cat-top{ padding:clamp(6.2rem,12vh,8rem) 0 clamp(1.6rem,3.4vw,2.6rem); }
+  .cat-top .cat-wrap{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(1rem,4vw,4rem); align-items:end; }
+  .cat-top h1{ text-wrap:balance; }
+  .cat-top .lead{ max-width:44ch; text-wrap:pretty; }
+
+  /* 2. The workshop: pick, look, take apart. */
+  .cat-shop{ background:var(--paper); border-top:1px solid var(--rule-strong); border-bottom:1px solid var(--rule-strong); padding:clamp(1rem,2vw,1.5rem) 0 clamp(2.4rem,5vw,4rem); scroll-margin-top:64px; }
+  .cat-filters{ display:flex; gap:clamp(1.1rem,2.4vw,2rem); overflow-x:auto; scrollbar-width:none; margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); }
+  .cat-filters::-webkit-scrollbar{ display:none; }
+  .cat-filters button{ flex:none; min-height:44px; padding:0; border:0; border-bottom:2px solid transparent; background:none; color:var(--muted); font:700 1rem/1 var(--font-body); cursor:pointer; transition:color .18s var(--ease), border-color .18s var(--ease); }
+  .cat-filters button:hover{ color:var(--ink); }
+  .cat-filters button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--orange-display); }
+  .cat-filters span{ margin-left:0.3rem; font-weight:500; font-size:0.86em; font-variant-numeric:tabular-nums; }
+  .cat-rail{ list-style:none; margin:0 calc(var(--gutter) * -1); padding:0.5rem var(--gutter) 0.7rem; display:flex; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--rule-strong) transparent; border-top:1px solid var(--rule); -webkit-mask-image:linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent); mask-image:linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent); }
+  .cat-rail li{ flex:none; width:clamp(118px,9.6vw,140px); }
+  .cat-rail li[hidden]{ display:none; }
+  .cat-rail button{ position:relative; width:100%; height:100%; flex-direction:column; justify-content:flex-start; padding:0.3rem 0.4rem 0.7rem; border:0; background:none; color:var(--ink-soft); font:600 0.88rem/1.18 var(--font-body); text-align:center; cursor:pointer; display:flex; align-items:center; }
+  .cat-rail img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; margin-bottom:0.25rem; opacity:0.78; transition:opacity .2s var(--ease), transform .3s var(--ease); }
+  .cat-rail button:hover img, .cat-rail button[aria-pressed="true"] img{ opacity:1; }
+  .cat-rail button:hover img{ transform:translateY(-2px); }
+  .cat-rail button[aria-pressed="true"]{ color:var(--ink); font-weight:800; }
+  .cat-rail button::after{ content:""; position:absolute; left:22%; right:22%; bottom:0; height:3px; background:var(--orange-display); transform:scaleX(0); transition:transform .25s var(--ease); }
+  .cat-rail button[aria-pressed="true"]::after{ transform:none; }
+  .cat-shop :is(button, a, input, canvas):focus-visible, .cat-index :is(button, a):focus-visible, .cat-diff button:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:4px; }
+
+  .cat-bench{ display:grid; gap:0 clamp(1.4rem,3vw,2.8rem); grid-template-columns:minmax(0,1fr) minmax(300px,372px); grid-template-areas:"view head" "view parts"; grid-template-rows:auto 1fr; }
+  .cat-view{ grid-area:view; min-width:0; }
+  .cat-head{ grid-area:head; }
+  .cat-list{ grid-area:parts; display:flex; flex-direction:column; }
+  .cat-stage{ position:relative; height:clamp(480px,66svh,680px); border-radius:var(--r-lg); overflow:hidden; isolation:isolate; background:radial-gradient(ellipse 70% 62% at 50% 46%, var(--paper) 0%, var(--canvas) 70%, color-mix(in srgb, var(--canvas) 88%, var(--ink)) 100%); }
+  .cat-stage canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .35s ease; touch-action:pan-y; cursor:grab; }
+  .is-live .cat-stage canvas{ opacity:1; }
+  .is-dragging{ user-select:none; -webkit-user-select:none; } .is-dragging canvas{ cursor:grabbing; }
+  .cat-still{ position:absolute; inset:4% 5%; width:90%; height:92%; object-fit:contain; transition:opacity .35s ease; }
+  .is-live .cat-still{ opacity:0; } .is-loading .cat-still{ opacity:0.45; }
+  .cat-load{ position:absolute; left:50%; bottom:1.6rem; width:min(300px,72%); transform:translateX(-50%); text-align:center; font-weight:600; font-size:0.95rem; color:var(--ink-soft); opacity:0; transition:opacity .2s ease .15s; pointer-events:none; }
+  .is-loading .cat-load{ opacity:1; }
+  .cat-load i{ display:block; height:2px; margin-top:0.55rem; background:var(--rule-strong); overflow:hidden; }
+  .cat-load b{ display:block; height:100%; background:var(--orange-display); transform:scaleX(0.04); transform-origin:0 50%; transition:transform .2s ease; }
+  .cat-pins{ position:absolute; inset:0; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .3s ease; }
+  .is-live .cat-pins{ opacity:1; visibility:visible; }
+  .cat-pin{ position:absolute; left:-22px; top:-22px; width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; pointer-events:auto; cursor:pointer; }
+  .cat-pin[hidden], .cat-pin.is-out{ display:none; }
+  .cat-pin i{ display:grid; place-items:center; width:22px; height:22px; border-radius:50%; font:700 0.78rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:var(--paper); color:var(--ink); box-shadow:0 0 0 1.5px var(--ink), 0 2px 5px rgba(15,14,13,0.22); transition:transform .2s var(--ease), background .2s ease, color .2s ease, opacity .2s ease; }
+  .cat-pin:hover i{ background:var(--ink); color:var(--paper); }
+  .cat-pin.is-far i{ opacity:0.42; }
+  .has-part .cat-pin:not([aria-pressed="true"], :hover, :focus-visible) i{ opacity:0.35; }
+  .cat-pin[aria-pressed="true"] i{ background:var(--orange-ink); color:var(--cream); box-shadow:0 0 0 1.5px var(--orange-ink); transform:scale(1.25); opacity:1; }
+  .cat-shop .cat-pin:focus-visible{ outline:none; } .cat-pin:focus-visible i{ outline:2px solid var(--ink); outline-offset:3px; }
+  .cat-cap{ display:none; }
+  .cat-zoom{ position:absolute; right:0.8rem; top:0.8rem; display:grid; gap:0.35rem; }
+  .cat-zoom button{ width:44px; height:44px; padding:0; border:1px solid var(--rule-strong); border-radius:50%; background:var(--paper); color:var(--ink); font:600 1.35rem/1 var(--font-body); cursor:pointer; display:grid; place-items:center; }
+  .cat-zoom button:hover{ border-color:var(--ink); }
+  .cat-zoom [data-reset]{ font-size:0.8rem; font-weight:700; }
+
+  .cat-tools{ display:flex; align-items:center; gap:1rem; padding-top:0.9rem; }
+  .cat-tools .btn{ min-width:9.6rem; justify-content:center; }
+  .cat-range{ --p:0%; flex:1; min-width:80px; height:44px; margin:0; appearance:none; -webkit-appearance:none; background:none; cursor:pointer; }
+  .cat-range::-webkit-slider-runnable-track{ height:3px; background:linear-gradient(90deg, var(--orange-display) var(--p), var(--rule-strong) var(--p)); }
+  .cat-range::-moz-range-track{ height:3px; background:linear-gradient(90deg, var(--orange-display) var(--p), var(--rule-strong) var(--p)); }
+  .cat-range::-webkit-slider-thumb{ -webkit-appearance:none; width:20px; height:20px; margin-top:-8.5px; border-radius:50%; background:var(--ink); border:0; }
+  .cat-range::-moz-range-thumb{ width:20px; height:20px; border:0; border-radius:50%; background:var(--ink); }
+  .cat-ends{ display:flex; align-items:center; gap:0.8rem; flex:1; font-size:0.92rem; font-weight:600; color:var(--muted); white-space:nowrap; }
+  .cat-finish{ display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; margin-top:0.3rem; }
+  .cat-finish[hidden]{ display:none; }
+  .cat-finish p{ font-size:0.95rem; color:var(--muted); min-width:12.4rem; } .cat-finish b{ color:var(--ink); }
+  .cat-swatches{ display:flex; flex-wrap:wrap; margin-left:-9px; }
+  .cat-swatches button{ width:40px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:pointer; }
+  .cat-swatches i{ width:24px; height:24px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(15,14,13,0.22); }
+  .cat-swatches button[aria-pressed="true"] i{ box-shadow:inset 0 0 0 1px rgba(15,14,13,0.22), 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+  .is-fallback :is(.cat-tools, .cat-finish, .cat-pins, .cat-zoom, .cat-load, canvas){ display:none; }
+
+  .cat-head h2{ font-size:clamp(1.8rem,2.7vw,2.45rem); line-height:1.02; letter-spacing:-0.03em; text-wrap:balance; }
+  .cat-head p{ margin-top:0.6rem; color:var(--ink-soft); line-height:1.48; font-size:1.05rem; text-wrap:pretty; }
+  .cat-parts{ list-style:none; margin:1rem 0 0; padding:0; border-top:2px solid var(--ink); }
+  .cat-parts li{ border-bottom:1px solid var(--rule); }
+  .cat-parts button{ display:flex; width:100%; align-items:baseline; gap:0.7rem; min-height:38px; padding:0.45rem 0; border:0; background:none; color:var(--ink); font:700 1rem/1.25 var(--font-body); text-align:left; cursor:pointer; }
+  .cat-parts button::before{ content:var(--n); min-width:1.05rem; color:var(--muted); font-weight:600; font-size:0.86rem; font-variant-numeric:tabular-nums; }
+  .cat-parts button:hover{ color:var(--orange-ink); }
+  .cat-parts .is-on button, .cat-parts .is-on button::before{ color:var(--orange-ink); }
+  .cat-parts p{ display:none; padding:0 0 0.75rem 1.75rem; font-size:0.98rem; line-height:1.45; color:var(--ink-soft); text-wrap:pretty; }
+  .cat-parts .is-on p{ display:block; }
+  .cat-drawn{ margin-top:0.8rem; font-size:0.92rem; line-height:1.45; color:var(--muted); }
+  .cat-drawn[hidden]{ display:none; }
+  .cat-spec{ grid-template-columns:repeat(6,minmax(0,1fr)); display:grid; margin:clamp(1.4rem,2.6vw,2.2rem) 0 0; border-top:2px solid var(--ink); }
+  .cat-spec > div{ padding:0.8rem 1rem 0.3rem 0; }
+  .cat-spec > div + div{ padding-left:1rem; border-left:1px solid var(--rule); }
+  .cat-spec dt{ font-size:0.88rem; color:var(--muted); line-height:1.3; }
+  .cat-spec dd{ margin:0.2rem 0 0; font-weight:700; font-size:1rem; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .cat-spec .is-price dd.is-quote{ font:700 1rem/1.3 var(--font-body); letter-spacing:0; }
+  .cat-spec .is-price dd{ font:800 clamp(1.35rem,2vw,1.75rem)/1.05 var(--font-display); letter-spacing:-0.02em; }
+  .cat-buy{ display:flex; flex-wrap:wrap; align-items:center; gap:0.8rem 1.6rem; margin-top:1.5rem; }
+  .cat-buy p{ flex:1 1 34ch; max-width:92ch; font-size:0.92rem; line-height:1.5; color:var(--muted); }
+  .cat-say{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+  @media (max-width:899px){
+    .cat-top .cat-wrap{ grid-template-columns:1fr; }
+    .cat-bench{ grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "view" "parts"; grid-template-rows:none; gap:1rem; }
+    .cat-stage{ height:clamp(330px,96vw,56svh); margin-inline:calc(var(--gutter) * -1); border-radius:0; }
+    .cat-rail li{ width:112px; }
+    .has-part.is-live .cat-cap{ display:block; position:absolute; left:0; right:0; bottom:0; margin:0; padding:0.7rem var(--gutter) 0.8rem; background:var(--paper); border-top:1px solid var(--rule-strong); font-size:0.98rem; line-height:1.4; color:var(--ink-soft); }
+    .cat-cap b{ display:block; color:var(--orange-ink); font-size:1.05rem; }
+    .cat-tools{ gap:0.8rem; } .cat-tools .btn{ min-width:8.6rem; padding-inline:1rem; } .cat-ends span{ display:none; }
+    .cat-finish p{ width:100%; margin-top:0.4rem; }
+    .cat-swatches{ display:grid; grid-template-columns:repeat(6,44px); justify-content:space-between; width:calc(100% + 20px); margin-left:-10px; } .cat-swatches button{ width:44px; }
+    .cat-parts{ margin-top:0; } .cat-parts button{ min-height:46px; align-items:center; }
+    .cat-spec{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cat-spec > div{ padding:0.75rem 0.8rem 0.75rem 0; border-bottom:1px solid var(--rule); }
+    .cat-spec > div + div{ padding-left:0; border-left:0; } .cat-spec > div:nth-child(even){ padding-left:0.9rem; border-left:1px solid var(--rule); }
+    .cat-buy .btn{ width:100%; justify-content:center; }
+  }
+  @media (min-width:900px) and (max-height:760px){ .cat-parts button{ min-height:34px; padding:0.32rem 0; } }
+  .is-capture .cat-stage{ background:none; border-radius:0; } .is-capture :is(.cat-pins, .cat-zoom, .cat-still, .cat-load){ display:none; } .is-capture canvas{ transition:none !important; opacity:1 !important; }
+
+  /* 3. What changes, and why. */
+  .cat-diff h2, .cat-index h2{ max-width:18ch; text-wrap:balance; }
+  .cat-row{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(1.2rem,4vw,4rem); padding:clamp(1.6rem,3.4vw,2.8rem) 0; border-top:1px solid var(--rule-strong); align-items:center; }
+  .cat-row:first-of-type{ margin-top:clamp(1.8rem,4vw,3rem); border-top:2px solid var(--ink); }
+  .cat-row h3{ font:800 clamp(1.45rem,2.3vw,2rem)/1.06 var(--font-display); letter-spacing:-0.025em; }
+  .cat-row > div > p{ margin-top:0.7rem; color:var(--ink-soft); line-height:1.52; max-width:46ch; text-wrap:pretty; }
+  .cat-pics{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(var(--cols,3),minmax(0,1fr)); gap:clamp(0.8rem,2.2vw,2rem); align-items:start; }
+  .cat-pics img{ display:block; width:100%; height:auto; }
+  .cat-pics button{ display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; background:none; color:var(--ink); font:800 1.08rem/1.2 var(--font-body); text-align:left; text-decoration:underline; text-decoration-color:var(--orange-ink); text-decoration-thickness:1.5px; text-underline-offset:4px; cursor:pointer; }
+  .cat-pics button:hover{ color:var(--orange-ink); }
+  .cat-pics p{ color:var(--ink-soft); font-size:0.98rem; line-height:1.45; max-width:34ch; }
+  .cat-deg{ display:block; font:800 clamp(2rem,4vw,3.2rem)/1 var(--font-display); letter-spacing:-0.04em; font-variant-numeric:tabular-nums; }
+  .cat-metal{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  .cat-metal :is(th,td){ padding:0.85rem 1rem 0.85rem 0; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; line-height:1.4; }
+  .cat-metal tr:first-child > *{ border-top:1px solid var(--rule); }
+  .cat-metal th{ width:34%; font-weight:800; font-size:1.1rem; } .cat-metal td{ color:var(--ink-soft); font-size:1rem; }
+  @media (max-width:899px){
+    .cat-row{ grid-template-columns:1fr; }
+    .cat-pics{ --gap:0.8rem; }
+    .cat-pics.is-three{ grid-template-columns:1fr; gap:0.6rem; }
+    .cat-pics.is-three li{ display:grid; grid-template-columns:44% 1fr; gap:0 1rem; align-items:center; }
+    .cat-metal, .cat-metal tbody, .cat-metal tr, .cat-metal th, .cat-metal td{ display:block; width:auto; }
+    .cat-metal tr{ border-bottom:1px solid var(--rule); padding:0.8rem 0; } .cat-metal :is(th,td), .cat-metal tr:first-child > *{ border:0; padding:0; } .cat-metal td{ margin-top:0.2rem; }
+  }
+
+  /* 4. The index: all seventeen, on one page. */
+  .cat-index{ background:var(--paper); border-top:1px solid var(--rule-strong); }
+  .cat-index .prose{ margin-top:1rem; max-width:62ch; }
+  .cat-table{ width:100%; border-collapse:collapse; margin-top:clamp(1.6rem,3vw,2.4rem); font-variant-numeric:tabular-nums; }
+  .cat-table thead th{ padding:0 1rem 0.55rem 0; font-size:0.9rem; font-weight:600; color:var(--muted); text-align:left; border-bottom:2px solid var(--ink); }
+  .cat-table tbody th[scope="rowgroup"]{ padding:1.7rem 0 0.6rem; text-align:left; font:800 1.3rem/1.1 var(--font-display); letter-spacing:-0.02em; border-bottom:1px solid var(--rule-strong); }
+  .cat-table td, .cat-table th[scope="row"]{ padding:0.7rem 1rem 0.7rem 0; border-bottom:1px solid var(--rule); vertical-align:middle; text-align:left; font-size:1rem; line-height:1.35; font-weight:400; color:var(--ink-soft); }
+  .cat-table th[scope="row"]{ width:31%; }
+  .cat-table .c-name{ display:grid; grid-template-columns:84px 1fr; gap:0 0.9rem; align-items:center; }
+  .cat-table .c-name img{ width:84px; height:63px; object-fit:contain; display:block; }
+  .cat-table .c-name b{ display:block; font-weight:800; font-size:1.08rem; color:var(--ink); }
+  .cat-table .c-price{ font-weight:800; color:var(--ink); white-space:nowrap; }
+  .cat-table .c-go{ white-space:nowrap; text-align:right; padding-right:0; }
+  .cat-table .c-go :is(button,a){ display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; background:none; color:var(--ink); font:700 0.98rem/1 var(--font-body); text-decoration:underline; text-decoration-color:var(--orange-ink); text-underline-offset:4px; cursor:pointer; }
+  .cat-table .c-go a{ margin-left:1.2rem; } .cat-table .c-go :is(button,a):hover{ color:var(--orange-ink); }
+  .cat-fine{ margin-top:1.2rem; max-width:84ch; font-size:0.95rem; line-height:1.5; color:var(--muted); }
+  @media (max-width:1040px){
+    .cat-table thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .cat-table, .cat-table tbody, .cat-table tr, .cat-table th, .cat-table td{ display:block; width:auto; }
+    .cat-table tr.c-row{ display:grid; grid-template-columns:1fr auto; gap:0.1rem 1rem; padding:0.9rem 0; border-bottom:1px solid var(--rule); }
+    .cat-table tr.c-row > *{ padding:0; border:0; }
+    .cat-table th[scope="row"], .cat-table .c-frame, .cat-table .c-camber, .cat-table .c-go{ grid-column:1/-1; width:auto; }
+    .cat-table .c-frame, .cat-table .c-camber{ padding-left:calc(84px + 0.9rem) !important; font-size:0.96rem; }
+    .cat-table .c-camber::before{ content:"Camber: "; } .cat-table .c-batec .c-camber{ display:none; }
+    .cat-table .c-price{ grid-column:1/-1; padding-left:calc(84px + 0.9rem) !important; margin-top:0.25rem; }
+    .cat-table .c-go{ text-align:left; padding-left:calc(84px + 0.9rem) !important; }
+    .cat-table tbody:first-of-type th[scope="rowgroup"]{ border-top:2px solid var(--ink); padding-top:1rem; }
+  }
+
+  /* 5. Close, beside a real one. */
+  .cat-end{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1.8rem,5vw,4.4rem); align-items:center; }
+  .cat-end figure{ margin:0; } .cat-end img{ display:block; width:100%; height:auto; border-radius:var(--r-lg); }
+  .cat-end figcaption{ margin-top:0.7rem; font-size:0.95rem; color:var(--cream-faint); }
+  .cat-end .prose{ margin-top:1.1rem; max-width:44ch; color:var(--cream-mute); }
+  .cat-acts{ display:flex; flex-wrap:wrap; gap:0.8rem 1rem; margin-top:1.7rem; }
+  @media (max-width:860px){ .cat-end{ grid-template-columns:1fr; } }
+</style>
+<noscript><style>.cat-tools, .cat-zoom, .cat-finish, .cat-pins, .cat-load, .cat-filters{ display:none !important; } .cat-parts p{ display:block !important; } .reveal{ opacity:1 !important; transform:none !important; }</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adapttolife.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Partners", "item": "https://adapttolife.org/sponsorship" },
+        { "@type": "ListItem", "position": 3, "name": "PER4MAX", "item": "https://adapttolife.org/per4max" },
+        { "@type": "ListItem", "position": 4, "name": "The catalog in 3D", "item": "https://adapttolife.org/per4max-catalog" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://adapttolife.org/per4max-catalog",
+      "url": "https://adapttolife.org/per4max-catalog",
+      "name": "PER4MAX Wheelchairs in 3D: 14 Chairs, 3 Handbikes, Taken Apart",
+      "description": "Turn and take apart 14 PER4MAX wheelchairs and 3 Batec handbikes in 3D. See what changes between a court chair, an everyday chair and a chair for a child.",
+      "isPartOf": { "@id": "https://adapttolife.org/#website" },
+      "about": [
+        { "@type": "Organization", "name": "PER4MAX", "url": "https://per4max.com/" },
+        { "@type": "Thing", "name": "Custom wheelchair" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+    <nav class="nav-links">
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navOurWork">Our Work<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navOurWork">
+          <a href="/hustle-and-heart"><span class="np-t">Hustle &amp; Heart Fund</span><span class="np-d">Support for equipment, training, and travel</span></a>
+          <a href="/adaptive-sports-near-me"><span class="np-t">Adaptive Sports Near Me</span><span class="np-d"><span class="tag tag--info">In beta</span> Find adaptive programs by sport and location</span></a>
+          <a href="/adapt-body-shop"><span class="np-t">Adapt Body Shop</span><span class="np-d"><span class="tag tag--neutral">Coming soon</span> Gear for the community</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navJoin">Get Involved<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navJoin">
+          <a href="/volunteer"><span class="np-t">Volunteer</span><span class="np-d">Roles to fill, and our ambassador program</span></a>
+          <a href="/sponsorship"><span class="np-t">Partners</span><span class="np-d">Our partners, and how to join them</span></a>
+          <a href="/events"><span class="np-t">Events</span><span class="np-d">Tournaments, fundraisers, and gatherings</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navAbout">About<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navAbout">
+          <a href="/promise"><span class="np-t">How Giving Works</span><span class="np-d">How gifts support athletes and the work around them</span></a>
+          <a href="/about"><span class="np-t">Our Team</span><span class="np-d">Board, leadership, ambassadors, and how it started</span></a>
+          <a href="/blog"><span class="np-t">Blog</span><span class="np-d">Stories, guides and the numbers, in public</span></a>
+        </div>
+      </div>
+      <a class="lk featured" href="/apply">Apply for support</a>
+      <a class="nav-cta" href="/donate">Donate</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <div class="wrap mwrap">
+      <span class="m-group">Our Work</span>
+      <a class="m-sub" href="/hustle-and-heart">Hustle &amp; Heart Fund</a>
+      <a class="m-sub" href="/adaptive-sports-near-me">Adaptive Sports Near Me <span class="tag tag--info">In beta</span></a>
+      <a class="m-sub" href="/adapt-body-shop">Adapt Body Shop <span class="tag tag--neutral">Coming soon</span></a>
+      <span class="m-group">Get Involved</span>
+      <a class="m-sub" href="/volunteer">Volunteer</a>
+      <a class="m-sub" href="/sponsorship">Partners</a>
+      <a class="m-sub" href="/events">Events</a>
+      <span class="m-group">About</span>
+      <a class="m-sub" href="/promise">How Giving Works</a>
+      <a class="m-sub" href="/about">Our Team</a>
+      <a class="m-sub" href="/blog">Blog</a>
+      <a class="featured" href="/apply">Apply for support</a>
+      <a class="m-cta" href="/donate">Donate <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. MASTHEAD -->
+  <section class="cat-top" aria-labelledby="catTitle">
+    <div class="cat-wrap">
+      <h1 class="serif display" id="catTitle">Every chair here <br>comes <em class="italic" style="color:var(--orange-display)">apart.</em></h1>
+      <p class="lead">PER4MAX, our partner in Dallas, builds wheelchairs for basketball, tennis, softball, the gym, the trail and the school day. Turn one around, pull it open and see what each job changes.</p>
+    </div>
+  </section>
+
+  <!-- 2. THE WORKSHOP. Our own 3D illustrations, labeled as ours. -->
+  <section class="cat-shop" id="workshop" data-catalog="thunder-basketball" aria-label="The workshop">
+    <div class="cat-wrap">
+      <!-- p4x:rail:start -->
+      <div class="cat-filters" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All<span>17</span></button>
+        <button type="button" data-filter="sport" aria-pressed="false">Sport<span>8</span></button>
+        <button type="button" data-filter="everyday" aria-pressed="false">Everyday<span>4</span></button>
+        <button type="button" data-filter="youth" aria-pressed="false">Youth<span>2</span></button>
+        <button type="button" data-filter="batec" aria-pressed="false">Batec handbikes<span>3</span></button>
+      </div>
+      <ul class="cat-rail" data-rail aria-label="Models">
+        <li data-group="sport"><button type="button" data-pick="thunder-pickleball" aria-pressed="false"><img src="/images/per4max/catalog/thunder-pickleball-sm.webp" alt="" width="320" height="240" decoding="async">Thunder Pickleball</button></li>
+        <li data-group="sport"><button type="button" data-pick="thunder-basketball" aria-pressed="true"><img src="/images/per4max/catalog/thunder-basketball-sm.webp" alt="" width="320" height="240" decoding="async">Thunder Basketball</button></li>
+        <li data-group="sport"><button type="button" data-pick="titanium-thunder-basketball" aria-pressed="false"><img src="/images/per4max/catalog/titanium-thunder-basketball-sm.webp" alt="" width="320" height="240" decoding="async">Titanium Thunder Basketball</button></li>
+        <li data-group="sport"><button type="button" data-pick="thunder-tennis" aria-pressed="false"><img src="/images/per4max/catalog/thunder-tennis-sm.webp" alt="" width="320" height="240" decoding="async">Thunder Tennis</button></li>
+        <li data-group="sport"><button type="button" data-pick="thunder-softball" aria-pressed="false"><img src="/images/per4max/catalog/thunder-softball-sm.webp" alt="" width="320" height="240" decoding="async">Thunder Softball</button></li>
+        <li data-group="sport"><button type="button" data-pick="thunder-adjustable" aria-pressed="false"><img src="/images/per4max/catalog/thunder-adjustable-sm.webp" alt="" width="320" height="240" decoding="async">Thunder Adjustable</button></li>
+        <li data-group="sport"><button type="button" data-pick="x-fit" aria-pressed="false"><img src="/images/per4max/catalog/x-fit-sm.webp" alt="" width="320" height="240" decoding="async">X-Fit</button></li>
+        <li data-group="sport"><button type="button" data-pick="xplorer" aria-pressed="false"><img src="/images/per4max/catalog/xplorer-sm.webp" alt="" width="320" height="240" decoding="async">Xplorer</button></li>
+        <li data-group="everyday"><button type="button" data-pick="skye" aria-pressed="false"><img src="/images/per4max/catalog/skye-sm.webp" alt="" width="320" height="240" decoding="async">Skye</button></li>
+        <li data-group="everyday"><button type="button" data-pick="titanium-skye" aria-pressed="false"><img src="/images/per4max/catalog/titanium-skye-sm.webp" alt="" width="320" height="240" decoding="async">Titanium Skye</button></li>
+        <li data-group="everyday"><button type="button" data-pick="lightning" aria-pressed="false"><img src="/images/per4max/catalog/lightning-sm.webp" alt="" width="320" height="240" decoding="async">Lightning</button></li>
+        <li data-group="everyday"><button type="button" data-pick="shockwave" aria-pressed="false"><img src="/images/per4max/catalog/shockwave-sm.webp" alt="" width="320" height="240" decoding="async">Shockwave</button></li>
+        <li data-group="youth"><button type="button" data-pick="thunder-mini" aria-pressed="false"><img src="/images/per4max/catalog/thunder-mini-sm.webp" alt="" width="320" height="240" decoding="async">Thunder Mini</button></li>
+        <li data-group="youth"><button type="button" data-pick="skye-mini" aria-pressed="false"><img src="/images/per4max/catalog/skye-mini-sm.webp" alt="" width="320" height="240" decoding="async">Skye Mini</button></li>
+        <li data-group="batec"><button type="button" data-pick="batec-mini-2-electric-handbike" aria-pressed="false"><img src="/images/per4max/catalog/batec-mini-2-electric-handbike-sm.webp" alt="" width="320" height="240" decoding="async">Batec Mini 2</button></li>
+        <li data-group="batec"><button type="button" data-pick="batec-electric-2-electric-handbike" aria-pressed="false"><img src="/images/per4max/catalog/batec-electric-2-electric-handbike-sm.webp" alt="" width="320" height="240" decoding="async">Batec Electric 2</button></li>
+        <li data-group="batec"><button type="button" data-pick="batec-scrambler-2-electric-handbike" aria-pressed="false"><img src="/images/per4max/catalog/batec-scrambler-2-electric-handbike-sm.webp" alt="" width="320" height="240" decoding="async">Batec Scrambler 2</button></li>
+      </ul>
+      <!-- p4x:rail:end -->
+      <!-- p4x:bench:start -->
+      <div class="cat-bench">
+        <div class="cat-head">
+          <h2 data-name>Thunder Basketball</h2>
+          <p data-blurb>Built to be bumped. A welded bar wraps the front from wheel to wheel, and the seat rides high to get closer to the rim.</p>
+        </div>
+        <div class="cat-view">
+          <div class="cat-stage">
+            <img class="cat-still" data-still src="/images/per4max/catalog/thunder-basketball.webp" alt="Our 3D illustration of the Thunder Basketball" width="1200" height="900">
+            <canvas role="application" tabindex="0" aria-label="3D model. Drag or use the arrow keys to turn it. Plus and minus zoom."></canvas>
+            <div class="cat-pins" data-pins></div>
+            <div class="cat-zoom" role="group" aria-label="View"><button type="button" data-zoom-in aria-label="Zoom in">+</button><button type="button" data-zoom-out aria-label="Zoom out">&minus;</button><button type="button" data-reset aria-label="Reset the view">Reset</button></div>
+            <p class="cat-cap" data-caption aria-hidden="true"><b></b><span></span></p>
+            <div class="cat-load" aria-hidden="true"><span data-load-text>Rolling in the Thunder Basketball</span><i><b data-load-bar></b></i></div>
+          </div>
+          <div class="cat-tools">
+            <button class="btn" type="button" data-toggle>Take it apart</button>
+            <div class="cat-ends"><span aria-hidden="true">Built</span><input class="cat-range" type="range" min="0" max="100" value="0" data-range aria-label="How far apart the chair is"><span aria-hidden="true">Apart</span></div>
+          </div>
+          <div class="cat-finish" data-finish role="group" aria-label="Frame finish">
+            <p>Frame finish: <b data-paint-name></b></p>
+            <div class="cat-swatches" data-swatches></div>
+          </div>
+        </div>
+        <div class="cat-list">
+          <ol class="cat-parts" data-parts>
+            <li data-part="bumper" style="--n:'1'"><button type="button" aria-expanded="false">Wing bumper</button><p>One bent tube around the front. Contact lands on the bar, and another chair can&rsquo;t hook a caster or a wheel.</p></li>
+            <li data-part="tips" style="--n:'2'"><button type="button" aria-expanded="false">Fifth and sixth wheels</button><p>Two wheels behind instead of one. The chair stays up when a player falls back on a shot.</p></li>
+            <li data-part="wheels" style="--n:'3'"><button type="button" aria-expanded="false">Rear wheels</button><p>They lean 17 degrees here. A wide base holds its ground when someone pushes from the side.</p></li>
+            <li data-part="frame" style="--n:'4'"><button type="button" aria-expanded="false">Frame</button><p>Seat rails, legs and lower tubes are welded into one piece around the player&rsquo;s own measurements.</p></li>
+            <li data-part="seat" style="--n:'5'"><button type="button" aria-expanded="false">Seat and lap belt</button><p>Higher in front than in back. The tilt, called dump, keeps the hips planted.</p></li>
+            <li data-part="guards" style="--n:'6'"><button type="button" aria-expanded="false">Side guards</button><p>Stiff panels that keep the hips centered and the jersey out of the wheels.</p></li>
+            <li data-part="back" style="--n:'7'"><button type="button" aria-expanded="false">Back and foam bar</button><p>The bar across the back is padded. In a crowd, somebody&rsquo;s hand will find it.</p></li>
+            <li data-part="casters" style="--n:'8'"><button type="button" aria-expanded="false">Front casters</button><p>Three inches across. Small and hard, they swivel out of the way in a quick turn.</p></li>
+          </ol>
+          <p class="cat-drawn" data-drawn>Drawn with the optional sixth wheel.</p>
+        </div>
+      </div>
+      <dl class="cat-spec">
+        <div><dt data-spec-label="category">Category</dt><dd data-spec="category">Sport: wheelchair basketball</dd></div>
+        <div><dt data-spec-label="frame">Frame</dt><dd data-spec="frame">Rigid, welded wing bumper</dd></div>
+        <div><dt data-spec-label="material">Material</dt><dd data-spec="material">Aircraft-grade aluminum; 7000 series or titanium optional</dd></div>
+        <div><dt data-spec-label="camber">Camber</dt><dd data-spec="camber">15, 17, 18 or 20 degrees</dd></div>
+        <div><dt data-spec-label="rear">Behind the axle</dt><dd data-spec="rear">Fifth wheel; sixth wheel optional</dd></div>
+        <div class="is-price"><dt data-spec-label="price">Starting price, base frame</dt><dd data-spec="price">$3,895</dd></div>
+      </dl>
+      <div class="cat-buy">
+        <a class="btn" data-buy href="https://per4max.com/products/thunder-basketball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-basketball" target="_blank" rel="noopener" data-out="per4max-cat-basketball">See it at PER4MAX</a>
+        <p>These are our own interactive 3D illustrations, modeled from PER4MAX&rsquo;s published catalog and order forms. They are not PER4MAX or Batec CAD files, and the paint on screen is only close. Prices were on per4max.com on December 24, 2026. Options, wheels and fit change them.</p>
+      </div>
+      <p class="cat-say" data-say aria-live="polite"></p>
+      <script type="application/json" id="p4xPaints">{"brushed":"Brushed aluminum","raw-titanium":"Raw titanium","sky-white":"Sky White","bonded-silver":"Bonded Silver","gloss-black":"Gloss Black","matte-black":"Matte Black","royal-blue":"Royal Blue","hunter-green":"Hunter Green","sinbad-purple":"Sinbad Purple","positively-pink":"Positively Pink","ruby-red":"Ruby Red","safety-orange":"Safety Orange","safety-yellow":"Safety Yellow"}</script>
+      <script type="application/json" id="p4xModels">[{"handle":"thunder-pickleball","name":"Thunder Pickleball","group":"sport","blurb":"Made for short, fast moves between the baseline and the kitchen line. The front is open, and one small wheel behind keeps a hard reach from becoming a fall.","parts":[["frame","Frame","One welded piece with no folding joint. A push goes into the floor and not into a hinge."],["wheels","Rear wheels","They lean 15 degrees here. The wider stance turns faster and is harder to tip sideways."],["rims","Handrims","Bolted to the wheel, a little outside it. The hands push here and never touch the tire."],["casters","Front casters","Three inches across. Small and hard, they swivel out of the way in a quick turn."],["fifth","Fifth wheel","Lean back for an overhead and this wheel meets the floor first."],["seat","Seat and lap belt","The belt holds the hips to the chair, so the chair goes where the hips go."],["guards","Side guards","They keep clothing and fingers off the tires."],["back","Low back","Low enough to leave the shoulders free to swing."],["foot","Footrest","Feet tuck in and back, which makes the whole chair shorter in a turn."]],"paint":"brushed","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: wheelchair pickleball","frame":"Rigid, open front","material":"Aluminum","camber":"15, 17, 18 or 20 degrees","rear":"One fifth wheel","price":"Custom quote from PER4MAX"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Price"},"model":"/models/pickleball-chair-v2.glb.gz","still":"/images/per4max/catalog/thunder-pickleball.webp","url":"https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=thunder-pickleball","out":"per4max-cat-pickleball"},{"handle":"thunder-basketball","name":"Thunder Basketball","group":"sport","blurb":"Built to be bumped. A welded bar wraps the front from wheel to wheel, and the seat rides high to get closer to the rim.","drawn":"the optional sixth wheel","parts":[["bumper","Wing bumper","One bent tube around the front. Contact lands on the bar, and another chair can’t hook a caster or a wheel."],["tips","Fifth and sixth wheels","Two wheels behind instead of one. The chair stays up when a player falls back on a shot."],["wheels","Rear wheels","They lean 17 degrees here. A wide base holds its ground when someone pushes from the side."],["frame","Frame","Seat rails, legs and lower tubes are welded into one piece around the player’s own measurements."],["seat","Seat and lap belt","Higher in front than in back. The tilt, called dump, keeps the hips planted."],["guards","Side guards","Stiff panels that keep the hips centered and the jersey out of the wheels."],["back","Back and foam bar","The bar across the back is padded. In a crowd, somebody’s hand will find it."],["casters","Front casters","Three inches across. Small and hard, they swivel out of the way in a quick turn."]],"paint":"sky-white","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: wheelchair basketball","frame":"Rigid, welded wing bumper","material":"Aircraft-grade aluminum; 7000 series or titanium optional","camber":"15, 17, 18 or 20 degrees","rear":"Fifth wheel; sixth wheel optional","price":"$3,895"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/thunder-basketball-v1.glb.gz","still":"/images/per4max/catalog/thunder-basketball.webp","url":"https://per4max.com/products/thunder-basketball?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=thunder-basketball","out":"per4max-cat-basketball"},{"handle":"titanium-thunder-basketball","name":"Titanium Thunder Basketball","group":"sport","blurb":"The same court shape in Grade 9 titanium. PER4MAX picks the metal for its strength at low weight and the way it takes the sting out of a hit.","drawn":"the optional sixth wheel","parts":[["frame","Titanium frame","Grade 9 titanium, welded by hand. It can stay bare, because titanium does not rust."],["bumper","Wing bumper","Welded to the frame, in the same metal, and shaped to the player’s position."],["tips","Fifth and sixth wheels","PER4MAX fits one as standard. We drew the optional pair."],["wheels","Rear wheels","Crossed spokes and 17 degrees of lean. The axle pins slide out, so both wheels come off for the car."],["seat","Seat and lap belt","Higher in front than in back, so a hard stop doesn’t slide the player forward."],["back","Back and foam bar","The angle of the back can still be changed after the frame is welded."],["foot","Footrest","Lower leg length adjusts at two clamps."],["casters","Front casters","Three inches across. Small and hard, they swivel out of the way in a quick turn."]],"paint":"raw-titanium","paints":["raw-titanium","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: wheelchair basketball","frame":"Rigid, welded wing bumper","material":"Grade 9 titanium","camber":"15, 17, 18 or 20 degrees","rear":"Fifth wheel; sixth wheel optional","price":"$7,745"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/titanium-thunder-basketball-v1.glb.gz","still":"/images/per4max/catalog/titanium-thunder-basketball.webp","url":"https://per4max.com/products/titanium-thunder-basketball?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=titanium-thunder-basketball","out":"per4max-cat-ti-bball"},{"handle":"thunder-tennis","name":"Thunder Tennis","group":"sport","blurb":"No one runs into you in tennis, so the bumper goes. What is left is a light, open chair with room behind the seat for the next ball.","drawn":"the height-adjustable fifth wheel","parts":[["bag","Ball bag","A net pocket behind the seat. Reach back, and the second serve is there."],["fifth","Adjustable fifth wheel","Two bolts loosen the clamp. The wheel slides up for more lean, or down for less."],["wheels","Rear wheels","Drawn at 20 degrees, the widest choice on the order form."],["frame","Open front","Nothing crosses in front of the casters. That is weight the player doesn’t push."],["seat","Seat and lap belt","The belt ties the hips to the chair, so a turn of the body turns the wheels."],["guards","Side guards","They follow the curve of the tire and stay out of the swing."],["back","Low back","Fabric with adjustable tension, under the shoulder blades."],["casters","Front casters","Three inches across. Small and hard, they swivel out of the way in a quick turn."]],"paint":"safety-yellow","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: wheelchair tennis","frame":"Rigid, no front bumper","material":"7000 series aluminum","camber":"15, 17, 18 or 20 degrees","rear":"One fifth wheel, rigid or height-adjustable","price":"$3,895"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/thunder-tennis-v1.glb.gz","still":"/images/per4max/catalog/thunder-tennis.webp","url":"https://per4max.com/products/thunder-tennis?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=thunder-tennis","out":"per4max-cat-tennis"},{"handle":"thunder-softball","name":"Thunder Softball","group":"sport","blurb":"Wheelchair softball is played on blacktop. The frame sits low, a short bar guards the feet, and the wheels lean for the turn at first base.","parts":[["bumper","Front bar","Reinforced, and only as wide as the casters. It takes the hit at the plate and stops there."],["wheels","Rear wheels","Drawn at 18 degrees. The lean lets a runner cut a base without lifting a wheel."],["seat","Low, tilted seat","The tilt holds the pelvis still so the shoulders can turn through a swing."],["fifth","Fifth wheel","It catches the chair when a fielder leans back under a fly ball."],["casters","Front casters","The caster housings are reinforced for rough asphalt."],["frame","Frame","Rigid, welded, and built to the player’s measurements."],["guards","Side guards","Bare metal here. They keep a loose shirt out of the spokes."],["back","Low back","Low and firm, to leave room for the bat."]],"paint":"ruby-red","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: wheelchair softball","frame":"Rigid, short front bar, no wings","material":"Aircraft-grade aluminum; 7000 series optional","camber":"12 to 20 degrees","rear":"One fifth wheel; two rear casters optional","price":"$3,995"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/thunder-softball-v1.glb.gz","still":"/images/per4max/catalog/thunder-softball.webp","url":"https://per4max.com/products/thunder-softball?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=thunder-softball","out":"per4max-cat-softball"},{"handle":"thunder-adjustable","name":"Thunder Adjustable","group":"sport","blurb":"A sport chair that changes riders. The seat height, back angle and leg length all move, so one chair can fit a whole beginner clinic.","drawn":"the basketball front and the optional sixth wheel","parts":[["mast","Seat post","The back of the seat rides on this post. It slides in its socket and changes the height by up to five or six inches."],["back","Drilled back brackets","An arc of holes on each side. Move the bolt and the back sits up or lies down."],["foot","Sliding footrest","Two drilled tubes in two sleeves. A shorter rider is one hole away."],["bumper","Wing bumper","Shown in its basketball form. PER4MAX also sets it up for tennis."],["tips","Fifth and sixth wheels","A steadier start for someone in a sport chair for the first time."],["wheels","Rear wheels","Drawn at 15 degrees. The axle also slides forward or back to move the balance point."],["frame","Braced frame","Two extra tubes tie the axle to the front, because the post has no fixed upright beside it."],["seat","Seat and lap belt","The same sling seat and belt as the rest of the Thunder line."]],"paint":"hunter-green","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: teams, schools and shared chairs","frame":"Rigid, on a telescoping seat post","material":"Aircraft-grade aluminum; 7000 series optional","camber":"15, 17, 18 or 20 degrees","rear":"Fifth wheel; sixth wheel optional","price":"$4,595"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/thunder-adjustable-v1.glb.gz","still":"/images/per4max/catalog/thunder-adjustable.webp","url":"https://per4max.com/products/thunder-adjustable?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=thunder-adjustable","out":"per4max-cat-adjustable"},{"handle":"x-fit","name":"X-Fit","group":"sport","blurb":"A gym chair with places to put the weight. There is a loop for a kettlebell behind the axle and a pair of horns for the bar.","drawn":"the optional barbell supports, with the fifth wheel taken off","parts":[["loop","Kettlebell loop","Welded behind the axle. Clip a weight to it and the chair stays down for a rope climb or a heavy pull."],["horns","Barbell supports","They hold the bar in front of the knees between sets and swing away when it is time to roll."],["wheels","Rear wheels","Nearly upright, at 4 degrees here. Steady enough to press from, narrow enough for the gym door."],["frame","Closed frame","A lower tube joins the axle to the leg on each side, so the frame doesn’t flex under load."],["casters","Front casters","Four inch aluminum casters, for turf, mats and the parking lot."],["back","Low back","Short, to leave the shoulder blades free overhead."],["seat","Seat","A firm two inch cushion on a sling."],["foot","Foot plate","One flat plate. Feet stay put when the work gets loud."]],"paint":"sinbad-purple","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: adaptive fitness and strength training","frame":"Rigid, closed lower frame","material":"Aluminum; 7000 series or titanium optional","camber":"2, 3, 4 or 5 degrees","rear":"Removable fifth wheel","price":"$4,345"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/x-fit-v1.glb.gz","still":"/images/per4max/catalog/x-fit.webp","url":"https://per4max.com/products/x-fit?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=x-fit","out":"per4max-cat-xfit"},{"handle":"xplorer","name":"Xplorer","group":"sport","blurb":"The casters sit far out in front and the tires carry knobs. It is the chair for the part of the park past the paved loop.","drawn":"the optional eight inch knobby casters","parts":[["casters","Knobby casters","Eight inches across, with deep tread. A small caster stops at a root. This one climbs it."],["frame","Extended frame","The caster housings reach well past the feet. The longer the wheelbase, the harder it is to pitch forward."],["wheels","Rear wheels","Fat tires with open tread. They float over loose ground that a thin tire cuts into."],["foot","High footrest","Set up off the ground, and adjustable, so it clears what the wheels roll over."],["guards","Side guards","Trail tires throw mud. These catch it."],["seat","Seat and belt","A thicker cushion for a rougher ride."],["back","Back","Rigid, with fabric that can be tightened."],["rims","Handrims","Bolted to the wheel, a little outside it. The hands push here and never touch the tire."]],"paint":"safety-orange","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Sport: trails, grass and gravel","frame":"Rigid, extended front","material":"Aluminum","camber":"0, 2 or 3 degrees","rear":"No fifth wheel; a long front instead","price":"Custom quote from PER4MAX"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Price"},"model":"/models/per4max/xplorer-v1.glb.gz","still":"/images/per4max/catalog/xplorer.webp","url":"https://per4max.com/products/xplorer?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=xplorer","out":"per4max-cat-xplorer"},{"handle":"skye","name":"Skye","group":"everyday","blurb":"The L frame. Each side is one tube that runs along the seat, bends down in front and becomes the footrest. Nothing else is in the way.","drawn":"the optional wheel locks and side guards","parts":[["frame","Open L frame","No tube runs from the axle to the front. That leaves room to pull the frame across your lap and into a car."],["wheels","Rear wheels","Two degrees of lean. The chair stays narrow enough for a doorway."],["casters","Front casters","Four inches across and an inch and a half wide, so a crack in the sidewalk is less of an event."],["locks","Scissor locks","They fold away under the seat, so a thumb doesn’t hit them on a push."],["foot","Footrest","It slides inside the frame’s own legs and clamps at the right height."],["guards","Side guards","They keep a coat dry and out of the spokes."],["seat","Cushion","Two to four inches of soft foam, for a day of sitting and not an hour."],["back","Back","Fabric you can loosen or tighten, strap by strap."]],"paint":"brushed","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Everyday: work, school and travel","frame":"Rigid, open L","material":"Aircraft-grade aluminum; 7000 series or titanium optional","camber":"0, 2 or 3 degrees","rear":"Anti-tip bars optional","price":"$3,445"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/skye-v1.glb.gz","still":"/images/per4max/catalog/skye.webp","url":"https://per4max.com/products/skye?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=skye","out":"per4max-cat-skye"},{"handle":"titanium-skye","name":"Titanium Skye","group":"everyday","blurb":"The same open L in titanium, left bare or painted. A lighter frame matters most on the lift into the car.","drawn":"the optional five inch casters, wheel locks and side guards","parts":[["frame","Titanium L frame","Bare titanium keeps its soft gray and doesn’t need paint to protect it."],["wheels","Rear wheels","Two degrees of lean, with slim crossed spokes."],["casters","Front casters","Drawn at five inches. A taller caster rolls over more and turns a little slower."],["locks","Scissor locks","Tucked under the rail until they are needed."],["foot","Footrest","It slides inside the frame’s legs, then clamps."],["guards","Side guards","Thin panels, set close to the hips."],["seat","Cushion","Two to four inches of soft foam."],["back","Back","A rigid back with fabric that can be tightened."]],"paint":"raw-titanium","paints":["raw-titanium","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Everyday: work, school and travel","frame":"Rigid, open L","material":"Titanium","camber":"0, 2 or 3 degrees","rear":"Anti-tip bars optional","price":"$6,445"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/titanium-skye-v1.glb.gz","still":"/images/per4max/catalog/titanium-skye.webp","url":"https://per4max.com/products/titanium-skye?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=titanium-skye","out":"per4max-cat-ti-skye"},{"handle":"lightning","name":"Lightning","group":"everyday","blurb":"The Skye’s shape with the box closed. A lower tube on each side ties the axle to the front leg. PER4MAX designed it to carry riders of 250 pounds and more.","drawn":"the optional wheel locks and side guards","parts":[["frame","Boxed frame","Seat rail, leg and lower tube make a closed shape. A closed shape is much harder to bend than an open one."],["wheels","Rear wheels","Two degrees of lean. PER4MAX recommends a thicker axle from 300 pounds up."],["casters","Front casters","Four inches across and an inch and a half wide, so a crack in the sidewalk is less of an event."],["locks","Scissor locks","They swing a pad onto the tire, then fold back under the seat."],["foot","Footrest","One tube across the front, with a flat plate."],["guards","Side guards","Bolted to the seat rail, close to the tire."],["seat","Cushion","Two to four inches of soft foam on a sling."],["back","Back","Rigid posts and fabric that can be tightened."]],"paint":"gloss-black","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Everyday: active and heavier riders","frame":"Rigid, boxed","material":"6061-T6 aluminum; 7000 series or titanium optional","camber":"0, 2 or 3 degrees","rear":"Anti-tip bars optional","price":"$3,645"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/lightning-v1.glb.gz","still":"/images/per4max/catalog/lightning.webp","url":"https://per4max.com/products/lightning?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=lightning","out":"per4max-cat-lightning"},{"handle":"shockwave","name":"Shockwave","group":"everyday","blurb":"The axle isn’t welded to this frame. It rides on an arm that swings, and one air shock in the middle soaks up the curb.","drawn":"the optional side guards","parts":[["shock","Air shock","A FOX Float shock, mounted in the center under the seat. A pump and a dial set how soft it feels. Riders over 250 pounds can add a second."],["swingarm","Swingarm","The axle and both rear wheels move together on two pivots. A bump lifts the wheels first, and the shock takes up part of it before the seat does."],["frame","Main frame","It ends at the pivots, ahead of the axle. A tube under the seat takes the push of the shock."],["wheels","Rear wheels","Two degrees of lean, on straight spokes."],["casters","Front casters","Four inches across and an inch and a half wide, so a crack in the sidewalk is less of an event."],["foot","Footrest","The height adjusts inside the frame’s legs."],["seat","Cushion","A soft cushion over a sling, above the shock."],["back","Back","A rigid back with adjustable tension."]],"paint":"royal-blue","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Everyday: rough sidewalks and uneven ground","frame":"Rigid, with a rear swingarm","material":"Aircraft-grade aluminum; titanium optional","camber":"0, 2 or 3 degrees","rear":"Anti-tip bars optional","price":"$4,495"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/shockwave-v1.glb.gz","still":"/images/per4max/catalog/shockwave.webp","url":"https://per4max.com/products/shockwave?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=shockwave","out":"per4max-cat-shockwave"},{"handle":"thunder-mini","name":"Thunder Mini","group":"youth","blurb":"A real court chair, made to a kid’s measurements. PER4MAX sets it up for basketball, tennis, pickleball, softball or several at once.","parts":[["wheels","Rear wheels","Drawn at 22 inches, on a 17 degree lean. Smaller wheels put the handrims where shorter arms can reach."],["frame","Frame","The same welded shape as the adult Thunder, drawn narrower and lower."],["bumper","Wing bumper","Kids play contact sports too."],["fifth","Fifth wheel","One wheel behind, for the first hard push and every one after."],["foot","Foot loop","It slides down in its sleeves as legs grow."],["guards","Side guards","Room for a color of their own."],["seat","Seat and lap belt","A two inch cushion and a belt that holds the hips."],["casters","Front casters","Three inches across. Small and hard, they swivel out of the way in a quick turn."]],"paint":"safety-orange","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Youth: youth and junior sport","frame":"Rigid, wing bumper","material":"Aircraft-grade aluminum; 7000 series or titanium optional","camber":"Set with PER4MAX; drawn at 17 degrees","rear":"One fifth wheel; sixth wheel optional","price":"$3,445"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/thunder-mini-v1.glb.gz","still":"/images/per4max/catalog/thunder-mini.webp","url":"https://per4max.com/products/thunder-mini?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=thunder-mini","out":"per4max-cat-thundermini"},{"handle":"skye-mini","name":"Skye Mini","group":"youth","blurb":"A first everyday chair. It has the open L of the Skye, wheels a small child can push, and a foot height that moves as they grow.","drawn":"the optional anti-tip wheel, wheel locks and side guards","parts":[["frame","Open L frame","Few tubes and no folding joint, so there is little to loosen and little to snag."],["foot","Growing footrest","The foot height has a long range on purpose. Kids don’t stay one size."],["wheels","Rear wheels","Drawn at 22 inches. PER4MAX fits 20 to 22, by the child’s reach."],["fifth","Anti-tip wheel","It hangs just off the floor and catches a backward tip while a child learns."],["casters","Front casters","Four inches, the same size as on the adult chair, for the same sidewalks."],["locks","Wheel locks","A parent or a child can set them."],["seat","Cushion and belt","Soft foam, with a belt at the hips."],["back","Back","A rigid back that holds a small body upright."]],"paint":"positively-pink","paints":["brushed","sky-white","bonded-silver","gloss-black","matte-black","royal-blue","hunter-green","sinbad-purple","positively-pink","ruby-red","safety-orange","safety-yellow"],"spec":{"category":"Youth: home and school, ages one to eight","frame":"Rigid, open L","material":"Aircraft-grade aluminum; 7000 series optional","camber":"Set with PER4MAX; drawn at 2 degrees","rear":"Anti-tip bar optional","price":"$3,445"},"labels":{"category":"Category","frame":"Frame","material":"Material","camber":"Camber","rear":"Behind the axle","price":"Starting price, base frame"},"model":"/models/per4max/skye-mini-v1.glb.gz","still":"/images/per4max/catalog/skye-mini.webp","url":"https://per4max.com/products/skye-mini?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=skye-mini","out":"per4max-cat-skyemini"},{"handle":"batec-mini-2-electric-handbike","name":"Batec Mini 2","group":"batec","blurb":"Not a wheelchair. It is a motor, a wheel and handlebars that lock onto the front of one. The Mini 2 is the small one, made for elevators and transit.","parts":[["dock","Easy-Fix dock","The arm reaches under the seat and two jaws close on the frame. One red lever locks it."],["drive","Drive wheel","The motor sits inside the hub. The tire is 12 inches across and 2.75 inches wide."],["battery","Battery","280 or 576 watt-hours, in a case on the front of the column."],["bars","Handlebars and screen","Throttle, two brake levers and a small screen. A Quad version works without a grip."],["lamp","Headlight","700 lumens, with two brightness levels."],["stand","Stand","It holds the handbike upright when there is no chair attached."],["chair","Your chair","Drawn on a Skye. The casters lift off the ground, and three big wheels do the rolling."]],"paints":[],"spec":{"category":"Batec handbike: city add-on for a manual chair","frame":"Aluminum, clamps to a rigid chair","material":"Graphite gray aluminum","camber":"Uses the chair’s own wheels","rear":"350 W hub motor, 12 inch wheel","price":"$9,974"},"labels":{"category":"Category","frame":"Build","material":"Material","camber":"Rear wheels","rear":"Front drive","price":"Starting price, chair not included"},"model":"/models/per4max/batec-mini-2-electric-handbike-v1.glb.gz","still":"/images/per4max/catalog/batec-mini-2-electric-handbike.webp","url":"https://per4max.com/products/batec-mini-2-electric-handbike?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=batec-mini-2-electric-handbike","out":"per4max-cat-batec-mini"},{"handle":"batec-electric-2-electric-handbike","name":"Batec Electric 2","group":"batec","blurb":"The middle size. An 18 inch wheel and a 900 watt motor clamp to the front of a manual chair, for the ride that is too far to push.","parts":[["drive","Drive wheel","A 900 watt motor in the hub, inside an 18 inch tire. A bigger wheel rolls over what a small one hits."],["dock","Easy-Fix dock","Two jaws close on the chair’s frame, and one lever locks them."],["battery","Battery","280 or 576 watt-hours. The weight over the wheel helps it grip."],["bars","Handlebars and screen","Cruise control, reverse and an electronic brake. A Quad version works without a grip."],["lamp","Headlight","700 lumens in front, with two brightness levels."],["stand","Stand","Two small rollers, so it can be parked and rolled up to the chair."],["chair","Your chair","Drawn on a Skye. Unlock the handbike indoors and the chair is itself again."]],"paints":[],"spec":{"category":"Batec handbike: longer rides on a manual chair","frame":"Aluminum, clamps to a rigid chair","material":"Graphite gray aluminum","camber":"Uses the chair’s own wheels","rear":"900 W hub motor, 18 inch wheel","price":"$10,955"},"labels":{"category":"Category","frame":"Build","material":"Material","camber":"Rear wheels","rear":"Front drive","price":"Starting price, chair not included"},"model":"/models/per4max/batec-electric-2-electric-handbike-v1.glb.gz","still":"/images/per4max/catalog/batec-electric-2-electric-handbike.webp","url":"https://per4max.com/products/batec-electric-2-electric-handbike?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=batec-electric-2-electric-handbike","out":"per4max-cat-batec-elec"},{"handle":"batec-scrambler-2-electric-handbike","name":"Batec Scrambler 2","group":"batec","blurb":"The one with knobs. It has the biggest motor and the biggest battery of the three, and it turns a manual chair into something for a gravel road.","parts":[["drive","Drive wheel","A 1,440 watt motor inside a 19 inch Maxxis tire with deep tread."],["battery","Battery","768 watt-hours, between two padded protectors."],["lamp","Two headlights","A pair of 2,000 lumen LEDs behind yellow lenses, a nod to old scrambler motorcycles."],["dock","Easy-Fix dock","The same clamp as the other two Batecs."],["bars","Handlebars and screen","A wide bar for loose ground. The brakes work through a disc on the hub."],["stand","Sprung stand","The stand folds, and it has suspension of its own."],["chair","Your chair","Drawn on a Skye. The chair keeps its own rear wheels and handrims."]],"paints":[],"spec":{"category":"Batec handbike: hills and trails on a manual chair","frame":"Aluminum, clamps to a rigid chair","material":"Matte graphite gray aluminum","camber":"Uses the chair’s own wheels","rear":"1,440 W hub motor, 19 inch wheel","price":"$12,753"},"labels":{"category":"Category","frame":"Build","material":"Material","camber":"Rear wheels","rear":"Front drive","price":"Starting price, chair not included"},"model":"/models/per4max/batec-scrambler-2-electric-handbike-v1.glb.gz","still":"/images/per4max/catalog/batec-scrambler-2-electric-handbike.webp","url":"https://per4max.com/products/batec-scrambler-2-electric-handbike?utm_source=adapttolife&utm_medium=partner&utm_campaign=per4max_catalog&utm_content=batec-scrambler-2-electric-handbike","out":"per4max-cat-batec-scram"}]</script>
+      <!-- p4x:bench:end -->
+    </div>
+  </section>
+
+  <!-- 3. THE DIFFERENCES -->
+  <section class="band cat-diff" id="differences" aria-labelledby="catDiff">
+    <div class="cat-wrap">
+      <h2 class="serif statement" id="catDiff">How every build changes the chair</h2>
+      <!-- p4x:compare:start -->
+      <div class="cat-row">
+        <div><h3>Open, boxed or sprung</h3><p>Take away the wheels and the seat, and three everyday frames look nothing alike. More tube means more strength and more to lift.</p></div>
+        <ul class="cat-pics is-three"><li><img src="/images/per4max/catalog/compare/frame-skye.webp" alt="The Skye&rsquo;s bare frame: one bent tube a side, open below the seat" width="800" height="640" loading="lazy" decoding="async"><div><button type="button" data-pick="skye">Skye, open L</button><p>One tube a side does everything. Light, and easy to lift across a lap.</p></div></li><li><img src="/images/per4max/catalog/compare/frame-lightning.webp" alt="The Lightning&rsquo;s bare frame: a lower tube closes each side into a box" width="800" height="640" loading="lazy" decoding="async"><div><button type="button" data-pick="lightning">Lightning, boxed</button><p>A second tube closes the shape. It bends less under a heavier rider.</p></div></li><li><img src="/images/per4max/catalog/compare/frame-shockwave.webp" alt="The Shockwave&rsquo;s bare frame, with a swingarm and an air shock behind" width="800" height="640" loading="lazy" decoding="async"><div><button type="button" data-pick="shockwave">Shockwave, sprung</button><p>The axle swings on its own arm, with an air shock to slow it down.</p></div></li></ul>
+      </div>
+      <div class="cat-row">
+        <div><h3>How far the wheels lean</h3><p>The lean is called camber. Everyday order forms offer 0 to 3 degrees, so the chair fits a doorway. Court and softball chairs run from 12 to 20. The wider they stand, the faster they turn and the harder they are to tip.</p></div>
+        <ul class="cat-pics" style="--cols:2"><li><img src="/images/per4max/catalog/compare/lean-skye.webp" alt="The Skye from the front, wheels nearly upright" width="900" height="720" loading="lazy" decoding="async"><div><span class="cat-deg">2°</span><button type="button" data-pick="skye">Skye</button><p>Narrow, for doors and desks.</p></div></li><li><img src="/images/per4max/catalog/compare/lean-tennis.webp" alt="The Thunder Tennis from the front, wheels leaning in hard at the top" width="900" height="720" loading="lazy" decoding="async"><div><span class="cat-deg">20°</span><button type="button" data-pick="thunder-tennis">Thunder Tennis</button><p>Wide, for the baseline.</p></div></li></ul>
+      </div>
+      <div class="cat-row">
+        <div><h3>What it is made of</h3><p>All of these are welded by hand. The metal decides how much of it a frame needs.</p></div>
+        <table class="cat-metal"><tbody>
+          <tr><th scope="row">6061-T6 aluminum</th><td>The Lightning&rsquo;s standard frame. A tough, common alloy that is easy to weld.</td></tr>
+          <tr><th scope="row">7000 series aluminum</th><td>Stronger for its weight. Standard on the Thunder Tennis and an option on most of the others.</td></tr>
+          <tr><th scope="row">Grade 9 titanium</th><td>Stronger again, slower to tire, and it does not rust. The frame of the Titanium Thunder Basketball. The Titanium Skye is titanium too, and PER4MAX lists a titanium upgrade on many models.</td></tr>
+        </tbody></table>
+      </div>
+      <div class="cat-row">
+        <div><h3>One wheel behind, or two</h3><p>Lean back hard in a sport chair and something has to catch you. One small wheel is lighter. A second one makes a wider base when players are pushing from every side.</p></div>
+        <ul class="cat-pics" style="--cols:2"><li><img src="/images/per4max/catalog/compare/rear-tennis.webp" alt="The Thunder Tennis from behind, one small wheel in the center" width="900" height="720" loading="lazy" decoding="async"><div><button type="button" data-pick="thunder-tennis">One, on the tennis chair</button><p>A fifth wheel in the center.</p></div></li><li><img src="/images/per4max/catalog/compare/rear-basketball.webp" alt="The Thunder Basketball from behind, a small wheel on each side" width="900" height="720" loading="lazy" decoding="async"><div><button type="button" data-pick="thunder-basketball">Two, on the basketball chair</button><p>A fifth and a sixth, set apart. The sixth is an option.</p></div></li></ul>
+      </div>
+      <div class="cat-row">
+        <div><h3>Built for a smaller athlete</h3><p>A youth chair isn&rsquo;t an adult chair with the seat cut down. The wheels, the rails and the reach to the handrim all shrink together. Both of these are drawn at the same scale.</p></div>
+        <ul class="cat-pics" style="--cols:2"><li><img src="/images/per4max/catalog/compare/size-thunder.webp" alt="The adult Thunder Basketball from the side" width="900" height="720" loading="lazy" decoding="async"><div><button type="button" data-pick="thunder-basketball">Thunder Basketball</button><p>Drawn with 26 inch wheels.</p></div></li><li><img src="/images/per4max/catalog/compare/size-mini.webp" alt="The Thunder Mini from the side, visibly smaller at the same scale" width="900" height="720" loading="lazy" decoding="async"><div><button type="button" data-pick="thunder-mini">Thunder Mini</button><p>Drawn with 22 inch wheels.</p></div></li></ul>
+      </div>
+      <div class="cat-row">
+        <div><h3>Arms, or arms and a motor</h3><p>A Batec isn&rsquo;t a chair. It clamps to the front of a manual one, lifts the casters off the ground and pulls. Unlock it at the door and push the rest of the way.</p></div>
+        <ul class="cat-pics" style="--cols:2"><li><img src="/images/per4max/catalog/compare/push-skye.webp" alt="The Skye on its own, from the side" width="900" height="640" loading="lazy" decoding="async"><div><button type="button" data-pick="skye">Skye, on its own</button><p>Four wheels on the floor.</p></div></li><li><img src="/images/per4max/catalog/compare/push-batec.webp" alt="The Batec Electric 2 docked to a Skye, casters off the ground" width="900" height="640" loading="lazy" decoding="async"><div><button type="button" data-pick="batec-electric-2-electric-handbike">With the Batec Electric 2</button><p>Three wheels on the floor, and the front one drives.</p></div></li></ul>
+      </div>
+      <!-- p4x:compare:end -->
+    </div>
+  </section>
+
+  <!-- 4. THE INDEX -->
+  <section class="band cat-index" id="index" aria-labelledby="catIndex">
+    <div class="cat-wrap">
+      <h2 class="serif statement" id="catIndex">All seventeen, side by side</h2>
+      <!-- p4x:index:start -->
+      <p class="prose">Prices are PER4MAX&rsquo;s starting prices for a base frame, checked on per4max.com on December 24, 2026. Two models say &ldquo;Custom quote&rdquo; because PER4MAX hasn&rsquo;t published final numbers for them.</p>
+      <table class="cat-table">
+        <thead><tr><th scope="col">Model</th><th scope="col">Frame</th><th scope="col">Camber</th><th scope="col">Starts at</th><th scope="col"><span class="cat-say">Links</span></th></tr></thead>
+        <tbody>
+          <tr><th colspan="5" scope="rowgroup">Sport</th></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/thunder-pickleball-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Thunder Pickleball</b>Wheelchair pickleball</span></span></th><td class="c-frame">Rigid, open front</td><td class="c-camber">15, 17, 18 or 20 degrees</td><td class="c-price">Custom quote</td><td class="c-go"><button type="button" data-pick="thunder-pickleball" aria-label="Inspect the Thunder Pickleball in 3D">Inspect in 3D</button><a href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-pickleball" target="_blank" rel="noopener" data-out="per4max-cat-pickleball" aria-label="The Thunder Pickleball at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/thunder-basketball-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Thunder Basketball</b>Wheelchair basketball</span></span></th><td class="c-frame">Rigid, welded wing bumper</td><td class="c-camber">15, 17, 18 or 20 degrees</td><td class="c-price">$3,895</td><td class="c-go"><button type="button" data-pick="thunder-basketball" aria-label="Inspect the Thunder Basketball in 3D">Inspect in 3D</button><a href="https://per4max.com/products/thunder-basketball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-basketball" target="_blank" rel="noopener" data-out="per4max-cat-basketball" aria-label="The Thunder Basketball at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/titanium-thunder-basketball-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Titanium Thunder Basketball</b>Wheelchair basketball</span></span></th><td class="c-frame">Rigid, welded wing bumper</td><td class="c-camber">15, 17, 18 or 20 degrees</td><td class="c-price">$7,745</td><td class="c-go"><button type="button" data-pick="titanium-thunder-basketball" aria-label="Inspect the Titanium Thunder Basketball in 3D">Inspect in 3D</button><a href="https://per4max.com/products/titanium-thunder-basketball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=titanium-thunder-basketball" target="_blank" rel="noopener" data-out="per4max-cat-ti-bball" aria-label="The Titanium Thunder Basketball at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/thunder-tennis-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Thunder Tennis</b>Wheelchair tennis</span></span></th><td class="c-frame">Rigid, no front bumper</td><td class="c-camber">15, 17, 18 or 20 degrees</td><td class="c-price">$3,895</td><td class="c-go"><button type="button" data-pick="thunder-tennis" aria-label="Inspect the Thunder Tennis in 3D">Inspect in 3D</button><a href="https://per4max.com/products/thunder-tennis?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-tennis" target="_blank" rel="noopener" data-out="per4max-cat-tennis" aria-label="The Thunder Tennis at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/thunder-softball-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Thunder Softball</b>Wheelchair softball</span></span></th><td class="c-frame">Rigid, short front bar, no wings</td><td class="c-camber">12 to 20 degrees</td><td class="c-price">$3,995</td><td class="c-go"><button type="button" data-pick="thunder-softball" aria-label="Inspect the Thunder Softball in 3D">Inspect in 3D</button><a href="https://per4max.com/products/thunder-softball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-softball" target="_blank" rel="noopener" data-out="per4max-cat-softball" aria-label="The Thunder Softball at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/thunder-adjustable-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Thunder Adjustable</b>Teams, schools and shared chairs</span></span></th><td class="c-frame">Rigid, on a telescoping seat post</td><td class="c-camber">15, 17, 18 or 20 degrees</td><td class="c-price">$4,595</td><td class="c-go"><button type="button" data-pick="thunder-adjustable" aria-label="Inspect the Thunder Adjustable in 3D">Inspect in 3D</button><a href="https://per4max.com/products/thunder-adjustable?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-adjustable" target="_blank" rel="noopener" data-out="per4max-cat-adjustable" aria-label="The Thunder Adjustable at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/x-fit-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>X-Fit</b>Adaptive fitness and strength training</span></span></th><td class="c-frame">Rigid, closed lower frame</td><td class="c-camber">2, 3, 4 or 5 degrees</td><td class="c-price">$4,345</td><td class="c-go"><button type="button" data-pick="x-fit" aria-label="Inspect the X-Fit in 3D">Inspect in 3D</button><a href="https://per4max.com/products/x-fit?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=x-fit" target="_blank" rel="noopener" data-out="per4max-cat-xfit" aria-label="The X-Fit at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/xplorer-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Xplorer</b>Trails, grass and gravel</span></span></th><td class="c-frame">Rigid, extended front</td><td class="c-camber">0, 2 or 3 degrees</td><td class="c-price">Custom quote</td><td class="c-go"><button type="button" data-pick="xplorer" aria-label="Inspect the Xplorer in 3D">Inspect in 3D</button><a href="https://per4max.com/products/xplorer?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=xplorer" target="_blank" rel="noopener" data-out="per4max-cat-xplorer" aria-label="The Xplorer at PER4MAX">PER4MAX</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th colspan="5" scope="rowgroup">Everyday</th></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/skye-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Skye</b>Work, school and travel</span></span></th><td class="c-frame">Rigid, open L</td><td class="c-camber">0, 2 or 3 degrees</td><td class="c-price">$3,445</td><td class="c-go"><button type="button" data-pick="skye" aria-label="Inspect the Skye in 3D">Inspect in 3D</button><a href="https://per4max.com/products/skye?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=skye" target="_blank" rel="noopener" data-out="per4max-cat-skye" aria-label="The Skye at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/titanium-skye-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Titanium Skye</b>Work, school and travel</span></span></th><td class="c-frame">Rigid, open L</td><td class="c-camber">0, 2 or 3 degrees</td><td class="c-price">$6,445</td><td class="c-go"><button type="button" data-pick="titanium-skye" aria-label="Inspect the Titanium Skye in 3D">Inspect in 3D</button><a href="https://per4max.com/products/titanium-skye?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=titanium-skye" target="_blank" rel="noopener" data-out="per4max-cat-ti-skye" aria-label="The Titanium Skye at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/lightning-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Lightning</b>Active and heavier riders</span></span></th><td class="c-frame">Rigid, boxed</td><td class="c-camber">0, 2 or 3 degrees</td><td class="c-price">$3,645</td><td class="c-go"><button type="button" data-pick="lightning" aria-label="Inspect the Lightning in 3D">Inspect in 3D</button><a href="https://per4max.com/products/lightning?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=lightning" target="_blank" rel="noopener" data-out="per4max-cat-lightning" aria-label="The Lightning at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/shockwave-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Shockwave</b>Rough sidewalks and uneven ground</span></span></th><td class="c-frame">Rigid, with a rear swingarm</td><td class="c-camber">0, 2 or 3 degrees</td><td class="c-price">$4,495</td><td class="c-go"><button type="button" data-pick="shockwave" aria-label="Inspect the Shockwave in 3D">Inspect in 3D</button><a href="https://per4max.com/products/shockwave?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=shockwave" target="_blank" rel="noopener" data-out="per4max-cat-shockwave" aria-label="The Shockwave at PER4MAX">PER4MAX</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th colspan="5" scope="rowgroup">Youth</th></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/thunder-mini-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Thunder Mini</b>Youth and junior sport</span></span></th><td class="c-frame">Rigid, wing bumper</td><td class="c-camber">Set with PER4MAX; drawn at 17 degrees</td><td class="c-price">$3,445</td><td class="c-go"><button type="button" data-pick="thunder-mini" aria-label="Inspect the Thunder Mini in 3D">Inspect in 3D</button><a href="https://per4max.com/products/thunder-mini?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=thunder-mini" target="_blank" rel="noopener" data-out="per4max-cat-thundermini" aria-label="The Thunder Mini at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/skye-mini-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Skye Mini</b>Home and school, ages one to eight</span></span></th><td class="c-frame">Rigid, open L</td><td class="c-camber">Set with PER4MAX; drawn at 2 degrees</td><td class="c-price">$3,445</td><td class="c-go"><button type="button" data-pick="skye-mini" aria-label="Inspect the Skye Mini in 3D">Inspect in 3D</button><a href="https://per4max.com/products/skye-mini?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=skye-mini" target="_blank" rel="noopener" data-out="per4max-cat-skyemini" aria-label="The Skye Mini at PER4MAX">PER4MAX</a></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th colspan="5" scope="rowgroup">Batec handbikes</th></tr>
+          <tr class="c-row c-batec"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/batec-mini-2-electric-handbike-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Batec Mini 2</b>City add-on for a manual chair</span></span></th><td class="c-frame">350 W hub motor, 12 inch wheel</td><td class="c-camber">Uses the chair&rsquo;s own wheels</td><td class="c-price">$9,974</td><td class="c-go"><button type="button" data-pick="batec-mini-2-electric-handbike" aria-label="Inspect the Batec Mini 2 in 3D">Inspect in 3D</button><a href="https://per4max.com/products/batec-mini-2-electric-handbike?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=batec-mini-2-electric-handbike" target="_blank" rel="noopener" data-out="per4max-cat-batec-mini" aria-label="The Batec Mini 2 at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row c-batec"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/batec-electric-2-electric-handbike-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Batec Electric 2</b>Longer rides on a manual chair</span></span></th><td class="c-frame">900 W hub motor, 18 inch wheel</td><td class="c-camber">Uses the chair&rsquo;s own wheels</td><td class="c-price">$10,955</td><td class="c-go"><button type="button" data-pick="batec-electric-2-electric-handbike" aria-label="Inspect the Batec Electric 2 in 3D">Inspect in 3D</button><a href="https://per4max.com/products/batec-electric-2-electric-handbike?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=batec-electric-2-electric-handbike" target="_blank" rel="noopener" data-out="per4max-cat-batec-elec" aria-label="The Batec Electric 2 at PER4MAX">PER4MAX</a></td></tr>
+          <tr class="c-row c-batec"><th scope="row"><span class="c-name"><img src="/images/per4max/catalog/batec-scrambler-2-electric-handbike-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><span><b>Batec Scrambler 2</b>Hills and trails on a manual chair</span></span></th><td class="c-frame">1,440 W hub motor, 19 inch wheel</td><td class="c-camber">Uses the chair&rsquo;s own wheels</td><td class="c-price">$12,753</td><td class="c-go"><button type="button" data-pick="batec-scrambler-2-electric-handbike" aria-label="Inspect the Batec Scrambler 2 in 3D">Inspect in 3D</button><a href="https://per4max.com/products/batec-scrambler-2-electric-handbike?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_catalog&amp;utm_content=batec-scrambler-2-electric-handbike" target="_blank" rel="noopener" data-out="per4max-cat-batec-scram" aria-label="The Batec Scrambler 2 at PER4MAX">PER4MAX</a></td></tr>
+        </tbody>
+      </table>
+      <p class="cat-fine">Handbike prices are for the Batec alone. PER4MAX is the U.S. distributor for Batec. Each chair is made to order, so ask PER4MAX what yours would cost.</p>
+      <!-- p4x:index:end -->
+    </div>
+  </section>
+
+  <!-- 5. CLOSE -->
+  <section class="closing dark band-lg">
+    <div class="wrap cat-end">
+      <figure><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s PER4MAX chair mid serve: green spokes, white frame, red rims and orange casters" width="1600" height="1345" loading="lazy" decoding="async"><figcaption>Juan&rsquo;s PER4MAX, mid serve. <a class="textlink" href="/juan" style="font:inherit;letter-spacing:inherit;color:inherit;">Meet Juan</a></figcaption></figure>
+      <div>
+        <h2 class="serif display">Then it gets a rider.</h2>
+        <p class="prose">A drawing only goes so far. Every PER4MAX is measured to one person. Our guide covers what a sport chair costs, ways to pay for one and how to keep it rolling.</p>
+        <div class="cat-acts"><a class="btn" href="/per4max">Read the chair guide</a><a class="btn ghost" href="/donate">Donate</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<aside class="brand-band" aria-label="Events and partners">
+  <div class="wrap brand-band-inner">
+    <div class="brand-group brand-group--events">
+      <h2 class="brand-group-h">Where the athletes we support compete</h2>
+      <ul class="brand-logos">
+        <li><a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener" style="--lh:64px"><img src="/images/brands/us-open-pickleball.svg" alt="Franklin US Open Pickleball Championships" width="159" height="70" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.theapp.global/" target="_blank" rel="noopener" style="--lh:27px"><img src="/images/brands/app-tour.svg" alt="The APP Tour, Association of Pickleball Players" width="653" height="109" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://apatournaments.com/" target="_blank" rel="noopener" style="--lh:60px"><img src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <div class="brand-group brand-group--partners">
+      <h2 class="brand-group-h">Open Court clubs and partners</h2>
+      <ul class="brand-logos">
+        <li><a href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=logo_band" target="_blank" rel="noopener" style="--lh:29px"><img src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.chicagoadaptivesports.com/" target="_blank" rel="noopener" style="--lh:44px"><img src="/images/brands/chicago-adaptive-sports.webp" alt="Chicago Adaptive Sports" width="520" height="196" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.adaptivemobilityproviders.org/" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+  </div>
+</aside>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="brandcol">
+        <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+        <p class="tagline">Your place in adaptive sports.</p>
+        <form class="foot-sub js-subscribe" data-source="footer" novalidate>
+          <label class="foot-sub-label" for="footEm">Follow the work</label>
+          <div class="foot-sub-row">
+            <input class="foot-sub-input" id="footEm" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+            <button class="foot-sub-btn" type="submit" aria-label="Join the list"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+          </div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
+          <p class="foot-sub-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="foot-follow">
+          <span class="foot-sub-label">Follow us</span>
+          <div class="social">
+        <a href="https://www.instagram.com/adapt_to_life_org/" aria-label="Adapt To Life on Instagram" target="_blank" rel="me noopener noreferrer"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="instagram"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61592619668321" aria-label="Adapt To Life on Facebook" target="_blank" rel="me noopener noreferrer"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="facebook"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978c.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036a27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103l-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></svg></a>
+      </div>
+        </div>
+        <p class="legal">Adapt To Life is a recognized 501(c)(3) nonprofit organization. Donations are tax deductible to the extent allowed by law. EIN 41-3213344.</p>
+      </div>
+      <div class="col col--work">
+        <h2>Our Work</h2>
+        <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>
+        <a href="/adaptive-sports-near-me">Adaptive Sports Near Me <span class="tag tag--info">In beta</span></a>
+        <a href="/adapt-body-shop">Adapt Body Shop <span class="tag tag--neutral">Coming soon</span></a>
+        <a href="/roadmap">Roadmap</a>
+      </div>
+      <div class="col">
+        <h2>Get Involved</h2>
+        <a href="/donate">Donate</a>
+        <a href="/sponsorship">Become a partner</a>
+        <a href="/volunteer">Volunteer</a>
+        <a href="/ambassadors">Ambassadors</a>
+        <a href="/events">Events</a>
+        <a href="/apply">Apply for support</a>
+      </div>
+      <div class="col">
+        <h2>About</h2>
+        <a href="/promise">How Giving Works</a>
+        <a href="/about">Our Team</a>
+        <a href="/blog">Blog</a>
+        <a href="/social">Social</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Adapt To Life</span>
+      <span class="foot-meta"><a href="mailto:hello@adapttolife.org">hello@adapttolife.org</a><a href="https://sign.adapttolife.org/waiver?source=atl">Photo and media release</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var toggles = document.querySelectorAll('.nav-toggle');
+    function closeAll(except){
+      toggles.forEach(function(t){
+        if (t === except) return;
+        t.setAttribute('aria-expanded','false');
+        var pnl = document.getElementById(t.getAttribute('aria-controls'));
+        if (pnl) pnl.classList.remove('open');
+      });
+    }
+    toggles.forEach(function(t){
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = t.getAttribute('aria-expanded') === 'true';
+        closeAll(t);
+        t.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (panel) panel.classList.toggle('open', !open);
+      });
+    });
+    document.addEventListener('click', function(){ closeAll(null); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeAll(null);
+    });
+  })();
+  (function(){
+    var nav = document.getElementById('nav');
+    var menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.mobile-menu a').forEach(function(a){
+      a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+    });
+    var onScroll = function(){ if(window.scrollY > 8){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); } };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      reveals.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+      reveals.forEach(function(el){ io.observe(el); });
+      window.addEventListener('load', function(){
+        document.querySelectorAll('.hero .reveal').forEach(function(el, i){
+          setTimeout(function(){ el.classList.add('in'); }, 60 + i*70);
+        });
+      });
+    }
+  })();
+</script>
+
+<script src="/js/outbound.js?v=ffa00689" defer></script>
+<script src="/js/subscribe.js?v=9bba84b4" defer></script>
+<script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
+</body>
+</html>

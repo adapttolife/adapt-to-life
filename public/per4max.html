@@ -40,8 +40,19 @@
      own source that those are not confirmed. Add them once PER4MAX confirms. Neither Adapt To Life nor Juan
      was on PER4MAX's Team PER4MAX pages that day, so the page never says so. */
 
+  /* 0. Shared PER4MAX two-page bar: pairs /per4max and /per4max-catalog. */
+  .p4-subnav{ background:var(--photo-black); border-bottom:1px solid rgba(249,247,242,0.14); }
+  .p4-subnav-inner{ display:flex; align-items:center; gap:clamp(1.2rem,2.6vw,2.2rem); overflow-x:auto; scrollbar-width:none; }
+  .p4-subnav-inner::-webkit-scrollbar{ display:none; }
+  .p4-subnav a{ flex:none; display:inline-flex; align-items:center; gap:0.35rem; min-height:46px; border-bottom:2px solid transparent; color:var(--cream-mute); font:700 0.96rem/1 var(--font-body); white-space:nowrap; transition:color .18s var(--ease), border-color .18s var(--ease); }
+  .p4-subnav a:hover{ color:var(--cream); }
+  .p4-subnav a[aria-current="page"]{ color:var(--cream); border-bottom-color:var(--orange); }
+  .p4-subnav a:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:-3px; border-radius:4px; }
+  .p4-subnav span{ font-weight:600; font-size:0.86em; font-variant-numeric:tabular-nums; color:var(--cream-faint); }
+  .p4-subnav a[aria-current="page"] span{ color:var(--orange); }
+
   /* 1. Hero: Juan in his own PER4MAX. */
-  .p4-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(92svh,860px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(3.4rem,8vh,5rem); background:var(--photo-black); color:var(--cream); }
+  .p4-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(86svh,800px); display:flex; align-items:center; padding:clamp(4.2rem,9vh,6.2rem) 0 clamp(3.4rem,8vh,5rem); background:var(--photo-black); color:var(--cream); }
   .p4-hero h1, .cb h2, .p4-lineup h2, .p4-lineup h3{ color:var(--cream); }
   .p4-hero figure{ position:absolute; inset:0 -10% 0 10%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 26%); mask-image:linear-gradient(90deg, transparent, #000 26%); }
   .p4-hero figure img{ width:100%; height:100%; object-fit:cover; object-position:60% 60%; display:block; }
@@ -54,6 +65,9 @@
   .p4-hero h1{ white-space:nowrap; margin-top:clamp(1.5rem,3vw,2.3rem); font-size:clamp(3rem,6.4vw,5.6rem); line-height:0.92; text-wrap:balance; }
   .p4-hero .lead{ max-width:33ch; margin-top:1.2rem; color:var(--cream-mute); }
   .p4-actions{ display:flex; flex-wrap:wrap; gap:0.8rem 1rem; margin-top:1.8rem; }
+  .p4-hero-note{ margin-top:1rem; font-size:0.94rem; color:var(--cream-faint); }
+  .p4-hero-note a{ display:inline-flex; align-items:center; min-height:44px; color:var(--cream); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+  .p4-hero-note a:hover{ color:var(--orange); }
   @media (max-width:900px){
     .p4-hero{ display:block; min-height:0; padding:0 0 clamp(2.6rem,7vh,3.6rem); }
     .p4-hero figure{ position:relative; inset:auto; height:min(58svh,480px); -webkit-mask-image:none; mask-image:none; }
@@ -219,12 +233,29 @@
   .p4-four p{ margin-top:0.55rem; color:var(--cream-mute); line-height:1.5; }
   .p4-src{ margin-top:clamp(1.8rem,4vw,2.8rem); max-width:66ch; font-size:0.95rem; line-height:1.5; color:var(--cream-faint); }
   .p4-src a, .p4-four a{ color:var(--cream); text-decoration:underline; text-underline-offset:3px; }
+  .p4-try{ display:inline-flex; align-items:center; min-height:44px; margin-top:0.25rem; font-weight:700; font-size:0.95rem; text-decoration-color:var(--orange); text-underline-offset:4px; }
+  .p4-try:hover{ color:var(--orange); }
+  .p4-cat-bridge{ margin-top:clamp(2.4rem,5vw,4rem); padding-top:clamp(2rem,4.4vw,3.4rem); border-top:2px solid rgba(249,247,242,0.22); display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:clamp(1.6rem,4vw,3.6rem); align-items:center; }
+  .p4-cat-bridge h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.7rem,2.8vw,2.45rem); line-height:1.04; letter-spacing:-0.025em; text-wrap:balance; }
+  .p4-cat-bridge .prose{ margin-top:0.8rem; color:var(--cream-mute); max-width:44ch; }
+  .p4-cat-bridge .p4-actions{ margin-top:1.4rem; }
+  .p4-cat-strip{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.8rem,1.8vw,1.3rem); }
+  .p4-cat-strip li{ display:flex; }
+  .p4-cat-strip a{ width:100%; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0.75rem 0.6rem 0.9rem; border-radius:var(--r-md); background:radial-gradient(ellipse 84% 66% at 50% 42%, rgba(249,247,242,0.14) 0%, rgba(249,247,242,0.04) 70%, transparent 100%); border:1px solid rgba(249,247,242,0.14); text-decoration:none; color:var(--cream); transition:border-color .2s var(--ease), transform .25s var(--ease); }
+  .p4-cat-strip a:hover{ border-color:var(--orange); transform:translateY(-2px); }
+  .p4-cat-strip a:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:3px; }
+  .p4-cat-strip img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; display:block; }
+  .p4-cat-strip b{ display:block; margin-top:0.55rem; font-size:0.92rem; line-height:1.2; font-weight:800; color:var(--cream); }
+  .p4-cat-strip a:hover b{ color:var(--orange); }
+  .p4-cat-strip span{ display:block; margin-top:auto; padding-top:0.25rem; font-size:0.82rem; color:var(--cream-faint); white-space:nowrap; }
   @media (max-width:900px){
     .p4-four{ grid-template-columns:1fr; gap:0; }
     .p4-four li + li::before{ display:none; }
     .p4-four li{ display:grid; grid-template-columns:42% 1fr; gap:0 1.1rem; align-items:center; padding:1rem 0; }
     .p4-four li + li{ border-top:1px solid rgba(249,247,242,0.14); }
     .p4-four h3{ margin-top:0; }
+    .p4-cat-bridge{ grid-template-columns:1fr; }
+    .p4-cat-strip{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
 
   /* 4. Who PER4MAX is, beside Juan's own chair. */
@@ -392,6 +423,13 @@ fill="currentColor" stroke="none">
 
 <main>
 
+  <nav class="p4-subnav on-dark" aria-label="PER4MAX pages">
+    <div class="wrap p4-subnav-inner">
+      <a href="/per4max" aria-current="page">Pickleball chair &amp; guide</a>
+      <a href="/per4max-catalog">Full 3D catalog<span>17</span></a>
+    </div>
+  </nav>
+
   <!-- 1. HERO: Juan Ortiz in his own PER4MAX basketball chair, our photo. -->
   <section class="p4-hero on-dark">
     <figure><img src="/images/ace/court-roll.webp" alt="Juan Ortiz rolls across a pickleball court in his PER4MAX sport wheelchair" width="2000" height="1333" fetchpriority="high"></figure>
@@ -431,8 +469,9 @@ fill="currentColor" stroke="none">
       <p class="lead">PER4MAX builds custom sport wheelchairs by hand in Dallas. Juan Ortiz, our first ambassador, plays pickleball in one. Here&rsquo;s how a pickleball chair works, what it costs, and how to keep it rolling.</p>
       <div class="p4-actions">
         <a class="btn" href="#chair">See how it works</a>
-        <a class="btn ghost" href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=hero" target="_blank" rel="noopener" data-out="per4max-chair-hero">See the Thunder Pickleball</a>
+        <a class="btn ghost" href="/per4max-catalog">Explore all 17 models in 3D</a>
       </div>
+      <p class="p4-hero-note">Shopping directly? <a href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=hero" target="_blank" rel="noopener" data-out="per4max-chair-hero">See the Thunder Pickleball at PER4MAX</a></p>
     </div>
   </section>
 
@@ -507,13 +546,27 @@ fill="currentColor" stroke="none">
       <h2 class="serif statement reveal" id="p4Sports">Every sport bends the chair.</h2>
       <p class="prose reveal">Same idea each time: a rigid frame, made to one person&rsquo;s measurements. What the sport asks for decides the rest.</p>
       <ul class="p4-four">
-        <li class="reveal"><img src="/images/per4max/chair-everyday.webp" alt="Everyday chair, wheels nearly straight up and down" width="720" height="720" loading="lazy" decoding="async"><div><h3>Everyday</h3><p>Made for doorways, cars and a full day of sitting. The wheels are nearly straight, so the chair stays narrow.</p></div></li>
-        <li class="reveal"><img src="/images/per4max/chair-basketball.webp" alt="Basketball chair, angled wheels and a bar across the front" width="720" height="720" loading="lazy" decoding="async"><div><h3>Basketball</h3><p>Made for contact. A bar across the front takes the hits. Juan plays pickleball in one of these, and it does double duty.</p></div></li>
-        <li class="reveal is-ours"><img src="/images/per4max/chair-court.webp" alt="Pickleball chair, wide angled wheels, open front and a fifth wheel behind" width="720" height="720" loading="lazy" decoding="async"><div><h3>Pickleball and tennis</h3><p>Made to react. Quick turns, sudden stops and fast trips between the baseline and the kitchen line. No one runs into you, so there&rsquo;s no bumper to carry.</p></div></li>
+        <li class="reveal"><img src="/images/per4max/chair-everyday.webp" alt="Everyday chair, wheels nearly straight up and down" width="720" height="720" loading="lazy" decoding="async"><div><h3>Everyday</h3><p>Made for doorways, cars and a full day of sitting. The wheels are nearly straight, so the chair stays narrow.</p><a class="p4-try" href="/per4max-catalog?model=skye">Inspect the Skye in 3D</a></div></li>
+        <li class="reveal"><img src="/images/per4max/chair-basketball.webp" alt="Basketball chair, angled wheels and a bar across the front" width="720" height="720" loading="lazy" decoding="async"><div><h3>Basketball</h3><p>Made for contact. A bar across the front takes the hits. Juan plays pickleball in one of these, and it does double duty.</p><a class="p4-try" href="/per4max-catalog?model=thunder-basketball">Inspect the Thunder Basketball in 3D</a></div></li>
+        <li class="reveal is-ours"><img src="/images/per4max/chair-court.webp" alt="Pickleball chair, wide angled wheels, open front and a fifth wheel behind" width="720" height="720" loading="lazy" decoding="async"><div><h3>Pickleball and tennis</h3><p>Made to react. Quick turns, sudden stops and fast trips between the baseline and the kitchen line. No one runs into you, so there&rsquo;s no bumper to carry.</p><a class="p4-try" href="/per4max-catalog?model=thunder-tennis">Inspect the Thunder Tennis in 3D</a></div></li>
         <li class="reveal"><img src="/images/per4max/chair-rugby.webp" alt="Rugby chair, metal wings around the front and solid covers on the wheels" width="720" height="720" loading="lazy" decoding="async"><div><h3>Rugby</h3><p>Made to hit and be hit. Metal wings wrap the front, and solid covers keep other chairs out of the spokes.</p></div></li>
       </ul>
       <p class="p4-src reveal">The wheels on the pickleball chair here lean 15 degrees. Some athletes want more: researchers timed 14 trained court athletes at 15, 18, 20 and 24 degrees, and <a href="https://pubmed.ncbi.nlm.nih.gov/22187387/" target="_blank" rel="noopener">18 did best overall</a>. PER4MAX offers 15, 17, 18 and 20 on its order form. All four pictures here are our own.</p>
-      <p class="p4-src reveal"><a href="/per4max-catalog">Take apart all 14 PER4MAX chairs and 3 Batec handbikes in 3D</a></p>
+      <div class="p4-cat-bridge reveal">
+        <div>
+          <h3>Every PER4MAX chair, in 3D.</h3>
+          <p class="prose">14 custom wheelchairs across sport, everyday and youth &mdash; plus all 3 Batec electric handbikes. Turn each one around, swap frame finishes and pull it apart piece by piece.</p>
+          <div class="p4-actions">
+            <a class="btn" href="/per4max-catalog">Open the 3D catalog</a>
+          </div>
+        </div>
+        <ul class="p4-cat-strip" aria-label="Jump straight into a 3D model">
+          <li><a href="/per4max-catalog?model=thunder-basketball"><img src="/images/per4max/catalog/thunder-basketball-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><b>Thunder Basketball</b><span>8 sport</span></a></li>
+          <li><a href="/per4max-catalog?model=skye"><img src="/images/per4max/catalog/skye-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><b>Skye</b><span>4 everyday</span></a></li>
+          <li><a href="/per4max-catalog?model=thunder-mini"><img src="/images/per4max/catalog/thunder-mini-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><b>Thunder Mini</b><span>2 youth</span></a></li>
+          <li><a href="/per4max-catalog?model=batec-electric-2-electric-handbike"><img src="/images/per4max/catalog/batec-electric-2-electric-handbike-sm.webp" alt="" width="320" height="240" loading="lazy" decoding="async"><b>Batec Electric 2</b><span>3 handbikes</span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -594,10 +647,10 @@ fill="currentColor" stroke="none">
       <h2 class="serif display reveal">Get a player moving.</h2>
       <p class="prose reveal">Shopping for a chair? Start with PER4MAX. Want to help an athlete get one? We raise for one athlete at a time, so <a class="textlink" href="/contact?rsn=donor" style="font:inherit;letter-spacing:inherit;">talk to us</a>. Gifts to the Hustle &amp; Heart Fund keep athletes on court, then on the road.</p>
       <div class="p4-actions reveal">
-        <a class="btn" href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=close" target="_blank" rel="noopener" data-out="per4max-chair-close">See the Thunder Pickleball</a>
+        <a class="btn" href="/per4max-catalog">Open the 3D catalog</a>
+        <a class="btn ghost" href="https://per4max.com/collections/sport/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=close" target="_blank" rel="noopener" data-out="per4max-chair-close">See the Thunder Pickleball</a>
         <a class="btn ghost" href="/donate">Donate</a>
       </div>
-      <p class="p4-back reveal"><a class="textlink" href="/per4max-catalog" style="color:inherit;">See every PER4MAX chair in 3D</a></p>
       <p class="p4-back reveal"><a class="textlink" href="/sponsorship" style="color:inherit;">See all our partners</a></p>
     </div>
   </section>

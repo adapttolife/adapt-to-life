@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import {
+  FEATURED_SAMPLE,
+  SERIES,
+  EVENTS_AND_COMMUNITY,
+  UPCOMING_QUEUE,
+} from "../data/selkirk-gallery.mjs";
+import { renderSelkirkGallery } from "../scripts/build-selkirk.mjs";
+
+const url = (f) => new URL("../" + f, import.meta.url);
+const read = (f) => readFileSync(url(f), "utf8");
+
+test("public/selkirk.html is up to date with data/selkirk-gallery.mjs", () => {
+  const page = read("public/selkirk.html");
+  assert.equal(page, renderSelkirkGallery(), "Run `npm run selkirk`");
+});
+
+test("/selkirk leads with the partnership proposal link and Juan-voiced H01 sample", () => {
+  const page = read("public/selkirk.html");
+  assert.ok(page.includes('href="/selkirk-proposal"'), "links to /selkirk-proposal");
+  assert.ok(page.includes("Looking for the partnership proposal?"));
+  assert.ok(page.includes("Narrated by Juan Ortiz"));
+  assert.ok(page.includes(FEATURED_SAMPLE.video), "includes featured H01 video");
+  assert.ok(page.includes(FEATURED_SAMPLE.poster), "includes featured H01 poster");
+  assert.ok(
+    page.indexOf('href="/selkirk-proposal"') < page.indexOf('id="play-together"'),
+    "proposal link sits above the gallery shelves",
+  );
+});
+
+test("every lesson, court clip, and reel asset in data/selkirk-gallery.mjs exists on disk", () => {
+  const total = SERIES.reduce((n, s) => n + s.lessons.length, 0);
+  assert.equal(total, 35, "35 real lessons across 3 series");
+  assert.ok(existsSync(url("public" + FEATURED_SAMPLE.video)), FEATURED_SAMPLE.video);
+  assert.ok(existsSync(url("public" + FEATURED_SAMPLE.poster)), FEATURED_SAMPLE.poster);
+  for (const s of SERIES) {
+    for (const l of s.lessons) {
+      assert.ok(existsSync(url("public" + l.video)), `${l.code} video missing: ${l.video}`);
+      assert.ok(existsSync(url("public" + l.poster)), `${l.code} poster missing: ${l.poster}`);
+    }
+  }
+  for (const c of EVENTS_AND_COMMUNITY.clips) {
+    assert.ok(existsSync(url("public" + c.video)), c.video);
+    assert.ok(existsSync(url("public" + c.poster)), c.poster);
+  }
+  for (const r of EVENTS_AND_COMMUNITY.reels) {
+    assert.ok(existsSync(url("public" + r.poster)), r.poster);
+  }
+  assert.ok(UPCOMING_QUEUE.items.length >= 3, "upcoming queue lists real upcoming work");
+});
+
+test("/selkirk-proposal preserves the Founding Partner proposal and links to /selkirk", () => {
+  const page = read("public/selkirk-proposal.html");
+  assert.ok(page.includes('content="noindex, nofollow"'), "proposal stays unlisted");
+  assert.ok(page.includes('content="https://adapttolife.org/selkirk-proposal"'));
+  assert.ok(page.includes('href="/selkirk"'), "links back to /selkirk video gallery");
+  assert.ok(page.indexOf("Join us as a Founding Partner.") > 0);
+  assert.ok(
+    page.indexOf("Join us as a Founding Partner.") < page.indexOf('id="library"'),
+    "Founding Partner leads before the lesson library",
+  );
+  assert.ok(!/bread (&amp;|and) butter|bread-and-butter/i.test(page));
+});

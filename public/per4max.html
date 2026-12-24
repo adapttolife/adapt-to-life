@@ -31,7 +31,7 @@
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
-<script type="module" src="/js/chair-stage.js?v=33f1f53e"></script>
+<script type="module" src="/js/chair-stage.js?v=0fc5d8ff"></script>
 <style>
   /* PER4MAX, our partner wheelchair maker, and a plain guide to the pickleball
      wheelchair. Facts come from per4max.com and the October 2026 Thunder order
@@ -42,15 +42,14 @@
 
   /* 1. Hero: Juan in his own PER4MAX. */
   .p4-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(92svh,860px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(3.4rem,8vh,5rem); background:var(--photo-black); color:var(--cream); }
-  .p4-hero h1, .cb h2, .p4-lineup h2, .p4-lineup h3{ color:var(--cream); }
+  .p4-hero h1, .p4-lineup h2, .p4-lineup h3{ color:var(--cream); }
   .p4-hero figure{ position:absolute; inset:0 -10% 0 10%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 26%); mask-image:linear-gradient(90deg, transparent, #000 26%); }
   .p4-hero figure img{ width:100%; height:100%; object-fit:cover; object-position:60% 60%; display:block; }
   .p4-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(15,14,13,0.86) 0%, rgba(15,14,13,0.55) 34%, transparent 58%), linear-gradient(0deg, var(--photo-black) 0%, transparent 22%); }
   .p4-duo{ display:flex; align-items:center; gap:clamp(0.9rem,1.8vw,1.4rem); }
   .p4-duo .bh-atl{ height:clamp(56px,5.6vw,76px); width:auto; color:var(--cream); }
   .p4-duo .p4-logo{ width:clamp(150px,15vw,200px); height:auto; }
-  .bh-x{ flex:none; width:clamp(32px,3.2vw,44px); height:auto; overflow:visible; }
-  .bh-x path{ fill:none; stroke:#DFF23D; stroke-width:12; stroke-linecap:round; }
+  .p4-and{ flex:none; width:1px; height:clamp(38px,3.8vw,52px); background:var(--cream); opacity:0.5; }
   .p4-hero h1{ white-space:nowrap; margin-top:clamp(1.5rem,3vw,2.3rem); font-size:clamp(3rem,6.4vw,5.6rem); line-height:0.92; text-wrap:balance; }
   .p4-hero .lead{ max-width:33ch; margin-top:1.2rem; color:var(--cream-mute); }
   .p4-actions{ display:flex; flex-wrap:wrap; gap:0.8rem 1rem; margin-top:1.8rem; }
@@ -67,8 +66,8 @@
 
   /* 2. The blueprint. The section is a tall track; the view inside it sticks
      while the chair builds. js/chair-stage.js draws it. */
-  .cb{ --top:64px; --shift:0; --lift:0; position:relative; background:var(--photo-black); color:var(--cream); }
-  .cb-view{ position:relative; height:calc(100svh - var(--top)); max-height:1100px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse 62% 58% at 62% 52%, var(--night-raised) 0%, #171513 52%, var(--photo-black) 100%); }
+  .cb{ --top:71px; --shift:0; --lift:0; position:relative; background:var(--canvas); color:var(--ink); }
+  .cb-view{ position:relative; height:calc(100svh - var(--top)); max-height:1100px; overflow:hidden; isolation:isolate; background:var(--canvas); }
   html.ace-motion .cb:not(.is-fallback){ height:calc(100svh + 340svh); }
   html.ace-motion .cb:not(.is-fallback) .cb-view{ position:sticky; top:var(--top); }
   .cb-scene{ position:absolute; inset:0; }
@@ -77,50 +76,50 @@
   .cb.is-dragging{ user-select:none; -webkit-user-select:none; } .cb.is-dragging canvas{ cursor:grabbing; }
   .cb-say{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .cb-poster{ display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-  .cb.is-fallback .cb-poster{ display:block; -webkit-mask-image:radial-gradient(closest-side, #000 72%, transparent); mask-image:radial-gradient(closest-side, #000 72%, transparent); }
+  .cb.is-fallback .cb-poster{ display:block; }
   .cb-if-scroll{ display:none; } html.ace-motion .cb:not(.is-fallback) .cb-if-scroll{ display:inline; }
   .cb.is-fallback .cb-if-3d{ display:none; }
   .cb.is-fallback canvas, .cb.is-fallback .cb-pins, .cb.is-fallback .cb-bar, .cb.is-fallback .cb-leader, .cb.is-fallback .cb-paint{ display:none; }
   .cb-leader{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
-  .cb-leader path{ fill:none; stroke:var(--cream); stroke-width:1.25; opacity:0.75; }
+  .cb-leader path{ fill:none; stroke:var(--ink); stroke-width:1.25; }
   .cb-pins{ position:absolute; inset:0; pointer-events:none; visibility:hidden; opacity:0; transition:opacity .5s ease .3s; }
   .cb.is-live .cb-pins{ visibility:visible; opacity:1; }
-  .cb-pin{ position:absolute; left:-22px; top:-22px; width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; pointer-events:auto; cursor:pointer; color:var(--cream); }
-  .cb-pin i{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:700 0.75rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:rgba(15,14,13,0.82); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.55); transition:transform .2s var(--ease), background .2s ease, color .2s ease, opacity .2s ease; }
-  .cb-pin:hover i{ background:var(--cream); color:var(--photo-black); }
-  .cb-pin[aria-pressed="true"] i{ transform:scale(1.25); background:var(--orange); color:var(--photo-black); box-shadow:none; }
-  .cb.has-active .cb-pin:not([aria-pressed="true"], :hover, :focus-visible) i{ opacity:0.45; }
+  .cb-pin{ position:absolute; left:-22px; top:-22px; width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; pointer-events:auto; cursor:pointer; color:var(--ink); }
+  .cb-pin i{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:700 0.75rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:var(--paper); box-shadow:inset 0 0 0 1px var(--ink); transition:transform .2s var(--ease); }
+  .cb-pin:hover i{ background:var(--ink); color:var(--paper); }
+  .cb-pin[aria-pressed="true"] i{ transform:scale(1.25); background:var(--orange-ink); color:var(--paper); box-shadow:none; }
+  .cb.has-active .cb-pin:not([aria-pressed="true"], :hover, :focus-visible) i{ color:var(--muted); box-shadow:inset 0 0 0 1px var(--muted); }
   .cb-pin:focus-visible{ outline:none; }
-  .cb-pin:focus-visible i{ outline:2px solid var(--orange-hot); outline-offset:3px; }
-  .cb-angle{ position:absolute; left:0; top:0; margin:-1.7rem 0 0 -0.4rem; opacity:0; pointer-events:none; font:800 1.15rem/1 var(--font-display); font-variant-numeric:tabular-nums; color:var(--cream); text-shadow:0 0 12px var(--photo-black); }
+  .cb-pin:focus-visible i{ outline:2px solid var(--ink); outline-offset:3px; }
+  .cb-angle{ position:absolute; left:0; top:0; margin:-1.7rem 0 0 -0.4rem; opacity:0; pointer-events:none; font:800 1.15rem/1 var(--font-display); font-variant-numeric:tabular-nums; color:var(--orange-ink); }
 
   .cb-panel{ position:absolute; z-index:2; pointer-events:none; }
   .cb-panel > *{ pointer-events:auto; }
   .cb-intro h2{ font-size:clamp(1.9rem,3vw,2.7rem); line-height:1; max-width:12ch; text-wrap:balance; }
-  .cb-intro p{ margin-top:0.7rem; max-width:32ch; color:var(--cream-mute); line-height:1.45; }
+  .cb-intro p{ margin-top:0.7rem; max-width:32ch; color:var(--ink-soft); line-height:1.45; }
   .cb-parts{ list-style:none; margin:0; padding:0; counter-reset:p; }
-  .cb-parts button{ display:flex; align-items:baseline; gap:0.7rem; padding:0.44rem 0; border:0; background:none; color:var(--cream-mute); font:700 1.02rem/1.25 var(--font-body); text-align:left; cursor:pointer; transition:color .2s ease; }
-  .cb-parts button::before{ counter-increment:p; content:counter(p); min-width:1.1rem; font-variant-numeric:tabular-nums; font-weight:600; font-size:0.85rem; color:var(--cream-faint); }
-  .cb-parts button:hover{ color:var(--cream); }
-  .cb-parts button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:3px; border-radius:4px; }
-  .cb-parts .is-on button{ color:var(--cream); font-weight:800; }
-  .cb-parts .is-on button::before{ color:var(--orange); }
-  .cb-parts p{ display:none; color:var(--cream-mute); line-height:1.48; }
+  .cb-parts button{ display:flex; align-items:baseline; gap:0.7rem; padding:0.44rem 0; border:0; background:none; color:var(--ink-soft); font:700 1.02rem/1.25 var(--font-body); text-align:left; cursor:pointer; transition:color .2s ease; }
+  .cb-parts button::before{ counter-increment:p; content:counter(p); min-width:1.1rem; font-variant-numeric:tabular-nums; font-weight:600; font-size:0.85rem; color:var(--muted); }
+  .cb-parts button:hover{ color:var(--ink); }
+  .cb-parts button:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; border-radius:4px; }
+  .cb-parts .is-on button{ color:var(--ink); font-weight:800; }
+  .cb-parts .is-on button::before{ color:var(--orange-ink); }
+  .cb-parts p{ display:none; color:var(--ink-soft); line-height:1.48; }
   .cb-parts .is-on p{ display:block; }
   .cb-step{ display:none; }
 
   .cb-bar{ position:absolute; z-index:2; display:flex; align-items:center; gap:1rem; }
-  .cb-btn{ min-height:44px; padding:0 1.05rem; border:0; border-radius:999px; background:rgba(249,247,242,0.1); color:var(--cream); font:700 0.95rem/1 var(--font-body); cursor:pointer; white-space:nowrap; transition:background .2s ease; }
-  .cb-btn:hover{ background:rgba(249,247,242,0.18); }
-  .cb-btn:focus-visible, .cb-range:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:3px; }
-  .cb-btn--main{ background:var(--cream); color:var(--photo-black); min-width:9.4rem; }
-  .cb-btn--main:hover{ background:var(--sand); }
+  .cb-btn{ min-height:44px; padding:0 1.05rem; border:0; border-radius:999px; background:rgba(59,59,70,0.08); color:var(--ink); font:700 0.95rem/1 var(--font-body); cursor:pointer; white-space:nowrap; transition:background .2s ease; }
+  .cb-btn:hover{ background:rgba(59,59,70,0.15); }
+  .cb-btn:focus-visible, .cb-range:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+  .cb-btn--main{ background:var(--ink); color:var(--paper); min-width:9.4rem; }
+  .cb-btn--main:hover{ background:var(--night); }
   .cb-range{ --p:0%; flex:1; min-width:90px; height:44px; margin:0; appearance:none; -webkit-appearance:none; background:none; cursor:pointer; }
-  .cb-range::-webkit-slider-runnable-track{ height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange) var(--p), rgba(249,247,242,0.24) var(--p)); }
-  .cb-range::-moz-range-track{ height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange) var(--p), rgba(249,247,242,0.24) var(--p)); }
-  .cb-range::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; margin-top:-7.5px; border-radius:50%; background:var(--cream); }
-  .cb-range::-moz-range-thumb{ width:18px; height:18px; border:0; border-radius:50%; background:var(--cream); }
-  .cb-note{ position:absolute; z-index:2; margin:0; font-size:var(--fs-meta); line-height:1.4; color:var(--cream-faint); }
+  .cb-range::-webkit-slider-runnable-track{ height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange-ink) var(--p), var(--rule-strong) var(--p)); }
+  .cb-range::-moz-range-track{ height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange-ink) var(--p), var(--rule-strong) var(--p)); }
+  .cb-range::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; margin-top:-7.5px; border-radius:50%; background:var(--ink); }
+  .cb-range::-moz-range-thumb{ width:18px; height:18px; border:0; border-radius:50%; background:var(--ink); }
+  .cb-note{ position:absolute; z-index:2; margin:0; font-size:var(--fs-meta); line-height:1.4; color:var(--muted); }
 
   @media (min-width:961px){
     .cb-view{ min-height:560px; }
@@ -136,14 +135,13 @@
     .cb-pin i{ width:18px; height:18px; }
   }
   @media (min-width:961px) and (max-height:860px){
-    .cb-intro h2{ font-size:1.8rem; max-width:none; } .cb-intro p{ display:none; }
+    .cb-intro h2{ font-size:1.8rem; max-width:none; } .cb-intro p{ font-size:0.96rem; line-height:1.4; }
     .cb-parts button{ padding:0.3rem 0; font-size:0.96rem; } .cb-parts{ padding-bottom:6.6rem; } .cb-parts p{ height:6rem; font-size:0.94rem; line-height:1.4; }
   }
   @media (max-width:960px){
-    .cb-view{ display:flex; flex-direction:column; background:radial-gradient(ellipse 90% 44% at 50% 30%, var(--night-raised) 0%, #171513 55%, var(--photo-black) 100%); }
+    .cb-view{ display:flex; flex-direction:column; }
     .cb-scene{ position:relative; inset:auto; flex:1 1 auto; min-height:0; order:-1; }
-    .cb-scene canvas{ -webkit-mask-image:linear-gradient(#000 86%, transparent); mask-image:linear-gradient(#000 86%, transparent); }
-    .cb-panel{ position:relative; flex:none; height:9.4rem; padding:0 var(--gutter); }
+    .cb-panel{ position:relative; flex:none; height:10.6rem; padding:0 var(--gutter); }
     .cb-intro h2{ font-size:1.65rem; line-height:1.05; padding-right:6.6rem; max-width:none; }
     .cb-intro p{ margin-top:0.6rem; }
     .cb-intro p{ max-width:40ch; }
@@ -158,8 +156,8 @@
     .cb-parts li:nth-child(4) button::before{ content:"4 of 9"; } .cb-parts li:nth-child(5) button::before{ content:"5 of 9"; } .cb-parts li:nth-child(6) button::before{ content:"6 of 9"; }
     .cb-parts li:nth-child(7) button::before{ content:"7 of 9"; } .cb-parts li:nth-child(8) button::before{ content:"8 of 9"; } .cb-parts li:nth-child(9) button::before{ content:"9 of 9"; }
     .cb-step{ display:flex; gap:0.4rem; position:absolute; right:var(--gutter); top:0; }
-    .cb-step button{ width:44px; height:44px; padding:0; border:0; border-radius:50%; display:grid; place-items:center; background:rgba(249,247,242,0.12); color:var(--cream); cursor:pointer; }
-    .cb-step button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; }
+    .cb-step button{ width:44px; height:44px; padding:0; border:0; border-radius:50%; display:grid; place-items:center; background:rgba(59,59,70,0.08); color:var(--ink); cursor:pointer; }
+    .cb-step button:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
     .cb-step svg{ width:18px; height:18px; }
     .cb-step button:first-child svg{ transform:rotate(180deg); }
     .cb-bar{ position:relative; flex:none; padding:0 var(--gutter); gap:0.7rem; }
@@ -188,14 +186,14 @@
   /* Once it is built and no part is open: the frame in PER4MAX's colors. */
   .cb-paint{ position:absolute; left:0; bottom:0; margin:0; padding:0; border:0; min-width:0; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s .35s; }
   .cb.is-built:not(.has-active) .cb-paint{ opacity:1; visibility:visible; transition:opacity .35s ease; }
-  .cb-paint legend{ padding:0; font-size:1rem; color:var(--cream-mute); }
-  .cb-paint legend b{ color:var(--cream); }
+  .cb-paint legend{ padding:0; font-size:1rem; color:var(--ink-soft); }
+  .cb-paint legend b{ color:var(--ink); }
   .cb-swatches{ display:flex; margin:0.1rem 0 0 -9px; }
   .cb-swatches button{ width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; cursor:pointer; }
-  .cb-swatches i{ width:26px; height:26px; border-radius:50%; background:var(--c, linear-gradient(135deg, var(--paper), var(--muted) 58%, var(--sand))); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.3); transition:box-shadow .2s ease; }
-  .cb-swatches button[aria-pressed="true"] i{ box-shadow:0 0 0 3px var(--photo-black), 0 0 0 5px var(--cream); }
-  .cb-swatches button:focus-visible{ outline:none; } .cb-swatches button:focus-visible i{ outline:2px solid var(--orange-hot); outline-offset:6px; }
-  .cb-paint a{ display:inline-flex; align-items:center; min-height:44px; color:var(--cream); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+  .cb-swatches i{ width:26px; height:26px; border-radius:50%; background:var(--c, linear-gradient(135deg, var(--paper), var(--muted) 58%, var(--paper))); box-shadow:inset 0 0 0 1px var(--rule-strong); transition:box-shadow .2s ease; }
+  .cb-swatches button[aria-pressed="true"] i{ box-shadow:0 0 0 3px var(--canvas), 0 0 0 5px var(--ink); }
+  .cb-swatches button:focus-visible{ outline:none; } .cb-swatches button:focus-visible i{ outline:2px solid var(--ink); outline-offset:6px; }
+  .cb-paint a{ display:inline-flex; align-items:center; min-height:44px; color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
   @media (max-width:960px){
     .cb-paint{ left:var(--gutter); right:var(--gutter); bottom:auto; top:0; }
     .cb.is-built:not(.has-active) .cb-intro{ visibility:hidden; }
@@ -444,7 +442,7 @@ fill="currentColor" stroke="none">
 -338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
 5 163 15 201 25 97 17 99 -102 26z"/>
 </g></svg>
-        <svg class="bh-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path d="M17 15 Q48 46 84 86"/><path d="M83 14 Q52 47 15 85"/></svg>
+        <span class="p4-and" aria-hidden="true"></span>
         <img class="p4-logo" src="/images/partners/per4max-white.webp" alt="PER4MAX" width="301" height="69">
       </div>
       <h1 class="serif display">The chair is <br>half <em class="italic" style="color:var(--orange)">the game.</em></h1>
@@ -460,7 +458,7 @@ fill="currentColor" stroke="none">
   <!-- 2. THE BLUEPRINT. PER4MAX's Thunder Pickleball, as our own 3D model,
        labeled as one. Everything a visitor
        can read is here in HTML; js/chair-stage.js only draws and points. -->
-  <section class="cb on-dark" id="chair" data-chair aria-labelledby="cbTitle">
+  <section class="cb" id="chair" data-chair aria-labelledby="cbTitle">
     <div class="cb-view" data-chair-view>
       <div class="cb-panel">
         <div class="cb-intro">
@@ -555,7 +553,7 @@ fill="currentColor" stroke="none">
   <!-- 4. PER4MAX. Facts from per4max.com/pages/about, read Dec 23 2026. -->
   <section class="band tint" id="per4max" aria-labelledby="p4Who">
     <div class="wrap p4-story">
-      <figure class="reveal"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s PER4MAX chair mid serve: green spokes, white frame, red rims and orange casters" width="1600" height="1345" loading="lazy" decoding="async"><figcaption>Juan&rsquo;s PER4MAX, mid serve. <a class="textlink" href="/juan" style="font:inherit;letter-spacing:inherit;">Meet Juan</a></figcaption></figure>
+      <figure class="reveal"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s PER4MAX chair mid serve: green spokes, white frame, red tires and orange casters" width="1600" height="1345" loading="lazy" decoding="async"><figcaption>Juan&rsquo;s PER4MAX, mid serve. <a class="textlink" href="/juan" style="font:inherit;letter-spacing:inherit;">Meet Juan</a></figcaption></figure>
       <div class="reveal">
         <h2 class="serif statement" id="p4Who">Built by the people who use them.</h2>
         <p class="prose">Willie Hernandez started building his own chairs in 1999, as an engineering student and wheelchair athlete at the University of Texas at Arlington. He went on to be a three-time Team USA Paralympian. He still leads design at PER4MAX.</p>

@@ -6,12 +6,14 @@
 // from their studio photos and built in Blender
 // (assets/3d/pickleball-chair/build_chair.py). Lengths here are in inches.
 //
-// How it draws. While the chair is apart each piece is a dark solid that hides
-// what is behind it, plus glowing lines of a constant width on screen (quads,
+// How it draws. While the chair is apart it is an ink drawing on the page: each
+// piece is a paper solid that hides what is behind it, plus ink lines of a
+// constant width on screen (quads,
 // because WebGL's own lines are one pixel and vanish on a phone). Lines hidden
 // behind the chair show faintly, the way a draftsman draws them. As the last
-// part lands, a paint line climbs from the floor and leaves the real thing below
-// it: brushed aluminum, anodized black, rubber and cloth in studio light.
+// part lands, the drawing turns into the real thing from the floor up: brushed
+// aluminum, anodized black, rubber and cloth in daylight, on its own shadow. No
+// glow, no grid (Alec, Dec 24 2026: "way better visuals and look less like ai").
 // Drawing stops when nothing moves or the stage is off screen.
 //
 // One number runs it: `a`, 0 taken apart, 1 built. Scrolling sets it, and so do
@@ -162,11 +164,10 @@ async function start() {
     uScan: { value: 1 },
   };
 
-  // How painted a point at height vY is, and the bright wet edge of the paint.
+  // How far a point at height vY has turned from drawing to real.
   const PAINTED = /* glsl */ `
-          float painted = smoothstep(0.0, 4.5, uPaint - vY);
-          float wet = exp(-pow((uPaint - vY - 0.8) / 0.9, 2.0)) * step(-0.99, uPaint) * step(uPaint, 35.99);`;
-  // Constant width lines with a soft halo, so the glow needs no extra pass.
+          float painted = smoothstep(0.0, 4.5, uPaint - vY);`;
+  // Constant width ink lines.
   const quad = new THREE.InstancedBufferGeometry();
   quad.setAttribute(
     "position",
@@ -199,15 +200,14 @@ async function start() {
       gl_Position = c;
     }`;
   const LINE_F = /* glsl */ `
-    uniform vec3 uCol; uniform float uA0, uScan, uHalo, uPaint, uKeep;
+    uniform vec3 uCol; uniform float uA0, uScan, uPaint, uKeep;
     varying float vV, vY, vL;
     void main(){
       if (vY > uScan) discard;
       float d = abs(vV);
       float core = 1.0 - smoothstep(0.16, 0.34, d);
-      float halo = pow(1.0 - d, 3.0) * uHalo;
-      float hot = (1.0 - smoothstep(0.0, 2.2, uScan - vY)) * step(uScan, 80.0);
-      gl_FragColor = vec4(uCol * (1.0 + hot), 1.0) * (core + halo) * (uA0 * mix(1.0, uKeep, smoothstep(0.0, 4.5, uPaint - vY)) + hot * 0.6);
+      float a = clamp(core * uA0 * mix(1.0, uKeep, smoothstep(0.0, 4.5, uPaint - vY)), 0.0, 1.0);
+      gl_FragColor = vec4(uCol * a, a);
     }`;
   const lineMat = (hidden, defines = {}) =>
     new THREE.ShaderMaterial({
@@ -219,13 +219,12 @@ async function start() {
       blending: THREE.CustomBlending,
       blendEquation: THREE.AddEquation,
       blendSrc: THREE.OneFactor,
-      blendDst: THREE.OneFactor,
+      blendDst: THREE.OneMinusSrcAlphaFactor,
       uniforms: {
         ...shared,
         uW: { value: 1 },
-        uCol: { value: vec("#ff5c39") },
+        uCol: { value: vec("#3b3b46") },
         uA0: { value: 0.5 },
-        uHalo: { value: 0.2 },
         uKeep: { value: 1 }, // how much of a line stays once it is painted
         uA: { value: new THREE.Vector3() },
         uB: { value: new THREE.Vector3() },
@@ -246,8 +245,8 @@ async function start() {
     return m;
   };
 
-  // The floor: drafting paper that fades out, a ring of tick marks around the
-  // chair, and light where the two big wheels touch.
+  // The floor: nothing but the chair's own shadow, darkest where the two big
+  // wheels touch.
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(320, 320),
     new THREE.ShaderMaterial({
@@ -263,30 +262,16 @@ async function start() {
             0,
           ),
         },
-        uTurn: { value: 0 },
-        uIn: { value: 1 },
-        uGrid: { value: 1 },
       },
       vertexShader: `varying vec2 vP; void main(){ vP = position.xy * vec2(1.0, -1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
-        uniform vec4 uTouch; uniform float uTurn, uIn, uGrid; varying vec2 vP;
-        float grid(vec2 p, float s, float w){ vec2 q = p / s, d = fwidth(q); vec2 g = abs(fract(q - 0.5) - 0.5) / max(d, 1e-4); return 1.0 - smoothstep(w - 0.5, w + 0.5, min(g.x, g.y)); }
+        uniform vec4 uTouch; varying vec2 vP;
         void main(){
-          float r = length(vP), aa = fwidth(r);
-          float fade = exp(-pow(r / 62.0, 2.0) * 1.3);
-          float a = (grid(vP, 3.0, 0.45) * 0.075 + grid(vP, 12.0, 0.6) * 0.2) * uGrid;
-          float t = atan(vP.y, vP.x) + uTurn;
-          float ring = 1.0 - smoothstep(0.0, aa * 1.3, abs(r - 31.0));
-          float deg = abs(fract(t / 6.2831853 * 72.0) - 0.5) * 2.0;
-          float big = step(0.5, 1.0 - step(0.5, mod(floor(t / 6.2831853 * 72.0 + 0.5), 6.0)));
-          float tick = smoothstep(0.9, 0.96, deg) * step(31.0, r) * step(r, mix(32.4, 34.2, big));
-          float arc = (1.0 - smoothstep(0.0, aa * 1.6, abs(r - 36.0))) * step(0.55, fract((t - uTurn * 2.4) / 6.2831853 * 3.0));
-          a = a * fade + (ring * 0.42 + tick * 0.55 + arc * 0.34) * uGrid;
+          vec2 q = (vP - vec2(0.0, 1.5)) * vec2(1.0, 0.86);
+          float pool = exp(-pow(length(q) / 17.0, 4.0)) * 0.17 + exp(-pow(length(q) / 25.0, 2.0)) * 0.13;
           float touch = 0.0;
-          for (int i = 0; i < 2; i++) { vec2 q = vP - vec2(i == 0 ? uTouch.x : -uTouch.x, 0.0); touch += exp(-dot(q * vec2(1.0, 0.42), q * vec2(1.0, 0.42)) * 0.12) * uTouch.w; }
-          float pool = exp(-pow(r / 26.0, 2.0)) * 0.1;
-          vec3 c = mix(vec3(0.98, 0.9, 0.82), vec3(1.0, 0.36, 0.22), 0.78);
-          gl_FragColor = vec4(c, (a + touch * 0.5 + pool) * uIn);
+          for (int i = 0; i < 2; i++) { vec2 t = (vP - vec2(i == 0 ? uTouch.x : -uTouch.x, 0.0)) * vec2(1.0, 0.36); touch += exp(-dot(t, t) * 0.34); }
+          gl_FragColor = vec4(0.09, 0.082, 0.075, (pool + touch * 0.42) * uTouch.w);
         }`,
     }),
   );
@@ -294,17 +279,18 @@ async function start() {
   floor.renderOrder = -2;
   scene.add(floor);
 
+  // Ink. The frame is drawn heaviest, the way a draftsman weights an outline.
   const LOOK = {
-    frame: ["#ff5c39", 0.62],
-    wheels: ["#efe4d6", 0.4],
-    rims: ["#ff8a6f", 0.62],
-    casters: ["#ff765b", 0.5],
-    fifth: ["#ff5c39", 0.62],
-    seat: ["#efe4d6", 0.44],
-    back: ["#efe4d6", 0.44],
-    foot: ["#ff5c39", 0.62],
-    guards: ["#efe4d6", 0.46],
-    props: ["#efe4d6", 0.4],
+    frame: ["#23201d", 0.92],
+    wheels: ["#3b3b46", 0.62],
+    rims: ["#3b3b46", 0.8],
+    casters: ["#23201d", 0.8],
+    fifth: ["#23201d", 0.86],
+    seat: ["#3b3b46", 0.7],
+    back: ["#3b3b46", 0.7],
+    foot: ["#23201d", 0.9],
+    guards: ["#3b3b46", 0.7],
+    props: ["#3b3b46", 0.6],
   };
   const leadSegs = [];
   for (let i = 0; i < 17; i++) leadSegs.push(i / 17, 0, 0, (i + 0.52) / 17, 0, 0);
@@ -522,7 +508,7 @@ async function start() {
       tread: `vec2 q = vec2(atan(p.y, p.z) * 13.0 / 0.1 + abs(p.x) * 7.0, 0.0);
        return 0.1 * sin(q.x * 6.2832) * (1.0 - smoothstep(0.25, 0.7, fwidth(abs(p.x) * 7.0 + length(p.yz) * 0.0) + fwidth(p.y) * 10.0 + fwidth(p.z) * 10.0)) - 0.03;`,
     };
-  // Every material draws as a dark blueprint solid while the chair is apart, and
+  // Every material draws as a plain paper solid while the chair is apart, and
   // turns into the real thing below the paint line. The ball bag's net is one
   // sheet: its six sided holes are cut here, and far away it fades to a veil.
   function blueprint(mat, name) {
@@ -591,14 +577,14 @@ async function start() {
           "#include <dithering_fragment>",
           /* glsl */ `
           float f = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.4);
-          vec3 hot = vec3(1.0, 0.36, 0.22);
+          vec3 mark = vec3(0.902, 0.298, 0.165);
           float vY = vUp;
           ${PAINTED}
-          vec3 c = mix(vec3(0.082, 0.074, 0.067) + hot * f * 0.3, gl_FragColor.rgb, painted) + hot * wet * 0.5;
-          c += hot * uGlow * (mix(0.1, 0.02, painted) + f * mix(0.75, 0.3, painted));
-          c += hot * (1.0 - smoothstep(0.0, 1.6, uScan - vUp)) * step(uScan, 80.0);
+          vec3 sheet = vec3(0.976, 0.969, 0.949) - f * 0.13;
+          sheet = mix(sheet, mark, uGlow * 0.42);
+          vec3 c = mix(sheet, mix(gl_FragColor.rgb, mark, uGlow * f * 0.5), painted);
           ${name === "ball" ? "// The seat shades the front of the balls in the bag.\n c *= 1.0 - 0.55 * smoothstep(-9.6, -8.2, vAt.z) * step(12.0, vAt.y);" : ""}
-          gl_FragColor = vec4(mix(vec3(0.075, 0.068, 0.062), c, uDim), ${net ? "netting(vNet)" : "1.0"});`,
+          gl_FragColor = vec4(mix(vec3(0.937, 0.910, 0.863), c, uDim), ${net ? "netting(vNet)" : "1.0"});`,
         );
     };
     return own;
@@ -648,7 +634,7 @@ async function start() {
     put(-x, 0.4, x, 0.4);
     const m = lineMesh(segs, lineMat(false));
     m.material.depthTest = false;
-    m.material.uniforms.uCol.value = vec("#f9f7f2");
+    m.material.uniforms.uCol.value = vec("#b9391e");
     m.renderOrder = 4;
     scene.add(m);
     return {
@@ -708,7 +694,7 @@ async function start() {
     dragPitch: 0,
     vYaw: 0,
     look: CENTER.clone(),
-    scan: REDUCED || CAPTURE ? 999 : 0,
+    scan: 999,
     last: 0,
     quiet: 0,
     on: false,
@@ -727,7 +713,7 @@ async function start() {
     return clamp01((top - r.top) / room / 0.88);
   }
   function partAt(a) {
-    if (a < 0.012 || a > PAINT[0] + 0.02) return null;
+    if (a < 0.012 || a > PAINT[1]) return null;
     let i = PARTS.length - 1;
     while (i && a < windowOf(i)[0] + LEN * 0.12) i--;
     return PARTS[i];
@@ -752,7 +738,7 @@ async function start() {
       g.spin.rotation.x = g.p.spin * (1 - k);
       if (g.p.part === "wheels") touch = Math.max(touch, k);
       // The dashed line home, as an exploded drawing has.
-      const on = g.i && w < 0.985 && g.outer.visible;
+      const on = w < 0.985 && g.outer.visible && g.i > 0;
       g.lead.visible = on;
       if (on) {
         g.outer.updateMatrixWorld(true);
@@ -760,15 +746,13 @@ async function start() {
         g.spin.localToWorld(tmp);
         g.lead.material.uniforms.uA.value.copy(tmp);
         g.lead.material.uniforms.uB.value.copy(g.home);
-        g.lead.material.uniforms.uA0.value = 0.42 * (1 - k * 0.8);
-        g.lead.material.uniforms.uHalo.value = 0.08;
+        g.lead.material.uniforms.uA0.value = 0.6 * (1 - k * 0.8);
       }
     }
     // The paint line climbs from under the floor to over the backrest.
     shared.uSolid.value = seg(a, ...PAINT);
     shared.uPaint.value = lerp(-1, 36, shared.uSolid.value);
-    floor.material.uniforms.uTouch.value.w = touch * (0.35 + 0.65 * seg(a, 0.85, 1));
-    floor.material.uniforms.uTurn.value = a * 1.1;
+    floor.material.uniforms.uTouch.value.w = touch * (0.3 + 0.7 * seg(a, 0.85, 1));
   }
 
   function shade(dt) {
@@ -801,10 +785,8 @@ async function start() {
         // Once it is solid it has edges of its own, so the drawn ones go.
         v.uKeep.value = real ? 0.06 + g.pulse * 0.2 : g.p.part === "wheels" ? 1.1 : 0.2;
         v.uW.value = 1.12 + g.pulse * 0.45;
-        v.uHalo.value = lerp(0.24, 0.08, solid) + g.pulse * 0.32;
-        h.uA0.value = g.alpha * 0.17 * g.dim;
+        h.uA0.value = g.alpha * 0.13 * g.dim;
         h.uKeep.value = 0.08;
-        h.uHalo.value = 0;
       }
     }
     const cam =
@@ -975,10 +957,6 @@ async function start() {
       ? state.target
       : lerp(state.a, state.target, 1 - Math.exp(-dt * 7));
     if (Math.abs(state.a - state.target) < 0.0005) state.a = state.target;
-    if (state.scan < 60) {
-      state.scan = Math.min(60, state.scan + dt * 46);
-      if (state.scan >= 60) state.scan = 999;
-    }
     shared.uScan.value = state.scan;
     if (!drag && Math.abs(state.vYaw) > 0.02) {
       state.dragYaw += state.vYaw * dt * 60;
@@ -992,9 +970,7 @@ async function start() {
     draw();
     // Rest once nothing has changed for a while; any input wakes it.
     state.quiet =
-      Math.abs(before - state.a) > 0.0002 || drag || state.scan < 60
-        ? 0
-        : state.quiet + gap / 1000;
+      Math.abs(before - state.a) > 0.0002 || drag ? 0 : state.quiet + gap / 1000;
     if (state.quiet < (REDUCED ? 1.2 : 14)) wake(true);
   }
   function wake(keep) {
@@ -1157,7 +1133,6 @@ async function start() {
         size: across,
         y = 13.2,
         solid,
-        grid = 1,
         props = true,
         cam,
       } = {}) {
@@ -1183,7 +1158,6 @@ async function start() {
         scene.updateMatrixWorld(true);
         shade(0);
         aim(0);
-        floor.material.uniforms.uGrid.value = grid;
         floor.visible = !cam;
         floor.material.uniforms.uTouch.value.x =
           chair.touch ?? CHAIR.hubX + CHAIR.wheelR * Math.sin(CHAIR.camber);

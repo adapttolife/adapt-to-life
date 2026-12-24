@@ -155,21 +155,11 @@
   .bb-quote blockquote p{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.75rem,4.4vw,3.3rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); text-wrap:balance; }
   .bb-quote figcaption{ margin-top:1.4rem; font-family:var(--font-label); font-weight:800; font-size:0.76rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--cream-mute); }
 
-  /* Bread & Butter's own photos: a row on a desktop, a swipe on a phone. */
-  .bb-rail{ list-style:none; margin:clamp(2rem,3.6vw,2.8rem) 0 0; padding:0 0 0.6rem; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:clamp(0.7rem,1.6vw,1.1rem); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; }
-  .bb-rail > li{ scroll-snap-align:start; }
-  .bb-rail figure{ margin:0; }
-  .bb-rail img{ display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:18px; background:var(--night); box-shadow:0 24px 50px -32px rgba(15,14,13,0.6); }
-  .bb-rail-white{ border-radius:18px; background:var(--paper); }
-  .bb-rail-white img{ background:transparent; object-fit:contain; mix-blend-mode:multiply; box-shadow:none; }
-  .bb-rail figcaption{ margin-top:0.6rem; font-family:var(--font-label); font-weight:700; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange-ink); }
-  @media (max-width:760px){ .bb-rail{ grid-auto-columns:70%; } }
   .bb-credit{ margin-top:0.8rem; font-size:0.86rem; color:var(--muted); }
 
   /* ==========================================================================
      /selkirk: an unlisted page for one reader (noindex, not in the sitemap,
-     not linked from the site). Built on the Bread & Butter page's parts
-     (bb-*), with its own sections (sk-*).
+     not linked from the site). Shared parts are bb-*, its own sections sk-*.
      ========================================================================== */
   .sk-lede-2{ margin-top:0.9rem; font-weight:700; font-size:1.1rem; color:var(--cream); max-width:46ch; }
   .sk-record{ padding:clamp(1.4rem,3.5vw,2.4rem) 0 clamp(3rem,6vw,4.5rem); }
@@ -194,7 +184,7 @@
   .sk-phone:hover{ transform:rotate(0deg) translateY(-4px); }
   .sk-phone:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:4px; }
   .sk-phone img{ display:block; width:100%; height:auto; border-radius:31px; }
-  .sk-phone-cap{ display:block; padding:0.75rem 0 0.35rem; text-align:center; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream); }
+  .sk-phone-cap{ display:block; text-wrap:balance; padding:0.75rem 0 0.35rem; text-align:center; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream); }
   .sk-next-inner{ display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:clamp(1.6rem,4vw,3.5rem); align-items:center; }
   .sk-next-copy .sub + .sub, .sk-close .sub + .sub{ margin-top:0.9rem; }
   .sk-next-clip{ border-radius:20px; transform:rotate(-2deg); box-shadow:0 34px 60px -26px rgba(0,0,0,0.75); }
@@ -707,9 +697,9 @@ fill="currentColor" stroke="none">
       </ul>
       <div class="actions reveal" style="margin-top:1.6rem;"><a class="btn" href="#tiers">See the partnership</a></div>
     </div>
-    <a class="sk-phone reveal" href="#together">
-      <img src="/images/selkirk/end-card.webp" alt="The closing card on our lessons: Presented by Selkirk, a lesson from Adapt To Life" width="540" height="960" loading="lazy" decoding="async">
-      <span class="sk-phone-cap">See it close a lesson</span>
+    <a class="sk-phone reveal" href="#tiers">
+      <img src="/images/selkirk/founding-end-card.webp" alt="The Founding Partner closing card: Presented by Selkirk, with the Adapt To Life logo" width="540" height="960" loading="lazy" decoding="async">
+      <span class="sk-phone-cap">Every pickleball video and post</span>
     </a>
   </div>
 </section>
@@ -1102,7 +1092,7 @@ fill="currentColor" stroke="none">
         <ul class="sk-lead-gets">
           <li><b>The closing card.</b> &ldquo;Presented by Selkirk&rdquo; or &ldquo;Sponsored by Selkirk&rdquo; at the end of every pickleball video and post.</li>
           <li><b>One spotlight video,</b> dedicated to Selkirk.</li>
-          <li><b>The road and Train to Compete,</b> both in your name.</li>
+          <li><b>Court time, Train to Compete and the road,</b> all in your name.</li>
           <li><b>The only paddle brand</b> we name as a crew sponsor, for the year.</li>
           <li><b>First call on naming the Chicago Classic,</b> presented by Adapt To Life, once it has a date.</li>
           <li><b>Your logo beside our goal,</b> and room to plan several seasons.</li>
@@ -1413,19 +1403,6 @@ fill="currentColor" stroke="none">
         });
       });
     }
-  })();
-</script>
-
-<script>
-  (function(){
-    var b = document.getElementById('bbCopy');
-    if (!b) return;
-    b.addEventListener('click', function(){
-      var code = b.getAttribute('data-code');
-      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy code'; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function(){});
-      else { var r = document.createRange(); r.selectNodeContents(document.getElementById('bbCode')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    });
   })();
 </script>
 

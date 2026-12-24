@@ -346,7 +346,7 @@ export function renderMoneyWall(opts, where = "page") {
     return [
       `<section class="rh" id="${o.id}" aria-labelledby="${o.id}-title">`,
       `<div class="wrap rh-grid">`,
-      `<div class="rh-head"><h2 id="${o.id}-title">${o.title}</h2><p class="rh-sub">${o.line}</p><p class="rh-go"><a href="/sponsorship#along" class="textlink">See who we work with <span class="arrow">${icon("arrow")}</span></a></p></div>`,
+      `<div class="rh-head"><h2 id="${o.id}-title">${o.title}</h2><p class="rh-sub">${o.line}</p><p class="rh-go"><a href="/sponsorship#along" class="textlink">See who we work with <span class="arrow">${icon("arrow", "bold")}</span></a></p></div>`,
       REACH(true),
       `</div>`,
       `</section>`,

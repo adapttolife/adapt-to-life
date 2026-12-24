@@ -133,5 +133,5 @@ test("the Selkirk proposal leads with Founding Partner and pitches no other padd
   const at = (w) => page.indexOf(w);
   assert.ok(at("Join us as a Founding Partner.") > 0);
   assert.ok(at("Join us as a Founding Partner.") < at('id="library"'));
-  assert.ok(!/bread (&amp;|and) butter|bread-and-butter/i.test(page));
+  assert.ok(!/bread (&amp;|&|and) butter|bread-and-butter/i.test(page));
 });

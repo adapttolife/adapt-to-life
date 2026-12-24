@@ -532,11 +532,13 @@ fill="currentColor" stroke="none">
     .rh-grid{ display:grid; gap:var(--s-8); border-top:1px solid var(--rule-light); padding-top:var(--chapter-gap); }
     .rh-head h2{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(2.6rem,4.6vw,4.25rem); line-height:0.94; letter-spacing:-0.03em; color:var(--ink); text-wrap:balance; }
     .rh-sub{ margin:var(--s-3) 0 0; font-size:clamp(1.0625rem,1.3vw,1.2rem); line-height:1.45; color:var(--ink-soft); }
-    .rh-go{ margin:var(--s-3) 0 0; }
-    .rh-go .textlink{ color:var(--orange-ink); border-color:var(--orange-ink); }
+    .rh-go{ margin:var(--s-1) 0 0; }
+    /* a real 44px target, with the underline kept under the words */
+    .rh-go .textlink{ display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; color:var(--orange-ink); background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px) / 100% 1.5px no-repeat; }
     .rh-map{ border-radius:var(--r-photo); }
-    .rh-orgs{ list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule-light); }
+    .rh-orgs{ list-style:none; margin:0; padding:0; }
     .rh-orgs li{ position:relative; display:grid; grid-template-columns:3.5rem minmax(0,1fr); gap:var(--s-3); align-items:center; padding:var(--s-3) 0; border-top:1px solid var(--rule-light); }
+    .rh-orgs li:last-child{ border-bottom:1px solid var(--rule-light); }
     .rh-orgs h3{ margin:0; font-family:var(--font-cond); font-weight:800; font-size:1.2rem; line-height:1.1; letter-spacing:-0.01em; color:var(--ink); }
     .rh-orgs p{ margin:3px 0 0; font-size:0.9375rem; line-height:1.35; color:var(--ink-soft); }
     .rh-orgs a{ color:inherit; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:0.18em; }
@@ -552,7 +554,7 @@ fill="currentColor" stroke="none">
       .rh-head{ grid-column:2; }
       .rh-orgs{ grid-column:2; align-self:end; }
     }
-    @media (min-width:1100px){ .rh-orgs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s-6); } }
+    @media (min-width:1100px){ .rh-orgs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s-6); } .rh-orgs li:nth-last-child(-n+2){ border-bottom:1px solid var(--rule-light); } }
 
     /* Team: portrait sheet */
     .tm{ border-top:0; }
@@ -655,7 +657,7 @@ fill="currentColor" stroke="none">
   <!-- money-wall {"id":"along","title":"We bring people along.","line":"Coaching, clinics and tournaments across the Midwest.","parts":["reach"],"home":true} -->
   <section class="rh" id="along" aria-labelledby="along-title">
   <div class="wrap rh-grid">
-  <div class="rh-head"><h2 id="along-title">We bring people along.</h2><p class="rh-sub">Coaching, clinics and tournaments across the Midwest.</p><p class="rh-go"><a href="/sponsorship#along" class="textlink">See who we work with <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="regular"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></svg></span></a></p></div>
+  <div class="rh-head"><h2 id="along-title">We bring people along.</h2><p class="rh-sub">Coaching, clinics and tournaments across the Midwest.</p><p class="rh-go"><a href="/sponsorship#along" class="textlink">See who we work with <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></p></div>
   <div class="mw-map rh-map"><div class="mw-ground"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async"><span class="mw-place mw-place--mid" style="left:17.5%;top:28%" aria-hidden="true">Minnesota</span><span class="mw-place mw-place--mid" style="left:70.7%;top:47.5%" aria-hidden="true">Michigan</span><span class="mw-place mw-place--mid" style="left:43.5%;top:46.8%" aria-hidden="true">Wisconsin</span><span class="mw-place mw-place--end is-home" style="left:49.5%;top:69.5%" aria-hidden="true">Chicago</span><span class="mw-place mw-place--end" style="left:71.5%;top:87.5%" aria-hidden="true">Cincinnati</span></div><p class="mw-key"><span>Where we help</span><span class="is-in">Where players come from</span></p></div>
   <ul class="rh-orgs">
   <li><span class="mw-thumb mw-thumb--photo"><img src="/images/athletes/juan-portrait.webp" alt="" width="96" height="96" loading="lazy" decoding="async" style="object-position:50% 12%"></span><div><h3><a href="/juan">Chicago Park District</a></h3><p>Juan helped start its free program.</p></div></li>

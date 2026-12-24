@@ -421,7 +421,8 @@ async function start() {
         g.computeBoundingSphere();
         box.union(g.boundingBox);
         const mesh = new THREE.Mesh(g, n.material.clone());
-        if (n.material.name === "frame") frameMats.push(mesh.material);
+        if (n.material.name === "frame" || n.material.name === "weld")
+          frameMats.push(mesh.material);
         mesh.userData.look = blueprint(mesh.material, n.material.name);
         fill.add(mesh);
       });
@@ -484,8 +485,8 @@ async function start() {
       p /= 0.25; vec2 s = vec2(1.0, 1.7320508), h = s * 0.5;
       vec2 a = mod(p, s) - h, b = mod(p - h, s) - h, g = dot(a, a) < dot(b, b) ? a : b;
       g = abs(g); float edge = 0.5 - max(g.x, dot(g, vec2(0.5, 0.8660254)));
-      float w = 0.085, px = max(fwidth(p.x), fwidth(p.y));
-      return mix(1.0 - smoothstep(w - px * 0.6, w + px * 0.6, edge), 0.42, smoothstep(0.35, 0.8, px));
+      float w = 0.1, px = max(fwidth(p.x), fwidth(p.y));
+      return mix(1.0 - smoothstep(w - px * 0.6, w + px * 0.6, edge), 0.5, smoothstep(0.35, 0.8, px));
     }`;
   // Fine brush marks, along the chair, that melt away before they can shimmer.
   const GRAIN = /* glsl */ `
@@ -496,48 +497,88 @@ async function start() {
       float n = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
       return (n - 0.5) * (1.0 - smoothstep(0.35, 1.1, max(fwidth(q.x), fwidth(q.y))));
     }`;
+  // Texture for the soft parts, worked out from where a point is (in inches), and
+  // faded out before the pattern gets finer than the pixels.
+  const fade = (q) =>
+      `(1.0 - smoothstep(0.25, 0.7, max(fwidth(${q}.x), fwidth(${q}.y))))`,
+    weave = (size, deep) =>
+      `vec2 q = vec2(p.x + p.z, p.y + p.z * 0.6) / ${size};
+       return ${deep} * sin(q.x * 6.2832) * sin(q.y * 6.2832) * ${fade("q")};`,
+    CLOTH = {
+      fabric: weave("0.12", "0.55"),
+      net: weave("0.14", "0.6"),
+      web: weave("0.17", "0.8"),
+      leather: `vec2 q = vec2(p.x + p.z * 0.7, p.y + p.z * 0.6) * 11.0, i = floor(q), f = fract(q);
+       f = f * f * (3.0 - 2.0 * f);
+       float n = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
+       return (n - 0.5) * 0.8 * ${fade("q")};`,
+      foam: `vec2 q = vec2(p.z + p.x, p.y + p.x) * 14.0;
+       return (hash(floor(q)) - 0.5) * 0.5 * ${fade("q")};`,
+      // The tire's file tread: a herringbone round the wheel.
+      tread: `vec2 q = vec2(atan(p.y, p.z) * 13.0 / 0.16 + abs(p.x) * 7.0, 0.0);
+       return 0.22 * sin(q.x * 6.2832) * (1.0 - smoothstep(0.25, 0.7, fwidth(abs(p.x) * 7.0 + length(p.yz) * 0.0) + fwidth(p.y) * 6.2 + fwidth(p.z) * 6.2)) - 0.03;`,
+    };
   // Every material draws as a dark blueprint solid while the chair is apart, and
   // turns into the real thing below the paint line. The ball bag's net is one
   // sheet: its six sided holes are cut here, and far away it fades to a veil.
   function blueprint(mat, name) {
     const net = name === "mesh",
+      cloth = CLOTH[name],
       brushed = name === "frame" || name === "plate";
     const own = { uGlow: { value: 0 }, uDim: { value: 1 } };
     mat.polygonOffset = true;
     mat.polygonOffsetFactor = 1.4;
     mat.polygonOffsetUnits = 2;
     // Cloth, leather and rubber get less of the room, so black stays black.
-    mat.envMapIntensity = mat.metalness > 0.4 ? 1.15 : 0.5;
+    mat.envMapIntensity =
+      { plate: 0.62, ball: 1.25, leather: 0.32, stripe: 0.2 }[name] ??
+      (mat.metalness > 0.4 ? 1.15 : 0.5);
     if (net) {
       mat.transparent = true;
       mat.depthWrite = false;
       mat.side = THREE.DoubleSide;
     }
-    mat.customProgramCacheKey = () => (net ? "net" : brushed ? "brushed" : "solid");
+    mat.customProgramCacheKey = () =>
+      net ? "net" : cloth ? name : brushed ? name : "solid";
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, shared, own);
       sh.vertexShader = sh.vertexShader
         .replace(
           "#include <common>",
-          "#include <common>\nvarying float vUp; varying vec2 vNet; varying vec3 vAt;",
+          "#include <common>\nvarying float vUp; varying vec2 vNet; varying vec3 vAt, vBow;",
         )
         .replace(
           "#include <project_vertex>",
           "#include <project_vertex>\nvAt = position; vUp = (modelMatrix * vec4(transformed, 1.0)).y;" +
-            (net ? "\nvNet = uv * 32.0;" : ""),
+            (net ? "\nvNet = uv * 32.0;" : "") +
+            // A guard is one big sheet: give it the slight bow that makes a real one shine unevenly.
+            (name === "plate"
+              ? "\nvBow = normalMatrix * vec3(0.0, position.y - 21.0, position.z);"
+              : ""),
         );
       sh.fragmentShader = sh.fragmentShader
         .replace(
           "#include <common>",
-          "#include <common>\nvarying float vUp; varying vec2 vNet; varying vec3 vAt; uniform float uPaint, uScan, uGlow, uDim;" +
+          "#include <common>\nvarying float vUp; varying vec2 vNet; varying vec3 vAt, vBow; uniform float uPaint, uScan, uGlow, uDim;" +
             (net ? HEX : "") +
-            (brushed ? GRAIN : ""),
+            (brushed || cloth ? GRAIN : "") +
+            (cloth ? `\nfloat cloth(vec3 p){ ${cloth} }` : ""),
+        )
+        .replace(
+          "#include <color_fragment>",
+          "#include <color_fragment>" +
+            (cloth ? "\ndiffuseColor.rgb *= 1.0 + cloth(vAt);" : ""),
+        )
+        .replace(
+          "#include <normal_fragment_begin>",
+          "#include <normal_fragment_begin>" +
+            (name === "plate" ? "\nnormal = normalize(normal + vBow * 0.016);" : ""),
         )
         .replace(
           "#include <roughnessmap_fragment>",
           "#include <roughnessmap_fragment>" +
             (brushed
-              ? `\nroughnessFactor += grain(vAt) * metalness * ${name === "plate" ? "0.15" : "0.07"};`
+              ? `\nroughnessFactor += grain(vAt) * metalness * ${name === "plate" ? "0.06" : "0.07"};`
               : ""),
         )
         .replace("#include <clipping_planes_fragment>", "if (vUp > uScan) discard;")
@@ -549,7 +590,7 @@ async function start() {
           float vY = vUp;
           ${PAINTED}
           vec3 c = mix(vec3(0.082, 0.074, 0.067) + hot * f * 0.3, gl_FragColor.rgb, painted) + hot * wet * 0.5;
-          c += hot * uGlow * (mix(0.1, 0.02, painted) + f * 0.75);
+          c += hot * uGlow * (mix(0.1, 0.02, painted) + f * mix(0.75, 0.3, painted));
           c += hot * (1.0 - smoothstep(0.0, 1.6, uScan - vUp)) * step(uScan, 80.0);
           gl_FragColor = vec4(mix(vec3(0.075, 0.068, 0.062), c, uDim), ${net ? "netting(vNet)" : "1.0"});`,
         );
@@ -619,7 +660,7 @@ async function start() {
     rims: [58, 9, 50, 0.1],
     casters: [30, 10, 33, 0.5],
     fifth: [143, 14, 56, 0.22],
-    seat: [32, 27, 42, 0.25],
+    seat: [32, 27, 52, 0.15],
     back: [146, 17, 53, 0.2],
     foot: [20, 32, 36, 0.5],
     guards: [74, 14, 42, 0.2],
@@ -738,6 +779,12 @@ async function start() {
         g.pulse = lerp(g.pulse, want, ease(9));
         const dim = act && !mine ? lerp(0.74, 0.8, solid) : 1;
         g.dim = lerp(g.dim ?? 1, dim, ease(6));
+        // The paddle and ball bow out while the camera is close on a part.
+        if (g.i < 0) {
+          g.away = lerp(g.away ?? 0, act ? 1 : 0, ease(8));
+          g.outer.visible &&= g.away < 0.98;
+          g.outer.scale.setScalar(1 - g.away);
+        }
         for (const u of g.looks) {
           u.uGlow.value = g.pulse * (real ? lerp(0.5, 0.3, solid) : 0.5);
           u.uDim.value = lerp(1, g.dim, 0.75);
@@ -1145,13 +1192,14 @@ async function start() {
           );
           camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
           camera.matrixAutoUpdate = camera.matrixWorldAutoUpdate = false;
-          const n = camera.near / f;
+          const close = 1.5, // some of the photos were taken from a few inches away
+            n = close / f;
           camera.projectionMatrix.makePerspective(
             (-half - px) * n,
             (half - px) * n,
             (half + py) * n,
             (-half + py) * n,
-            camera.near,
+            close,
             camera.far,
           );
           camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();

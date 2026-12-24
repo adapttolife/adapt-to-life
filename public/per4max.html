@@ -31,7 +31,7 @@
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
-<script type="module" src="/js/chair-stage.js?v=438057e7"></script>
+<script type="module" src="/js/chair-stage.js?v=767ec86d"></script>
 <style>
   /* PER4MAX, our partner wheelchair maker, and a plain guide to the pickleball
      wheelchair. Facts come from per4max.com and the October 2026 Thunder order
@@ -198,6 +198,8 @@
     .cb.is-built:not(.has-active) .cb-intro{ visibility:hidden; }
     .cb-paint a{ font-size:1.05rem; }
   }
+  @media (max-width:389px){ .cb-swatches{ margin-top:1.3rem; } }
+  @media (min-width:961px) and (max-height:820px){ .cb-swatches button{ height:34px; } .cb-paint{ bottom:-0.5rem; } }
   .p4-care p, .p4-cost p, .cb-parts p{ text-wrap:pretty; }
   @media (max-width:360px){ .p4-hero h1{ font-size:2.6rem; } .cb-panel{ height:11rem; } }
   @media (max-width:960px) and (max-height:640px){ .cb-panel{ height:9.2rem; } .cb-parts p{ margin-top:0.3rem; font-size:0.94rem; line-height:1.38; } }

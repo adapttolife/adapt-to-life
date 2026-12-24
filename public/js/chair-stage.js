@@ -508,6 +508,10 @@ async function start() {
       fabric: weave("0.12", "0.55"),
       net: weave("0.14", "0.6"),
       web: weave("0.17", "0.8"),
+      cover: weave("0.1", "0.4"),
+      // Overlapping puddles of weld, like a row of coins.
+      weld: `float w = dot(p, vec3(1.0, 1.15, 0.9)) / 0.13;
+       return 0.32 * (abs(sin(w * 3.1416)) - 0.6) * (1.0 - smoothstep(0.3, 0.8, fwidth(w)));`,
       leather: `vec2 q = vec2(p.x + p.z * 0.7, p.y + p.z * 0.6) * 11.0, i = floor(q), f = fract(q);
        f = f * f * (3.0 - 2.0 * f);
        float n = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
@@ -515,8 +519,8 @@ async function start() {
       foam: `vec2 q = vec2(p.z + p.x, p.y + p.x) * 14.0;
        return (hash(floor(q)) - 0.5) * 0.5 * ${fade("q")};`,
       // The tire's file tread: a herringbone round the wheel.
-      tread: `vec2 q = vec2(atan(p.y, p.z) * 13.0 / 0.16 + abs(p.x) * 7.0, 0.0);
-       return 0.22 * sin(q.x * 6.2832) * (1.0 - smoothstep(0.25, 0.7, fwidth(abs(p.x) * 7.0 + length(p.yz) * 0.0) + fwidth(p.y) * 6.2 + fwidth(p.z) * 6.2)) - 0.03;`,
+      tread: `vec2 q = vec2(atan(p.y, p.z) * 13.0 / 0.1 + abs(p.x) * 7.0, 0.0);
+       return 0.1 * sin(q.x * 6.2832) * (1.0 - smoothstep(0.25, 0.7, fwidth(abs(p.x) * 7.0 + length(p.yz) * 0.0) + fwidth(p.y) * 10.0 + fwidth(p.z) * 10.0)) - 0.03;`,
     };
   // Every material draws as a dark blueprint solid while the chair is apart, and
   // turns into the real thing below the paint line. The ball bag's net is one
@@ -531,7 +535,7 @@ async function start() {
     mat.polygonOffsetUnits = 2;
     // Cloth, leather and rubber get less of the room, so black stays black.
     mat.envMapIntensity =
-      { plate: 0.62, ball: 1.25, leather: 0.32, stripe: 0.2 }[name] ??
+      { plate: 0.62, ball: 1.4, cover: 0.4, leather: 0.6, stripe: 0.2 }[name] ??
       (mat.metalness > 0.4 ? 1.15 : 0.5);
     if (net) {
       mat.transparent = true;

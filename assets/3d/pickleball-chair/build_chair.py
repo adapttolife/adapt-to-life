@@ -77,14 +77,15 @@ MATS = {
     "spoke": ("#141413", 0.2, 0.42, 0.0),
     "rubber": ("#161617", 0.0, 0.62, 0.0),
     "tread": ("#7d8184", 0.0, 0.8, 0.0),      # the tire's gray running strip
-    "leather": ("#111111", 0.0, 0.56, 0.06),
+    "leather": ("#121212", 0.0, 0.74, 0.0),
+    "cover": ("#141414", 0.0, 0.85, 0.0),      # the cushion
     "fabric": ("#272728", 0.0, 0.92, 0.0),
     "foam": ("#212020", 0.0, 0.88, 0.0),
     "net": ("#171717", 0.0, 0.85, 0.0),        # webbing
     "web": ("#2b2b2b", 0.0, 0.8, 0.0),         # the bag's collar
     "stitch": ("#4b4a48", 0.0, 0.8, 0.0),
     "mesh": ("#0c0c0b", 0.0, 0.85, 0.0),       # the bag's net; chair-stage.js cuts the holes
-    "ball": ("#ffcd00", 0.0, 0.6, 0.0),
+    "ball": ("#ffd800", 0.0, 0.6, 0.0),
     "hole": ("#8a5f00", 0.0, 0.9, 0.0),
     "mark": ("#0f0f0e", 0.0, 0.5, 0.0),
     "white": ("#efece6", 0.0, 0.6, 0.0),
@@ -207,15 +208,15 @@ def tube(p, pts, r, mat="frame", bend=2.0, n=18, step=0.8, caps=True, marks=True
     return BVHTree.FromPolygons(verts, faces)
 
 
-def weld(p, start, direction, r, target, bead=0.1, dimes=16):
+def weld(p, start, direction, r, target, bead=0.1):
     """The fillet of weld where a tube of radius r, running along `direction`
     from `start`, meets the surface `target`. It follows the true curve between
-    the two pipes and lies on both, in overlapping puddles."""
+    the two pipes and lies on both. The stage shades in the overlapping puddles."""
     d = direction.normalized()
     ref = V(0, 1, 0) if abs(d.y) < 0.9 else V(1, 0, 0)
     s = d.cross(ref).normalized()
     u = d.cross(s)
-    n, rows = dimes * 3, []
+    n, rows = 40, []
 
     def land(radial, reach):
         o = start + radial * reach
@@ -224,12 +225,12 @@ def weld(p, start, direction, r, target, bead=0.1, dimes=16):
     for k in range(n):
         t = k * math.tau / n
         radial = s * math.cos(t) + u * math.sin(t)
-        foot, wide = land(radial, r), bead * (1.5 + (0.22, 0.08, -0.1)[k % 3])
+        foot, wide = land(radial, r), bead * 1.5
         toe = land(radial, r + wide)
         if (toe - foot).length > wide * 3:      # the tube only grazes the surface here
             toe = foot + (toe - foot).normalized() * wide * 3
         heel = foot - d * wide
-        lift = (radial - d).normalized() * bead * (0.26, 0.17, 0.06)[k % 3]
+        lift = (radial - d).normalized() * bead * 0.22
         rows.append([foot - radial * bead * 0.6 + d * bead * 0.6, heel - radial * 0.05, heel + radial * 0.012,
                      heel.lerp(toe, 0.5) + lift, toe - d * 0.012, toe + d * 0.06])
     p.add(*skin(rows, True), "weld")
@@ -565,7 +566,7 @@ brace_top, brace_low = V(0, 15.9, -3.35), V(0, 9.35, -7.1)
 for s in (-1, 1):
     # The end of the axle: a weld, a collar, and the plug that sets the camber.
     ring_ = [V(s * 11.62, AXLE_Y + math.cos(k / 56 * math.tau) * 1.04, math.sin(k / 56 * math.tau) * 1.04) for k in range(56)]
-    f.add(*skin(sweep(ring_, lambda t: 0.1 * (1 + 0.16 * math.sin(t * 55 * math.tau / 4)), 10, True)[0], True), "weld")
+    f.add(*skin(sweep(ring_, lambda t: 0.1, 10, True)[0], True), "weld")
     d = V(s * math.cos(CAMBER), math.sin(CAMBER), 0)
     tube(f, [V(s * 11.8, AXLE_Y, 0), V(s * 11.8, AXLE_Y, 0) + d * 0.72], 0.88, "alloy", n=30, step=1)
 
@@ -594,7 +595,7 @@ for s in (-1, 1):
     lathe(f, "y", c, [(0.55, -1.33), (0.72, -1.33), (0.78, -1.27), (0.78, 1.25), (0.74, 1.3), (0.55, 1.3)], "frame", 40, (2, 3))
     d = (lower_path[-1] - lower_path[-2]).normalized()
     weld(f, c - d * 2.3 + V(0, 0.12, 0), d, 0.67, post_bvh(c, 0.78, 1.3), 0.09)
-    lathe(f, "y", c + V(0, 1.3, 0), [(0.6, -0.1), (0.72, 0.02), (0.82, 0.05), (0.83, 0.16), (0.74, 0.27), (0.56, 0.35), (0.3, 0.38), (0.05, 0.38)], "cap", 36, (3,), closed=False)
+    lathe(f, "y", c + V(0, 1.3, 0), [(0.6, -0.1), (0.7, 0.0), (0.72, 0.05), (0.72, 0.2), (0.6, 0.33), (0.5, 0.36), (0.3, 0.38), (0.05, 0.38)], "cap", 36, (3,), closed=False)
     if MARKS:
         mark(f, "p4x", 0.62, lambda a, b, h, c=c: V(c.x - a, BARREL + 1.66 + h, c.z + b), "cap", 0.07, 0.2)
 
@@ -703,7 +704,7 @@ for s, side in ((-1, "r"), (1, "l")):
         e = (b - a).normalized()
         tube(w, [b - e * 0.62, b + e * 0.1], 0.125, "black", n=10, step=2, chamfer=0, marks=False)
         if outer:
-            drum(w, "x", around(1.3, o * 1.26, t + lean), 0.085, 0.08, "alloy", 10, 0.015, marks=False)
+            drum(w, "x", around(1.32, o * 1.25, t), 0.075, 0.06, "plate", 10, 0.015, marks=False)
     # The little yellow label on the sidewall.
     rows = []
     for i in range(9):
@@ -716,7 +717,7 @@ for s, side in ((-1, "r"), (1, "l")):
 
     q = piece("pin_" + side, at=at, tilt=tilt)
     tube(q, [V(s * -4.6, 0, 0), V(s * 1.3, 0, 0)], 0.25, "alloy", n=16, step=1.2)
-    lathe(q, "x", V(s * 1.26, 0, 0), [(0.4, -s * 0.1), (0.42, s * 0.06), (0.34, s * 0.12), (0.2, s * 0.13)], "alloy", 26, (1,), closed=False)
+    lathe(q, "x", V(s * 1.26, 0, 0), [(0.4, -s * 0.1), (0.42, s * 0.06), (0.34, s * 0.12), (0.2, s * 0.13)], "black", 26, (1,), closed=False)
     drum(q, "x", V(s * 1.46, 0, 0), 0.19, 0.24, "alloy", 20, 0.05)
 
     h = piece("rim_" + side, at=at, tilt=tilt)
@@ -761,7 +762,7 @@ def caster(p, x, z, stem_y, stem_r=0.36):
     for i, (dx, up) in enumerate(path):
         k = smooth(up / 2.5)
         mid = lerp(-TRAIL, -0.02, k)
-        wide = lerp(0.42, 0.82, smooth(up / 2.4))
+        wide = lerp(0.42, 0.7, smooth(up / 2.4))
         a, b = path[max(0, i - 1)], path[min(len(path) - 1, i + 1)]
         e = Vector((b[0] - a[0], b[1] - a[1])).normalized()
         n = Vector((-e.y, e.x)) * thick / 2
@@ -804,7 +805,7 @@ def sling(w):
     return V(w.x, w.y - 0.3 * (1 - (w.x / 8.4) ** 2), w.z + mid_z)
 
 
-pad(q, (8.3, 0.12, half_z - 0.4), 0.11, "fabric", lambda w: sling(w + V(0, 18.55, 0)), (12, 2, 10))
+pad(q, (8.0, 0.42, half_z - 0.95), 0.2, "net", lambda w: sling(w + V(0, 19.05, -0.75)), (12, 3, 10))
 for z in (-2.6, 1.8, 6.2, 10.0):
     pad(q, (8.0, 0.08, 0.95), 0.07, "net", lambda w, z=z: V(w.x, 18.2 - 0.22 * (1 - (w.x / 8.4) ** 2) + w.y, w.z + z), (10, 2, 3))
 
@@ -813,22 +814,23 @@ def cushion(w):
     u, v = w.x / SEAT_X, w.z / half_z
     y = w.y
     if y > 0:
-        y += 0.16 * (1 - u ** 4) * (1 - v ** 4) - 0.16 * smooth(-v) * (1 - u * u)
+        y += 0.26 * (1 - u ** 4) * (1 - v ** 4) - 0.16 * smooth(-v) * (1 - u * u)
     k = 1 - 0.018 * (w.y > 0)
     return V(w.x * k, y + 20.62, w.z + mid_z)
 
 
-pad(q, (SEAT_X, 1.2, half_z), 0.24, "leather", cushion, (22, 9, 24))
+pad(q, (SEAT_X, 1.2, half_z), 0.5, "cover", cushion, (24, 12, 26))
 for sx in (-1, 1):  # corner seams
-    q.poly([cushion(V(sx * (SEAT_X - 0.05), y, half_z - 0.05)) for y in (-1.1, 0, 1.1)])
-    tube(q, [cushion(V(sx * (SEAT_X - 0.08), y, half_z - 0.08)) for y in (-1.08, -0.3, 0.3, 1.08)], 0.05, "leather", n=6, step=1, marks=False)
-for yy in (-1.05, 1.0):  # piping
+    q.poly([cushion(V(sx * (SEAT_X - 0.15), y, half_z - 0.15)) for y in (-0.7, 0, 0.7)])
+    tube(q, [cushion(V(sx * (SEAT_X - 0.15), y, half_z - 0.15)) for y in (-0.8, -0.3, 0.3, 0.8)], 0.05, "leather", n=6, step=1, marks=False)
+for yy in (-0.95, 0.95):  # piping
     loop = []
-    for i in range(96):
-        t = i / 96 * math.tau
-        c_, n_ = math.cos(t), math.sin(t)
-        loop.append(cushion(V(math.copysign(abs(c_) ** 0.16, c_) * (SEAT_X - 0.02), yy, math.copysign(abs(n_) ** 0.16, n_) * (half_z - 0.02))))
-    q.add(*skin(sweep(loop, 0.05, 6, True)[0], True), "leather")
+    for k in range(4):      # a rounded rectangle, corner by corner
+        cx_, cz_ = (1, -1, -1, 1)[k] * (SEAT_X - 0.5), (1, 1, -1, -1)[k] * (half_z - 0.5)
+        for i in range(9):
+            t = (k + i / 8) * math.pi / 2
+            loop.append(cushion(V(cx_ + math.cos(t) * 0.42, yy, cz_ + math.sin(t) * 0.42)))
+    q.add(*skin(sweep(even(loop + loop[:1], 1.2)[:-1], 0.045, 6, True)[0], True), "leather")
     q.poly(loop, True)
 
 # Lap belt: a padded wing from each hip, webbing across, a ladder buckle and the
@@ -843,7 +845,7 @@ for zz in (-0.86, 0.86):
     pad(q, (0.76, 0.17, 0.12), 0.08, "cap", lambda w, zz=zz: tip @ (w + V(0, 0, zz)) + V(-0.55, 24.0, 0.02), (6, 4, 4))
 pad(q, (0.5, 0.24, 0.92), 0.14, "cap", lambda w: tip @ w + V(1.35, 23.55, 0.42), (6, 5, 8))
 ring_ = [V(-2.1, 23.35, 0.62) + tip @ V(math.cos(a) * 0.62, 0, max(-0.36, math.sin(a) * 0.6)) for a in (k / 32 * math.tau for k in range(32))]
-q.add(*skin(sweep(ring_, 0.085, 8, True)[0], True), "alloy")
+q.add(*skin(sweep(ring_, 0.085, 8, True)[0], True), "cap")
 
 for s, side in ((-1, "r"), (1, "l")):
     q = piece("grip_" + side)
@@ -857,11 +859,11 @@ for s, side in ((-1, "r"), (1, "l")):
 # them, down the front to the seat and down the back in a flap.
 r = piece("back")
 for s in (-1, 1):
-    prof = spline([Vector((-6.95, 25.15)), Vector((-7.0, 26.8)), Vector((-6.92, 28.0)), Vector((-6.2, 28.48)), Vector((-5.55, 27.9)),
+    prof = spline([Vector((-6.95, 25.15)), Vector((-7.0, 26.8)), Vector((-6.92, 27.85)), Vector((-6.2, 28.3)), Vector((-5.55, 27.8)),
                    Vector((-5.3, 26.4)), Vector((-5.0, 24.2)), Vector((-4.75, 22.2)), Vector((-4.8, 20.6))], 4)
-    xs = [s * lerp(6.95, 9.68, i / 9) for i in range(10)]
+    xs = [s * lerp(6.95, 9.68, i / 15) for i in range(16)]
     def fat(t, x):
-        return (1.3 - 0.12 * math.cos(t * 40) * smooth((abs(x) - 8.75) / 0.6)) * (1 - 0.45 * smooth((abs(x) - 9.2) / 0.47))
+        return (1.62 - 0.12 * math.cos(t * 40) * smooth((abs(x) - 8.75) / 0.6)) * (1 - 0.3 * smooth((abs(x) - 9.2) / 0.47))
     def flare(x, z, y, t):
         return V(x - math.copysign(1.0 * smooth((26.6 - y) / 3) * smooth((abs(x) - 7) / 2.3) * smooth((z + 6.6) / 0.8), x), y, z)
     ribbon(r, [tuple(k) for k in prof], xs, fat, "leather", flare, 0.45, marks=(4, 9))
@@ -869,12 +871,12 @@ for s in (-1, 1):
     cuff = [V(s * 8.48 + 1.22 * math.copysign(abs(math.cos(a)) ** 0.4, math.cos(a)), 25.42, -6.85 + 0.76 * math.copysign(abs(math.sin(a)) ** 0.4, math.sin(a)))
             for a in (k / 32 * math.tau for k in range(32))]
     for dy in (-0.05, 0.34):
-        r.add(*skin(sweep([c_ + V(0, dy, 0) + (c_ - V(s * 8.48, c_.y, -6.85)).normalized() * 0.1 for c_ in cuff], 0.018, 5, True)[0], True), "stitch")
+        r.add(*skin(sweep([c_ + V(0, dy, 0) + (c_ - V(s * 8.48, c_.y, -6.85)).normalized() * 0.008 for c_ in cuff], 0.014, 5, True)[0], True), "stitch")
     # The end of the sleeve closes round the post.
     v = [c_ + V(0, dy, 0) for dy in (-0.28, 0.6) for c_ in cuff]
     r.add(v, [(i, (i + 1) % 32, 32 + (i + 1) % 32, 32 + i) for i in range(32)] + [tuple(range(32)), tuple(reversed(range(32, 64)))], "leather")
-    for dy in (-0.26, 0.24):
-        r.add(*skin(sweep([c_ + V(0, dy, 0) for c_ in cuff], 0.1, 8, True)[0], True), "leather")
+    for dy in (-0.26,):
+        r.add(*skin(sweep([c_ + V(0, dy, 0) for c_ in cuff], 0.045, 8, True)[0], True), "leather")
     r.poly(cuff, True)
 
 flap = spline([Vector((-8.05, 19.4)), Vector((-7.98, 21.5)), Vector((-7.9, 24.5)), Vector((-7.82, 27.0)), Vector((-7.6, 28.65)), Vector((-6.9, 29.2)),
@@ -893,15 +895,15 @@ def drape(x, z, y, t):
         z -= 0.3 * hang * smooth((t - 0.42) / 0.22)
     k = smooth((t - 0.33) / 0.1)    # in front it wraps wide, over the padded sleeves
     x += 0.95 * u * k
-    z += 0.45 * k * smooth((abs(u) - 0.7) / 0.2) * smooth((y - 23) / 3)
+    z += 0.62 * k * smooth((abs(u) - 0.7) / 0.2) * smooth((y - 23) / 3)
     return V(x, y, z)
 
 
 ribbon(r, [tuple(k) for k in flap], [lerp(-7.75, 7.75, i / 34) for i in range(35)], 0.16, "fabric", drape, 0.4, marks=(0, 17, 34))
-for s in (-1, 1):   # the flap's straps: a webbing loop hanging inside each rail, buckled to its bend
-    pts = spline([V(s * 7.7, 19.0, -7.5), V(s * 8.15, 17.4, -7.35), V(s * 8.1, 15.95, -7.15), V(s * 7.6, 15.35, -7.0), V(s * 7.15, 15.75, -6.9),
-                  V(s * 7.3, 16.7, -6.75), V(s * 8.0, 17.6, -6.4), V(s * 8.55, 18.0, -6.1)], 5)
-    strap(r, pts, V(s * 0.9, 0, 0.8), 0.6, 0.1, "net")
+for s in (-1, 1):   # the flap's straps: a flat webbing loop hanging just inside each rail, buckled to its bend
+    pts = spline([V(s * 8.15, 18.9, -7.55), V(s * 8.1, 17.4, -7.6), V(s * 8.05, 16.35, -7.45), V(s * 8.08, 16.05, -7.1), V(s * 8.15, 16.6, -6.75),
+                  V(s * 8.35, 17.8, -6.3)], 5)
+    strap(r, pts, V(s, 0, 0.1), 0.6, 0.09, "net")
     hoop = [V(s * 8.62, 18.35, -5.95) + V(s * math.cos(a) * 0.62, math.sin(a) * 0.5 - math.cos(a) * 0.1, math.sin(a) * 0.42) for a in (k / 24 * math.tau for k in range(24))]
     r.add(*skin(sweep(hoop, 0.1, 8, True)[0], True), "cap")
 # Stitching round the flap's hem.
@@ -927,9 +929,9 @@ def bag(t, a):
     cz = math.copysign(abs(n_) ** square, n_)
     front = (1 - cz) / 2
     wide = lerp(5.9, 5.3, smooth(t * 1.3))
-    near, far = lerp(-10.35, -8.0, smooth(t * 1.1)), lerp(-13.75, -10.4, smooth(t))
+    near, far = lerp(-10.62, -8.0, smooth(t * 1.1)), lerp(-13.75, -10.4, smooth(t))
     y0 = lerp(24.95, 22.55, front)
-    y = lerp(y0, 14.35 + 0.25 * math.cos(a * 2) + 0.12 * math.sin(a * 5), t)
+    y = lerp(y0, 14.6 + 0.2 * math.cos(a * 2) + 0.12 * math.sin(a * 5), t)
     p_ = V(wide * cx, y, lerp(near, far, front))
     for b in BALLS:     # it wraps the balls instead of cutting through them
         d_ = p_ - b
@@ -951,7 +953,8 @@ for off in (0,):
 # A stitched roll round the mouth, so it reads as open.
 for t_, r_ in ((0.004, 0.15), (COLLAR, 0.07)):
     b_.add(*skin(sweep([bag(t_, k / 56 * math.tau) for k in range(56)], r_, 8, True)[0], True), "fabric")
-pad(b_, (4.5, 0.62, 0.6), 0.3, "net", lambda w: V(w.x, w.y + BAR_Y, w.z - 10.0), (12, 5, 5))    # wrapped over the bar
+for k, (hw, y) in enumerate(((4.3, 24.98), (3.9, 25.16))):     # the tabs that close over the bar
+    pad(b_, (hw, 0.32, 0.05), 0.04, "net", lambda w, k=k, y=y: V(w.x + 0.2 * k, w.y + y + 0.05 * math.sin(w.x * 0.9 + k), w.z - 10.56 + 0.12 * k), (14, 3, 2))
 # The net is one sheet with its own flat coordinates, in inches. The stage cuts
 # the holes: modeled cord by cord it would weigh more than the chair.
 NX, NY = 84, 30
@@ -1013,7 +1016,10 @@ for i, c_ in enumerate(BALLS):
 def on_bag(a, b, h):
     y = 20.95 + b
     t = (y - 22.35) / (14.55 - 22.35)
-    p_ = bag(max(0, t), -math.pi / 2 - (a + 0.45) / 5.4)
+    t = max(0, t)
+    wide = bag(t, 0).x      # step across the bag in inches, so the mark keeps its shape
+    x = -(a + 0.45) / wide
+    p_ = bag(t, -math.acos(math.copysign(abs(x) ** (1 / 0.72), x)))
     return V(p_.x, y, p_.z - 0.05 - h)
 rows = [[on_bag(lerp(-1.6, 1.6, i / 8), lerp(-1.6, 1.4, j / 8), 0.02) for i in range(9)] for j in range(9)]
 v = [q_ for row in rows for q_ in row]
@@ -1053,7 +1059,7 @@ for s, side in ((-1, "r"), (1, "l")):
     face = lambda a, b, h, s=s: V(s * (gx(b) + 0.07 + h), b, a)
     for i, z in enumerate(1.18 + 0.466 * k for k in range(8)):
         if i == 2:
-            bolt(p, "x", face(z, 18.68, 0), 0.25, s * 0.17)
+            bolt(p, "x", face(z, 18.68, 0), 0.25, s * 0.17, "plate")
         else:
             lathe(p, "x", face(z, 18.68, 0), [(0.165, -s * 0.02), (0.16, s * 0.012), (0.13, s * 0.014), (0.125, -s * 0.02)], "alloy", 18, closed=False)
             drum(p, "x", face(z, 18.68, 0.0), 0.13, 0.035, "mark", 16, 0.005, marks=False)

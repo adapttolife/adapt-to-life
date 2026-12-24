@@ -255,8 +255,8 @@ export const LEAD_STORY = {
 
 // [href, title, line, thumbnail, w, h, darkTile?]
 export const STORIES = [
-  ["/juan", "Juan Ortiz, on CBS News Chicago", "His story, his press, his road to the US Open", "/images/links/juan-celebrate.f467454d.webp", 352, 352, false],
-  ["/bread-and-butter", "Juan’s Bread & Butter code", "JuanitoLoco takes 10% off. The commission comes to the fund.", "/images/links/bnb-loco.dbb155df.webp", 352, 352, false],
+  ["/juan", "Juan Ortiz, on CBS News Chicago", "Selkirk Advocate Team, his press and his road to the US Open", "/images/links/juan-celebrate.f467454d.webp", 352, 352, false],
+  ["/bread-and-butter", "Bread & Butter, part of the Selkirk family", "Three Locos, four medals at Monster Smash, and crew favorites", "/images/links/bnb-loco.dbb155df.webp", 352, 352, false],
   ["/brickhouse", "Brick House Pickleball, Lake Forest", "An Open Court club, where the crew trains", "/images/links/brickhouse-net.6da91f42.webp", 352, 352, false],
   ["/ace", "ACE Pickleball Club, Des Plaines", "Open Court club, Try Adaptive Night and 18 hybrid lessons", "/images/links/ace-adaptive.48cbd772.webp", 352, 352, false],
   ["/picklr", "The Picklr, Mount Prospect", "Learn to Play Hybrid Jan 30, 18 hybrid lessons and the Chicago Classic", "/images/partners/picklr-mount-prospect-white.png", 723, 236, true],

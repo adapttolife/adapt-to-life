@@ -1535,7 +1535,7 @@ async function start() {
     state.quiet =
       Math.abs(before - state.a) > 0.0002 || drag || state.scan < 60
         ? 0
-        : state.quiet + dt;
+        : state.quiet + gap / 1000;
     if (state.quiet < (REDUCED ? 1.2 : 14)) wake(true);
   }
   function wake(keep) {

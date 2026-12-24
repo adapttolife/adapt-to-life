@@ -535,8 +535,9 @@ async function start() {
     mat.polygonOffsetUnits = 2;
     // Cloth, leather and rubber get less of the room, so black stays black.
     mat.envMapIntensity =
-      { plate: 0.5, mark: 0.12, ball: 1.4, cover: 0.4, leather: 0.6, stripe: 0.2 }[name] ??
-      (mat.metalness > 0.4 ? 1.15 : 0.5);
+      { plate: 0.5, mark: 0.12, ball: 1.4, cover: 0.4, leather: 0.6, stripe: 0.2 }[
+        name
+      ] ?? (mat.metalness > 0.4 ? 1.15 : 0.5);
     if (net) {
       mat.transparent = true;
       mat.depthWrite = false;

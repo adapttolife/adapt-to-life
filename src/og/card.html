@@ -318,6 +318,25 @@
   .event-partners-label{ font-weight:800; font-size:16px; letter-spacing:0.15em; text-transform:uppercase; color:var(--cream-mute); }
   .event-partners-row{ display:flex; align-items:center; gap:36px; }
   .event-partners-row img{ width:auto; display:block; }
+  /* ---- studio variant: one 3D render, edge to edge (Dec 24 2026) -----------
+     Alec, sharing /per4max in a text thread: "I want the Open Graph image or
+     social card to have the 3D model in the Open Graph image... put the per4max
+     logo in there as well... it feels just as badass as the website."
+     The render IS the card (assets/3d/share-card), so there is no panel and no
+     seam: its left side is the same near black the type sits on. The maker's
+     logo leads, our lockup signs off, and the chair gets everything else. */
+  .card.studio .photo{ filter:none; }
+  /* Only takes the floor's lines down under the type; the chair is untouched. */
+  .card.studio .scrim{ background:linear-gradient(90deg,
+    rgba(8,7,8,0.9) 0%, rgba(8,7,8,0.72) 24%, rgba(8,7,8,0) 40%); }
+  .card.studio .atmos, .card.studio .grain, .card.studio .lockup,
+  .card.studio .rule, .card.studio .domain{ display:none; }
+  .card.studio .inner{ width:600px; padding:52px 0 52px 60px; align-items:flex-start; }
+  .card.studio .event-logo:not([hidden]){ display:block; width:340px; }
+  .card.studio .event-atl:not([hidden]){ display:block; height:80px; }
+  .card.studio .foot{ gap:0; }
+  .card.studio h1{ font-weight:900; line-height:0.92; letter-spacing:-0.03em;
+    text-shadow:0 2px 24px rgba(0,0,0,0.6); }
 </style>
 </head>
 <body>

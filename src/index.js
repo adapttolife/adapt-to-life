@@ -49,6 +49,7 @@ import {
   runShopNewsletterBacklog,
 } from "./shop_contact.js";
 import { handleQr } from "./qr.js";
+import { handleOutbound } from "./outbound.js";
 import { handleAdmin } from "./qr_admin.js";
 import {
   adminEmail,
@@ -1694,6 +1695,11 @@ export default {
     // signature check is the gate. See src/resend_events.js.
     if (url.pathname === "/api/resend-events") {
       return handleResendEvents(request, env);
+    }
+
+    // A click on a partner link (a[data-out], public/js/outbound.js).
+    if (url.pathname === "/api/out") {
+      return handleOutbound(request, env, ctx);
     }
 
     // Public fundraising total for the site thermometer (Givebutter live + offline gifts).

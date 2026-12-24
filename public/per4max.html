@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0e0d">
+<meta name="color-scheme" content="light only">
+<title>Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life</title>
+<meta name="description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.">
+<link rel="canonical" href="https://adapttolife.org/per4max">
+<link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-v2-option2-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon-v2-option2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life">
+<meta property="og:description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.">
+<meta property="og:image" content="https://adapttolife.org/images/og/per4max-v1-partner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The chair is half the game. Adapt To Life. Juan Ortiz's PER4MAX sport wheelchair, with green spokes and orange casters, mid serve.">
+<meta property="og:url" content="https://adapttolife.org/per4max">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life">
+<meta name="twitter:description" content="See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.">
+<meta name="twitter:image" content="https://adapttolife.org/images/og/per4max-v1-partner.jpg">
+<meta name="twitter:image:alt" content="The chair is half the game. Adapt To Life. Juan Ortiz's PER4MAX sport wheelchair, with green spokes and orange casters, mid serve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=a5947963">
+<script src="/js/attribution.js?v=27f3106f" defer></script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
+<script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
+<script type="module" src="/js/chair-stage.js?v=5fcea31a"></script>
+<style>
+  /* PER4MAX, our partner wheelchair maker, and a plain guide to the pickleball
+     wheelchair. Facts and prices come from per4max.com and the October 2026
+     Thunder order form, read December 23, 2026. Neither Adapt To Life nor Juan
+     was on PER4MAX's Team PER4MAX pages that day, so the page never says so. */
+
+  /* 1. Hero: Juan in his own PER4MAX. */
+  .p4-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(92svh,860px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(3.4rem,8vh,5rem); background:var(--photo-black); color:var(--cream); }
+  .p4-hero h1, .cb h2, .p4-lineup h2, .p4-lineup h3{ color:var(--cream); }
+  .p4-hero figure{ position:absolute; inset:0 -10% 0 10%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 26%); mask-image:linear-gradient(90deg, transparent, #000 26%); }
+  .p4-hero figure img{ width:100%; height:100%; object-fit:cover; object-position:60% 60%; display:block; }
+  .p4-hero::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(15,14,13,0.86) 0%, rgba(15,14,13,0.55) 34%, transparent 58%), linear-gradient(0deg, var(--photo-black) 0%, transparent 22%); }
+  .p4-duo{ display:flex; align-items:center; gap:clamp(0.9rem,1.8vw,1.4rem); }
+  .p4-duo .bh-atl{ height:clamp(56px,5.6vw,76px); width:auto; color:var(--cream); }
+  .p4-duo .p4-logo{ width:clamp(150px,15vw,200px); height:auto; }
+  .bh-x{ flex:none; width:clamp(32px,3.2vw,44px); height:auto; overflow:visible; }
+  .bh-x path{ fill:none; stroke:#DFF23D; stroke-width:12; stroke-linecap:round; }
+  .p4-hero h1{ white-space:nowrap; margin-top:clamp(1.5rem,3vw,2.3rem); font-size:clamp(3rem,6.4vw,5.6rem); line-height:0.92; text-wrap:balance; }
+  .p4-hero .lead{ max-width:33ch; margin-top:1.2rem; color:var(--cream-mute); }
+  .p4-actions{ display:flex; flex-wrap:wrap; gap:0.8rem 1rem; margin-top:1.8rem; }
+  @media (max-width:900px){
+    .p4-hero{ display:block; min-height:0; padding:0 0 clamp(2.6rem,7vh,3.6rem); }
+    .p4-hero figure{ position:relative; inset:auto; height:min(58svh,480px); -webkit-mask-image:none; mask-image:none; }
+    .p4-hero figure img{ object-position:68% 60%; }
+    .p4-hero::after{ inset:0 0 auto; height:min(58svh,480px); background:linear-gradient(180deg, rgba(15,14,13,0.5) 0%, transparent 24%, transparent 58%, var(--photo-black) 100%); }
+    .p4-hero .wrap{ margin-top:-2.4rem; position:relative; }
+  }
+
+  /* 2. The blueprint. The section is a tall track; the view inside it sticks
+     while the chair builds. js/chair-stage.js draws it. */
+  .cb{ --top:64px; --shift:0; --lift:0; position:relative; background:var(--photo-black); color:var(--cream); }
+  .cb-view{ position:relative; height:calc(100svh - var(--top)); min-height:560px; max-height:1100px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse 62% 58% at 62% 52%, var(--night-raised) 0%, #171513 52%, var(--photo-black) 100%); }
+  html.ace-motion .cb:not(.is-fallback){ height:calc(100svh + 400svh); }
+  html.ace-motion .cb:not(.is-fallback) .cb-view{ position:sticky; top:var(--top); }
+  .cb-scene{ position:absolute; inset:0; }
+  .cb-scene canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .5s ease; touch-action:pan-y; cursor:grab; }
+  .cb.is-live canvas{ opacity:1; }
+  .cb.is-dragging canvas{ cursor:grabbing; }
+  .cb-poster{ display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .cb.is-fallback .cb-poster{ display:block; -webkit-mask-image:radial-gradient(closest-side, #000 72%, transparent); mask-image:radial-gradient(closest-side, #000 72%, transparent); }
+  .cb-if-scroll{ display:none; } html.ace-motion .cb:not(.is-fallback) .cb-if-scroll{ display:inline; }
+  .cb.is-fallback .cb-if-3d{ display:none; }
+  .cb.is-fallback canvas, .cb.is-fallback .cb-pins, .cb.is-fallback .cb-bar, .cb.is-fallback .cb-leader{ display:none; }
+  .cb-leader{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .cb-leader path{ fill:none; stroke:var(--cream); stroke-width:1.25; opacity:0.75; }
+  .cb-pins{ position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s ease .3s; }
+  .cb.is-live .cb-pins{ opacity:1; }
+  .cb-pin{ position:absolute; left:-22px; top:-22px; width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; pointer-events:auto; cursor:pointer; color:var(--cream); }
+  .cb-pin i{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:700 0.75rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:rgba(15,14,13,0.82); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.55); transition:transform .2s var(--ease), background .2s ease, color .2s ease; }
+  .cb-pin:hover i{ background:var(--cream); color:var(--photo-black); }
+  .cb-pin[aria-pressed="true"] i{ transform:scale(1.25); background:var(--orange); color:var(--photo-black); box-shadow:none; }
+  .cb-pin:focus-visible{ outline:none; }
+  .cb-pin:focus-visible i{ outline:2px solid var(--orange-hot); outline-offset:3px; }
+  .cb-angle{ position:absolute; left:0; top:0; margin:-1.7rem 0 0 -0.4rem; opacity:0; pointer-events:none; font:800 1.15rem/1 var(--font-display); font-variant-numeric:tabular-nums; color:var(--cream); text-shadow:0 0 12px var(--photo-black); }
+
+  .cb-panel{ position:absolute; z-index:2; pointer-events:none; }
+  .cb-panel > *{ pointer-events:auto; }
+  .cb-intro h2{ font-size:clamp(1.9rem,3vw,2.7rem); line-height:1; max-width:12ch; text-wrap:balance; }
+  .cb-intro p{ margin-top:0.7rem; max-width:32ch; color:var(--cream-mute); line-height:1.45; }
+  .cb-parts{ list-style:none; margin:0; padding:0; counter-reset:p; }
+  .cb-parts button{ display:flex; align-items:baseline; gap:0.7rem; padding:0.44rem 0; border:0; background:none; color:var(--cream-mute); font:700 1.02rem/1.25 var(--font-body); text-align:left; cursor:pointer; transition:color .2s ease; }
+  .cb-parts button::before{ counter-increment:p; content:counter(p); min-width:1.1rem; font-variant-numeric:tabular-nums; font-weight:600; font-size:0.85rem; color:var(--cream-faint); }
+  .cb-parts button:hover{ color:var(--cream); }
+  .cb-parts button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:3px; border-radius:4px; }
+  .cb-parts .is-on button{ color:var(--cream); font-weight:800; }
+  .cb-parts .is-on button::before{ color:var(--orange); }
+  .cb-parts p{ display:none; color:var(--cream-mute); line-height:1.48; }
+  .cb-parts .is-on p{ display:block; }
+  .cb-step{ display:none; }
+
+  .cb-bar{ position:absolute; z-index:2; display:flex; align-items:center; gap:1rem; }
+  .cb-btn{ min-height:44px; padding:0 1.05rem; border:0; border-radius:999px; background:rgba(249,247,242,0.1); color:var(--cream); font:700 0.95rem/1 var(--font-body); cursor:pointer; white-space:nowrap; transition:background .2s ease; }
+  .cb-btn:hover{ background:rgba(249,247,242,0.18); }
+  .cb-btn:focus-visible, .cb-range:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:3px; }
+  .cb-btn--main{ background:var(--cream); color:var(--photo-black); min-width:9.4rem; }
+  .cb-btn--main:hover{ background:var(--sand); }
+  .cb-range{ --p:0%; flex:1; min-width:90px; height:44px; margin:0; appearance:none; -webkit-appearance:none; background:none; cursor:pointer; }
+  .cb-range::-webkit-slider-runnable-track{ height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange) var(--p), rgba(249,247,242,0.24) var(--p)); }
+  .cb-range::-moz-range-track{ height:3px; border-radius:2px; background:linear-gradient(90deg, var(--orange) var(--p), rgba(249,247,242,0.24) var(--p)); }
+  .cb-range::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; margin-top:-7.5px; border-radius:50%; background:var(--cream); }
+  .cb-range::-moz-range-thumb{ width:18px; height:18px; border:0; border-radius:50%; background:var(--cream); }
+  .cb-note{ position:absolute; z-index:2; margin:0; font-size:var(--fs-meta); line-height:1.4; color:var(--cream-faint); }
+
+  @media (min-width:961px){
+    .cb{ --shift:0.125; --lift:0.035; }
+    .cb-panel{ left:max(var(--gutter), calc((100vw - 1320px) / 2)); top:50%; transform:translateY(-50%); width:330px; }
+    /* The words sit under the list, in room kept for them, so nothing moves
+       as the parts take turns. */
+    .cb-poster{ left:auto; right:0; width:72%; }
+    .cb-parts{ position:relative; margin-top:clamp(0.9rem,2.4vh,1.6rem); padding-bottom:7.4rem; }
+    .cb-parts p{ position:absolute; left:0; right:0; bottom:0; height:6.6rem; font-size:1rem; }
+    .cb-bar{ right:max(var(--gutter), calc((100vw - 1320px) / 2)); bottom:clamp(1.2rem,3vh,2rem); width:min(520px,44vw); }
+    .cb-note{ left:max(var(--gutter), calc((100vw - 1320px) / 2)); bottom:clamp(1.3rem,3.4vh,2.3rem); max-width:44ch; }
+    .cb-pin i{ width:18px; height:18px; font-size:0.72rem; }
+  }
+  @media (min-width:961px) and (max-height:760px){
+    .cb-intro h2{ font-size:1.8rem; max-width:none; } .cb-intro p{ display:none; }
+    .cb-parts button{ padding:0.3rem 0; font-size:0.96rem; } .cb-parts{ padding-bottom:6.6rem; } .cb-parts p{ height:6rem; font-size:0.94rem; line-height:1.4; }
+  }
+  @media (max-width:960px){
+    .cb-view{ display:flex; flex-direction:column; background:radial-gradient(ellipse 90% 44% at 50% 30%, var(--night-raised) 0%, #171513 55%, var(--photo-black) 100%); }
+    .cb-scene{ position:relative; inset:auto; flex:1 1 auto; min-height:0; }
+    .cb-panel{ position:relative; flex:none; height:11.6rem; padding:0 var(--gutter); }
+    .cb-intro p{ max-width:40ch; }
+    .cb.has-active .cb-intro{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .cb-parts li{ display:none; }
+    .cb-parts li.is-on{ display:block; }
+    .cb-parts .is-on button{ padding:0; font-size:1.35rem; line-height:1.15; font-family:var(--font-display); pointer-events:none; }
+    .cb-parts .is-on button::before{ font-size:1.05rem; min-width:0; }
+    .cb-parts p{ margin-top:0.5rem; font-size:1rem; max-width:56ch; }
+    .cb-parts li:nth-child(1) button::before{ content:"1"; } .cb-parts li:nth-child(2) button::before{ content:"2"; } .cb-parts li:nth-child(3) button::before{ content:"3"; }
+    .cb-parts li:nth-child(4) button::before{ content:"4"; } .cb-parts li:nth-child(5) button::before{ content:"5"; } .cb-parts li:nth-child(6) button::before{ content:"6"; }
+    .cb-parts li:nth-child(7) button::before{ content:"7"; } .cb-parts li:nth-child(8) button::before{ content:"8"; } .cb-parts li:nth-child(9) button::before{ content:"9"; }
+    .cb-step{ display:flex; gap:0.4rem; position:absolute; right:var(--gutter); top:-3.2rem; }
+    .cb-step button{ width:44px; height:44px; padding:0; border:0; border-radius:50%; display:grid; place-items:center; background:rgba(249,247,242,0.12); color:var(--cream); cursor:pointer; }
+    .cb-step button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; }
+    .cb-step svg{ width:18px; height:18px; }
+    .cb-step button:first-child svg{ transform:rotate(180deg); }
+    .cb-bar{ position:relative; flex:none; padding:0 var(--gutter); gap:0.7rem; }
+    .cb-btn{ padding:0 0.95rem; }
+    .cb-btn--main{ min-width:8.6rem; }
+    .cb-note{ position:relative; flex:none; padding:0.45rem var(--gutter) 0.9rem; }
+    .cb-pin i{ width:22px; height:22px; }
+  }
+  @media (max-width:960px) and (max-height:640px){ .cb-panel{ height:10rem; } .cb-parts p{ font-size:0.94rem; } }
+  @media (max-width:360px){ .p4-hero h1{ font-size:2.6rem; } .cb-panel{ height:13.4rem; } }
+  .cb.is-capture .cb-panel, .cb.is-capture .cb-bar, .cb.is-capture .cb-note, .cb.is-capture .cb-pins{ display:none; }
+  .cb.is-capture{ --shift:0; --lift:0; } .cb.is-capture canvas{ transition:none; }
+
+  /* 3. The lineup: four chairs drawn by the same code, on one floor. */
+  .p4-lineup{ background:var(--photo-black); color:var(--cream); }
+  .p4-lineup .prose{ color:var(--cream-mute); max-width:54ch; margin-top:1rem; }
+  .p4-four{ list-style:none; margin:clamp(1.6rem,4vw,2.8rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.6rem,3.6vw,3rem); }
+  .p4-four li{ position:relative; }
+  .p4-four li + li::before{ content:""; position:absolute; top:0; bottom:0; left:calc(clamp(1.6rem,3.6vw,3rem) / -2); width:1px; background:rgba(249,247,242,0.14); }
+  .p4-four img{ width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; display:block; -webkit-mask-image:radial-gradient(closest-side, #000 78%, transparent); mask-image:radial-gradient(closest-side, #000 78%, transparent); }
+  .p4-four h3{ margin-top:1rem; font-family:var(--font-display); font-weight:800; font-size:clamp(1.25rem,1.9vw,1.55rem); line-height:1.1; letter-spacing:-0.015em; }
+  .p4-four .is-ours h3{ color:var(--orange); }
+  .p4-four p{ margin-top:0.55rem; color:var(--cream-mute); line-height:1.5; }
+  .p4-src{ margin-top:clamp(1.8rem,4vw,2.8rem); max-width:66ch; font-size:0.95rem; line-height:1.5; color:var(--cream-faint); }
+  .p4-src a, .p4-four a{ color:var(--cream); text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:900px){
+    .p4-four{ grid-template-columns:1fr; gap:0; }
+    .p4-four li + li::before{ display:none; }
+    .p4-four li{ display:grid; grid-template-columns:42% 1fr; gap:0 1.1rem; align-items:center; padding:1rem 0; }
+    .p4-four li + li{ border-top:1px solid rgba(249,247,242,0.14); }
+    .p4-four h3{ margin-top:0; }
+  }
+
+  /* 4. Who PER4MAX is, beside Juan's own chair. */
+  .p4-story{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(1.8rem,5vw,4.4rem); align-items:center; }
+  .p4-story figure{ margin:0; }
+  .p4-story figure img{ width:100%; height:auto; display:block; border-radius:var(--r-lg); box-shadow:var(--shadow-media); }
+  .p4-story figcaption{ margin-top:0.7rem; font-size:0.95rem; color:var(--muted); }
+  .p4-story .prose + .prose{ margin-top:0.9rem; }
+  .p4-story .statement + .prose{ margin-top:1.1rem; }
+  .p4-story .p4-actions{ margin-top:1.5rem; }
+  @media (max-width:860px){ .p4-story{ grid-template-columns:1fr; } }
+
+  /* 5. Cost and paying for it. */
+  .p4-cost{ background:var(--paper); }
+  .p4-cols{ display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:clamp(1.8rem,5vw,4.4rem); align-items:start; }
+  .p4-cols .prose{ margin-top:1rem; }
+  .p4-rows{ list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); }
+  .p4-rows li{ display:grid; grid-template-columns:1fr auto; gap:0.2rem 1.4rem; align-items:baseline; padding:1.05rem 0; border-bottom:1px solid var(--rule-strong); }
+  .p4-rows b{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.12rem,1.7vw,1.3rem); letter-spacing:-0.01em; }
+  .p4-rows b a{ color:inherit; text-decoration:underline; text-decoration-color:var(--orange-ink); text-decoration-thickness:2px; text-underline-offset:4px; }
+  .p4-rows b a:hover{ color:var(--orange-ink); }
+  .p4-rows .p4-amt{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2.2vw,1.7rem); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; text-align:right; }
+  .p4-rows .is-first .p4-amt{ font-size:clamp(2.2rem,4.6vw,3.4rem); line-height:0.95; color:var(--orange-ink); }
+  .p4-rows span.p4-d{ grid-column:1; color:var(--ink-soft); line-height:1.45; max-width:44ch; }
+  .p4-checked{ margin-top:0.9rem; font-size:0.92rem; color:var(--muted); }
+  .p4-pay{ margin-top:clamp(2.6rem,6vw,4.4rem); }
+  .p4-pay dl{ margin:0; border-top:2px solid var(--ink); }
+  .p4-pay dl > div{ padding:1.05rem 0; border-bottom:1px solid var(--rule-strong); }
+  .p4-pay dt{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.12rem,1.7vw,1.3rem); letter-spacing:-0.01em; }
+  .p4-pay dd{ margin:0.3rem 0 0; max-width:60ch; line-height:1.5; color:var(--ink-soft); }
+  .p4-pay dd a, .p4-care dd a, .p4-cols .prose a{ color:var(--orange-ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:860px){ .p4-cols{ grid-template-columns:1fr; } }
+
+  /* 6. Care: what to do, in the order you would do it. */
+  .p4-care-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.4rem,3.4vw,3rem); margin-top:clamp(1.8rem,4vw,2.8rem); }
+  .p4-care h3{ padding-bottom:0.7rem; border-bottom:2px solid var(--ink); font-family:var(--font-display); font-weight:800; font-size:clamp(1.3rem,2vw,1.6rem); letter-spacing:-0.015em; }
+  .p4-care dl{ margin:0; }
+  .p4-care dl > div{ padding:0.95rem 0; border-bottom:1px solid var(--rule-strong); }
+  .p4-care dt{ font-weight:800; font-size:1.05rem; }
+  .p4-care dd{ margin:0.25rem 0 0; line-height:1.5; color:var(--ink-soft); }
+  .p4-care .p4-checked{ margin-top:1.4rem; max-width:70ch; }
+  .p4-care .p4-checked a{ color:var(--orange-ink); font-weight:700; }
+  @media (max-width:860px){ .p4-care-grid{ grid-template-columns:1fr; } }
+
+  /* 7. Close */
+  .p4-close{ text-align:center; }
+  .p4-close h2{ max-width:14ch; margin-inline:auto; text-wrap:balance; }
+  .p4-close .prose{ max-width:46ch; margin:1.2rem auto 0; color:var(--cream-mute); }
+  .p4-close .p4-actions{ justify-content:center; }
+  .p4-close .p4-back{ margin-top:2rem; color:var(--cream-mute); }
+</style>
+<noscript><style>.cb-view{ height:auto !important; max-height:none; display:block; padding:2rem 0; } .cb-scene, .cb-panel, .cb-note{ position:relative !important; transform:none !important; inset:auto !important; width:auto !important; height:auto !important; } .cb-scene canvas, .cb-pins, .cb-bar, .cb-step, .cb-leader{ display:none !important; } .cb-poster{ display:block; position:relative; width:min(100%,860px); height:auto; margin:0 auto; } .cb-panel{ padding:0 var(--gutter); max-width:760px; margin:0 auto; } .cb-intro p{ display:none; } .cb-parts{ padding-bottom:0 !important; } .cb-parts li, .cb-parts p{ display:block !important; position:static !important; height:auto !important; } .reveal{ opacity:1 !important; transform:none !important; }</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adapttolife.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Partners", "item": "https://adapttolife.org/sponsorship" },
+        { "@type": "ListItem", "position": 3, "name": "PER4MAX", "item": "https://adapttolife.org/per4max" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://adapttolife.org/per4max",
+      "url": "https://adapttolife.org/per4max",
+      "name": "Pickleball Wheelchairs Explained: PER4MAX and Adapt To Life",
+      "description": "See how a pickleball wheelchair works, part by part, in 3D. How sport chairs differ, what a PER4MAX pickleball chair costs, ways to pay for one, and how to care for it.",
+      "isPartOf": { "@id": "https://adapttolife.org/#website" },
+      "about": [
+        { "@type": "Organization", "name": "PER4MAX", "url": "https://per4max.com/" },
+        { "@type": "Thing", "name": "Pickleball wheelchair" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+
+<header class="nav over-dark" id="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+    <nav class="nav-links">
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navOurWork">Our Work<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navOurWork">
+          <a href="/hustle-and-heart"><span class="np-t">Hustle &amp; Heart Fund</span><span class="np-d">Support for equipment, training, and travel</span></a>
+          <a href="/adaptive-sports-near-me"><span class="np-t">Adaptive Sports Near Me</span><span class="np-d"><span class="tag tag--info">In beta</span> Find adaptive programs by sport and location</span></a>
+          <a href="/adapt-body-shop"><span class="np-t">Adapt Body Shop</span><span class="np-d"><span class="tag tag--neutral">Coming soon</span> Gear for the community</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navJoin">Get Involved<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navJoin">
+          <a href="/volunteer"><span class="np-t">Volunteer</span><span class="np-d">Roles to fill, and our ambassador program</span></a>
+          <a href="/sponsorship"><span class="np-t">Partners</span><span class="np-d">Our partners, and how to join them</span></a>
+          <a href="/events"><span class="np-t">Events</span><span class="np-d">Tournaments, fundraisers, and gatherings</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navAbout">About<svg class="caret" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+        <div class="nav-panel" id="navAbout">
+          <a href="/promise"><span class="np-t">How Giving Works</span><span class="np-d">How gifts support athletes and the work around them</span></a>
+          <a href="/about"><span class="np-t">Our Team</span><span class="np-d">Board, leadership, ambassadors, and how it started</span></a>
+          <a href="/blog"><span class="np-t">Blog</span><span class="np-d">Stories, guides and the numbers, in public</span></a>
+        </div>
+      </div>
+      <a class="lk featured" href="/apply">Apply for support</a>
+      <a class="nav-cta" href="/donate">Donate</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <div class="wrap mwrap">
+      <span class="m-group">Our Work</span>
+      <a class="m-sub" href="/hustle-and-heart">Hustle &amp; Heart Fund</a>
+      <a class="m-sub" href="/adaptive-sports-near-me">Adaptive Sports Near Me <span class="tag tag--info">In beta</span></a>
+      <a class="m-sub" href="/adapt-body-shop">Adapt Body Shop <span class="tag tag--neutral">Coming soon</span></a>
+      <span class="m-group">Get Involved</span>
+      <a class="m-sub" href="/volunteer">Volunteer</a>
+      <a class="m-sub" href="/sponsorship">Partners</a>
+      <a class="m-sub" href="/events">Events</a>
+      <span class="m-group">About</span>
+      <a class="m-sub" href="/promise">How Giving Works</a>
+      <a class="m-sub" href="/about">Our Team</a>
+      <a class="m-sub" href="/blog">Blog</a>
+      <a class="featured" href="/apply">Apply for support</a>
+      <a class="m-cta" href="/donate">Donate <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
+    </div>
+  </div>
+</header>
+
+
+<main>
+
+  <!-- 1. HERO: Juan Ortiz in his own PER4MAX basketball chair, our photo. -->
+  <section class="p4-hero on-dark">
+    <figure><img src="/images/ace/court-roll.webp" alt="Juan Ortiz rolls across a pickleball court in his PER4MAX sport wheelchair" width="2000" height="1333" fetchpriority="high"></figure>
+    <div class="wrap">
+      <div class="p4-duo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="bh-atl" role="img" aria-label="Adapt To Life" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>
+        <svg class="bh-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path d="M17 15 Q48 46 84 86"/><path d="M83 14 Q52 47 15 85"/></svg>
+        <img class="p4-logo" src="/images/partners/per4max-white.webp" alt="PER4MAX" width="301" height="69">
+      </div>
+      <h1 class="serif display">The chair is <br>half <em class="italic" style="color:var(--orange)">the game.</em></h1>
+      <p class="lead">PER4MAX builds custom sport wheelchairs by hand in Dallas. Juan Ortiz, our first ambassador, plays pickleball in one. Here&rsquo;s how a pickleball chair works, what it costs, and how to keep it rolling.</p>
+      <div class="p4-actions">
+        <a class="btn" href="#chair">See how it works</a>
+        <a class="btn ghost" href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=hero" target="_blank" rel="noopener" data-out="per4max-chair-hero">See the PER4MAX pickleball chair</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE BLUEPRINT. Our own drawing, labeled as one. Everything a visitor
+       can read is here in HTML; js/chair-stage.js only draws and points. -->
+  <section class="cb on-dark" id="chair" data-chair aria-labelledby="cbTitle">
+    <div class="cb-view" data-chair-view>
+      <div class="cb-scene">
+        <canvas role="img" aria-label="A drawing of a pickleball wheelchair in nine parts: two big wheels that lean in at the top, a rigid frame, small wheels in front, and one more small wheel behind."></canvas>
+        <img class="cb-poster" src="/images/per4max/chair-poster.webp" alt="A drawing of a pickleball wheelchair: two big wheels that lean in at the top, a rigid frame, small wheels in front, and one more small wheel behind" width="1400" height="1050" loading="lazy" decoding="async">
+        <svg class="cb-leader" data-chair-leader aria-hidden="true" focusable="false"><path d=""/></svg>
+        <span class="cb-angle" data-chair-angle aria-hidden="true">18&deg;</span>
+        <div class="cb-pins">
+          <button type="button" class="cb-pin" data-pin="frame" aria-pressed="false" aria-label="Frame"><i>1</i></button>
+          <button type="button" class="cb-pin" data-pin="wheels" aria-pressed="false" aria-label="Big wheels, tilted in"><i>2</i></button>
+          <button type="button" class="cb-pin" data-pin="rims" aria-pressed="false" aria-label="Handrims"><i>3</i></button>
+          <button type="button" class="cb-pin" data-pin="casters" aria-pressed="false" aria-label="Front casters"><i>4</i></button>
+          <button type="button" class="cb-pin" data-pin="fifth" aria-pressed="false" aria-label="Fifth wheel"><i>5</i></button>
+          <button type="button" class="cb-pin" data-pin="seat" aria-pressed="false" aria-label="Seat and cushion"><i>6</i></button>
+          <button type="button" class="cb-pin" data-pin="back" aria-pressed="false" aria-label="Backrest"><i>7</i></button>
+          <button type="button" class="cb-pin" data-pin="foot" aria-pressed="false" aria-label="Footrest"><i>8</i></button>
+          <button type="button" class="cb-pin" data-pin="guards" aria-pressed="false" aria-label="Side guards"><i>9</i></button>
+        </div>
+      </div>
+      <div class="cb-panel">
+        <div class="cb-intro">
+          <h2 class="serif" id="cbTitle">Build a pickleball wheelchair.</h2>
+          <p><span class="cb-if-scroll">Scroll and it comes together. </span>Pick any part to see why it&rsquo;s there<span class="cb-if-3d">, or drag to look around</span>.</p>
+        </div>
+        <ol class="cb-parts">
+          <li data-part="frame"><button type="button" aria-expanded="false" aria-controls="cb-frame">Frame</button><p id="cb-frame">One rigid piece. It doesn&rsquo;t fold, so your push goes into the floor and not into the hinges. Aluminum keeps the whole chair near 20 pounds.</p></li>
+          <li data-part="wheels"><button type="button" aria-expanded="false" aria-controls="cb-wheels">Big wheels, tilted in</button><p id="cb-wheels">The tops lean toward you and the bottoms spread out. It&rsquo;s called camber. It makes the chair hard to tip and quick to turn.</p></li>
+          <li data-part="rims"><button type="button" aria-expanded="false" aria-controls="cb-rims">Handrims</button><p id="cb-rims">The gas, the brakes and the steering. Players push these with a paddle still in one hand.</p></li>
+          <li data-part="casters"><button type="button" aria-expanded="false" aria-controls="cb-casters">Front casters</button><p id="cb-casters">Small, hard wheels, about three inches across. They swivel, so the chair can spin in place.</p></li>
+          <li data-part="fifth"><button type="button" aria-expanded="false" aria-controls="cb-fifth">Fifth wheel</button><p id="cb-fifth">One more small wheel behind you. Lean back for an overhead and it catches the chair before it tips.</p></li>
+          <li data-part="seat"><button type="button" aria-expanded="false" aria-controls="cb-seat">Seat and cushion</button><p id="cb-seat">Made to your width and depth. A firm cushion keeps your hips from sliding, so you move and the chair moves with you.</p></li>
+          <li data-part="back"><button type="button" aria-expanded="false" aria-controls="cb-back">Backrest</button><p id="cb-back">Low, to free your shoulders to swing. Athletes who want more support order it taller. Straps behind it set the fit.</p></li>
+          <li data-part="foot"><button type="button" aria-expanded="false" aria-controls="cb-foot">Footrest</button><p id="cb-foot">Tucks your feet in under your knees. A shorter chair turns in less room. A strap can hold your feet in place.</p></li>
+          <li data-part="guards"><button type="button" aria-expanded="false" aria-controls="cb-guards">Side guards</button><p id="cb-guards">Thin plates between your hips and the tires. They keep your shirt and your skin out of the wheels.</p></li>
+        </ol>
+        <div class="cb-step">
+          <button type="button" data-chair-step="-1" aria-label="Previous part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+          <button type="button" data-chair-step="1" aria-label="Next part"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+        </div>
+      </div>
+      <div class="cb-bar">
+        <button type="button" class="cb-btn cb-btn--main" data-chair-toggle><span>Put it together</span></button>
+        <input class="cb-range" type="range" min="0" max="100" value="0" step="1" data-chair-range aria-label="How far together the chair is, in percent">
+        <button type="button" class="cb-btn" data-chair-reset>Reset view</button>
+      </div>
+      <p class="cb-note">Our own illustration of a court chair, not a PER4MAX drawing.</p>
+    </div>
+  </section>
+
+  <!-- 3. THE LINEUP -->
+  <section class="band p4-lineup on-dark" id="sports" aria-labelledby="p4Sports">
+    <div class="wrap">
+      <h2 class="serif statement reveal" id="p4Sports">Every sport bends the chair.</h2>
+      <p class="prose reveal">Same idea each time: a rigid frame, made to one person&rsquo;s measurements. What the sport asks for decides the rest.</p>
+      <ul class="p4-four">
+        <li class="reveal"><img src="/images/per4max/chair-everyday.webp" alt="Everyday chair, wheels nearly straight up and down" width="720" height="720" loading="lazy" decoding="async"><div><h3>Everyday</h3><p>Made for doorways, cars and a full day of sitting. The wheels stand nearly straight, so the chair stays narrow.</p></div></li>
+        <li class="reveal"><img src="/images/per4max/chair-basketball.webp" alt="Basketball chair, angled wheels and a bar across the front" width="720" height="720" loading="lazy" decoding="async"><div><h3>Basketball</h3><p>Made for contact. A bar across the front takes the hits. Juan plays pickleball in one of these, and it does double duty.</p></div></li>
+        <li class="reveal is-ours"><img src="/images/per4max/chair-court.webp" alt="Pickleball chair, wide angled wheels, open front and a fifth wheel behind" width="720" height="720" loading="lazy" decoding="async"><div><h3>Pickleball and tennis</h3><p>Made to turn. No one runs into you, so there&rsquo;s no bumper to carry. Quick feet, in chair form.</p></div></li>
+        <li class="reveal"><img src="/images/per4max/chair-rugby.webp" alt="Rugby chair, metal wings around the front and solid covers on the wheels" width="720" height="720" loading="lazy" decoding="async"><div><h3>Rugby</h3><p>Made to hit and be hit. Metal wings wrap the front, and solid covers keep other chairs out of the spokes.</p></div></li>
+      </ul>
+      <p class="p4-src reveal">Why 18 degrees? Researchers timed 14 trained court athletes with their wheels set at 15, 18, 20 and 24 degrees, and <a href="https://pubmed.ncbi.nlm.nih.gov/22187387/" target="_blank" rel="noopener">18 did best overall</a>. PER4MAX offers 15, 17, 18 and 20 on its order form. All four chairs here are our own illustrations.</p>
+    </div>
+  </section>
+
+  <!-- 4. PER4MAX. Facts from per4max.com/pages/about, read Dec 23 2026. -->
+  <section class="band tint" id="per4max" aria-labelledby="p4Who">
+    <div class="wrap p4-story">
+      <figure class="reveal"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s PER4MAX chair mid serve: green spokes, white frame, red rims and orange casters" width="1600" height="1345" loading="lazy" decoding="async"><figcaption>Juan&rsquo;s PER4MAX, mid serve. <a class="textlink" href="/juan" style="font:inherit;letter-spacing:inherit;">Meet Juan</a></figcaption></figure>
+      <div class="reveal">
+        <h2 class="serif statement" id="p4Who">Built by the people who use them.</h2>
+        <p class="prose">Willie Hernandez started building his own chairs in 1999, as an engineering student and wheelchair athlete at the University of Texas at Arlington. He went on to be a three-time Team USA Paralympian. He still leads design at PER4MAX.</p>
+        <p class="prose">When the U.S. men and women both won wheelchair basketball gold in Rio in 2016, they did it in PER4MAX chairs. Many of the people who build them use wheelchairs themselves.</p>
+        <p class="prose">Juan&rsquo;s next chair will be a PER4MAX too, this one built for pickleball.</p>
+        <div class="p4-actions"><a class="btn" href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=story" target="_blank" rel="noopener" data-out="per4max-site-story">Visit PER4MAX</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COST. Prices as listed on per4max.com and its October 2026 Thunder
+       order form, read Dec 23 2026. Check them again before each release that
+       touches this page. -->
+  <section class="band p4-cost" id="cost" aria-labelledby="p4Cost">
+    <div class="wrap">
+      <div class="p4-cols">
+        <div class="reveal">
+          <h2 class="serif statement" id="p4Cost">What one costs.</h2>
+          <p class="prose">Every chair is made to order, so the final price depends on the athlete. PER4MAX says its chairs average about $4,000 to $5,000 and take about four to seven months to build.</p>
+          <p class="prose"><a href="/sport-wheelchair-cost">Why insurance doesn&rsquo;t pay for one</a></p>
+        </div>
+        <div class="reveal">
+          <ul class="p4-rows">
+            <li class="is-first"><b><a href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-chair-price">Thunder Pickleball</a></b><span class="p4-amt">$3,895</span><span class="p4-d">Made for pickleball. About 19 to 21 pounds.</span></li>
+            <li><b><a href="https://per4max.com/products/thunder-adjustable?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-adjustable-price">Thunder Adjustable</a></b><span class="p4-amt">$4,595</span><span class="p4-d">The seat, back and leg length all adjust. Good for a first chair, a growing athlete or a club that shares.</span></li>
+            <li><b><a href="https://per4max.com/products/thunder-basketball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=price" target="_blank" rel="noopener" data-out="per4max-basketball-price">Thunder Basketball</a></b><span class="p4-amt">$3,895</span><span class="p4-d">The kind Juan plays in now.</span></li>
+            <li><b>Wheels, a pair</b><span class="p4-amt">$350 and up</span><span class="p4-d">A separate line on the order form. Lighter Spinergy wheels cost more.</span></li>
+          </ul>
+          <p class="p4-checked">PER4MAX&rsquo;s own prices, checked December 23, 2026. Options and shipping are extra.</p>
+        </div>
+      </div>
+      <div class="p4-cols p4-pay" id="pay">
+        <h2 class="serif statement reveal">How people pay for one.</h2>
+        <dl class="reveal">
+          <div><dt>Borrow first</dt><dd>Some programs keep sport chairs to try. <a href="/adaptive-sports-near-me">Find one near you</a> and ask before you buy.</dd></div>
+          <div><dt>Challenged Athletes Foundation</dt><dd>Equipment grants for people with a permanent physical disability. PER4MAX is one of its preferred vendors, and the foundation pays the vendor directly. This year&rsquo;s applications are closed and <a href="https://www.challengedathletes.org/grants/adaptive-sports-equipment-grants/" target="_blank" rel="noopener">open again in fall 2027</a>.</dd></div>
+          <div><dt>Veterans Affairs</dt><dd>PER4MAX works with VA hospitals. Veterans can ask the prosthetics office at their VA medical center about sports equipment.</dd></div>
+          <div><dt>The Hustle &amp; Heart Fund</dt><dd>Our own fund helps athletes with equipment, training and travel. <a href="/apply">Apply for support</a>.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CARE -->
+  <section class="band tint p4-care" id="care" aria-labelledby="p4Care">
+    <div class="wrap">
+      <h2 class="serif statement reveal" id="p4Care">Keep it rolling.</h2>
+      <div class="p4-care-grid">
+        <div class="reveal"><h3>Before you play</h3><dl>
+          <div><dt>Squeeze the tires</dt><dd>Soft tires make every push harder. The right pressure is printed on the side of the tire.</dd></div>
+          <div><dt>Tug the wheels</dt><dd>Each wheel comes off with one button. Pull on it: if it moves, the pin hasn&rsquo;t locked.</dd></div>
+          <div><dt>Pack a spare</dt><dd>A <a href="https://per4max.com/products/inner-tube?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=care" target="_blank" rel="noopener" data-out="per4max-tube-care">tube</a> is $10 and a pair of <a href="https://per4max.com/products/tire-changing-tool-tire-spoons-2pcs?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=care" target="_blank" rel="noopener" data-out="per4max-spoons-care">tire spoons</a> is $30. Match the size on your tire.</dd></div>
+        </dl></div>
+        <div class="reveal"><h3>Every few weeks</h3><dl>
+          <div><dt>Clear the small wheels</dt><dd>Hair and grit wrap around the casters and slow you down. Pull it out before it packs in.</dd></div>
+          <div><dt>Check spokes and bolts</dt><dd>Spin each wheel and listen. Fix a loose spoke or bolt before the next game.</dd></div>
+          <div><dt>Tighten the straps</dt><dd>The seat and backrest stretch. Snug the straps so you sit where you were measured to sit.</dd></div>
+        </dl></div>
+        <div class="reveal"><h3>Once a year</h3><dl>
+          <div><dt>Change the bearings</dt><dd>PER4MAX says to service or replace them at least yearly. <a href="https://per4max.com/products/caster-bearings?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=care" target="_blank" rel="noopener" data-out="per4max-bearings-care">Caster bearings</a> start at $5 a pair.</dd></div>
+          <div><dt>If a wheel wobbles</dt><dd>Look at the <a href="https://per4max.com/products/axle-sleeve?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=care" target="_blank" rel="noopener" data-out="per4max-sleeve-care">axle sleeve</a>, the metal tube the wheel&rsquo;s pin slides into. It wears out. Know your size first: half inch or five eighths.</dd></div>
+          <div><dt>If the seat sags</dt><dd>Once the straps can&rsquo;t take up the slack, it&rsquo;s time for new upholstery.</dd></div>
+        </dl></div>
+      </div>
+      <p class="p4-checked reveal">PER4MAX has short <a href="https://per4max.com/pages/maintenance-videos?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=care" target="_blank" rel="noopener" data-out="per4max-videos-care">how-to videos</a> for tires, axles, casters and set screws. Part prices checked December 23, 2026.</p>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="closing dark band-lg">
+    <div class="wrap p4-close">
+      <h2 class="serif display reveal">Get a player moving.</h2>
+      <p class="prose reveal">Shopping for a chair? Start with PER4MAX. Want to help an athlete get equipped? Give to the Hustle &amp; Heart Fund.</p>
+      <div class="p4-actions reveal">
+        <a class="btn" href="https://per4max.com/products/thunder-pickleball?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_pickleball_chair&amp;utm_content=close" target="_blank" rel="noopener" data-out="per4max-chair-close">See the PER4MAX pickleball chair</a>
+        <a class="btn ghost" href="/donate">Donate</a>
+      </div>
+      <p class="p4-back reveal"><a class="textlink" href="/sponsorship" style="color:inherit;">See all our partners</a></p>
+    </div>
+  </section>
+
+</main>
+
+
+<aside class="brand-band" aria-label="Events and partners">
+  <div class="wrap brand-band-inner">
+    <div class="brand-group brand-group--events">
+      <h2 class="brand-group-h">Where the athletes we support compete</h2>
+      <ul class="brand-logos">
+        <li><a href="https://www.usopenpickleball.com/" target="_blank" rel="noopener" style="--lh:64px"><img src="/images/brands/us-open-pickleball.svg" alt="Franklin US Open Pickleball Championships" width="159" height="70" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.theapp.global/" target="_blank" rel="noopener" style="--lh:27px"><img src="/images/brands/app-tour.svg" alt="The APP Tour, Association of Pickleball Players" width="653" height="109" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://apatournaments.com/" target="_blank" rel="noopener" style="--lh:60px"><img src="/images/brands/apa-tournaments.webp" alt="APA Tournaments, Amateur Pickleball Association" width="480" height="304" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <div class="brand-group brand-group--partners">
+      <h2 class="brand-group-h">Open Court clubs and partners</h2>
+      <ul class="brand-logos">
+        <li><a href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=logo_band" target="_blank" rel="noopener" style="--lh:29px"><img src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.chicagoadaptivesports.com/" target="_blank" rel="noopener" style="--lh:44px"><img src="/images/brands/chicago-adaptive-sports.webp" alt="Chicago Adaptive Sports" width="520" height="196" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.adaptivemobilityproviders.org/" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" decoding="async"></a></li>
+        <li><a href="https://www.bnbpickleball.com/" target="_blank" rel="sponsored noopener" style="--lh:38px"><img src="/images/bnb/bnb-logo.webp" alt="Bread &amp; Butter Pickleball Co." width="400" height="154" loading="lazy" decoding="async"></a></li>
+      </ul>
+    </div>
+    <p class="brand-band-note">The US Open and the APP Tour run their own events and do not sponsor Adapt To Life. Logos belong to their owners and link to their sites.</p>
+  </div>
+</aside>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="brandcol">
+        <a href="/" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.000000 457.000000" class="brand-logo" aria-hidden="true" focusable="false"><g transform="translate(0.000000,457.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M2059 4548 c-14 -13 -99 -185 -198 -403 -96 -209 -238 -519 -316
+-690 -202 -440 -304 -662 -333 -725 -29 -65 -163 -358 -237 -520 -29 -63 -139
+-304 -245 -535 -291 -637 -404 -882 -445 -970 -20 -44 -56 -123 -80 -175 -53
+-118 -172 -375 -191 -414 -53 -108 -28 -116 371 -116 356 0 369 2 394 57 11
+23 190 440 524 1217 72 168 77 206 52 406 -69 554 79 859 585 1205 111 76 137
+101 165 155 20 40 233 517 330 742 23 53 45 90 56 93 20 7 59 -10 59 -26 0 -9
+208 -480 215 -488 3 -2 35 25 72 59 169 156 360 182 566 79 51 -27 51 -24 -54
+206 -134 293 -232 511 -306 675 -93 210 -35 190 -539 190 -421 0 -421 0 -445
+-22z"/>
+<path d="M3060 3404 c-127 -44 -200 -148 -200 -284 0 -358 507 -412 590 -62
+52 220 -174 420 -390 346z"/>
+<path d="M2334 2885 c-396 -102 -739 -406 -825 -732 -32 -119 -37 -419 -7
+-373 2 3 32 61 67 130 180 354 428 530 745 530 135 0 133 2 115 -107 -53 -333
+27 -498 243 -498 106 0 119 9 95 60 -36 75 -15 139 134 406 128 229 134 355
+26 476 -106 117 -372 166 -593 108z"/>
+<path fill="#FF5C39" d="M2242 2133 c-193 -421 -156 -742 101 -859 127 -58 282 -41 606 66
+403 134 502 93 711 -292 386 -708 698 -982 1176 -1030 158 -17 167 -8 53 50
+-349 178 -546 441 -794 1062 -293 734 -505 846 -1178 623 -249 -82 -337 -90
+-440 -40 -116 58 -187 202 -190 389 -2 116 -5 118 -45 31z"/>
+<path d="M1893 1869 c-616 -376 -623 -1289 -11 -1695 117 -78 206 -113 411
+-163 57 -13 236 -15 286 -2 20 6 68 17 106 26 399 93 694 425 771 869 45 256
+-59 389 -280 362 -87 -11 -104 -30 -80 -92 46 -119 16 -335 -66 -474 -199
+-338 -665 -446 -974 -226 -323 230 -382 720 -118 982 42 42 42 42 42 186 0 96
+5 163 15 201 25 97 17 99 -102 26z"/>
+</g></svg>Adapt To Life</a>
+        <p class="tagline">Your place in adaptive sports.</p>
+        <form class="foot-sub js-subscribe" data-source="footer" novalidate>
+          <label class="foot-sub-label" for="footEm">Follow the work</label>
+          <div class="foot-sub-row">
+            <input class="foot-sub-input" id="footEm" name="em" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+            <button class="foot-sub-btn" type="submit" aria-label="Join the list"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button>
+          </div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
+          <p class="foot-sub-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="foot-follow">
+          <span class="foot-sub-label">Follow us</span>
+          <div class="social">
+        <a href="https://www.instagram.com/adapt_to_life_org/" aria-label="Adapt To Life on Instagram" target="_blank" rel="me noopener noreferrer"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="instagram"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61592619668321" aria-label="Adapt To Life on Facebook" target="_blank" rel="me noopener noreferrer"><svg class="ix-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-logo="facebook"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978c.401 0 .955.042 1.468.103a9 9 0 0 1 1.141.195v3.325a9 9 0 0 0-.653-.036a27 27 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.7 1.7 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103l-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></svg></a>
+      </div>
+        </div>
+        <p class="legal">Adapt To Life is a recognized 501(c)(3) nonprofit organization. Donations are tax deductible to the extent allowed by law. EIN 41-3213344.</p>
+      </div>
+      <div class="col col--work">
+        <h2>Our Work</h2>
+        <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>
+        <a href="/adaptive-sports-near-me">Adaptive Sports Near Me <span class="tag tag--info">In beta</span></a>
+        <a href="/adapt-body-shop">Adapt Body Shop <span class="tag tag--neutral">Coming soon</span></a>
+        <a href="/roadmap">Roadmap</a>
+      </div>
+      <div class="col">
+        <h2>Get Involved</h2>
+        <a href="/donate">Donate</a>
+        <a href="/sponsorship">Become a partner</a>
+        <a href="/volunteer">Volunteer</a>
+        <a href="/ambassadors">Ambassadors</a>
+        <a href="/events">Events</a>
+        <a href="/apply">Apply for support</a>
+      </div>
+      <div class="col">
+        <h2>About</h2>
+        <a href="/promise">How Giving Works</a>
+        <a href="/about">Our Team</a>
+        <a href="/blog">Blog</a>
+        <a href="/social">Social</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Adapt To Life</span>
+      <span class="foot-meta"><a href="mailto:hello@adapttolife.org">hello@adapttolife.org</a><a href="https://sign.adapttolife.org/waiver?source=atl">Photo and media release</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var toggles = document.querySelectorAll('.nav-toggle');
+    function closeAll(except){
+      toggles.forEach(function(t){
+        if (t === except) return;
+        t.setAttribute('aria-expanded','false');
+        var pnl = document.getElementById(t.getAttribute('aria-controls'));
+        if (pnl) pnl.classList.remove('open');
+      });
+    }
+    toggles.forEach(function(t){
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = t.getAttribute('aria-expanded') === 'true';
+        closeAll(t);
+        t.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (panel) panel.classList.toggle('open', !open);
+      });
+    });
+    document.addEventListener('click', function(){ closeAll(null); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeAll(null);
+    });
+  })();
+  (function(){
+    var nav = document.getElementById('nav');
+    var menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.mobile-menu a').forEach(function(a){
+      a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+    });
+    var onScroll = function(){ if(window.scrollY > 8){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); } };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      reveals.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+      reveals.forEach(function(el){ io.observe(el); });
+      window.addEventListener('load', function(){
+        document.querySelectorAll('.hero .reveal').forEach(function(el, i){
+          setTimeout(function(){ el.classList.add('in'); }, 60 + i*70);
+        });
+      });
+    }
+  })();
+</script>
+
+<script src="/js/outbound.js?v=4b47a764" defer></script>
+<script src="/js/subscribe.js?v=9bba84b4" defer></script>
+<script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
+</body>
+</html>

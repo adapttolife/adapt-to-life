@@ -33,7 +33,7 @@ export const GUIDES = {
     ],
     body: `
       <h2 class="serif h2">Why an everyday wheelchair isn&rsquo;t enough</h2>
-      <p>An everyday wheelchair is built for getting through a day. A sport chair is built for the game. Juan Ortiz, a Wheelchair Softball Hall of Famer, plays pickleball in his PER4MAX basketball chair, which was built for contact. His next one will be built for pickleball, because the game needs a lighter chair that turns quick. <a href="/juan">Read Juan&rsquo;s story</a>.</p>
+      <p>An everyday wheelchair is built for getting through a day. A sport chair is built for the game. Juan Ortiz, a Wheelchair Softball Hall of Famer, plays pickleball in his PER4MAX basketball chair, which was built for contact. His next one will be built for pickleball, because the game needs a lighter chair that turns quick. <a href="/per4max#chair">See inside a pickleball chair</a>, or <a href="/juan">read Juan&rsquo;s story</a>.</p>
 
       <h2 class="serif h2">Why insurance doesn&rsquo;t pay</h2>
       <p>Insurance doesn&rsquo;t cover a sport chair. The athlete or their family pays the full $4,000 to $6,000, or does without and doesn&rsquo;t play.</p>
@@ -60,6 +60,7 @@ export const GUIDES = {
       ["Is my gift tax deductible?", "Adapt To Life is a recognized 501(c)(3) nonprofit, EIN 41-3213344. Gifts are tax deductible to the extent allowed by law."],
     ],
     related: [
+      ["/per4max", "How a pickleball wheelchair works"],
       ["/sponsor-adaptive-athletes", "Sponsor adaptive athletes in Chicago"],
       ["/corporate-matching", "Double your gift with an employer match"],
       ["/hustle-and-heart", "The Hustle &amp; Heart Fund"],

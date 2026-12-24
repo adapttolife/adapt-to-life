@@ -131,25 +131,23 @@
   .hh-now .prose{ margin-top:1rem; color:var(--cream-mute); max-width:46ch; }
   .hh-now-links{ margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:0.6rem 1.6rem; }
   .hh-now-links .textlink{ color:var(--orange); }
-  .hh-now-partners{ list-style:none; margin:1.6rem 0 0; padding:1.2rem 0 0; border-top:1px solid rgba(249,247,242,0.12); display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem 1.8rem; }
+  .hh-now-partners{ list-style:none; margin:1.6rem 0 0; padding:1.2rem 0 0; border-top:1px solid rgba(249,247,242,0.12); display:grid; grid-template-columns:repeat(3,auto); justify-content:start; align-items:center; gap:1.1rem 2.2rem; }
   .hh-now-partners img{ height:36px; width:auto; opacity:0.92; transition:opacity .2s ease; }
   .hh-now-partners img.is-word{ height:22px; }
+  .hh-now-partners img.is-p4{ height:28px; }
   .hh-now-partners img.is-lockup{ height:34px; }
   .hh-now-partners img.is-bh{ height:48px; }
   .hh-now-partners img.is-amp{ height:40px; }
   .hh-now-partners a:hover img{ opacity:1; }
-  /* Alec's order: the nonprofit partners on the first line, the pickleball
-     clubs on the next. The zero-height ::after takes a whole line between
-     them (order 1); on a very narrow phone the clubs can still wrap. */
-  .hh-now-partners::after{ content:""; flex-basis:100%; height:0; margin-top:-1.1rem; order:1; }
-  .hh-now-partners li:nth-child(n+3){ order:2; }
+  /* PER4MAX first, then the nonprofit partners, then the pickleball clubs
+     (Alec, Dec 23 2026). Rows of three, two on a phone, in list order. */
   .hh-now-partners a{ display:flex; align-items:center; gap:0.55rem; }
   .hh-now-partners .hh-p-name{ font-family:var(--font-display); font-weight:800; font-size:0.85rem; line-height:1.05; color:var(--cream); }
   @media (max-width:520px){
-    .hh-now-partners{ gap:1rem 1.2rem; }
-    .hh-now-partners::after{ margin-top:-1rem; }
+    .hh-now-partners{ grid-template-columns:repeat(2,auto); gap:1.1rem 1.8rem; }
     .hh-now-partners img{ height:30px; }
     .hh-now-partners img.is-word{ height:18px; }
+    .hh-now-partners img.is-p4{ height:24px; }
     .hh-now-partners img.is-lockup{ height:28px; }
     .hh-now-partners img.is-bh{ height:40px; }
     .hh-now-partners img.is-amp{ height:34px; }
@@ -360,6 +358,7 @@ fill="currentColor" stroke="none">
         <p class="prose">Our first ambassador, Juan Ortiz, is growing wheelchair pickleball across the Chicago area. The fund backs him, the crew he plays with, and the clubs that make room for them.</p>
         <p class="hh-now-links"><a href="/pickleball" class="textlink">Meet the crew <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a> <a href="/juan" class="textlink">Read Juan&rsquo;s story <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a></p>
         <ul class="hh-now-partners" aria-label="Our partners">
+          <li><a href="/per4max"><img src="/images/partners/per4max-white.webp" alt="PER4MAX" width="301" height="69" loading="lazy" class="is-p4"></a></li>
           <li><a href="/chicago-adaptive-sports"><img src="/images/partners/cas-mark.png" alt="" width="240" height="193" loading="lazy"><span class="hh-p-name">Chicago<br>Adaptive Sports</span></a></li>
           <li><a href="/amp"><img src="/images/partners/amp-logo-white.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy" class="is-amp"></a></li>
           <li><a href="/ace"><img src="/images/ace/ace-logo-white.png" alt="ACE Pickleball Club" width="760" height="105" loading="lazy" class="is-word"></a></li>
@@ -468,6 +467,7 @@ fill="currentColor" stroke="none">
     <div class="brand-group brand-group--partners">
       <h2 class="brand-group-h">Open Court clubs and partners</h2>
       <ul class="brand-logos">
+        <li><a href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=logo_band" target="_blank" rel="noopener" style="--lh:29px"><img src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy" decoding="async"></a></li>
         <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
         <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
         <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>

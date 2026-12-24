@@ -1021,6 +1021,7 @@ const KEY_PAGES = [
   ["/numbers", "The numbers", "Our goal for the year ahead and what each part pays for."],
   ["/donate", "Donate", "Give to the Hustle & Heart Fund. Donations are tax deductible to the extent allowed by law."],
   ["/sponsorship", "Partners", "Our partner clubs and nonprofits, and how sponsorship works."],
+  ["/per4max", "PER4MAX", "Our partner wheelchair maker in Dallas, and a plain guide to a pickleball wheelchair: every part explained, how it differs from an everyday, basketball or rugby chair, PER4MAX's published prices, ways to pay for one, and how to look after it."],
   ["/picklr", "The Picklr Mount Prospect", "An Open Court partner club with wide accessible gates, hosting Learn to Play Hybrid Pickleball (January 30, 2027, 1:00 to 3:00 p.m., free), 18 free Play Together hybrid lessons, and the first annual Chicago Classic Wheelchair Pickleball Tournament (date to come)."],
   ["/ace", "ACE Pickleball Club Des Plaines", "An Open Court partner club where Adapt To Life funds court time and memberships for athletes who train to compete, with Try Adaptive Night (date to come) and 18 free Play Together hybrid lessons."],
   ["/brickhouse", "Brick House Pickleball Lake Forest", "An Open Court partner club open 24/7/365 with a weekly coached wheelchair pickleball night led by Pete Petersen."],

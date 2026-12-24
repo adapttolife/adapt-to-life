@@ -628,16 +628,15 @@ fill="currentColor" stroke="none">
   <section class="band-sm tint dn-partners" aria-labelledby="dnPartnersTitle">
     <style>
       .dn-partners .wrap{ text-align:center; }
-      /* Two rows, Alec's order: the nonprofit partners, then the pickleball
-         clubs. One list on a six-column grid, each tile two columns wide, so
-         the top pair sits centred over the three clubs. */
-      .dn-partners ul{ list-style:none; padding:0; margin:1.4rem auto 0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1rem; max-width:640px; }
-      .dn-partners li{ display:flex; grid-column:span 2; }
-      .dn-partners li:nth-child(1){ grid-column:2 / span 2; }
-      .dn-partners li:nth-child(2){ grid-column:4 / span 2; }
+      /* PER4MAX first, then the nonprofit partners, then the pickleball clubs
+         (Alec, Dec 23 2026). Plain rows of three: reorder the list and nothing
+         here changes. */
+      .dn-partners ul{ list-style:none; padding:0; margin:1.4rem auto 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; max-width:640px; }
+      .dn-partners li{ display:flex; }
       .dn-partners li a{ display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:3/2; border-radius:16px; background:var(--paper); box-shadow:0 0 0 1px var(--hairline), 0 18px 40px -26px rgba(0,0,0,0.35); transition:transform .2s ease, box-shadow .2s ease; }
       .dn-partners li a:hover{ transform:translateY(-2px); box-shadow:0 0 0 1.5px var(--orange), 0 22px 50px -26px rgb(var(--accent-rgb) / 0.45); }
       .dn-partners li img{ width:58%; height:auto; }
+      .dn-partners li img.dn-p4{ width:72%; }
       .dn-partners li img.dn-mark{ width:auto; height:56%; }
       /* The star alone is not a name most visitors know, so it carries one,
          as it does on the home page. */
@@ -656,6 +655,7 @@ fill="currentColor" stroke="none">
     <div class="wrap reveal">
       <h2 class="dn-partners-h" id="dnPartnersTitle">With thanks to our partners</h2>
       <ul>
+        <li><a href="/per4max" aria-label="PER4MAX, our partner wheelchair maker"><img class="dn-p4" src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy"></a></li>
         <li><a href="/chicago-adaptive-sports" class="dn-cas" aria-label="Chicago Adaptive Sports, our partner nonprofit"><img class="dn-mark" src="/images/partners/cas-mark.png" alt="" width="240" height="193" loading="lazy"><span class="dn-name">Chicago<br>Adaptive Sports</span></a></li>
         <li><a href="/amp" aria-label="AMP Adaptive Sports, our partner nonprofit"><img src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy"></a></li>
         <li><a href="/ace" aria-label="ACE Pickleball Club, our partner club"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club" width="280" height="132" loading="lazy"></a></li>
@@ -766,6 +766,7 @@ fill="currentColor" stroke="none">
     <div class="brand-group brand-group--partners">
       <h2 class="brand-group-h">Open Court clubs and partners</h2>
       <ul class="brand-logos">
+        <li><a href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=logo_band" target="_blank" rel="noopener" style="--lh:29px"><img src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy" decoding="async"></a></li>
         <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
         <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
         <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>

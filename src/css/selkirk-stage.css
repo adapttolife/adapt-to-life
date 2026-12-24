@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Shared Selkirk "Center Court" title sequence (.sk-stage).
+   Used by both /selkirk (video gallery hub) and /selkirk-proposal.
+   Driven by /js/selkirk-stage.js (Three.js). The canvas fades in once it
+   draws; the caption and scroll cue settle at the bottom; the flat lockup
+   (.sk-stage-poster) stands in whenever WebGL cannot run.
+   ========================================================================== */
+
+.sk-stage {
+  position: relative;
+  height: calc(100svh - 70px);
+  min-height: 520px;
+  max-height: 1000px;
+  background: var(--photo-black);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--cream);
+}
+
+.sk-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  touch-action: pan-y;
+}
+
+.sk-stage.is-live canvas {
+  opacity: 1;
+}
+
+.sk-stage.is-capture canvas {
+  transition: none;
+}
+
+.sk-stage.is-fallback canvas {
+  display: none;
+}
+
+.sk-stage-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(1rem, 3vh, 1.6rem);
+  padding: 0 8vw;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.sk-stage-poster img {
+  display: block;
+  height: auto;
+}
+
+.sk-stage-poster .p-atl {
+  width: min(62vw, 420px);
+}
+
+.sk-stage-poster .p-sel {
+  width: min(84vw, 640px);
+}
+
+.sk-stage-poster .p-x {
+  width: clamp(40px, 10vw, 56px);
+  height: clamp(40px, 10vw, 56px);
+  margin: 0;
+  vertical-align: 0;
+}
+
+.sk-stage.is-fallback .sk-stage-poster {
+  opacity: 1;
+}
+
+.sk-stage-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.2rem, 4.5vh, 2.6rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  text-align: center;
+  padding: 0 1rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.sk-stage.is-settled .sk-stage-copy,
+.sk-stage.is-fallback .sk-stage-copy {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.sk-stage-kicker {
+  margin: 0;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream-mute);
+}
+
+/* The x between the names is the partner mark: optic yellow, the ball's own
+   colour, glowing like a lit court line. It paints itself in two strokes as
+   the line comes in, then holds. */
+.sk-x {
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0 0.28em 0 0;
+  vertical-align: -0.36em;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(223, 242, 61, 0.55))
+    drop-shadow(0 0 8px rgba(223, 242, 61, 0.35));
+}
+
+.sk-x path {
+  fill: none;
+  stroke: #DFF23D;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sk-stage.is-settled .sk-x path,
+  .sk-stage.is-fallback .sk-x path {
+    animation: skPaint 0.36s cubic-bezier(0.6, 0.05, 0.3, 1) 0.5s both;
+  }
+  .sk-stage.is-settled .sk-x path + path,
+  .sk-stage.is-fallback .sk-x path + path {
+    animation-delay: 0.8s;
+  }
+}
+
+@keyframes skPaint {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sk-stage-cue {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.25rem;
+  color: var(--cream-faint);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+}
+
+.sk-stage-cue svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--orange);
+  animation: skCue 1.8s ease-in-out infinite;
+}
+
+.sk-stage-cue:hover,
+.sk-stage-cue:focus-visible {
+  color: var(--cream);
+}
+
+.sk-stage-cue:focus-visible {
+  outline: 2px solid var(--orange-hot);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Once a scene has settled, a tap or click on it plays it again, with sound. */
+.sk-stage.is-live.is-settled {
+  cursor: pointer;
+}
+
+@keyframes skCue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-stage canvas,
+  .sk-stage-poster,
+  .sk-stage-copy {
+    transition: none;
+  }
+  .sk-stage-cue svg {
+    animation: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .sk-stage-poster {
+    grid-auto-flow: column;
+  }
+  .sk-stage-poster .p-atl {
+    width: min(30vw, 420px);
+  }
+  .sk-stage-poster .p-sel {
+    width: min(40vw, 600px);
+  }
+}

@@ -42,7 +42,7 @@ test("short lines, no plain lists, and every clip and photo exists", () => {
 });
 
 test("the pages that carry it are stamped", () => {
-  for (const f of ["donate", "selkirk", "sponsorship"]) {
+  for (const f of ["donate", "selkirk-proposal", "sponsorship"]) {
     const page = read(`public/${f}.html`);
     assert.ok(page.includes("<!-- money-wall "), f);
     assert.ok(page.includes("/js/clips.js"), `${f} loads the clips`);
@@ -51,7 +51,7 @@ test("the pages that carry it are stamped", () => {
 });
 
 test("who it reaches: the same section on each page, never tied to a gift", () => {
-  const sections = ["donate", "selkirk", "sponsorship"].map((f) => {
+  const sections = ["donate", "selkirk-proposal", "sponsorship"].map((f) => {
     const [, html] =
       read(`public/${f}.html`).match(/(<section[^>]*id="along"[\s\S]*?<\/section>)/) ||
       [];
@@ -108,14 +108,14 @@ test("the home page draws the same places, a few words each", () => {
 
 test("the way to the US Open is a DUPR rating and the Player Lottery", () => {
   assert.ok(wall.indexOf("A DUPR rating") < wall.indexOf("The Player Lottery"));
-  for (const f of ["donate", "selkirk", "numbers", "pickleball"])
+  for (const f of ["donate", "selkirk-proposal", "numbers", "pickleball"])
     assert.ok(!/\branking\b/i.test(read(`public/${f}.html`)), f);
 });
 
 test("the Classic's goal reads the same everywhere", () => {
   for (const f of [
     "donate",
-    "selkirk",
+    "selkirk-proposal",
     "sponsorship",
     "chicago-classic",
     "numbers",
@@ -129,7 +129,7 @@ test("the Classic's goal reads the same everywhere", () => {
 });
 
 test("the Selkirk proposal leads with Founding Partner and pitches no other paddle", () => {
-  const page = read("public/selkirk.html");
+  const page = read("public/selkirk-proposal.html");
   const at = (w) => page.indexOf(w);
   assert.ok(at("Join us as a Founding Partner.") > 0);
   assert.ok(at("Join us as a Founding Partner.") < at('id="library"'));

@@ -36,6 +36,7 @@ const PER_PAGE = {
   "per4max-catalog.html": "per4max-catalog",
   "bread-and-butter.html": "bread-and-butter",
   "selkirk.html": "selkirk",
+  "selkirk-proposal.html": "selkirk",
   "spooky-spokes.html": "spooky-spokes",
   "spooky-spokes-proposal.html": "spooky-spokes-proposal",
   "karen.html": "karen",

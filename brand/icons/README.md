@@ -36,6 +36,14 @@ Drawn from `@iconify-json/simple-icons@1.2.101`, `@iconify-json/material-symbols
 | <img src="svg/training.svg" width="24" height="24" alt="training regular"> <img src="svg/training-duotone.svg" width="24" height="24" alt="training duotone"> <img src="svg/training-bold.svg" width="24" height="24" alt="training bold"> <img src="svg/training-fill.svg" width="24" height="24" alt="training fill"> | `training` | Training: practice, clinics, coaching time | Phosphor `target` | [regular](svg/training.svg) · [duotone](svg/training-duotone.svg) · [bold](svg/training-bold.svg) · [fill](svg/training-fill.svg) |
 | <img src="svg/travel.svg" width="24" height="24" alt="travel regular"> <img src="svg/travel-duotone.svg" width="24" height="24" alt="travel duotone"> <img src="svg/travel-bold.svg" width="24" height="24" alt="travel bold"> <img src="svg/travel-fill.svg" width="24" height="24" alt="travel fill"> | `travel` | Travel: getting to the tournament or event | Phosphor `airplane-tilt` | [regular](svg/travel.svg) · [duotone](svg/travel-duotone.svg) · [bold](svg/travel-bold.svg) · [fill](svg/travel-fill.svg) |
 
+## Who plays, and gifts besides money
+
+| Preview | Meaning | What it means | Drawn from | Files |
+|---|---|---|---|---|
+| <img src="svg/standing.svg" width="24" height="24" alt="standing regular"> <img src="svg/standing-duotone.svg" width="24" height="24" alt="standing duotone"> <img src="svg/standing-bold.svg" width="24" height="24" alt="standing bold"> <img src="svg/standing-fill.svg" width="24" height="24" alt="standing fill"> | `standing` | One standing player | Phosphor `person-simple` | [regular](svg/standing.svg) · [duotone](svg/standing-duotone.svg) · [bold](svg/standing-bold.svg) · [fill](svg/standing-fill.svg) |
+| <img src="svg/clothing.svg" width="24" height="24" alt="clothing regular"> <img src="svg/clothing-duotone.svg" width="24" height="24" alt="clothing duotone"> <img src="svg/clothing-bold.svg" width="24" height="24" alt="clothing bold"> <img src="svg/clothing-fill.svg" width="24" height="24" alt="clothing fill"> | `clothing` | Clothing: shirts and team wear | Phosphor `t-shirt` | [regular](svg/clothing.svg) · [duotone](svg/clothing-duotone.svg) · [bold](svg/clothing-bold.svg) · [fill](svg/clothing-fill.svg) |
+| <img src="svg/nutrition.svg" width="24" height="24" alt="nutrition regular"> <img src="svg/nutrition-duotone.svg" width="24" height="24" alt="nutrition duotone"> <img src="svg/nutrition-bold.svg" width="24" height="24" alt="nutrition bold"> <img src="svg/nutrition-fill.svg" width="24" height="24" alt="nutrition fill"> | `nutrition` | Protein shakes and nutrition | Phosphor `jar-label` | [regular](svg/nutrition.svg) · [duotone](svg/nutrition-duotone.svg) · [bold](svg/nutrition-bold.svg) · [fill](svg/nutrition-fill.svg) |
+
 ## How a grant works
 
 | Preview | Meaning | What it means | Drawn from | Files |

@@ -1,0 +1,626 @@
+/* money-wall.css: where the money goes (scripts/lib/money-wall.mjs). Real
+ * footage, one amount a card, one short line. Equipment is one wide frame,
+ * training is who plays and two levels, travel is a road with four stops, then
+ * gifts besides money and the Chicago Classic. */
+.mw .wrap {
+  display: grid;
+  row-gap: clamp(3.4rem, 7vw, 5.6rem);
+}
+.mw .wrap > * {
+  min-width: 0;
+}
+.mw-top .statement {
+  margin: 0;
+}
+/* The title belongs to Equipment, so it sits closer than the pillars do. */
+.mw-top {
+  margin-bottom: calc(-1 * clamp(1.2rem, 2.8vw, 2.4rem));
+}
+.mw-lead {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+  color: var(--ink-soft);
+}
+.mw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.6rem);
+}
+.mw-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.mw-pillar svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--orange-ink);
+}
+.mw-line {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.mw-head .tag {
+  margin-left: auto;
+}
+.mw-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--photo-black);
+}
+.mw-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mw-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.mw-sum {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.3rem, 4.4vw, 3.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--orange-ink);
+}
+.mw-sum small {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.mw-what {
+  margin: 0.5rem 0 0;
+  max-width: 30ch;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.mw-go {
+  margin: 0.6rem 0 0;
+}
+.mw-row p.mw-go > a.textlink,
+.mw-with a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mw-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.35rem;
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--orange-ink);
+}
+.mw-line .mw-level {
+  vertical-align: baseline;
+  align-items: baseline;
+}
+.mw-body > .mw-level {
+  margin-bottom: 0.35rem;
+}
+.mw-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.mw-bars i {
+  width: 6px;
+  height: 8px;
+  border-radius: 1.5px;
+  background: var(--orange-ink);
+}
+.mw-bars i:nth-child(2) {
+  height: 12px;
+}
+.mw-bars i:nth-child(3) {
+  height: 16px;
+}
+.mw-bars .is-off {
+  background: var(--rule-strong);
+}
+
+/* Equipment: the chair, wide, with its price beside it. */
+.mw-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+  align-items: center;
+}
+.mw-hero .mw-media {
+  aspect-ratio: 3 / 2;
+}
+
+/* Training: who plays, drawn one figure each, and the twelve months. */
+.mw-week {
+  display: grid;
+  grid-template-columns: minmax(0, 15fr) minmax(0, 5fr) minmax(0, 10fr);
+  gap: 1.4rem clamp(1.2rem, 3vw, 2.4rem);
+  align-items: start;
+  margin-bottom: clamp(1.4rem, 3vw, 2.1rem);
+  padding: clamp(1.1rem, 2.4vw, 1.5rem) 0;
+  border-block: 1px solid var(--rule-strong);
+}
+.mw-figs {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  max-width: none;
+  color: var(--orange-ink);
+}
+.mw-figs--a {
+  grid-template-columns: repeat(15, minmax(0, 34px));
+}
+.mw-figs--s {
+  grid-template-columns: repeat(5, minmax(0, 34px));
+  color: var(--ink);
+}
+.mw-figs svg {
+  display: block;
+  width: 100%;
+  max-width: 34px;
+  aspect-ratio: 1;
+  fill: currentColor;
+}
+.mw-figs .is-maybe {
+  opacity: 0.6;
+}
+.mw-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  max-width: 34rem;
+}
+.mw-months i {
+  padding: 0.7em 0;
+  border-radius: 4px;
+  background: var(--orange-ink);
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-style: normal;
+  font-weight: 800;
+  font-size: var(--fs-label);
+  line-height: 1;
+  text-align: center;
+}
+.mw-count {
+  margin: 0.6rem 0 0;
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.mw-count b {
+  color: var(--ink);
+}
+
+/* The levels. */
+.mw-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+}
+.mw-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mw-cards--2 .mw-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: center;
+}
+.mw-cards .mw-media {
+  aspect-ratio: 4 / 5;
+}
+.mw-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+  margin: clamp(1.4rem, 3vw, 2rem) 0 0;
+  max-width: none;
+  color: var(--muted);
+}
+.mw-with img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+
+/* Travel: four stops on one dashed road, which ends at the US Open. */
+.mw-cards--path {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+.mw-cards--path .mw-card {
+  position: relative;
+}
+.mw-cards--path .mw-body {
+  position: relative;
+  margin-top: 1rem;
+  padding-top: 2.5rem;
+}
+.mw-cards--path .mw-body::before {
+  content: "";
+  position: absolute;
+  top: calc(0.95rem - 1.5px);
+  left: 2.35rem;
+  right: calc(0.45rem - clamp(0.9rem, 1.8vw, 1.4rem));
+  border-top: 3px dashed var(--orange-ink);
+}
+.mw-cards--path .mw-card:last-child .mw-body::before {
+  display: none;
+}
+.mw-cards--path .mw-sum {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+}
+.mw-step {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--orange-ink);
+  color: var(--paper);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Gifts besides money. */
+.mw-kind {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+}
+.mw-kind li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  min-height: clamp(9.5rem, 16vw, 12rem);
+  padding: 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.2;
+  text-align: center;
+}
+.mw-kind svg {
+  width: clamp(3rem, 5vw, 4rem);
+  height: clamp(3rem, 5vw, 4rem);
+  color: var(--orange-ink);
+}
+.mw-row--kind .btn.ghost {
+  border-color: var(--ink-soft);
+}
+.mw-row--kind .mw-go {
+  margin-top: 1.3rem;
+}
+
+/* The Chicago Classic, last. */
+.mw-classic {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--night);
+  color: var(--cream);
+}
+.mw-classic .mw-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+  box-shadow: none;
+}
+.mw-classic-text {
+  align-self: center;
+  padding: clamp(1.6rem, 4.5vw, 3.6rem);
+}
+.mw-classic .mw-pillar {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.mw-goal {
+  margin: 0.7rem 0 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--orange);
+}
+.mw-classic .mw-line {
+  margin-top: 1rem;
+  max-width: 34ch;
+  color: var(--cream-mute);
+}
+.mw-at {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+  margin: 1.4rem 0 0;
+  color: var(--cream-mute);
+}
+.mw-at img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+.mw-classic .mw-go {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 1000px) {
+  .mw-cards--2 .mw-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .mw-cards--2 .mw-media {
+    aspect-ratio: 1;
+  }
+  .mw-week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .mw-head {
+    align-items: baseline;
+  }
+  .mw-head .mw-line {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .mw-head .tag {
+    align-self: center;
+  }
+  .mw-hero,
+  .mw-classic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mw-figs--s {
+    grid-template-columns: repeat(15, minmax(0, 34px));
+  }
+  .mw-cards--2 .mw-media {
+    aspect-ratio: 4 / 5;
+  }
+  .mw-cards {
+    gap: 1.6rem 0.9rem;
+  }
+  /* On a phone the road runs down the left, one stop under the next. */
+  .mw-cards--path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .mw-cards--path .mw-card {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem;
+    align-items: center;
+    padding-left: 2.7rem;
+  }
+  .mw-cards--path .mw-body {
+    position: static;
+    margin: 0;
+    padding: 0;
+  }
+  .mw-cards--path .mw-body::before {
+    top: 2.3rem;
+    bottom: -1.1rem;
+    left: calc(0.95rem - 1.5px);
+    right: auto;
+    border-top: 0;
+    border-left: 3px dashed var(--orange-ink);
+  }
+  .mw-kind {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mw-kind li {
+    min-height: 8rem;
+  }
+  .mw-classic .mw-media {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 360px) {
+  .mw-head .tag {
+    margin-left: 0;
+  }
+}
+
+/* Who it reaches: the Midwest from Chicago, and a row for each. */
+.mw-reach {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+  align-items: center;
+}
+.mw-ground {
+  position: relative;
+}
+.mw-map {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--night);
+}
+.mw-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mw-place {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.88rem, 1.5vw, 1.1rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--cream);
+  transform: translate(0, -50%);
+}
+.mw-place--mid {
+  transform: translate(-50%, -50%);
+}
+.mw-place--end {
+  transform: translate(-100%, -50%);
+}
+.mw-place.is-home {
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  color: var(--orange);
+}
+.mw-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--cream);
+}
+.mw-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.mw-key span::before {
+  content: "";
+  width: 1.8rem;
+  border-top: 3px solid var(--orange);
+}
+.mw-key .is-in::before {
+  border-top: 3px dotted var(--cream);
+}
+.mw-orgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mw-orgs li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.mw-orgs li:last-child {
+  border-bottom: 1px solid var(--rule-strong);
+}
+.mw-orgs .mw-what {
+  margin-top: 0.25rem;
+  max-width: none;
+}
+.mw-orgs li {
+  position: relative;
+}
+/* The name is the row's one link, stretched over the row. */
+.mw-orgs a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.mw-orgs a:focus-visible {
+  outline: none;
+}
+.mw-orgs a:focus-visible::after {
+  outline: 3px solid var(--orange-ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.mw-orgs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.mw-thumb {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.mw-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mw-thumb--logo img {
+  padding: 0.4rem;
+  object-fit: contain;
+}
+.mw-thumb--icon {
+  background: var(--night);
+  color: var(--orange);
+}
+.mw-thumb--icon svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+@media (max-width: 900px) {
+  .mw-reach {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mw-place {
+    font-size: clamp(0.88rem, 2.5vw, 1.3rem);
+  }
+  .mw-place.is-home {
+    font-size: clamp(1.25rem, 3.2vw, 1.7rem);
+  }
+}

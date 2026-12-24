@@ -11,6 +11,7 @@
 // was reverted with that clip. Measured again Nov 8 2026 on production:
 // `curl -r 0-1 /videos/links/rally-brickhouse.44e69db0.mp4` answered 200 with
 // all 1,294,575 bytes, so the /links hero only played on Android and desktop.
+import { VIDEO_SIZES } from "./video_sizes.js";
 
 export const VIDEO_PATH = /^\/videos\/.+\.(mp4|m4v|webm|mov)$/i;
 
@@ -67,6 +68,23 @@ function knownByteLength(res) {
   return Number.isSafeInteger(n) ? n : null;
 }
 
+// Cloudflare Workers Static Assets (asset-worker) omits Content-Length from
+// env.ASSETS.fetch() response headers in JS (workerd derives the wire header
+// from the native stream during Response::send), while always attaching ETag.
+// Fall back to the build-time byte-size manifest (deployed atomically with
+// public/videos/) when ETag is present so full-file Range: bytes=0- requests
+// never buffer into V8 memory. Synthetic test mocks without Content-Length or
+// ETag keep falling back to arrayBuffer().
+function resolveKnownSize(res, pathname) {
+  if (res.headers.get("Content-Encoding")) return null;
+  const fromHeader = knownByteLength(res);
+  if (fromHeader !== null) return fromHeader;
+  if (res.headers.has("ETag") && Object.hasOwn(VIDEO_SIZES, pathname)) {
+    return VIDEO_SIZES[pathname];
+  }
+  return null;
+}
+
 function makeAssetRequest(assetUrl) {
   return new Request(assetUrl, {
     method: "GET",
@@ -80,23 +98,25 @@ function scheduleBackground(ctx, promise) {
   }
 }
 
-// Stream [start, end] from an ASSETS response through a FixedLengthStream (in
-// Workers, preserving Content-Length even through staging's Response wrapper)
-// or TransformStream (in Node tests).
+// Stream a partial byte sub-range [start, end] from an ASSETS response through
+// a FixedLengthStream (in Workers, preserving Content-Length through staging's
+// Response wrapper) or TransformStream (in Node tests).
 //
-// Passing raw ASSETS res.body straight into new Response() leaves mid-stream
-// drops and HTTP/3 client aborts unhandled after fetch() returns, which
-// Cloudflare Workers Observability logs as uncaught "Network connection lost."
-// exceptions. Pumping explicitly lets us:
-//   - distinguish downstream client disconnects (writer errors / signal abort)
-//     and cancel upstream cleanly without logging an exception or retrying
-//   - catch transient upstream ASSETS stream drops, re-fetch the asset (up to
-//     MAX_ASSET_ATTEMPTS total attempts, verifying Content-Length and ETag),
-//     fast-forward to nextByte, and finish the response without truncation
+// Full-file responses (200 with no Range, or 206 for Range: bytes=0- /
+// bytes=0-<size-1>) must NOT go through this pump or through arrayBuffer():
+// in workerd, both MemoryInputStream (ArrayBuffer/Uint8Array) and
+// FixedLengthStream/IdentityTransformStream disable DeferredProxy, forcing the
+// entire video transfer to run inside Stage 2 of WorkerEntrypoint::request()
+// where any downstream browser disconnect logs an uncaught
+// "Network connection lost." exception. Passing the untouched native ASSETS
+// res.body directly lets workerd's EncodedAsyncOutputStream::tryPumpFrom() use
+// DeferredProxy so mid-transfer client aborts settle cleanly as
+// responseStreamDisconnected without an uncaught exception.
 function streamAssetRange({
   res,
   env,
   assetUrl,
+  pathname,
   size,
   start,
   end,
@@ -157,7 +177,7 @@ function streamAssetRange({
           await retryRes.body?.cancel().catch(() => {});
           return { ok: false, err: null };
         }
-        const retrySize = knownByteLength(retryRes);
+        const retrySize = resolveKnownSize(retryRes, pathname);
         const retryEtag = retryRes.headers.get("ETag");
         const etagMatches = !expectedEtag || retryEtag === expectedEtag;
         if (retryRes.ok && retrySize === size && etagMatches && retryRes.body) {
@@ -285,14 +305,17 @@ function streamAssetRange({
   return stream.readable;
 }
 
-async function loadAsset(env, assetUrl, signal) {
+async function loadAsset(env, assetUrl, pathname, signal, { needSize = true } = {}) {
   for (let attempt = 1; attempt <= MAX_ASSET_ATTEMPTS; attempt++) {
     if (signal?.aborted) return { aborted: true };
     try {
       const res = await env.ASSETS.fetch(makeAssetRequest(assetUrl));
       if (!res.ok) return { res, size: null, buffer: null, attempts: attempt };
-      const size = knownByteLength(res);
+      const size = resolveKnownSize(res, pathname);
       if (size !== null) return { res, size, buffer: null, attempts: attempt };
+      if (!needSize && !res.headers.get("Content-Encoding")) {
+        return { res, size: null, buffer: null, attempts: attempt };
+      }
       const buffer = await res.arrayBuffer();
       return { res, size: buffer.byteLength, buffer, attempts: attempt };
     } catch (err) {
@@ -309,8 +332,13 @@ async function loadAsset(env, assetUrl, signal) {
 
 export async function serveVideo(request, env, ctx) {
   const url = new URL(request.url);
-  const assetUrl = url.origin + url.pathname;
-  const loaded = await loadAsset(env, assetUrl, request.signal);
+  const pathname = url.pathname;
+  const assetUrl = url.origin + pathname;
+  const rawRange = request.headers.get("Range");
+  const head = request.method === "HEAD";
+  const loaded = await loadAsset(env, assetUrl, pathname, request.signal, {
+    needSize: Boolean(rawRange || head),
+  });
   if (!loaded) {
     return new Response("Temporary video fetch error", {
       status: 503,
@@ -332,17 +360,16 @@ export async function serveVideo(request, env, ctx) {
   const headers = new Headers(res.headers);
   headers.set("Accept-Ranges", "bytes");
   headers.delete("Content-Encoding");
-  const ext = url.pathname.split(".").pop().toLowerCase();
+  const ext = pathname.split(".").pop().toLowerCase();
   if (!headers.get("Content-Type"))
     headers.set("Content-Type", TYPES[ext] || "application/octet-stream");
   headers.set(
     "Cache-Control",
-    FINGERPRINTED.test(url.pathname)
+    FINGERPRINTED.test(pathname)
       ? "public, max-age=31536000, immutable"
       : "public, max-age=86400",
   );
-  const range = parseRange(request.headers.get("Range"), size);
-  const head = request.method === "HEAD";
+  const range = size !== null ? parseRange(rawRange, size) : null;
   if (range === "unsatisfiable") {
     if (!buffer) await res.body?.cancel().catch(() => {});
     headers.set("Content-Range", `bytes */${size}`);
@@ -350,26 +377,14 @@ export async function serveVideo(request, env, ctx) {
     return new Response(null, { status: 416, headers });
   }
   if (!range) {
-    if (head && !buffer) await res.body?.cancel().catch(() => {});
-    headers.set("Content-Length", String(size));
+    if (size !== null) headers.set("Content-Length", String(size));
     if (head || size === 0) {
-      if (!head && !buffer) await res.body?.cancel().catch(() => {});
+      if (!buffer) await res.body?.cancel().catch(() => {});
       return new Response(null, { status: 200, headers });
     }
-    const body =
-      buffer ??
-      streamAssetRange({
-        res,
-        env,
-        assetUrl,
-        size,
-        start: 0,
-        end: size - 1,
-        signal: request.signal,
-        ctx,
-        initialAttempts: attempts,
-      });
-    return new Response(body, { status: 200, headers });
+    // Pass the untouched native ASSETS body straight through so workerd uses
+    // DeferredProxy instead of pumping inside Stage 2 of the fetch handler.
+    return new Response(buffer ?? res.body, { status: 200, headers });
   }
   const { start, end } = range;
   headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
@@ -384,10 +399,18 @@ export async function serveVideo(request, env, ctx) {
       headers,
     });
   }
+  if (start === 0 && end === size - 1) {
+    // Open full-file ranges (e.g. Chromium's Range: bytes=0-) match the entire
+    // asset: hand the native ASSETS stream straight to Response so workerd
+    // takes the DeferredProxy path and client disconnects do not surface as
+    // uncaught "Network connection lost." exceptions.
+    return new Response(res.body, { status: 206, headers });
+  }
   const body = streamAssetRange({
     res,
     env,
     assetUrl,
+    pathname,
     size,
     start,
     end,

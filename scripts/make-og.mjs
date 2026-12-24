@@ -178,9 +178,20 @@ const PHOTOS = {
     zoom: "auto 118%",
   },
   "asnm-phone": { compose: "asnmPhone", pos: "50% 50%" },
-  // Juan's own PER4MAX, mid serve, for the /per4max card.
-  "per4max-chair": { file: "public/images/athletes/juan-chair.webp", pos: "62% 60%" },
-  "per4max-apart": { compose: "per4maxApart", pos: "50% 50%" },
+  // The two PER4MAX cards: the site's own 3D chairs, rendered as the whole card
+  // at 2400x1260 (assets/3d/share-card/build.sh), so nothing is scaled up.
+  // `subject` is the card pixel where the chair starts at the headline's height:
+  // the seam gate measures the type against it, because there is no panel edge.
+  "per4max-court": {
+    file: "assets/3d/share-card/court.webp",
+    pos: "50% 50%",
+    subject: 538,
+  },
+  "per4max-apart": {
+    file: "assets/3d/share-card/apart.webp",
+    pos: "50% 50%",
+    subject: 506,
+  },
   "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
   "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
   "ryan-forehand-graded": { compose: "ryanForehandGraded", pos: "50% 50%" },
@@ -196,9 +207,18 @@ function im(args) {
 // A soft orange glow on the card's ink, the same accent the split card uses.
 function panelBase(out) {
   im([
-    "-size", `${PANEL.w}x${PANEL.h}`, `xc:${PANEL_BG}`,
-    "(", "-size", `${PANEL.w}x${PANEL.h}`, "radial-gradient:rgba(255,92,57,0.30)-rgba(12,12,14,0)", ")",
-    "-compose", "over", "-composite", out,
+    "-size",
+    `${PANEL.w}x${PANEL.h}`,
+    `xc:${PANEL_BG}`,
+    "(",
+    "-size",
+    `${PANEL.w}x${PANEL.h}`,
+    "radial-gradient:rgba(255,92,57,0.30)-rgba(12,12,14,0)",
+    ")",
+    "-compose",
+    "over",
+    "-composite",
+    out,
   ]);
 }
 // A picture with rounded corners and a drop shadow, centred on the panel.
@@ -211,16 +231,52 @@ function placeRounded(base, src, w, radius, out, { frame = null } = {}) {
   const ph = Math.round((sh * w) / sw) + 2 * b;
   const tmp = join(COMPOSE_DIR, `tmp-${process.pid}-${Date.now()}.png`);
   im([
-    join(ROOT, src) + "[0]", "-resize", `${w}x`,
+    join(ROOT, src) + "[0]",
+    "-resize",
+    `${w}x`,
     ...(frame ? ["-bordercolor", frame.color, "-border", `${b}`] : []),
-    "-alpha", "set",
-    "(", "-size", `${pw}x${ph}`, "xc:black", "-fill", "white",
-    "-draw", `roundrectangle 0,0 ${pw - 1},${ph - 1} ${radius},${radius}`, ")",
-    "-compose", "CopyOpacity", "-composite",
-    "(", "+clone", "-background", "black", "-shadow", "70x26+0+24", ")",
-    "+swap", "-background", "none", "-compose", "over", "-layers", "merge", "+repage", tmp,
+    "-alpha",
+    "set",
+    "(",
+    "-size",
+    `${pw}x${ph}`,
+    "xc:black",
+    "-fill",
+    "white",
+    "-draw",
+    `roundrectangle 0,0 ${pw - 1},${ph - 1} ${radius},${radius}`,
+    ")",
+    "-compose",
+    "CopyOpacity",
+    "-composite",
+    "(",
+    "+clone",
+    "-background",
+    "black",
+    "-shadow",
+    "70x26+0+24",
+    ")",
+    "+swap",
+    "-background",
+    "none",
+    "-compose",
+    "over",
+    "-layers",
+    "merge",
+    "+repage",
+    tmp,
   ]);
-  im([base, tmp, "-gravity", "center", "-compose", "over", "-composite", "-flatten", out]);
+  im([
+    base,
+    tmp,
+    "-gravity",
+    "center",
+    "-compose",
+    "over",
+    "-composite",
+    "-flatten",
+    out,
+  ]);
   rmSync(tmp, { force: true });
 }
 // One master cropped to a window and fitted to a slot, never upscaled.
@@ -230,25 +286,30 @@ function cropTo(src, { cx, cy, w }, slot) {
   if (w < slot.w) throw new Error(`${src} crop ${w}px would upscale into ${slot.w}px`);
   const x = Math.max(0, Math.min(sw - w, Math.round(cx * sw - w / 2)));
   const y = Math.max(0, Math.min(sh - h, Math.round(cy * sh - h / 2)));
-  return [join(ROOT, src), "-crop", `${w}x${h}+${x}+${y}`, "+repage", "-resize", `${slot.w}x${slot.h}!`];
+  return [
+    join(ROOT, src),
+    "-crop",
+    `${w}x${h}+${x}+${y}`,
+    "+repage",
+    "-resize",
+    `${slot.w}x${slot.h}!`,
+  ];
 }
 const COMPOSERS = {
   // /adaptive-sports-near-me: the directory as it looks on a phone, the way
   // the page shows it (the .sk-phone frame), on the card's ink.
   asnmPhone(out) {
     panelBase(out);
-    placeRounded(out, "public/images/asnm-directory-tall.37f6e7ecfb.webp", 600, 46, out, {
-      frame: { color: "#1f1d1b", px: 14 },
-    });
-  },
-  // /per4max-catalog: a chair in pieces, on the sand its stage has. The render
-  // comes from scripts/shoot-per4max-catalog.mjs.
-  per4maxApart(out) {
-    im([
-      "-size", `${PANEL.w}x${PANEL.h}`, "radial-gradient:#F8F4EA-#D9CBB4",
-      join(ROOT, "assets/3d/per4max-catalog/card.webp"),
-      "-compose", "over", "-composite", "-quality", "94", out,
-    ]);
+    placeRounded(
+      out,
+      "public/images/asnm-directory-tall.37f6e7ecfb.webp",
+      600,
+      46,
+      out,
+      {
+        frame: { color: "#1f1d1b", px: 14 },
+      },
+    );
   },
   // /rcos: the directory the students build, as a desktop window.
   rcosDesktop(out) {
@@ -263,12 +324,28 @@ const COMPOSERS = {
     const gap = 10;
     const slot = { w: PANEL.w, h: Math.floor((PANEL.h - gap) / 2) };
     im([
-      "-size", `${PANEL.w}x${PANEL.h}`, `xc:${PANEL_BG}`,
-      "(", ...cropTo("assets/photos/juan-serve.jpg", { cx: 0.6, cy: 0.36, w: 2500 }, slot), ")",
-      "-geometry", "+0+0", "-composite",
-      "(", ...cropTo("assets/photos/karen-waterskiing.jpg", { cx: 0.52, cy: 0.5, w: 2500 }, slot), ")",
-      "-geometry", `+0+${PANEL.h - slot.h}`, "-composite",
-      "-quality", "92", out,
+      "-size",
+      `${PANEL.w}x${PANEL.h}`,
+      `xc:${PANEL_BG}`,
+      "(",
+      ...cropTo("assets/photos/juan-serve.jpg", { cx: 0.6, cy: 0.36, w: 2500 }, slot),
+      ")",
+      "-geometry",
+      "+0+0",
+      "-composite",
+      "(",
+      ...cropTo(
+        "assets/photos/karen-waterskiing.jpg",
+        { cx: 0.52, cy: 0.5, w: 2500 },
+        slot,
+      ),
+      ")",
+      "-geometry",
+      `+0+${PANEL.h - slot.h}`,
+      "-composite",
+      "-quality",
+      "92",
+      out,
     ]);
   },
   // /us-open-2027 (Dec 18 2026): Ryan Anthony's square monochrome hero photo,
@@ -277,10 +354,14 @@ const COMPOSERS = {
   ryanForehandGraded(out) {
     im([
       join(ROOT, "public/images/ace/ryan-forehand.webp"),
-      "-colorspace", "Gray",
-      "-level", "9%,98%,0.92",
-      "-sigmoidal-contrast", "2.5x52%",
-      "-colorspace", "sRGB",
+      "-colorspace",
+      "Gray",
+      "-level",
+      "9%,98%,0.92",
+      "-sigmoidal-contrast",
+      "2.5x52%",
+      "-colorspace",
+      "sRGB",
       out,
     ]);
   },
@@ -291,13 +372,21 @@ const COMPOSERS = {
   paddleRaiseGraded(out) {
     im([
       join(ROOT, "assets/photos/paddle-raise.jpg"),
-      "-crop", "2320x2320+1400+110", "+repage",
-      "-resize", "1400x1400",
-      "-colorspace", "Gray",
-      "-level", "10%,97%,0.92",
-      "-sigmoidal-contrast", "3x50%",
-      "-colorspace", "sRGB",
-      "-quality", "94",
+      "-crop",
+      "2320x2320+1400+110",
+      "+repage",
+      "-resize",
+      "1400x1400",
+      "-colorspace",
+      "Gray",
+      "-level",
+      "10%,97%,0.92",
+      "-sigmoidal-contrast",
+      "3x50%",
+      "-colorspace",
+      "sRGB",
+      "-quality",
+      "94",
       out,
     ]);
   },
@@ -690,26 +779,30 @@ const CARDS = {
     page: "amp.html",
     headline: "Active. Mobile. <em>Proud</em>.",
   },
-  // PER4MAX, our partner wheelchair maker (Dec 2026). The line is the page's h1
-  // and the photo is ours: Juan's chair, with its maker's name on the guard.
+  // PER4MAX, our partner wheelchair maker (v2, Dec 24 2026). Alec: put the 3D
+  // model and the PER4MAX logo on the card. The line is still the page's h1; the
+  // chair is the page's own Thunder Pickleball. The logo is PER4MAX's artwork
+  // redrawn as a vector, because their published file is only 301px wide.
   per4max: {
-    variant: "split",
-    photo: "per4max-chair",
-    size: 76,
-    measure: "8ch",
-    out: "public/images/og/per4max-v1-partner.jpg",
+    variant: "studio",
+    photo: "per4max-court",
+    eventLogo: { file: "assets/logos/per4max-light.svg", alt: "PER4MAX" },
+    size: 100,
+    measure: "480px",
+    out: "public/images/og/per4max-v2-3d.jpg",
     page: "per4max.html",
-    headline: "The chair is half <em>the game</em>.",
+    headline: "The chair is half <em>the game.</em>",
   },
-  // The 3D catalog (Dec 2026): one chair from the page's own stage, in pieces.
+  // The 3D catalog (v2, Dec 24 2026): the same room, a court chair in pieces.
   "per4max-catalog": {
-    variant: "split",
+    variant: "studio",
     photo: "per4max-apart",
-    size: 76,
-    measure: "8ch",
-    out: "public/images/og/per4max-catalog-v1-apart.jpg",
+    eventLogo: { file: "assets/logos/per4max-light.svg", alt: "PER4MAX" },
+    size: 92,
+    measure: "430px",
+    out: "public/images/og/per4max-catalog-v2-3d.jpg",
     page: "per4max-catalog.html",
-    headline: "Every chair here comes <em>apart.</em>",
+    headline: "What is a <em>sports chair?</em>",
   },
   // Rensselaer Center for Open Source, our technology partner (Dec 2026).
   // The line is the page's h1. The panel is the directory the students build,
@@ -976,7 +1069,17 @@ function resolveWall(wall) {
     scrim: wall.scrim,
     panels: wall.panels.map(([name, depth, left, top, width, r, pos]) => {
       const file = heroPanel(name);
-      return { name, depth, left, top, width, r, pos, ...intrinsic(file), uri: dataUri(file) };
+      return {
+        name,
+        depth,
+        left,
+        top,
+        width,
+        r,
+        pos,
+        ...intrinsic(file),
+        uri: dataUri(file),
+      };
     }),
   };
 }
@@ -1032,7 +1135,9 @@ for (const name of todo) {
         .replace(/\s+/g, " ")
         .trim();
     const pageHtml = readFileSync(join(ROOT, "public", card.page), "utf8");
-    const marked = pageHtml.match(/<[^>]*\bdata-og-headline\b[^>]*>([\s\S]*?)<\/[a-z0-9]+>/i)?.[1];
+    const marked = pageHtml.match(
+      /<[^>]*\bdata-og-headline\b[^>]*>([\s\S]*?)<\/[a-z0-9]+>/i,
+    )?.[1];
     const h1 = decode(marked ?? pageHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]);
     const line = decode(card.headline);
     // Explicit logo-supplied-words exception (Opus, Dec 18 2026): when an
@@ -1042,7 +1147,11 @@ for (const name of todo) {
       card.eventLogo && card.logoSupplies
         ? h1?.replace(card.logoSupplies, "").replace(/\s+/g, " ").trim()
         : h1;
-    const normMarked = (s) => s?.replace(/^The\s+/i, "").replace(/\.$/, "").trim();
+    const normMarked = (s) =>
+      s
+        ?.replace(/^The\s+/i, "")
+        .replace(/\.$/, "")
+        .trim();
     const matches = marked
       ? normMarked(expected) === normMarked(line)
       : expected === line;
@@ -1104,7 +1213,11 @@ for (const name of todo) {
         evBadge.removeAttribute("src");
         evKicker.innerHTML = "";
       }
-      if (atlUri && card.variant === "event" && !partnerItems?.length) {
+      if (
+        atlUri &&
+        ["event", "studio"].includes(card.variant) &&
+        !partnerItems?.length
+      ) {
         evAtl.src = atlUri;
         evAtl.hidden = false;
         decodes.push(evAtl.decode());
@@ -1187,7 +1300,13 @@ for (const name of todo) {
           box.append(fig);
         }
         box.append(layer("w-haze h1"), layer("w-haze h2"));
-        stage.append(layer("w-sky"), box, layer("w-scrim"), layer("w-grain"), layer("w-vig"));
+        stage.append(
+          layer("w-sky"),
+          box,
+          layer("w-scrim"),
+          layer("w-grain"),
+          layer("w-vig"),
+        );
         await Promise.all([...box.querySelectorAll("img")].map((i) => i.decode()));
         primary.src = atlUri;
         await primary.decode();
@@ -1251,7 +1370,7 @@ for (const name of todo) {
 
   // GATE 1 — thumbnail legibility + nothing outside the frame
   const probe = await page.evaluate(
-    ({ W, H }) => {
+    ({ W, H, subject }) => {
       const h1 = document.getElementById("headline");
       const size = parseFloat(getComputedStyle(h1).fontSize);
       const over = [];
@@ -1271,9 +1390,12 @@ for (const name of todo) {
       const card = document.getElementById("card");
       const photo = document.getElementById("photo");
       const seam =
-        (card.classList.contains("split") || card.classList.contains("event")) && !photo.hidden
+        (card.classList.contains("split") || card.classList.contains("event")) &&
+        !photo.hidden
           ? photo.getBoundingClientRect().left
-          : null;
+          : card.classList.contains("studio")
+            ? subject // no panel: the chair itself is the edge
+            : null;
       let clear = null;
       if (seam !== null) {
         // measure the inked width of each line, not the block's max-width box
@@ -1286,7 +1408,9 @@ for (const name of todo) {
         clear = Math.round(seam - right);
       }
       const pb = photo.hidden ? null : photo.getBoundingClientRect();
-      const img = document.querySelector("#logos:not([hidden]) img.partner");
+      const img = document.querySelector(
+        "#logos:not([hidden]) img.partner, .studio .event-logo:not([hidden])",
+      );
       const lb = img ? img.getBoundingClientRect() : null;
       // Wall panels: the layout box (before rotation) against the file, as
       // object-fit: cover scales it.
@@ -1294,7 +1418,10 @@ for (const name of todo) {
         const i = f.querySelector("img");
         return {
           name: f.dataset.name,
-          scale: Math.max(f.offsetWidth / i.naturalWidth, f.offsetHeight / i.naturalHeight),
+          scale: Math.max(
+            f.offsetWidth / i.naturalWidth,
+            f.offsetHeight / i.naturalHeight,
+          ),
         };
       });
       return {
@@ -1307,7 +1434,7 @@ for (const name of todo) {
         box: pb ? { w: pb.width, h: pb.height } : null,
       };
     },
-    { W, H },
+    { W, H, subject: photo?.subject ?? null },
   );
 
   const out = outDir ? join(outDir, card.out) : join(ROOT, card.out);
@@ -1343,9 +1470,10 @@ for (const name of todo) {
   }
 
   const kb = Math.round(statSync(out).size / 1024);
-  const okSize = probe.logo
-    ? probe.logo.h >= MIN_LOGO_PX
-    : probe.size >= MIN_HEADLINE_PX;
+  // A studio card has a partner logo AND a headline, so it answers for both.
+  const okLogoSize = !probe.logo || probe.logo.h >= MIN_LOGO_PX;
+  const okHeadline = card.logos || probe.size >= MIN_HEADLINE_PX;
+  const okSize = okLogoSize && okHeadline;
   const okFrame = probe.over.length === 0;
   const okWeight = statSync(out).size <= BUDGET_BYTES;
   const okSeam = probe.clear === null || probe.clear >= MIN_SEAM_CLEAR;
@@ -1372,23 +1500,30 @@ for (const name of todo) {
   if (!ok) failed = true;
   console.log(
     `${ok ? "PASS" : "FAIL"} ${name.padEnd(18)} ${String(kb).padStart(3)}KB  ` +
-      (probe.logo
-        ? `logo ${Math.round(probe.logo.h)}px tall, ${logoScale <= 1 ? "sharp" : logoScale.toFixed(2) + "x upscaled"}`
-        : `headline ${Math.round(probe.size)}px/${probe.lines} lines`) +
+      [
+        probe.logo &&
+          `logo ${Math.round(probe.logo.h)}px tall, ${logoScale <= 1 ? "sharp" : logoScale.toFixed(2) + "x upscaled"}`,
+        !card.logos && `headline ${Math.round(probe.size)}px/${probe.lines} lines`,
+      ]
+        .filter(Boolean)
+        .join("  ") +
       (probe.clear === null ? "" : `  seam clear ${probe.clear}px`) +
       (scale === null
         ? ""
         : `  photo ${scale <= 1 ? "sharp" : scale.toFixed(2) + "x upscaled"}`) +
-      (probe.wall.length ? `  wall of ${probe.wall.length}${okWall ? " sharp" : ""}` : "") +
+      (probe.wall.length
+        ? `  wall of ${probe.wall.length}${okWall ? " sharp" : ""}`
+        : "") +
       (okWall
         ? ""
         : `  [wall panels upscaled: ${soft.map((p) => `${p.name} ${p.scale.toFixed(2)}x`).join(", ")}]`) +
       `  ${out}` +
-      (okSize
+      (okLogoSize
         ? ""
-        : probe.logo
-          ? `  [logo < ${MIN_LOGO_PX}px tall: unreadable in a chat thread]`
-          : `  [headline < ${MIN_HEADLINE_PX}px: unreadable in a chat thread]`) +
+        : `  [logo < ${MIN_LOGO_PX}px tall: unreadable in a chat thread]`) +
+      (okHeadline
+        ? ""
+        : `  [headline < ${MIN_HEADLINE_PX}px: unreadable in a chat thread]`) +
       (okLogo
         ? ""
         : `  [partner logo upscaled ${logoScale.toFixed(2)}x: needs a larger file]`) +

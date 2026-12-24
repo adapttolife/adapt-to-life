@@ -31,7 +31,7 @@
 <script src="/js/attribution.js?v=27f3106f" defer></script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ace-motion");</script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
-<script type="module" src="/js/chair-stage.js?v=ad42aa7d"></script>
+<script type="module" src="/js/chair-stage.js?v=f2e4ff56"></script>
 <style>
   /* PER4MAX, our partner wheelchair maker, and a plain guide to the pickleball
      wheelchair. Facts and prices come from per4max.com and the October 2026
@@ -81,9 +81,10 @@
   .cb-pins{ position:absolute; inset:0; pointer-events:none; visibility:hidden; opacity:0; transition:opacity .5s ease .3s; }
   .cb.is-live .cb-pins{ visibility:visible; opacity:1; }
   .cb-pin{ position:absolute; left:-22px; top:-22px; width:44px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; pointer-events:auto; cursor:pointer; color:var(--cream); }
-  .cb-pin i{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:700 0.75rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:rgba(15,14,13,0.82); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.55); transition:transform .2s var(--ease), background .2s ease, color .2s ease; }
+  .cb-pin i{ display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font:700 0.75rem/1 var(--font-label); font-style:normal; font-variant-numeric:tabular-nums; background:rgba(15,14,13,0.82); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.55); transition:transform .2s var(--ease), background .2s ease, color .2s ease, opacity .2s ease; }
   .cb-pin:hover i{ background:var(--cream); color:var(--photo-black); }
   .cb-pin[aria-pressed="true"] i{ transform:scale(1.25); background:var(--orange); color:var(--photo-black); box-shadow:none; }
+  .cb.has-active .cb-pin:not([aria-pressed="true"], :hover, :focus-visible) i{ opacity:0.45; }
   .cb-pin:focus-visible{ outline:none; }
   .cb-pin:focus-visible i{ outline:2px solid var(--orange-hot); outline-offset:3px; }
   .cb-angle{ position:absolute; left:0; top:0; margin:-1.7rem 0 0 -0.4rem; opacity:0; pointer-events:none; font:800 1.15rem/1 var(--font-display); font-variant-numeric:tabular-nums; color:var(--cream); text-shadow:0 0 12px var(--photo-black); }
@@ -173,6 +174,8 @@
     .cb.is-fallback .cb-parts li{ display:block; }
     .cb.is-fallback .cb-parts button{ flex-direction:row; justify-content:flex-start; min-height:44px; padding:0.5rem 0; align-items:center; gap:0.7rem; }
     .cb.is-fallback .cb-intro h2{ padding-right:0; }
+    .cb.is-fallback .cb-parts .is-on button{ font-size:1.02rem; font-family:var(--font-body); }
+    .cb.is-fallback .cb-parts li button::before{ content:counter(p); font-size:0.85rem; min-width:1.1rem; }
     .cb.is-fallback .cb-parts p{ margin:0 0 0.8rem; }
     .cb.is-fallback .cb-step{ display:none; }
   }
@@ -181,6 +184,7 @@
   .cb-ab{ position:absolute; z-index:3; top:1rem; right:max(var(--gutter), calc((100vw - 1320px) / 2)); display:flex; padding:3px; border-radius:999px; background:rgba(15,14,13,0.72); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.18); }
   .cb-ab button{ min-height:44px; padding:0 1.05rem; border:0; border-radius:999px; background:none; color:var(--cream); font:700 0.95rem/1 var(--font-body); white-space:nowrap; cursor:pointer; }
   .cb-ab button[aria-pressed="true"]{ background:var(--cream); color:var(--photo-black); }
+  .cb-ab button:disabled{ opacity:0.45; cursor:default; }
   .cb-ab button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; }
   .cb-tag{ position:absolute; left:0; top:5.2rem; margin:0; padding-left:1rem; font:800 1.15rem/1.1 var(--font-display); color:var(--cream); pointer-events:none; }
   .cb-tag[hidden]{ display:none; }

@@ -1112,7 +1112,8 @@ async function start() {
     put("#ffffff", 7, [-17, 3, 6], [0.4, 11, 7]);
     put("#ffffff", 5, [5, 3, 18], [9, 8, 0.4]);
     put("#efe4d6", 6, [16, 4, 9], [0.4, 12, 2.4]);
-    put("#ff5c39", 6, [9, 5, -17], [12, 6, 0.4]);
+    put("#ff5c39", 9, [9, 5, -17], [12, 7, 0.4]);
+    put("#ffffff", 9, [-9, 8, -17], [9, 5, 0.4]);
     const maker = new THREE.PMREMGenerator(renderer),
       map = maker.fromScene(room, 0.03).texture;
     maker.dispose();
@@ -1722,6 +1723,7 @@ async function start() {
       if (state.seen) {
         pose(state.a);
         scene.updateMatrixWorld(true);
+        shade(0);
         aim(0);
         draw();
       }

@@ -109,6 +109,11 @@
 .mw-go {
   margin: 0.6rem 0 0;
 }
+.mw-hero .mw-go {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+}
 .mw-row p.mw-go > a.textlink,
 .mw-with a {
   display: inline-flex;

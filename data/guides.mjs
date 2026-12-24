@@ -48,7 +48,7 @@ export const GUIDES = {
       <p>See how the numbers add up for the athletes we support on <a href="/numbers">the numbers</a>.</p>
 
       <h2 class="serif h2">How donors close the gap</h2>
-      <p>Gifts to the <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a> pay for equipment, training and travel. We raise for equipment one athlete at a time, when an athlete needs it, and pay the vendor directly or reimburse an approved expense. Ambassadors like Juan tell the fund where it will do the most.</p>
+      <p>Gifts to the <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a> support equipment, training, and travel. Our $50,000 goal for the year ahead covers training and travel. Equipment sits outside it: when an athlete needs a chair, we raise for that athlete, and pay the vendor directly or reimburse an approved expense. <a href="/contact?rsn=donor">Talk to us about a chair</a>.</p>
       <p>Businesses can sponsor a night of court time, a year of training, travel to tournaments, or a whole program. <a href="/sponsor-adaptive-athletes">See how to sponsor an athlete</a>.</p>
 
       <h2 class="serif h2">If you&rsquo;re an athlete looking for a chair</h2>
@@ -56,7 +56,7 @@ export const GUIDES = {
     faq: [
       ["How much does a sport wheelchair cost?", "A sport wheelchair runs $4,000 to $6,000."],
       ["Does insurance cover a sport wheelchair?", "No. Insurance doesn&rsquo;t cover a sport wheelchair, so athletes and families pay the full cost or rely on donors and grants."],
-      ["Can I donate toward a sport wheelchair?", "Yes. Gifts to the Hustle &amp; Heart Fund pay for equipment, training and travel for adaptive athletes. We raise for equipment one athlete at a time, when an athlete needs it, and pay the vendor directly or reimburse an approved expense."],
+      ["Can I donate toward a sport wheelchair?", "Yes. We raise for sport chairs one athlete at a time, when an athlete needs one, outside our $50,000 goal for the year ahead. Write to hello@adapttolife.org and we&rsquo;ll set it up with you. We pay the vendor directly or reimburse an approved expense."],
       ["Is my gift tax deductible?", "Adapt To Life is a recognized 501(c)(3) nonprofit, EIN 41-3213344. Gifts are tax deductible to the extent allowed by law."],
     ],
     related: [
@@ -81,7 +81,7 @@ export const GUIDES = {
     stats: [
       ["$225", "a night of court time for up to 15 athletes", "courts"], // /sponsorship
       ["$1,548", "a year of training for one athlete", "training"], // /sponsorship
-      ["335,000+", "views across Instagram and Facebook in 90 days", "stories"], // /sponsorship
+      ["328,340", "views across Instagram and Facebook, September 24 to December 22, 2026", "stories"], // /sponsorship; Meta Business Suite, read Dec 23 2026
     ],
     body: `
       <h2 class="serif h2">Who you&rsquo;d be sponsoring</h2>
@@ -100,7 +100,7 @@ export const GUIDES = {
 
       <h2 class="serif h2">What you get back</h2>
       <ul class="es-list">
-        <li><b>Your name, seen by new people:</b> more than 335,000 views on Instagram and Facebook in 90 days, and more than 9 in 10 Instagram views come from people who don&rsquo;t follow us yet.</li>
+        <li><b>Your name, seen by new people:</b> 328,340 views across Instagram and Facebook from September 24 to December 22, 2026. One reel drew 256,851 of them. We have 407 followers, so your name travels well past our own audience.</li>
         <li><b>Content:</b> video and athlete spotlights with your name on them. Our seven Monster Smash posts drew more than 34,000 views across Instagram and Facebook.</li>
         <li><b>Proof, every month:</b> a short recap with attendance, views and results.</li>
       </ul>
@@ -109,9 +109,9 @@ export const GUIDES = {
       <p>Tell us what you&rsquo;d like to sponsor and we&rsquo;ll shape it with you. Individuals can give any amount to the fund with the Donate button below.</p>`,
     faq: [
       ["How much does it cost to sponsor an adaptive athlete?", "A night of court time for up to 15 athletes is $225. A year of training for one athlete is $1,548. Businesses can also choose a partnership level, starting at $1,000 for about one tournament trip."],
-      ["Where does sponsorship money go?", "Sponsorships go to the Hustle &amp; Heart Fund. A level that puts your name on a part, like court time or the road, pays for that part, and each part carries one sponsor&rsquo;s name at a time. If that part is already paid for, in full or in part, the money it doesn&rsquo;t need goes to the rest of the goal, and we tell you where before you give. Other sponsorships and gifts fill every week first, then the road to the US Open. Adapt To Life pays clubs and vendors directly or reimburses approved expenses."],
+      ["Where does sponsorship money go?", "Sponsorships go to the Hustle &amp; Heart Fund. A level that puts your name on a part, like court time or the road, pays for that part, and each part carries one sponsor&rsquo;s name at a time. If that part is already paid for, in full or in part, the money it doesn&rsquo;t need goes to the rest of the goal, and we tell you where before you give. Other sponsorships and gifts fill every week first, then the road to the US Open. Equipment sits outside that goal and is raised one athlete at a time. Adapt To Life pays clubs and vendors directly or reimburses approved expenses."],
       ["Is a sponsorship tax deductible?", "Adapt To Life is a recognized 501(c)(3) nonprofit, EIN 41-3213344. Sponsorships may be tax deductible to the extent allowed by law. Some levels include benefits, so check with your tax advisor."],
-      ["Do you run the program?", "No. The clubs host the play and the crew brings the players. Adapt To Life funds court time, memberships, equipment and travel."],
+      ["Do you run the program?", "No. The clubs host the play and the crew brings the players. The Hustle &amp; Heart Fund supports equipment, training, and travel."],
     ],
     cta: { href: "/contact?rsn=sponsor", label: "Talk to us about sponsoring" },
     related: [
@@ -147,7 +147,7 @@ export const GUIDES = {
       </ol>
 
       <h2 class="serif h2">Where a matched gift goes</h2>
-      <p>Matched gifts go to the <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>, which pays for equipment, training and travel for adaptive athletes. A sport wheelchair alone runs <a href="/sport-wheelchair-cost">$4,000 to $6,000</a>, and insurance doesn&rsquo;t cover it.</p>
+      <p>Matched gifts go to the <a href="/hustle-and-heart">Hustle &amp; Heart Fund</a>, which supports equipment, training, and travel. New gifts keep athletes on court every week, then on the road to the US Open. Sport chairs sit outside that $50,000 goal: each one runs <a href="/sport-wheelchair-cost">$4,000 to $6,000</a>, and we raise for one athlete at a time.</p>
 
       <h2 class="serif h2">Stock, donor-advised funds and other gifts</h2>
       <p>You can also give stock or give through a donor-advised fund. Talk to us before you arrange it, so we can confirm the process for your gift.</p>

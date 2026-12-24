@@ -166,7 +166,7 @@ ${g.faq.map(([q, a]) => `        <details><summary>${q}</summary><p>${a}</p></de
   <section class="closing dark band-lg">
     <div class="wrap center">
       <h2 class="serif display">Every gift goes to the fund.</h2>
-      <p class="lead sub" style="max-width:46ch; margin-inline:auto;">The <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a> pays for equipment, training and travel for the athletes we support.</p>
+      <p class="lead sub" style="max-width:46ch; margin-inline:auto;">The <a class="textlink" href="/hustle-and-heart" style="font:inherit;">Hustle &amp; Heart Fund</a> supports equipment, training, and travel. New gifts keep athletes on court every week, then on the road to the US Open.</p>
       <div class="actions" style="justify-content:center;">
         <a href="/donate?utm_source=guide&amp;utm_medium=web&amp;utm_campaign=${slug}" class="btn">Donate ${ARROW}</a>
         ${cta}

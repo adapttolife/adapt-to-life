@@ -71,7 +71,7 @@ const COMPARE = [
   ["rear-basketball", 900, 720, { model: "thunder-basketball", ...REAR }],
   ["size-thunder", 900, 720, { model: "thunder-basketball", ...SIDE }],
   ["size-mini", 900, 720, { model: "thunder-mini", ...SIDE }],
-  ["push-skye", 900, 640, { model: "skye", ...PUSH }],
+  ["push-skye", 900, 640, { model: "skye", ...PUSH, look: [3.2, 16, 2.7] }],
   ["push-batec", 900, 640, { model: "batec-electric-2-electric-handbike", ...PUSH }],
 ];
 const jobs = [

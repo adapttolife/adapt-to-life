@@ -20,7 +20,7 @@ The directory, fund, shop, and future work serve that purpose.
 
 A first game, regular practice, and competition all belong in the story. Do not imply that participation must lead to elite achievement. Athletes have their own goals.
 
-The progression in funding copy is always **equipment, training, and travel**. It explains getting equipped, developing skills, and reaching the next opportunity. It is not an eligibility sequence or a promise that every grant covers all three.
+The progression in funding copy is always **equipment, training, and travel**. It explains getting equipped, developing skills, and reaching the next opportunity. The $50,000 goal for the year ahead covers training and travel. Equipment sits outside it: a sport chair runs $4,000 to $6,000 and is raised one athlete at a time, so a page that asks for a gift never says that gift buys a chair. It is not an eligibility sequence or a promise that every grant covers all three.
 
 **The road (Alec, Nov 11 2026).** For Chicago Pickleball: Wheelie Big Dills, travel means The Road to the US Open (`/road`): a season of tournament travel for the crew, ending at the US Open in Naples in spring 2027. It pays for entry fees, travel and accessible rooms, and `/road` puts it this way: "About 21 tournament trips for the crew: $21,000 for the season." A trip is one athlete at one tournament. The US Open picks players by lottery, so write "if their names come up", never "when". Give the crew's scale as 10 to 15 athletes a night, never a head count of the crew. The road was first framed as Send 6, six athletes at about $3,500 each with six named seats; that framing was retired on Nov 11 2026, and `/send-6` now redirects to `/road`.
 

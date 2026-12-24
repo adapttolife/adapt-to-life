@@ -94,13 +94,14 @@
 <meta name="twitter:description" content="Adapt To Life is a Chicago area 501(c)(3) that expands access to adaptive sports. We fund athletes and the clubs that make room for them, and we built Adaptive Sports Near Me, a free directory of adaptive sports programs.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/home-v5-wall.jpg">
 <meta name="twitter:image:alt" content="Adapt To Life. Your place in adaptive sports. A wall of black and white photographs of wheelchair pickleball players, smiling and playing on indoor courts.">
-<link rel="preload" href="/css/site.css?v=a5947963" as="style">
+<link rel="preload" href="/css/site.css?v=6bb18815" as="style">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=a5947963">
+<link rel="stylesheet" href="/css/site.css?v=6bb18815">
 <link rel="stylesheet" href="/css/paper-edge.css?v=7da4e3dc">
 <link rel="stylesheet" href="/css/roll-band.css?v=1ef355f0">
+<link rel="stylesheet" href="/css/money-wall.css?v=57bcf0d7">
 <!-- hero:sheet -->
 <link rel="stylesheet" href="/css/hero-mosaic.css?v=1abe1e15">
 <!-- Preload the LCP image only. This used to point at the mid-page photoband,
@@ -689,6 +690,34 @@ fill="currentColor" stroke="none">
     .tw-tools .tw-photo{ border-radius:var(--r-photo); box-shadow:none; outline:1px solid rgba(59,59,70,0.12); outline-offset:-1px; }
     .tw-beta{ background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(59,59,70,0.45); }
 
+    /* Reach (.rh): the map as a print, six places on one rule system */
+    .rh{ background:var(--canvas); color:var(--ink); padding-block:var(--chapter-y); }
+    @media (max-width:899px){ .rh{ background:var(--paper); } }
+    .rh-grid{ display:grid; gap:var(--s-8); border-top:1px solid var(--rule-light); padding-top:var(--chapter-gap); }
+    .rh-head h2{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(2.6rem,4.6vw,4.25rem); line-height:0.94; letter-spacing:-0.03em; color:var(--ink); text-wrap:balance; }
+    .rh-sub{ margin:var(--s-3) 0 0; font-size:clamp(1.0625rem,1.3vw,1.2rem); line-height:1.45; color:var(--ink-soft); }
+    .rh-go{ margin:var(--s-3) 0 0; }
+    .rh-go .textlink{ color:var(--orange-ink); border-color:var(--orange-ink); }
+    .rh-map{ border-radius:var(--r-photo); }
+    .rh-orgs{ list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule-light); }
+    .rh-orgs li{ position:relative; display:grid; grid-template-columns:3.5rem minmax(0,1fr); gap:var(--s-3); align-items:center; padding:var(--s-3) 0; border-top:1px solid var(--rule-light); }
+    .rh-orgs h3{ margin:0; font-family:var(--font-cond); font-weight:800; font-size:1.2rem; line-height:1.1; letter-spacing:-0.01em; color:var(--ink); }
+    .rh-orgs p{ margin:3px 0 0; font-size:0.9375rem; line-height:1.35; color:var(--ink-soft); }
+    .rh-orgs a{ color:inherit; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:0.18em; }
+    .rh-orgs a::after{ content:""; position:absolute; inset:0; }
+    .rh-orgs a:focus-visible{ outline:none; }
+    .rh-orgs a:focus-visible::after{ outline:2px solid var(--orange-ink); outline-offset:2px; }
+    .rh-orgs .mw-thumb{ width:3.5rem; height:3.5rem; border-radius:var(--r-photo); }
+    .rh-orgs .mw-thumb--logo{ background:var(--paper); outline:1px solid var(--rule-light); outline-offset:-1px; }
+    .rh-orgs .mw-thumb--logo img{ mix-blend-mode:multiply; }
+    @media (min-width:900px){
+      .rh-grid{ grid-template-columns:minmax(0,6fr) minmax(0,6fr); grid-template-rows:auto 1fr; gap:var(--s-8) clamp(2rem,4vw,4rem); }
+      .rh-map{ grid-column:1; grid-row:1 / span 2; align-self:start; }
+      .rh-head{ grid-column:2; }
+      .rh-orgs{ grid-column:2; align-self:end; }
+    }
+    @media (min-width:1100px){ .rh-orgs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s-6); } }
+
     /* Team: portrait sheet */
     .tm{ border-top:0; }
     .tm-grid{ border-top:1px solid var(--rule-dark); padding-top:var(--chapter-gap); }
@@ -785,6 +814,24 @@ fill="currentColor" stroke="none">
       io.observe(el);
     })();
   </script>
+
+  <!-- WHERE IT REACHES: the Midwest from Chicago, six places, a few words each. -->
+  <!-- money-wall {"id":"along","title":"We bring people along.","line":"Coaching, clinics and tournaments across the Midwest.","parts":["reach"],"home":true} -->
+  <section class="rh" id="along" aria-labelledby="along-title">
+  <div class="wrap rh-grid">
+  <div class="rh-head"><h2 id="along-title">We bring people along.</h2><p class="rh-sub">Coaching, clinics and tournaments across the Midwest.</p><p class="rh-go"><a href="/sponsorship#along" class="textlink">See who we work with <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="regular"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></svg></span></a></p></div>
+  <div class="mw-map rh-map"><div class="mw-ground"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async"><span class="mw-place mw-place--mid" style="left:17.5%;top:28%" aria-hidden="true">Minnesota</span><span class="mw-place mw-place--mid" style="left:70.7%;top:47.5%" aria-hidden="true">Michigan</span><span class="mw-place mw-place--mid" style="left:43.5%;top:46.8%" aria-hidden="true">Wisconsin</span><span class="mw-place mw-place--end is-home" style="left:49.5%;top:69.5%" aria-hidden="true">Chicago</span><span class="mw-place mw-place--end" style="left:71.5%;top:87.5%" aria-hidden="true">Cincinnati</span></div><p class="mw-key"><span>Where we help</span><span class="is-in">Where players come from</span></p></div>
+  <ul class="rh-orgs">
+  <li><span class="mw-thumb mw-thumb--photo"><img src="/images/athletes/juan-portrait.webp" alt="" width="96" height="96" loading="lazy" decoding="async" style="object-position:50% 12%"></span><div><h3><a href="/juan">Chicago Park District</a></h3><p>Juan helped start its free program.</p></div></li>
+  <li><span class="mw-thumb mw-thumb--logo"><img src="/images/partners/wasa.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div><h3><a href="https://www.wasa.org/" target="_blank" rel="noopener">Wisconsin Adaptive Sports Association</a></h3><p>Coaching helped it start pickleball.</p></div></li>
+  <li><span class="mw-thumb mw-thumb--logo"><img src="/images/partners/lwsra.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div><h3><a href="https://lwsra.org/" target="_blank" rel="noopener">Lincolnway Special Recreation Association</a></h3><p>Clinics are scheduled.</p></div></li>
+  <li><span class="mw-thumb mw-thumb--photo"><img src="/images/spooky-spokes/lunken-gold-podium.webp" alt="" width="96" height="96" loading="lazy" decoding="async" style="object-position:20% 40%"></span><div><h3><a href="/events/monster-smash-2026">Monster Smash, Cincinnati</a></h3><p>Six athletes, six medals.</p></div></li>
+  <li><span class="mw-thumb mw-thumb--photo"><img src="/images/events/app-vlasic-classic-2026/court-29.webp" alt="" width="96" height="96" loading="lazy" decoding="async" style="object-position:50% 66%"></span><div><h3><a href="/events/app-vlasic-classic-2026">APP Tour, Highland Park</a></h3><p>Its first wheelchair division.</p></div></li>
+  <li><span class="mw-thumb mw-thumb--icon"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg></span><div><h3>Minnesota and Michigan</h3><p>Players come from both states.</p></div></li>
+  </ul>
+  </div>
+  </section>
+  <!-- /money-wall -->
 
   <!-- THE ONE LIGHT CHAPTER: printed team sheet (3/9 grid, 5x2 large portraits) + ruled partner strip below. -->
   <section class="tm" aria-labelledby="hmTeamTitle">

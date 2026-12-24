@@ -5509,15 +5509,18 @@ a.win-band:focus-visible {
   .pb-paper {
     transition: none;
   }
-  .pb-item:hover {
+  .pb-item:hover,
+  .pb-item:focus-within {
     transform: rotate(var(--tilt));
   }
   .pb-copy,
   .pb-item figcaption {
     transition: none;
   }
-  .pb-item:hover:not(:focus-within) .pb-copy,
-  .pb-item:hover:not(:focus-within) figcaption {
+  .pb-item:hover .pb-copy,
+  .pb-item:focus-within .pb-copy,
+  .pb-item:hover figcaption,
+  .pb-item:focus-within figcaption {
     transform: rotate(calc(-1 * var(--tilt)));
   }
 }

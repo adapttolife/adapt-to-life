@@ -10,15 +10,27 @@ import {
 function db() {
   const gifts = new Map();
   const state = new Map();
+  let insertAttempts = 0;
   return {
     gifts,
     state,
+    get insertAttempts() {
+      return insertAttempts;
+    },
     prepare(sql) {
       let args = [];
       return {
         bind(...values) {
           args = values;
           return this;
+        },
+        async all() {
+          if (/SELECT transaction_id FROM donor_gifts/.test(sql)) {
+            return {
+              results: [...gifts.keys()].map((transaction_id) => ({ transaction_id })),
+            };
+          }
+          return { results: [] };
         },
         async first() {
           if (/SELECT value FROM qr_sync_state/.test(sql)) {
@@ -35,6 +47,7 @@ function db() {
           }
           if (!/INSERT(?: OR IGNORE)? INTO donor_gifts/.test(sql))
             throw new Error(`unexpected SQL: ${sql}`);
+          insertAttempts++;
           const id = String(args[0]);
           if (gifts.has(id)) return { meta: { changes: 0 } };
           gifts.set(id, {
@@ -249,6 +262,7 @@ test("reconciliation is idempotent when webhook already recorded the transaction
   const database = db();
   const provider = api([[tx("same")]]);
   await reconcileGivebutterTransactions(baseEnv(database), { fetch: provider.fetch });
+  assert.equal(database.insertAttempts, 1);
   const again = await reconcileGivebutterTransactions(baseEnv(database), {
     fetch: provider.fetch,
   });
@@ -256,6 +270,11 @@ test("reconciliation is idempotent when webhook already recorded the transaction
   assert.equal(database.gifts.size, 1);
   assert.equal(again.eligible, 1);
   assert.equal(again.written, 0);
+  assert.equal(
+    database.insertAttempts,
+    1,
+    "already-recorded transactions skip redundant per-row D1 writes",
+  );
 });
 
 test("reconciliation fails closed when its activation cutoff is absent", async () => {

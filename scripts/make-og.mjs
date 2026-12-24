@@ -178,6 +178,8 @@ const PHOTOS = {
     zoom: "auto 118%",
   },
   "asnm-phone": { compose: "asnmPhone", pos: "50% 50%" },
+  // Juan's own PER4MAX, mid serve, for the /per4max card.
+  "per4max-chair": { file: "public/images/athletes/juan-chair.webp", pos: "62% 60%" },
   "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
   "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
   "ryan-forehand-graded": { compose: "ryanForehandGraded", pos: "50% 50%" },
@@ -677,6 +679,17 @@ const CARDS = {
     out: "public/images/og/amp-v1-partner.jpg",
     page: "amp.html",
     headline: "Active. Mobile. <em>Proud</em>.",
+  },
+  // PER4MAX, our partner wheelchair maker (Dec 2026). The line is the page's h1
+  // and the photo is ours: Juan's chair, with its maker's name on the guard.
+  per4max: {
+    variant: "split",
+    photo: "per4max-chair",
+    size: 76,
+    measure: "8ch",
+    out: "public/images/og/per4max-v1-partner.jpg",
+    page: "per4max.html",
+    headline: "The chair is half <em>the game</em>.",
   },
   // Rensselaer Center for Open Source, our technology partner (Dec 2026).
   // The line is the page's h1. The panel is the directory the students build,

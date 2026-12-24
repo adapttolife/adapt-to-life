@@ -18,6 +18,7 @@ import {
   recoverOriginals,
   reconcileOriginal,
 } from "./form-records.js";
+import { withD1Retry } from "./d1_retry.js";
 import { renderReceipt } from "./receipts.js";
 import { recordTransactionalFailure } from "./email.js";
 import {
@@ -332,51 +333,75 @@ function safeTo(rendered) {
   }
 }
 
-export async function sweepForms(env) {
+export async function sweepForms(env, { retryOpts } = {}) {
   const db = env.WAIVERS_DB;
   if (!db) throw Error("WAIVERS_DB missing");
   const cut = new Date(Date.now() - 15 * 60e3).toISOString();
   // ClickUp was retired on 2026-10-02 (Alec: everything feeds the Google Sheet).
   // A ClickUp step queued before then has no deliverer; close it with the reason
   // instead of leaving the submission owed forever.
-  await db
-    .prepare(
-      "UPDATE form_deliveries SET state='done',completed_at=?,error='ClickUp retired 2026-10-02; no task created' WHERE channel='clickup' AND state='pending'",
-    )
-    .bind(now())
-    .run();
-  // An interrupted Resend receipt with its frozen copy is safe to send again
-  // inside the window (same key, same body); anything else needs a person.
+  await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "UPDATE form_deliveries SET state='done',completed_at=?,error='ClickUp retired 2026-10-02; no task created' WHERE channel='clickup' AND state='pending'",
+        )
+        .bind(now())
+        .run(),
+    retryOpts,
+  );
+  // Steady-state ticks have no stuck 'running' rows; check with a retryable read
+  // before issuing the non-retryable UPDATE ... RETURNING.
   const windowStart = new Date(Date.now() - RETRY_WINDOW_MS).toISOString();
-  const interrupted = await db
-    .prepare(
-      `UPDATE form_deliveries SET state=CASE
-         WHEN channel='intake' THEN 'pending'
-         WHEN ?=1 AND rendered IS NOT NULL AND first_attempted_at>? THEN 'pending'
-         ELSE 'review' END,
-       error='Interrupted delivery; inspect destination before retry'
-       WHERE state='running' AND started_at<? AND env=?
-       RETURNING submission_id,channel,state,rendered`,
-    )
-    .bind(env.MAIL_TRANSPORT === "resend" ? 1 : 0, windowStart, cut, ownEnv(env))
-    .all();
-  // A send parked for a person is a failure someone must hear about.
-  for (const r of interrupted.results || [])
-    if (r.state === "review")
-      await recordTransactionalFailure(
-        env,
-        `receipt:interrupted ${r.channel}`,
-        safeTo(r.rendered),
-        Error(`Interrupted ${r.channel} for ${r.submission_id}; inspect before retry`),
-      );
-  const rows = await db
-    .prepare(
-      "SELECT DISTINCT submission_id FROM form_deliveries WHERE state='pending' AND env=? AND (next_attempt_at IS NULL OR next_attempt_at<=?) ORDER BY submission_id LIMIT 25",
-    )
-    .bind(ownEnv(env), now())
-    .all();
+  const hasStuck = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT 1 FROM form_deliveries WHERE state='running' AND started_at<? AND env=? LIMIT 1",
+        )
+        .bind(cut, ownEnv(env))
+        .first(),
+    retryOpts,
+  );
+  if (hasStuck) {
+    // An interrupted Resend receipt with its frozen copy is safe to send again
+    // inside the window (same key, same body); anything else needs a person.
+    const interrupted = await db
+      .prepare(
+        `UPDATE form_deliveries SET state=CASE
+           WHEN channel='intake' THEN 'pending'
+           WHEN ?=1 AND rendered IS NOT NULL AND first_attempted_at>? THEN 'pending'
+           ELSE 'review' END,
+         error='Interrupted delivery; inspect destination before retry'
+         WHERE state='running' AND started_at<? AND env=?
+         RETURNING submission_id,channel,state,rendered`,
+      )
+      .bind(env.MAIL_TRANSPORT === "resend" ? 1 : 0, windowStart, cut, ownEnv(env))
+      .all();
+    // A send parked for a person is a failure someone must hear about.
+    for (const r of interrupted.results || [])
+      if (r.state === "review")
+        await recordTransactionalFailure(
+          env,
+          `receipt:interrupted ${r.channel}`,
+          safeTo(r.rendered),
+          Error(
+            `Interrupted ${r.channel} for ${r.submission_id}; inspect before retry`,
+          ),
+        );
+  }
+  const rows = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT DISTINCT submission_id FROM form_deliveries WHERE state='pending' AND env=? AND (next_attempt_at IS NULL OR next_attempt_at<=?) ORDER BY submission_id LIMIT 25",
+        )
+        .bind(ownEnv(env), now())
+        .all(),
+    retryOpts,
+  );
   await Promise.allSettled([
-    recoverOriginals(env),
+    recoverOriginals(env, { retryOpts }),
     ...(rows.results || []).map((row) => processForm(env, row.submission_id)),
   ]);
   return { processed: (rows.results || []).length };

@@ -18,6 +18,7 @@ import {
 import { verifyTurnstile } from "./turnstile.js";
 import { getGoogleAccessToken } from "./google.js";
 import { recordIntake } from "./intake.js";
+import { withD1Retry } from "./d1_retry.js";
 import {
   RETRY_WINDOW_MS,
   retryDelayMs,
@@ -969,44 +970,62 @@ export async function processWaiverEmail(env, id) {
 }
 
 // Cron: interrupted sends, then everything due. Same rules as sweepForms.
-export async function sweepWaiverEmails(env) {
+export async function sweepWaiverEmails(env, { retryOpts } = {}) {
   const db = env.WAIVERS_DB;
   if (!db) return { processed: 0 };
   const cut = new Date(Date.now() - 15 * 60e3).toISOString();
   const windowStart = new Date(Date.now() - RETRY_WINDOW_MS).toISOString();
-  // A send cut off mid flight is safe to repeat only on Resend, with its frozen
-  // copy, inside the window (same key, same body). Anything else needs a person.
-  const interrupted = await db
-    .prepare(
-      `UPDATE waiver_emails SET state=CASE
-         WHEN rendered IS NULL THEN 'pending'
-         WHEN ?=1 AND rendered IS NOT NULL AND first_attempted_at>? THEN 'pending'
-         ELSE 'review' END,
-       error='Interrupted delivery; inspect destination before retry'
-       WHERE state='running' AND started_at<? AND env=?
-       RETURNING waiver_id, state, rendered`,
-    )
-    .bind(env.MAIL_TRANSPORT === "resend" ? 1 : 0, windowStart, cut, ownEnv(env))
-    .all();
-  for (const r of interrupted.results || [])
-    if (r.state === "review") {
-      let to = "";
-      try {
-        to = JSON.parse(r.rendered)?.to || "";
-      } catch {}
-      await recordTransactionalFailure(
-        env,
-        "receipt:waiver interrupted",
-        to,
-        new Error(`Interrupted waiver email for ${r.waiver_id}; inspect before retry`),
-      );
-    }
-  const due = await db
-    .prepare(
-      "SELECT waiver_id FROM waiver_emails WHERE state='pending' AND env=? AND (next_attempt_at IS NULL OR next_attempt_at<=?) ORDER BY created_at LIMIT 10",
-    )
-    .bind(ownEnv(env), nowIso())
-    .all();
+  // Steady-state ticks have no stuck 'running' rows; check with a retryable read
+  // before issuing the non-retryable UPDATE ... RETURNING.
+  const hasStuck = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT 1 FROM waiver_emails WHERE state='running' AND started_at<? AND env=? LIMIT 1",
+        )
+        .bind(cut, ownEnv(env))
+        .first(),
+    retryOpts,
+  );
+  if (hasStuck) {
+    // A send cut off mid flight is safe to repeat only on Resend, with its frozen
+    // copy, inside the window (same key, same body). Anything else needs a person.
+    const interrupted = await db
+      .prepare(
+        `UPDATE waiver_emails SET state=CASE
+           WHEN rendered IS NULL THEN 'pending'
+           WHEN ?=1 AND rendered IS NOT NULL AND first_attempted_at>? THEN 'pending'
+           ELSE 'review' END,
+         error='Interrupted delivery; inspect destination before retry'
+         WHERE state='running' AND started_at<? AND env=?
+         RETURNING waiver_id, state, rendered`,
+      )
+      .bind(env.MAIL_TRANSPORT === "resend" ? 1 : 0, windowStart, cut, ownEnv(env))
+      .all();
+    for (const r of interrupted.results || [])
+      if (r.state === "review") {
+        let to = "";
+        try {
+          to = JSON.parse(r.rendered)?.to || "";
+        } catch {}
+        await recordTransactionalFailure(
+          env,
+          "receipt:waiver interrupted",
+          to,
+          new Error(`Interrupted waiver email for ${r.waiver_id}; inspect before retry`),
+        );
+      }
+  }
+  const due = await withD1Retry(
+    () =>
+      db
+        .prepare(
+          "SELECT waiver_id FROM waiver_emails WHERE state='pending' AND env=? AND (next_attempt_at IS NULL OR next_attempt_at<=?) ORDER BY created_at LIMIT 10",
+        )
+        .bind(ownEnv(env), nowIso())
+        .all(),
+    retryOpts,
+  );
   for (const r of due.results || []) await processWaiverEmail(env, r.waiver_id);
   return { processed: (due.results || []).length };
 }
@@ -1041,7 +1060,7 @@ const DOC_RETENTION_DAYS = 30;
 const MAX_STORED_PDF_BYTES = 1_900_000;
 const RETRYABLE = `(drive_status = 'pending' OR (drive_status = 'uploading' AND (drive_last_attempt_at IS NULL OR julianday(drive_last_attempt_at) < julianday('now', '${STALE_CLAIM}'))))`;
 
-export async function runDriveBacklog(env) {
+export async function runDriveBacklog(env, { retryOpts } = {}) {
   if (!env.WAIVERS_DB) return { retried: 0 };
   if (!env.GOOGLE_SA_JSON || !env.WAIVERS_DRIVE_ID) {
     console.error("Drive backlog not configured");
@@ -1051,9 +1070,13 @@ export async function runDriveBacklog(env) {
   try {
     rows =
       (
-        await env.WAIVERS_DB.prepare(
-          `SELECT id, org, signer_email, waiver_version, pdf_sha256, drive_attempts FROM waivers WHERE ${RETRYABLE} ORDER BY signed_at ASC LIMIT 10`,
-        ).all()
+        await withD1Retry(
+          () =>
+            env.WAIVERS_DB.prepare(
+              `SELECT id, org, signer_email, waiver_version, pdf_sha256, drive_attempts FROM waivers WHERE ${RETRYABLE} ORDER BY signed_at ASC LIMIT 10`,
+            ).all(),
+          retryOpts,
+        )
       ).results || [];
   } catch (err) {
     console.error("Drive backlog D1 query failed:", err);
@@ -1094,10 +1117,14 @@ export async function runDriveBacklog(env) {
   }
 
   try {
-    await env.WAIVERS_DB.prepare(
-      // A release whose email is not done keeps its PDF: the outbox reads it.
-      `DELETE FROM waiver_documents WHERE waiver_id IN (SELECT id FROM waivers WHERE drive_status = 'done' AND drive_file_id <> '' AND julianday(drive_done_at) < julianday('now', '-${DOC_RETENTION_DAYS} days')) AND NOT EXISTS (SELECT 1 FROM waiver_emails e WHERE e.waiver_id = waiver_documents.waiver_id AND e.state <> 'done')`,
-    ).run();
+    await withD1Retry(
+      () =>
+        env.WAIVERS_DB.prepare(
+          // A release whose email is not done keeps its PDF: the outbox reads it.
+          `DELETE FROM waiver_documents WHERE waiver_id IN (SELECT id FROM waivers WHERE drive_status = 'done' AND drive_file_id <> '' AND julianday(drive_done_at) < julianday('now', '-${DOC_RETENTION_DAYS} days')) AND NOT EXISTS (SELECT 1 FROM waiver_emails e WHERE e.waiver_id = waiver_documents.waiver_id AND e.state <> 'done')`,
+        ).run(),
+      retryOpts,
+    );
   } catch (err) {
     console.error("Drive backlog retention sweep failed:", err);
   }

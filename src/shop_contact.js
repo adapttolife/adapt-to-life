@@ -1,4 +1,5 @@
 import { mailConfigured } from "./mail-transport.js";
+import { withD1Retry } from "./d1_retry.js";
 // Adapt Body Shop contact form — the server half.
 //
 // The shop is a headless Hydrogen storefront on its own Worker
@@ -468,7 +469,7 @@ const CRM_HEADER = [
   "Record ID",
 ];
 
-export async function runShopCrmBacklog(env) {
+export async function runShopCrmBacklog(env, { retryOpts } = {}) {
   if (!env.GOOGLE_SA_JSON) {
     console.error("shop CRM sync not configured (no GOOGLE_SA_JSON)");
     return;
@@ -479,9 +480,13 @@ export async function runShopCrmBacklog(env) {
   try {
     rows =
       (
-        await env.WAIVERS_DB.prepare(
-          "SELECT * FROM shop_messages WHERE crm_row IS NULL ORDER BY created_at ASC LIMIT 25",
-        ).all()
+        await withD1Retry(
+          () =>
+            env.WAIVERS_DB.prepare(
+              "SELECT * FROM shop_messages WHERE crm_row IS NULL ORDER BY created_at ASC LIMIT 25",
+            ).all(),
+          retryOpts,
+        )
       ).results || [];
   } catch (err) {
     console.error("shop CRM backlog query failed:", err);
@@ -548,9 +553,13 @@ export async function runShopCrmBacklog(env) {
 
   for (const r of rows) {
     try {
-      await env.WAIVERS_DB.prepare("UPDATE shop_messages SET crm_row = ? WHERE id = ?")
-        .bind(updatedRange, r.id)
-        .run();
+      await withD1Retry(
+        () =>
+          env.WAIVERS_DB.prepare("UPDATE shop_messages SET crm_row = ? WHERE id = ?")
+            .bind(updatedRange, r.id)
+            .run(),
+        retryOpts,
+      );
     } catch (err) {
       console.error("shop CRM mark failed for", r.id, err);
     }
@@ -564,7 +573,7 @@ export async function runShopCrmBacklog(env) {
 const NEWSLETTER_TAB = "Shop Newsletter";
 const NEWSLETTER_HEADER = ["Date", "Email", "Page", "Referral code"];
 
-export async function runShopNewsletterBacklog(env) {
+export async function runShopNewsletterBacklog(env, { retryOpts } = {}) {
   if (!env.GOOGLE_SA_JSON) {
     console.error("shop newsletter CRM sync not configured (no GOOGLE_SA_JSON)");
     return;
@@ -575,9 +584,13 @@ export async function runShopNewsletterBacklog(env) {
   try {
     rows =
       (
-        await env.WAIVERS_DB.prepare(
-          "SELECT * FROM shop_subscribers WHERE crm_row IS NULL ORDER BY created_at ASC LIMIT 25",
-        ).all()
+        await withD1Retry(
+          () =>
+            env.WAIVERS_DB.prepare(
+              "SELECT * FROM shop_subscribers WHERE crm_row IS NULL ORDER BY created_at ASC LIMIT 25",
+            ).all(),
+          retryOpts,
+        )
       ).results || [];
   } catch (err) {
     console.error("shop newsletter backlog query failed:", err);
@@ -627,11 +640,15 @@ export async function runShopNewsletterBacklog(env) {
 
   for (const r of rows) {
     try {
-      await env.WAIVERS_DB.prepare(
-        "UPDATE shop_subscribers SET crm_row = ? WHERE email = ?",
-      )
-        .bind(updatedRange, r.email)
-        .run();
+      await withD1Retry(
+        () =>
+          env.WAIVERS_DB.prepare(
+            "UPDATE shop_subscribers SET crm_row = ? WHERE email = ?",
+          )
+            .bind(updatedRange, r.email)
+            .run(),
+        retryOpts,
+      );
     } catch (err) {
       console.error("shop newsletter CRM mark failed for", r.email, err);
     }

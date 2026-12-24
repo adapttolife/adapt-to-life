@@ -282,3 +282,165 @@ test("rethrows non-network errors without retrying", async () => {
   );
   assert.equal(calls, 1);
 });
+
+function midStreamDropEnv({
+  chunkSize = 200,
+  dropAtChunkByCall = { 1: 2 },
+  etagByCall = {},
+  errorFactory = () => new Error("Network connection lost."),
+} = {}) {
+  let calls = 0;
+  let canceledCount = 0;
+  const assetEnv = {
+    ASSETS: {
+      fetch: async () => {
+        calls += 1;
+        const call = calls;
+        const dropAt = dropAtChunkByCall[call];
+        const etag = etagByCall[call] ?? '"v1"';
+        let offset = 0;
+        let pulled = 0;
+        const stream = new ReadableStream(
+          {
+            pull(controller) {
+              if (dropAt !== undefined && pulled === dropAt) {
+                controller.error(errorFactory(call));
+                return;
+              }
+              if (offset >= bytes.byteLength) {
+                controller.close();
+                return;
+              }
+              pulled += 1;
+              const next = Math.min(offset + chunkSize, bytes.byteLength);
+              controller.enqueue(bytes.slice(offset, next));
+              offset = next;
+            },
+            cancel() {
+              canceledCount += 1;
+            },
+          },
+          { highWaterMark: 0 },
+        );
+        return new Response(stream, {
+          headers: {
+            "Content-Type": "video/mp4",
+            "Content-Length": String(bytes.byteLength),
+            ETag: etag,
+          },
+        });
+      },
+    },
+  };
+  return {
+    env: assetEnv,
+    stats: () => ({ calls, canceledCount }),
+  };
+}
+
+test("resumes open full-file range (bytes=0-) when ASSETS drops mid-stream", async () => {
+  const { env: dropEnv, stats } = midStreamDropEnv({
+    chunkSize: 200,
+    dropAtChunkByCall: { 1: 2 },
+  });
+  const bg = [];
+  const ctx = { waitUntil: (p) => bg.push(p) };
+  const res = await serveVideo(req("bytes=0-"), dropEnv, ctx);
+  assert.equal(res.status, 206);
+  assert.equal(res.headers.get("Content-Range"), "bytes 0-999/1000");
+  assert.equal(res.headers.get("Content-Length"), "1000");
+  const out = new Uint8Array(await res.arrayBuffer());
+  await Promise.all(bg);
+  assert.equal(stats().calls, 2);
+  assert.deepEqual([...out], [...bytes]);
+});
+
+test("resumes full-file 200 (no Range) when ASSETS drops mid-stream", async () => {
+  const { env: dropEnv, stats } = midStreamDropEnv({
+    chunkSize: 250,
+    dropAtChunkByCall: { 1: 1, 2: 3 },
+  });
+  const bg = [];
+  const ctx = { waitUntil: (p) => bg.push(p) };
+  const res = await serveVideo(req(null), dropEnv, ctx);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("Content-Length"), "1000");
+  const out = new Uint8Array(await res.arrayBuffer());
+  await Promise.all(bg);
+  assert.equal(stats().calls, 3);
+  assert.deepEqual([...out], [...bytes]);
+});
+
+test("resumes partial range across chunk boundary when ASSETS drops mid-stream", async () => {
+  const { env: dropEnv, stats } = midStreamDropEnv({
+    chunkSize: 100,
+    dropAtChunkByCall: { 1: 4 },
+  });
+  const bg = [];
+  const ctx = { waitUntil: (p) => bg.push(p) };
+  const res = await serveVideo(req("bytes=250-549"), dropEnv, ctx);
+  assert.equal(res.status, 206);
+  assert.equal(res.headers.get("Content-Range"), "bytes 250-549/1000");
+  assert.equal(res.headers.get("Content-Length"), "300");
+  const out = new Uint8Array(await res.arrayBuffer());
+  await Promise.all(bg);
+  assert.equal(stats().calls, 2);
+  assert.deepEqual([...out], [...bytes.slice(250, 550)]);
+});
+
+test("client disconnect mid-stream cancels upstream cleanly without retrying or rejecting", async () => {
+  const { env: slowEnv, stats } = midStreamDropEnv({
+    chunkSize: 100,
+    dropAtChunkByCall: {},
+  });
+  const bg = [];
+  const ctx = { waitUntil: (p) => bg.push(p) };
+  const res = await serveVideo(req("bytes=0-"), slowEnv, ctx);
+  const reader = res.body.getReader();
+  const first = await reader.read();
+  assert.equal(first.done, false);
+  assert.equal(first.value.byteLength, 100);
+  await reader.cancel("client navigated away");
+  await Promise.all(bg);
+  assert.equal(stats().calls, 1);
+  assert.ok(stats().canceledCount >= 1);
+});
+
+test("aborts stream rather than truncating if mid-stream retries all fail", async () => {
+  const { env: brokenStreamEnv, stats } = midStreamDropEnv({
+    chunkSize: 200,
+    dropAtChunkByCall: { 1: 1, 2: 1, 3: 1 },
+  });
+  const bg = [];
+  const ctx = { waitUntil: (p) => bg.push(p) };
+  const origError = console.error;
+  console.error = () => {};
+  try {
+    const res = await serveVideo(req("bytes=0-"), brokenStreamEnv, ctx);
+    await assert.rejects(() => res.arrayBuffer(), /Network connection lost/);
+    await Promise.all(bg);
+    assert.equal(stats().calls, 3);
+  } finally {
+    console.error = origError;
+  }
+});
+
+test("refuses to stitch mid-stream retry if ETag changed", async () => {
+  const { env: changedEnv, stats } = midStreamDropEnv({
+    chunkSize: 200,
+    dropAtChunkByCall: { 1: 1 },
+    etagByCall: { 1: '"v1"', 2: '"v2"' },
+  });
+  const bg = [];
+  const ctx = { waitUntil: (p) => bg.push(p) };
+  const origError = console.error;
+  console.error = () => {};
+  try {
+    const res = await serveVideo(req("bytes=0-"), changedEnv, ctx);
+    await assert.rejects(() => res.arrayBuffer(), /video asset retry/);
+    await Promise.all(bg);
+    assert.equal(stats().calls, 2);
+  } finally {
+    console.error = origError;
+  }
+});

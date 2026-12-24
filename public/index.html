@@ -598,12 +598,10 @@ fill="currentColor" stroke="none">
     .hp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-4); }
     .hp-h{ margin:0; font-family:var(--font-cond); font-weight:900; font-size:clamp(1.45rem,1.9vw,1.8rem); line-height:1; letter-spacing:-0.02em; color:var(--ink); }
     .hp-head .textlink{ color:var(--orange-ink); border-color:var(--orange-ink); font-size:0.95rem; }
-    .hm-partners ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
-    .hm-partners li{ display:flex; grid-column:span 2; }
-    .hm-partners li:nth-child(4){ grid-column:2 / span 2; }
-    .hm-partners li + li{ border-left:1px solid rgba(59,59,70,0.22); }
-    .hm-partners li:nth-child(4){ border-left:0; }
-    .hm-partners li:nth-child(n+4){ border-top:1px solid rgba(59,59,70,0.22); }
+    /* The hairlines are the list's own color showing through 1px gaps, so the
+       partners can be put in any order without touching this. */
+    .hm-partners ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:color-mix(in srgb, var(--ink) 22%, var(--canvas)); }
+    .hm-partners li{ display:flex; background:var(--canvas); }
     .hm-partners li a{ flex:1; display:flex; align-items:center; justify-content:center; gap:0.5rem; min-height:76px; padding:var(--s-2); opacity:0.92; transition:opacity .2s ease, transform .2s ease; color:var(--ink); text-decoration:none; }
     .hm-partners li a:hover{ opacity:1; transform:translateY(-2px); }
     .hm-partners img{ height:clamp(32px,3vw,42px); width:auto; }
@@ -611,13 +609,11 @@ fill="currentColor" stroke="none">
     .hm-partners img.is-bh{ height:clamp(44px,4vw,54px); }
     .hm-partners img.is-cas{ height:clamp(28px,2.6vw,34px); }
     .hm-partners img.is-amp{ height:clamp(34px,3.2vw,42px); }
+    .hm-partners img.is-p4{ width:min(82%,124px); height:auto; }
     .hm-partners a[href="/chicago-adaptive-sports"]{ flex-direction:column; gap:0.25rem; }
     .hm-partners .hm-p-name{ font-family:var(--font-display); font-weight:800; font-size:0.78rem; line-height:1.05; text-align:center; white-space:nowrap; }
     @media (min-width:640px){
-      .hm-partners ul{ grid-template-columns:repeat(5,minmax(0,1fr)); }
-      .hm-partners li, .hm-partners li:nth-child(4){ grid-column:auto; }
-      .hm-partners li:nth-child(4){ border-left:1px solid rgba(59,59,70,0.22); }
-      .hm-partners li:nth-child(n+4){ border-top:0; }
+      .hm-partners ul{ grid-template-columns:repeat(6,minmax(0,1fr)); }
     }
     @media (min-width:1024px){
       .hp-grid{ grid-template-columns:minmax(0,3fr) minmax(0,9fr); column-gap:clamp(2rem,4vw,4rem); align-items:center; }
@@ -823,6 +819,7 @@ fill="currentColor" stroke="none">
         <a class="textlink" href="/sponsorship">See all partners <span class="arrow"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></span></a>
       </div>
       <ul>
+        <li><a href="/per4max"><img class="is-p4" src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy"></a></li>
         <li><a href="/chicago-adaptive-sports"><img class="is-cas" src="/images/partners/cas-mark.png" alt="" width="240" height="193" loading="lazy"><span class="hm-p-name">Chicago<br>Adaptive Sports</span></a></li>
         <li><a href="/amp"><img class="is-amp" src="/images/partners/amp-logo.png" alt="AMP Adaptive Sports" width="340" height="159" loading="lazy"></a></li>
         <li><a href="/ace"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club" width="280" height="132" loading="lazy"></a></li>
@@ -996,6 +993,7 @@ fill="currentColor" stroke="none">
     <div class="brand-group brand-group--partners">
       <h2 class="brand-group-h">Open Court clubs and partners</h2>
       <ul class="brand-logos">
+        <li><a href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=logo_band" target="_blank" rel="noopener" style="--lh:29px"><img src="/images/partners/per4max-ink.webp" alt="PER4MAX" width="301" height="69" loading="lazy" decoding="async"></a></li>
         <li><a href="https://thepicklr.com/location/mount-prospect/" target="_blank" rel="noopener" style="--lh:34px"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a></li>
         <li><a href="https://www.acepickleballclub.com/desplaines-il" target="_blank" rel="noopener" style="--lh:40px"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club Des Plaines" width="280" height="132" loading="lazy" decoding="async"></a></li>
         <li><a href="https://brickhousepb.com/" target="_blank" rel="noopener" style="--lh:62px"><img src="/images/brickhouse/brick-house-logo-2026.png" alt="Brick House Pickleball" width="179" height="125" loading="lazy" decoding="async"></a></li>

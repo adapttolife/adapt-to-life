@@ -34,7 +34,7 @@ const CAPTURE = new URLSearchParams(location.search).has("capture");
 const REDUCED = !CAPTURE && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CHAIR = "a";
 const COMPARE = new URLSearchParams(location.search).has("compare");
-const MODEL_B = "/models/pickleball-chair-v1.glb";
+const MODEL_B = "/models/pickleball-chair-v1.glb.gz";
 const SAVE_DATA = Boolean(navigator.connection && navigator.connection.saveData);
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -49,18 +49,21 @@ const PARTS = [
   "wheels",
   "rims",
   "casters",
-  "fifth",
-  "seat",
-  "back",
   "foot",
+  "seat",
   "guards",
+  "back",
+  "fifth",
 ];
 // When each part lands, as a share of the scroll. The frame is there from the
-// start; its turn is a highlight.
-const START = 0.05;
+// start, so its turn is short and the wheels are soon on their way. The order
+// walks once around the chair, front to back, so the camera never swings to and
+// fro. After the last part the paint comes up from the floor.
 const STEP = 0.098;
-const LEN = 0.12;
-const windowOf = (i) => [START + i * STEP, START + i * STEP + LEN];
+const LEN = 0.115;
+const PAINT = [0.86, 0.985];
+const windowOf = (i) =>
+  i ? [0.045 + (i - 1) * STEP, 0.045 + (i - 1) * STEP + LEN] : [0, 0.045];
 
 // The chair ------------------------------------------------------------------
 // x is the athlete's left to right, y is up, z is forward. The floor is y = 0
@@ -70,16 +73,16 @@ const COURT = {
   wheelR: 13,
   seatHalf: 7.5,
   hubX: 12.7,
-  casterX: 10.4,
+  casterX: 8.6,
   casterZ: 17,
-  seatRear: 18.6,
+  seatRear: 17.2,
   seatFront: 19.8,
-  backTop: 28.6,
+  backTop: 27.6,
   fifth: true,
   guards: true,
   bumper: null,
   casterR: 1.42,
-  footZ: 17.2,
+  footZ: 16.6,
   spokeCover: false,
 };
 // The other chairs in "Four sports, four chairs". Shapes, not products.
@@ -330,7 +333,7 @@ function buildChair(THREE, spec) {
         p,
         [
           V(s * 6.1, hubY - 0.2, 0.5),
-          V(s * 7.6, 8.3, 9.6),
+          V(s * 7.2, 8.3, 9.6),
           V(s * c.casterX, barrel, c.casterZ),
         ],
         0.68,
@@ -342,7 +345,7 @@ function buildChair(THREE, spec) {
         [
           V(s * sh, railY(-5.4), -5.4),
           V(s * sh, railY(12.2), 12.2),
-          V(s * 8.05, 7.7, 11.4),
+          V(s * 5.0, 5.0, 18.3),
         ],
         0.62,
         TONE.frame,
@@ -356,6 +359,24 @@ function buildChair(THREE, spec) {
       );
       cyl(p, "y", V(s * c.casterX, barrel, c.casterZ), 0.86, 2.3, TONE.frame);
     }
+    if (!everyday) {
+      // The bar across the front ties the legs and the caster housings together,
+      // and the footrest clamps on the low tube behind it.
+      const y = 2.86 + c.casterR * 1.55;
+      tube(
+        p,
+        [
+          V(-c.casterX, y, c.casterZ),
+          V(-5.4, 4.9, 18.5),
+          V(5.4, 4.9, 18.5),
+          V(c.casterX, y, c.casterZ),
+        ],
+        0.56,
+        TONE.frame,
+        { bend: 1.6 },
+      );
+      tube(p, [V(-7.4, 7.7, 11.2), V(7.4, 7.7, 11.2)], 0.48, TONE.frame);
+    }
     for (const z of everyday ? [-2, 9] : [-2.6, 8.6]) {
       tube(p, [V(-sh, railY(z) - 0.5, z), V(sh, railY(z) - 0.5, z)], 0.46, TONE.frame);
     }
@@ -367,12 +388,12 @@ function buildChair(THREE, spec) {
       tube(
         p,
         [
-          V(-c.casterX + 0.2, 6.2, c.casterZ),
-          V(-c.casterX, y, z - 1.6),
+          V(-c.casterX, 6.2, c.casterZ),
+          V(-10.2, y, z - 1.6),
           V(-6.5, y, z),
           V(6.5, y, z),
-          V(c.casterX, y, z - 1.6),
-          V(c.casterX - 0.2, 6.2, c.casterZ),
+          V(10.2, y, z - 1.6),
+          V(c.casterX, 6.2, c.casterZ),
         ],
         0.7,
         TONE.accent,
@@ -629,7 +650,7 @@ function buildChair(THREE, spec) {
     addGeo(p, g, TONE.dark);
   }
 
-  // 8. Footrest: a loop that hangs from the front rails and tucks in.
+  // 8. Footrest: a basket under the knees, on two posts that slide to fit.
   {
     const p = piece("foot", { off: V(0, -2.4, 13), rot: [0.2, 0, 0] });
     if (everyday) {
@@ -645,30 +666,27 @@ function buildChair(THREE, spec) {
         q.translate(0, 5.3, c.footZ - 1.8);
       });
     } else {
-      const y = 3.1,
-        z = c.footZ;
-      // The loop hangs off the front legs, so it starts where they are.
-      const stub = [9.4, 11.5];
+      const y = 2.75,
+        z = COURT.footZ,
+        back = 11.2,
+        x = 4.6;
       tube(
         p,
         [
-          V(-7.9, stub[0], stub[1]),
-          V(-5.6, y, stub[1] + 1.6),
-          V(-4.6, y, z),
-          V(4.6, y, z),
-          V(5.6, y, stub[1] + 1.6),
-          V(7.9, stub[0], stub[1]),
+          V(-x, 9.2, back),
+          V(-x, y, back),
+          V(-x + 0.1, y, z),
+          V(x - 0.1, y, z),
+          V(x, y, back),
+          V(x, 9.2, back),
         ],
-        0.5,
+        0.48,
         TONE.frame,
-        { bend: 2.2, rings: 7 },
+        { bend: 1.7, rings: 7 },
       );
-      tube(p, [V(-5.2, y, stub[1] + 2.3), V(5.2, y, stub[1] + 2.3)], 0.42, TONE.frame);
-      for (const s of [-1, 1]) {
-        cyl(p, "y", V(s * 7.92, stub[0] + 0.3, stub[1]), 0.72, 2.2, TONE.metal, {
-          n: 18,
-        });
-      }
+      tube(p, [V(-x, y, back + 1.9), V(x, y, back + 1.9)], 0.4, TONE.frame);
+      for (const s of [-1, 1])
+        cyl(p, "y", V(s * x, 7.7, back), 0.74, 1.9, TONE.metal, { n: 18 });
     }
   }
 
@@ -680,12 +698,16 @@ function buildChair(THREE, spec) {
       const f = new THREE.Shape(),
         a0 = 37 * RAD,
         a1 = 128 * RAD,
-        base = c.seatRear + 0.7;
-      f.moveTo(Math.cos(a1) * R + 0.4, base);
-      f.lineTo(Math.cos(a0) * R - 1, base + 0.5);
+        // The bottom edge follows the seat rail.
+        base = (z) => railY(z) - (everyday ? -0.7 : 0.45);
+      f.moveTo(Math.cos(a1) * R + 1.4, base(Math.cos(a1) * R));
+      f.lineTo(Math.cos(a0) * R - 1, base(Math.cos(a0) * R));
       for (let i = 0; i <= 18; i++) {
         const t = lerp(a0 + 0.12, a1 - 0.08, i / 18);
-        f.lineTo(Math.cos(t) * R, Math.max(base + 0.6, hubY + Math.sin(t) * R * 0.98));
+        f.lineTo(
+          Math.cos(t) * R,
+          Math.max(base(Math.cos(t) * R) + 0.6, hubY + Math.sin(t) * R * 0.98),
+        );
       }
       f.closePath();
       plate(p, f, 0.16, TONE.dark, (g) => {
@@ -724,6 +746,7 @@ async function start() {
     uRes: { value: res },
     uPx: { value: 1 },
     uSolid: { value: 0 },
+    uPaint: { value: -1 },
     uScan: { value: 1 },
     uTone: {
       value: [
@@ -736,6 +759,10 @@ async function start() {
     },
   };
 
+  // How painted a point at height vY is, and the bright wet edge of the paint.
+  const PAINTED = /* glsl */ `
+          float painted = smoothstep(0.0, 4.5, uPaint - vY);
+          float wet = exp(-pow((uPaint - vY - 0.8) / 0.9, 2.0)) * step(-0.99, uPaint) * step(uPaint, 35.99);`;
   const fillMat = () =>
     new THREE.ShaderMaterial({
       side: THREE.DoubleSide,
@@ -752,7 +779,7 @@ async function start() {
           vec4 p = viewMatrix * w; vP = p.xyz; gl_Position = projectionMatrix * p;
         }`,
       fragmentShader: /* glsl */ `
-        uniform vec3 uTone[5]; uniform float uSolid, uGlow, uDim, uScan;
+        uniform vec3 uTone[5]; uniform float uPaint, uGlow, uDim, uScan;
         varying vec3 vN, vP; varying float vTone, vY;
         void main(){
           if (vY > uScan) discard;
@@ -770,7 +797,8 @@ async function start() {
           float s = pow(max(dot(reflect(-l1, n), v), 0.0), 26.0);
           float metal = step(2.5, vTone) + step(vTone, 0.5);
           vec3 lit = base * d + vec3(1.0, 0.94, 0.86) * s * (0.16 + 0.42 * metal) + hot * f * mix(0.1, 0.2, metal);
-          vec3 c = mix(holo, lit, uSolid);
+          ${PAINTED}
+          vec3 c = mix(holo, lit, painted) + hot * wet * 0.5;
           c += hot * uGlow * (0.1 + f * 0.75);
           float edge = 1.0 - smoothstep(0.0, 1.6, uScan - vY);
           c += hot * edge * step(vY, uScan) * step(uScan, 80.0);
@@ -811,7 +839,7 @@ async function start() {
       gl_Position = c;
     }`;
   const LINE_F = /* glsl */ `
-    uniform vec3 uCol; uniform float uA0, uScan, uHalo;
+    uniform vec3 uCol; uniform float uA0, uScan, uHalo, uPaint, uKeep;
     varying float vV, vY, vL;
     void main(){
       if (vY > uScan) discard;
@@ -819,7 +847,7 @@ async function start() {
       float core = 1.0 - smoothstep(0.16, 0.34, d);
       float halo = pow(1.0 - d, 3.0) * uHalo;
       float hot = (1.0 - smoothstep(0.0, 2.2, uScan - vY)) * step(uScan, 80.0);
-      gl_FragColor = vec4(uCol * (1.0 + hot), 1.0) * (core + halo) * (uA0 + hot * 0.6);
+      gl_FragColor = vec4(uCol * (1.0 + hot), 1.0) * (core + halo) * (uA0 * mix(1.0, uKeep, smoothstep(0.0, 4.5, uPaint - vY)) + hot * 0.6);
     }`;
   const lineMat = (hidden, defines = {}) =>
     new THREE.ShaderMaterial({
@@ -838,6 +866,7 @@ async function start() {
         uCol: { value: vec("#ff5c39") },
         uA0: { value: 0.5 },
         uHalo: { value: 0.2 },
+        uKeep: { value: 1 }, // how much of a line stays once it is painted
         uA: { value: new THREE.Vector3() },
         uB: { value: new THREE.Vector3() },
       },
@@ -987,7 +1016,16 @@ async function start() {
       await import("/js/vendor/three-0.170.0/gltf-loader.min.js");
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
-    const file = (await loader.loadAsync(MODEL_B)).scene;
+    // Sent gzipped, because the host does not compress this kind of file. A
+    // server that already unpacked it hands over the plain one.
+    const sent = await fetch(MODEL_B);
+    if (!sent.ok) throw new Error(`${MODEL_B}: ${sent.status}`);
+    let data = await sent.arrayBuffer();
+    if (new Uint8Array(data, 0, 2)[0] === 0x1f)
+      data = await new Response(
+        new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip")),
+      ).arrayBuffer();
+    const file = (await loader.parseAsync(data, "")).scene;
     file.updateMatrixWorld(true);
     scene.environment ||= studio();
     renderer.toneMapping = THREE.NeutralToneMapping;
@@ -1082,7 +1120,7 @@ async function start() {
   }
 
   // A B material draws like A's while the chair is apart, and turns into the
-  // real thing with the same `uSolid` the rest of the stage runs on.
+  // real thing below the same paint line.
   function blueprint(mat) {
     const own = { uGlow: { value: 0 }, uDim: { value: 1 } };
     mat.polygonOffset = true;
@@ -1100,7 +1138,7 @@ async function start() {
       sh.fragmentShader = sh.fragmentShader
         .replace(
           "#include <common>",
-          "#include <common>\nvarying float vUp; uniform float uSolid, uScan, uGlow, uDim;",
+          "#include <common>\nvarying float vUp; uniform float uPaint, uScan, uGlow, uDim;",
         )
         .replace("#include <clipping_planes_fragment>", "if (vUp > uScan) discard;")
         .replace(
@@ -1108,7 +1146,9 @@ async function start() {
           /* glsl */ `
           float f = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.4);
           vec3 hot = vec3(1.0, 0.36, 0.22);
-          vec3 c = mix(vec3(0.082, 0.074, 0.067) + hot * f * 0.3, gl_FragColor.rgb, uSolid);
+          float vY = vUp;
+          ${PAINTED}
+          vec3 c = mix(vec3(0.082, 0.074, 0.067) + hot * f * 0.3, gl_FragColor.rgb, painted) + hot * wet * 0.5;
           c += hot * uGlow * (0.1 + f * 0.75);
           c += hot * (1.0 - smoothstep(0.0, 1.6, uScan - vUp)) * step(uScan, 80.0);
           gl_FragColor = vec4(mix(vec3(0.075, 0.068, 0.062), c, uDim), 1.0);`,
@@ -1174,19 +1214,19 @@ async function start() {
     fifth: [143, 14, 47, 0.3],
     seat: [32, 27, 42, 0.25],
     back: [146, 17, 42, 0.3],
-    foot: [18, 17, 34, 0.5],
+    foot: [20, 32, 36, 0.5],
     guards: [74, 14, 42, 0.2],
   };
   const PIN = {
-    frame: ["frame", new THREE.Vector3(8.6, 7.8, 11.6)],
-    wheels: ["wheels", new THREE.Vector3(0, 9.3, 8.7), 1],
-    rims: ["rims", new THREE.Vector3(1.9, 4.6, 10.2), 1],
+    frame: ["frame", new THREE.Vector3(6, 12, 15.7)],
+    wheels: ["wheels", new THREE.Vector3(0, 2, 12), -1],
+    rims: ["rims", new THREE.Vector3(1.9, 8.6, -7.2), 1],
     casters: ["casters", new THREE.Vector3(0, 1.7, -0.4), 1],
-    fifth: ["fifth", new THREE.Vector3(0, 5.2, -12.6)],
+    fifth: ["fifth", new THREE.Vector3(0, 1.5, -13.4)],
     seat: ["seat", new THREE.Vector3(1, 22.4, 8)],
     back: ["back", new THREE.Vector3(-3.4, 27.4, -6.2)],
-    foot: ["foot", new THREE.Vector3(-3, 3.2, 17.2)],
-    guards: ["guards", new THREE.Vector3(7.9, 23.2, 2), 1],
+    foot: ["foot", new THREE.Vector3(-1.5, 2.75, 16.6)],
+    guards: ["guards", new THREE.Vector3(8, 22.6, 6), 1],
   };
   const CENTER = new THREE.Vector3(0, 12.4, 1.5);
 
@@ -1233,13 +1273,10 @@ async function start() {
     return clamp01((top - r.top) / room / 0.88);
   }
   function partAt(a) {
-    if (a < START * 0.7 || a > 0.985) return null;
-    return PARTS[
-      Math.min(
-        PARTS.length - 1,
-        Math.max(0, Math.floor((a - START + STEP * 0.12) / STEP)),
-      )
-    ];
+    if (a < 0.012 || a > PAINT[0] + 0.02) return null;
+    let i = PARTS.length - 1;
+    while (i && a < windowOf(i)[0] + LEN * 0.12) i--;
+    return PARTS[i];
   }
 
   function pose(a) {
@@ -1272,7 +1309,9 @@ async function start() {
         g.lead.material.uniforms.uHalo.value = 0.08;
       }
     }
-    shared.uSolid.value = inOut(seg(a, 0.9, 1));
+    // The paint line climbs from under the floor to over the backrest.
+    shared.uSolid.value = seg(a, ...PAINT);
+    shared.uPaint.value = lerp(-1, 36, shared.uSolid.value);
     floor.material.uniforms.uTouch.value.w = touch * (0.35 + 0.65 * seg(a, 0.85, 1));
     const { chair } = showing[0];
     floor.material.uniforms.uTouch.value.x =
@@ -1299,19 +1338,13 @@ async function start() {
         }
         const v = g.vis.material.uniforms,
           h = g.hid.material.uniforms;
-        v.uA0.value =
-          g.alpha *
-          g.dim *
-          (1 + g.pulse * 0.9) *
-          // Once it is solid, B has edges of its own, so its drawn ones go.
-          lerp(
-            1,
-            real ? 0.06 + g.pulse * 0.2 : g.p.part === "wheels" ? 1.1 : 0.5,
-            solid,
-          );
+        v.uA0.value = g.alpha * g.dim * (1 + g.pulse * 0.9);
+        // Once it is solid, B has edges of its own, so its drawn ones go.
+        v.uKeep.value = real ? 0.06 + g.pulse * 0.2 : g.p.part === "wheels" ? 1.1 : 0.5;
         v.uW.value = 1.12 + g.pulse * 0.45;
         v.uHalo.value = lerp(0.24, 0.08, solid) + g.pulse * 0.32;
-        h.uA0.value = g.alpha * 0.17 * g.dim * (1 - solid * 0.92);
+        h.uA0.value = g.alpha * 0.17 * g.dim;
+        h.uKeep.value = 0.08;
         h.uHalo.value = 0;
       }
     const cam =
@@ -1326,7 +1359,9 @@ async function start() {
     const [part, local, side] = PIN[name];
     const { groups } = showing[0];
     const g = side
-      ? groups.filter((q) => q.p.part === part).find((q) => (q.p.at.x || q.mid.x) > 0)
+      ? groups
+          .filter((q) => q.p.part === part)
+          .find((q) => (q.p.at.x || q.mid.x) * side > 0)
       : groups.find((q) => q.p.part === part);
     if (!g) return target.copy(CENTER);
     target.copy(local);
@@ -1338,7 +1373,7 @@ async function start() {
       v = VIEWS[act] || VIEWS.all;
     const k = dt && !REDUCED ? 1 - Math.exp(-dt * 3.4) : 1;
     // Taken apart, the chair needs more room; each part closes the gap.
-    const apart = Math.pow(1 - seg(state.a, START, START + STEP * 9.2), 0.7);
+    const apart = Math.pow(1 - seg(state.a, 0.03, PAINT[0]), 0.7);
     // A phone is narrow and has nothing beside the chair, so it comes closer.
     const near = camera.aspect < 1 ? 0.82 : 1;
     const whole = act ? lerp(58, v[2], 0.5) : v[2];
@@ -1503,7 +1538,7 @@ async function start() {
     const gap = state.last ? now - state.last : 16;
     const dt = state.last ? Math.min(0.05, gap / 1000) : 0;
     // Slow for a good while, not one hiccup: draw fewer pixels, keep the motion.
-    if (gap < 250) pace = lerp(pace, gap, 0.04);
+    if (gap < 1500) pace = lerp(pace, Math.min(gap, 250), 0.04);
     if (pace > 34 && sharp > 1) {
       sharp = Math.max(1, Math.min(sharp, devicePixelRatio || 1) - 0.5);
       pace = 16;
@@ -1628,7 +1663,6 @@ async function start() {
       t0 = performance.now();
     state.vYaw = 0;
     root.dispatchEvent(new CustomEvent("chair:clear"));
-    hold();
     const back = (now) => {
       const k = REDUCED ? 1 : clamp01((now - t0) / 600);
       state.dragYaw = lerp(from[0], 0, inOut(k));
@@ -1678,13 +1712,20 @@ async function start() {
     bar.className = "cb-ab";
     bar.setAttribute("role", "group");
     bar.setAttribute("aria-label", "Which chair to show");
+    let chosen = false;
     const choose = (next) => {
       for (const b of bar.children)
         b.setAttribute("aria-pressed", String(b.dataset.ab === next));
-      root.classList.toggle("is-split", next === "both" && Boolean(sets.b));
       show(next);
       size();
-      state.quiet = 0;
+      // Set the dots down in their new places before they come back into view.
+      if (state.seen) {
+        pose(state.a);
+        scene.updateMatrixWorld(true);
+        aim(0);
+        draw();
+      }
+      root.classList.toggle("is-split", panes.length > 1);
     };
     for (const [key, words] of [
       ["both", "Side by side"],
@@ -1695,7 +1736,15 @@ async function start() {
       b.type = "button";
       b.dataset.ab = key;
       b.innerHTML = words;
-      b.addEventListener("click", () => choose(key));
+      b.disabled = key !== "a"; // until B is here
+      b.addEventListener(
+        "click",
+        () => {
+          chosen = true;
+          choose(key);
+        },
+        on,
+      );
       bar.append(b);
     }
     view.append(bar);
@@ -1713,8 +1762,10 @@ async function start() {
     choose("a");
     modeled()
       .then((b) => {
+        if (ears.signal.aborted) return;
         sets.b = b;
-        choose("both");
+        for (const el of bar.children) el.disabled = false;
+        choose(chosen ? mode : "both");
       })
       .catch((err) => {
         console.error("chair B:", err);
@@ -1751,7 +1802,10 @@ async function start() {
         state.dragYaw = state.dragPitch = 0;
         shared.uScan.value = 999;
         pose(a);
-        if (solid != null) shared.uSolid.value = solid;
+        if (solid != null) {
+          shared.uSolid.value = solid;
+          shared.uPaint.value = lerp(-1, 36, solid);
+        }
         scene.updateMatrixWorld(true);
         shade(0);
         aim(0);

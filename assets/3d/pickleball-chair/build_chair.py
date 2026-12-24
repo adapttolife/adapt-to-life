@@ -36,11 +36,11 @@ CAMBER = math.radians(18)
 WHEEL_R = 13.0          # 26 inch wheels
 SEAT_HALF = 7.5         # 15 inch seat
 HUB_X = 12.7
-CASTER_X, CASTER_Z = 10.4, 17.0   # 17 inches, axle to caster housing
-SEAT_REAR, SEAT_FRONT = 18.6, 19.8
-BACK_TOP = 28.6
+CASTER_X, CASTER_Z = 8.6, 17.0   # 17 inches, axle to caster housing
+SEAT_REAR, SEAT_FRONT = 17.2, 19.8   # hips lower than knees
+BACK_TOP = 27.6
 CASTER_R = 1.42         # 72 mm
-FOOT_Z = 17.2
+FOOT_Z = 16.6
 HUB_Y = WHEEL_R * math.cos(CAMBER)
 SH = SEAT_HALF - 0.3
 BARREL = 2.86 + CASTER_R * 1.55
@@ -66,7 +66,7 @@ MATS = {
     "black": ("#34302c", 0.35, 0.42, 0.3),
     "rubber": ("#24211f", 0.0, 0.72, 0.0),
     "fabric": ("#3d3833", 0.0, 0.9, 0.0),
-    "trim": ("#6b635a", 0.0, 0.8, 0.0),
+    "trim": ("#4a4642", 0.0, 0.8, 0.0),
     "accent": ("#ff765b", 0.2, 0.36, 0.6),
 }
 
@@ -329,11 +329,12 @@ def piece(name, **kw):
     return p
 
 
-# 1. Frame. The drawing's side view: a seat rail that bends down in front of the
-# knees, a post from the rail straight down to the axle, a strut behind it, and
-# a lower tube from the axle out to each front caster housing.
+# 1. Frame, from the drawing: a seat rail that bends down in front of the knees
+# and runs forward and in to a bar across the front, a post from the rail straight
+# down to the axle, a strut behind it, and a lower tube from the axle out to each
+# front caster housing. The front bar ties housings and legs together.
 f = piece("frame")
-half = HUB_X - 2.1
+half = HUB_X - 1.8
 axle = tube(f, [V(-half, HUB_Y, 0), V(half, HUB_Y, 0)], 0.88, n=30, step=0.6)
 for s in (-1, 1):
     # The camber plug: machined, pinned, and it sets the lean of the wheel.
@@ -342,10 +343,10 @@ for s in (-1, 1):
           "alloy", 36, (1, 2))
     bolt(f, "z", V(s * (half - 0.25), HUB_Y, 1.02), 0.2, 0.17)
 
-    rail_pts = [V(s * SH, rail_y(-5.4), -5.4), V(s * SH, rail_y(12.2), 12.2), V(s * 6.9, 9.7, 12.55)]
+    rail_pts = [V(s * SH, rail_y(-5.4), -5.4), V(s * SH, rail_y(12.2), 12.2), V(s * 5.0, 5.0, 18.3)]
     rail = tube(f, rail_pts, 0.62, bend=3.8, n=22, step=0.6)
 
-    lower_pts = [V(s * 6.1, HUB_Y - 0.2, 0.2), V(s * 7.6, 8.3, 9.6), V(s * CASTER_X, BARREL, CASTER_Z)]
+    lower_pts = [V(s * 6.1, HUB_Y - 0.2, 0.2), V(s * 7.2, 8.3, 9.6), V(s * CASTER_X, BARREL, CASTER_Z)]
     lower = tube(f, lower_pts, 0.68, bend=5, n=22, step=0.6)
     weld(f, V(s * 6.4, HUB_Y - 0.96, 1.7), V(-s * 0.17, 0.42, -0.9), 0.68, axle)
 
@@ -358,12 +359,6 @@ for s in (-1, 1):
     tube(f, [a, b], 0.5, n=18, step=0.6)
     weld(f, a.lerp(b, 0.35), a - b, 0.5, axle)
     weld(f, a.lerp(b, 0.75), b - a, 0.5, rail)
-
-    # From the leg down to the lower tube: the front of the frame's box.
-    a, b = V(s * 6.98, 11.0, 12.5), V(s * 8.35, 7.3, 12.2)
-    tube(f, [a, b], 0.46, n=16, step=0.6)
-    weld(f, a.lerp(b, 0.5), b - a, 0.46, lower)
-    weld(f, a.lerp(b, 0.5), a - b, 0.46, rail)
 
     # Caster housing: a turned barrel with a bearing in each end and a cap.
     c = V(s * CASTER_X, BARREL, CASTER_Z)
@@ -380,7 +375,16 @@ for s in (-1, 1):
         clamp(f, V(s * SH, y, z), V(0, 0.07, 1), 0.74, "black", 0.8)
         drum(f, "y", V(s * SH, y + 0.7, z), 0.34, 0.24, "black", 18, marks=False)
 
-# Cross tubes: under the seat front and rear, and one low between the legs.
+# The bar across the front, from housing to housing, with the legs welded to it.
+front = tube(f, [V(-CASTER_X, BARREL, CASTER_Z), V(-5.4, 4.9, 18.5), V(5.4, 4.9, 18.5), V(CASTER_X, BARREL, CASTER_Z)],
+             0.56, bend=1.6, n=20, step=0.6)
+for s in (-1, 1):
+    d = (V(s * 5.0, 5.0, 18.3) - V(s * SH, rail_y(12.2), 12.2)).normalized()
+    weld(f, V(s * 5.0, 5.0, 18.3) - d * 1.8, d, 0.62, front)
+# A low cross tube, where the footrest clamps on.
+tube(f, [V(-7.4, 7.7, 11.2), V(7.4, 7.7, 11.2)], 0.48, n=18, step=0.8)
+
+# Cross tubes under the seat, front and rear.
 for z, r in ((-2.4, 0.46), (8.4, 0.46)):
     y = rail_y(z) - 0.2
     t = tube(f, [V(-SH, y, z), V(SH, y, z)], r, n=18, step=0.8)
@@ -392,7 +396,7 @@ tube(f, [V(0, HUB_Y - 0.1, 0), V(0, HUB_Y - 1.35, -2.4)], 0.92, n=28, step=0.5)
 weld(f, V(0, HUB_Y - 1.15, -2.0), V(0, 0.47, 0.9), 0.92, axle)
 bolt(f, "y", V(0, HUB_Y - 0.02, -1.9), 0.22, 0.2)
 for s in (-1, 1):
-    plate(f, [(0, 0), (2.7, 0), (0.25, -2.6), (0, -2.6)], 0.2, "paint",
+    plate(f, [(0, 0), (1.5, 0), (0.2, -2.0), (0, -2.0)], 0.2, "paint",
           lambda a, b, h, s=s: V(s * (0.75 + a), HUB_Y - 0.35 + b * 0.48, -0.35 + b * 0.86 + h), 0.04)
 
 
@@ -409,23 +413,23 @@ for s, side in ((-1, "r"), (1, "l")):
     half_prof = [(R - 1.12, 0.36), (R - 0.95, 0.47), (R - 0.72, 0.53), (R - 0.45, 0.52), (R - 0.22, 0.44),
                  (R - 0.07, 0.31), (R - 0.03, 0.23), (R - 0.08, 0.2), (R - 0.08, 0.16), (R - 0.01, 0.13)]
     prof = [(r, -x) for r, x in half_prof] + [(R, 0)] + [(r, x) for r, x in reversed(half_prof)]
-    lathe(w, "x", V(0, 0, 0), prof, "rubber", 112, (2, 10, 18))
+    lathe(w, "x", V(0, 0, 0), prof, "rubber", 84, (2, 10, 18))
     # The rim: a double wall section, seen edge on in the photo.
     lathe(w, "x", V(0, 0, 0),
           [(R - 0.98, -0.46), (R - 0.9, -0.42), (R - 1.15, -0.34), (R - 1.15, 0.34), (R - 0.9, 0.42), (R - 0.98, 0.46),
            (R - 1.35, 0.44), (R - 1.72, 0.26), (R - 1.8, 0.0), (R - 1.72, -0.26), (R - 1.35, -0.44)],
-          "black", 112, (0, 5, 8))
+          "black", 84, (0, 5, 8))
     # Hub shell: turned flanges, a waisted body, and a bearing cap each side.
     lathe(w, "x", V(0, 0, 0),
-          [(0.36, -1.72), (0.74, -1.72), (0.8, -1.64), (0.8, -1.42), (1.42, -1.38), (1.5, -1.3), (1.5, -1.18),
-           (1.42, -1.1), (0.86, -1.04), (0.62, -0.7), (0.56, 0), (0.62, 0.7), (0.86, 1.04), (1.42, 1.1),
-           (1.5, 1.18), (1.5, 1.3), (1.42, 1.38), (0.8, 1.42), (0.8, 1.64), (0.74, 1.72), (0.36, 1.72)],
-          "alloy", 48, (2, 5, 15, 18))
+          [(0.36, -1.5), (0.82, -1.5), (0.88, -1.42), (0.88, -1.14), (1.32, -1.1), (1.4, -1.02), (1.4, -0.9),
+           (1.32, -0.82), (0.98, -0.76), (0.82, -0.5), (0.78, 0), (0.82, 0.5), (0.98, 0.76), (1.32, 0.82),
+           (1.4, 0.9), (1.4, 1.02), (1.32, 1.1), (0.88, 1.14), (0.88, 1.42), (0.82, 1.5), (0.36, 1.5)],
+          "black", 40, (2, 5, 15, 18))
     for i in range(24):
         t = i / 24 * math.tau
         sd = 1 if i % 2 else -1
         lean = (1 if i % 4 < 2 else -1) * 0.34
-        a, b = around(1.3, sd * 1.24, t + lean), around(R - 1.72, 0, t)
+        a, b = around(1.22, sd * 0.96, t + lean), around(R - 1.72, 0, t)
         tube(w, [a, b], 0.05, "alloy", n=10, step=5, chamfer=0, marks=False)
         w.line(a, b)
         drum_dir = (b - a).normalized()
@@ -442,7 +446,7 @@ for s, side in ((-1, "r"), (1, "l")):
 
     h = piece("rim_" + side, at=at, tilt=tilt)
     HR, hx = R - 1.75, s * 1.75
-    ring = [around(HR, hx, i / 112 * math.tau) for i in range(112)]
+    ring = [around(HR, hx, i / 84 * math.tau) for i in range(84)]
     rings, _ = sweep(ring, 0.37, 16, True)
     h.add(*skin(rings, True), "alloy")
     for k in (0, 8):
@@ -527,7 +531,7 @@ def cushion(w):
     return V(w.x, y, w.z)
 
 
-pad(q, (a - 0.12, 1.0, b), 0.42, "fabric", on_seat(2.02), (30, 10, 56), cushion)
+pad(q, (a - 0.12, 1.0, b), 0.42, "fabric", on_seat(2.02), (20, 8, 44), cushion)
 edge = []
 for i in range(120):   # piping round the top edge
     t = i / 120 * math.tau
@@ -588,40 +592,41 @@ def quilt(w):
     return V(w.x, w.y, z)
 
 
-pad(r, (SH + 0.18, h_y, 0.42), 0.34, "fabric", lambda w: on_back(0.1)(quilt(w + V(0, mid_y, 0))), (26, 26, 4))
+pad(r, (SH + 0.18, h_y, 0.42), 0.34, "fabric", lambda w: on_back(0.1)(quilt(w + V(0, mid_y, 0))), (20, 20, 3))
 for v in (0.16, 0.42, 0.68):
     y = lerp(lo, hi, v)
-    pad(r, (SH + 0.6, 0.62, 0.09), 0.08, "trim", lambda w, y=y: on_back(-0.42)(w + V(0, y, 0)), (22, 4, 2))
-    pad(r, (0.75, 0.7, 0.1), 0.08, "black", lambda w, y=y: on_back(-0.55)(w + V(3.2, y, 0)), (4, 4, 2))
+    pad(r, (SH + 0.66, 0.62, 0.09), 0.08, "rubber", lambda w, y=y: on_back(-0.66)(w + V(0, y, 0)), (22, 4, 2))
+    pad(r, (0.75, 0.7, 0.1), 0.08, "black", lambda w, y=y: on_back(-0.79)(w + V(3.2, y, 0)), (4, 4, 2))
 for v, dd in ((0.02, 0.5), (0.72, 0.42), (0.98, 0.4), (0.02, -0.3), (0.98, -0.3)):
     y = lerp(lo, hi, v)
     r.poly([on_back(dd)(V(lerp(-SH, SH, i / 14), y, 0)) for i in range(15)])
 
 
-# 8. Footrest: a loop that hangs from the front legs in two clamps.
+# 8. Footrest: a basket under the knees. Two posts slide in clamps on the low
+# cross tube, so it can be set to the length of a leg.
 t = piece("foot")
-y, z, st = 3.1, FOOT_Z, (9.4, 12.6)
-loop_pts = [V(-6.9, st[0] + 1.0, st[1]), V(-5.5, y, st[1] + 0.5), V(-4.6, y, z), V(4.6, y, z), V(5.5, y, st[1] + 0.5),
-            V(6.9, st[0] + 1.0, st[1])]
-loop = tube(t, loop_pts, 0.5, bend=2.2, n=20, step=0.6)
-for zz, rr in ((st[1] + 1.3, 0.42),):
-    tube(t, [V(-5.2, y, zz), V(5.2, y, zz)], rr, n=18, step=0.7)
-    for s in (-1, 1):
-        weld(t, V(s * 3.8, y, zz), V(s, 0, 0), rr, loop, 0.08)
-# A thin footplate between the two bars, with grip slots.
-out = [(-4.3, 0.2), (4.3, 0.2), (4.3, z - st[1] - 1.5), (-4.3, z - st[1] - 1.5)]
-plate(t, out, 0.14, "black", lambda a, b, h: V(a, y + 0.42 + h, st[1] + 1.3 + b), 0.04)
-for i in range(7):
-    x = lerp(-3.4, 3.4, i / 6)
-    tube(t, [V(x, y + 0.5, st[1] + 2.0), V(x, y + 0.5, z - 0.7)], 0.09, "trim", n=8, step=1.5, marks=False)
+y, z, zr = 2.75, FOOT_Z, 11.2
+fx = 4.6
+loop = tube(t, [V(-fx, 9.2, zr), V(-fx, y, zr), V(-fx + 0.1, y, z), V(fx - 0.1, y, z), V(fx, y, zr), V(fx, 9.2, zr)],
+            0.48, bend=1.7, n=20, step=0.6)
+tube(t, [V(-fx + 0.1, y, zr + 1.9), V(fx - 0.1, y, zr + 1.9)], 0.4, n=18, step=0.7)
 for s in (-1, 1):
-    clamp(t, V(s * 6.94, st[0] + 0.45, st[1]), V(s * 0.14, 1, -0.02), 0.76, "alloy", 2.1)
-    for dy in (-0.25, 1.0):
-        bolt(t, "z", V(s * 6.94, st[0] + dy, st[1] + 0.68), 0.19, 0.18, "black")
+    weld(t, V(s * 3.2, y, zr + 1.9), V(s, 0, 0), 0.4, loop, 0.08)
+# A thin footplate between the two bars, with grip slots.
+z0, z1 = zr + 1.9, z
+plate(t, [(-4.1, z0 - 0.4), (4.1, z0 - 0.4), (4.1, z1 + 0.2), (-4.1, z1 + 0.2)], 0.14, "black",
+      lambda a, b, h: V(a, y + 0.5 + h, b), 0.04)
+for i in range(7):
+    x = lerp(-3.3, 3.3, i / 6)
+    tube(t, [V(x, y + 0.58, z0 + 0.4), V(x, y + 0.58, z1 - 0.6)], 0.09, "trim", n=10, step=2, marks=False)
+for s in (-1, 1):
+    clamp(t, V(s * fx, 7.7, zr), V(0, 1, 0), 0.76, "alloy", 1.9)
+    for dy in (-0.5, 0.5):
+        bolt(t, "z", V(s * fx, 7.7 + dy, zr + 0.7), 0.19, 0.18, "black")
 
 
-# 9. Side guards: plates between the hips and the tires, and a lip that rolls out
-# over the tire the way Juan's do.
+# 9. Side guards: deep plates from the seat rail up between the hips and the
+# tires, with a narrow lip that rolls out over the tire the way Juan's do.
 def over(phi, radius):
     return HUB_Y + radius * math.cos(phi) * math.cos(CAMBER), radius * math.sin(phi)
 
@@ -629,18 +634,17 @@ def over(phi, radius):
 for s, side in ((-1, "r"), (1, "l")):
     p = piece("guard_" + side)
     gx = s * (SEAT_HALF + 0.5)
-    base = SEAT_REAR + 0.7
     phis = [math.radians(lerp(-40, 51, i / 30)) for i in range(31)]
     top = [over(ph, WHEEL_R + 0.45) for ph in phis]
     outline = [(zz, yy) for yy, zz in top]
-    outline += [(outline[-1][0] - 0.5, base + 0.45), (outline[0][0] + 0.9, base)]
+    outline += [(outline[-1][0] - 0.9, rail_y(9.6) - 0.5), (outline[0][0] + 1.6, rail_y(-7) - 0.5), (outline[0][0] + 0.2, rail_y(-7) + 0.9)]
     plate(p, outline, 0.15, "black", lambda a, b, h: V(gx + h, b, a), 0.04)
     rows = []
     n = 6
     for ph, (yy, zz) in zip(phis, top):
-        reach = HUB_X - WHEEL_R * math.cos(ph) * math.sin(CAMBER) + 0.75
+        reach = HUB_X - WHEEL_R * math.cos(ph) * math.sin(CAMBER) + 0.2
         ease = min(1, (math.degrees(ph) + 40) / 12, (51 - math.degrees(ph)) / 14)
-        x1 = lerp(abs(gx) + 0.12, reach, max(0.0, ease) ** 0.5)
+        x1 = lerp(abs(gx) + 0.12, min(reach, abs(gx) + 1.5), max(0.0, ease) ** 0.5)
         up = (V(0, yy - HUB_Y, zz)).normalized()
         row = []
         for th in (0.07, -0.07):
@@ -659,7 +663,7 @@ for s, side in ((-1, "r"), (1, "l")):
     p.poly([row[n] for row in rows])
     for i in range(7):
         zz = lerp(-5.2, 6.4, i / 6)
-        bolt(p, "x", V(gx + s * 0.07, base + 0.95 + zz * 0.03, zz), 0.16, s * 0.1)
+        bolt(p, "x", V(gx + s * 0.07, rail_y(zz) + 1.1, zz), 0.16, s * 0.1)
 
 # Into Blender ----------------------------------------------------------------
 bpy.ops.wm.read_factory_settings(use_empty=True)

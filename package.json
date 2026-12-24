@@ -37,7 +37,8 @@
     "indexnow": "node scripts/indexnow.mjs",
     "traffic": "node scripts/traffic.mjs",
     "social": "node scripts/social.mjs",
-    "karen": "node scripts/build-karen.mjs"
+    "karen": "node scripts/build-karen.mjs",
+    "catalog": "node scripts/build-per4max-catalog.mjs && node scripts/version-assets.mjs"
   },
   "repository": {
     "type": "git",

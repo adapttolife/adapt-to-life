@@ -33,6 +33,7 @@ const PER_PAGE = {
   "chicago-adaptive-sports.html": "chicago-adaptive-sports",
   "amp.html": "amp",
   "per4max.html": "per4max",
+  "per4max-catalog.html": "per4max-catalog",
   "bread-and-butter.html": "bread-and-butter",
   "selkirk.html": "selkirk",
   "spooky-spokes.html": "spooky-spokes",
@@ -76,6 +77,8 @@ const ALT = {
   "chicago-adaptive-sports": "Push. Play. Persist. Adapt To Life. Juan Ortiz in a Chicago Adaptive Sports shirt.",
   per4max:
     "The chair is half the game. Adapt To Life. Juan Ortiz's PER4MAX sport wheelchair, with green spokes and orange casters, mid serve.",
+  "per4max-catalog":
+    "Every chair here comes apart. Adapt To Life. A 3D drawing of a wheelchair basketball chair in pieces: wheels, handrims, frame, seat and back floating apart.",
   amp: "Active. Mobile. Proud. Adapt To Life. Karen Atkinson water skiing in a sit-ski, a jet ski behind her.",
   "chicago-classic":
     "The Chicago Classic, first annual wheelchair pickleball tournament. Wheelie Big Dills badge, The Picklr Mount Prospect and APA Tournaments partner logos beside Juan Ortiz in his sport wheelchair, paddle up, in black and white.",
@@ -131,6 +134,7 @@ const FILE = {
   "chicago-adaptive-sports": "chicago-adaptive-sports-v1-partner.jpg",
   amp: "amp-v1-partner.jpg",
   per4max: "per4max-v1-partner.jpg",
+  "per4max-catalog": "per4max-catalog-v1-apart.jpg",
   popcorn: "popcorn-v4-content.jpg",
   "hustle-and-heart": "hustle-and-heart-v5-check.jpg",
   asnm: "asnm-v3-lineup.jpg",

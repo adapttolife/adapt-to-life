@@ -21,7 +21,7 @@
           "detail": "A year of court time for 10 to 15 athletes a night, plus memberships for 10, so they can play every week and train to compete. Every new gift starts here.",
           "math": [
             { "label": "Court time", "qty": 52, "of": "nights", "unit": 225, "calc": "a night every week, all year", "note": "A night on court is $225, for 10 to 15 athletes." },
-            { "label": "Memberships", "qty": 10, "of": "athletes", "unit": 1548, "calc": "ten athletes, all year", "note": "Unlimited sessions, because it takes many sessions a week to compete in tournaments and build a ranking." }
+            { "label": "Memberships", "qty": 10, "of": "athletes", "unit": 1548, "calc": "ten athletes, all year", "note": "Unlimited sessions, because it takes many sessions a week to compete in tournaments and build a DUPR rating." }
           ]
         },
         {

@@ -20,6 +20,8 @@
 //          /selkirk leaves it off.
 //   ask    false leaves the button off the Classic, where the page makes its
 //          own ask (/selkirk).
+//   home   true draws "reach" the way the home page does (public/index.html
+//          .rh-*): the same map and places, a few words each.
 //   part   the data-part a page's own contents list follows (/selkirk).
 //
 // The amounts are the gift lines on /donate and the chair range on
@@ -87,8 +89,8 @@ const EQUIPMENT = (o) =>
     `  <div class="mw-body">`,
     `    <h4 class="mw-name">One sport chair</h4>`,
     `    <p class="mw-sum">${PRICES.chair}</p>`,
-    `    <p class="mw-what">Insurance doesn&rsquo;t cover it.${o.order ? "" : " We raise for one athlete at a time."}</p>`,
-    `    <p class="mw-go"><a class="textlink" href="/sport-wheelchair-cost">What a sport chair costs</a></p>`,
+    `    <p class="mw-what">Insurance doesn&rsquo;t cover it. We raise one chair at a time, outside our $50,000 goal.</p>`,
+    `    <p class="mw-go"><a class="textlink" href="/sport-wheelchair-cost">What a sport chair costs</a><a class="textlink" href="/per4max#chair">See how one works</a></p>`,
     `  </div>`,
     `</div>`,
     `</article>`,
@@ -162,7 +164,7 @@ const TRAVEL = (o) =>
         "50% 58%",
       ),
       step: 2,
-      name: "A ranking",
+      name: "A DUPR rating",
       line: "Built match by match.",
     }),
     card({
@@ -174,7 +176,7 @@ const TRAVEL = (o) =>
         "50% 70%",
       ),
       step: 3,
-      name: "The lottery",
+      name: "The Player Lottery",
       line: "Free to enter. Names are drawn, so no place is promised.",
     }),
     card({
@@ -224,7 +226,7 @@ const CLASSIC = (h, o) =>
     ),
     `<div class="mw-classic-text">`,
     `  <${h} class="mw-pillar">The Chicago Classic</${h}>`,
-    `  <p class="mw-goal">Our goal: free registration and free hotels.</p>`,
+    `  <p class="mw-goal">Our goal: free registration, transportation and hotels.</p>`,
     `  <p class="mw-line">For every athlete, on accessible courts. Now looking for sponsors.</p>`,
     `  <p class="mw-at"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"><span>Date to come</span></p>`,
     ...(o.ask
@@ -253,39 +255,45 @@ const REACH_ROWS = [
     img: ["athletes/juan-portrait.webp", "photo", "50% 12%"],
     name: "Chicago Park District",
     line: "Juan Ortiz helped it start a free adaptive pickleball program.",
+    short: "Juan helped start its free program.",
     href: "/juan",
   },
   {
     img: ["partners/wasa.webp", "logo"],
     name: "Wisconsin Adaptive Sports Association",
     line: "Coaching helped it start pickleball.",
+    short: "Coaching helped it start pickleball.",
     href: "https://www.wasa.org/",
   },
   {
     img: ["partners/lwsra.webp", "logo"],
     name: "Lincolnway Special Recreation Association",
     line: "Clinics are scheduled in the south suburbs.",
+    short: "Clinics are scheduled.",
     href: "https://lwsra.org/",
   },
   {
     img: ["spooky-spokes/lunken-gold-podium.webp", "photo", "20% 40%"],
     name: "Monster Smash, Cincinnati",
     line: "Six athletes played, and our posts about it drew 34,000+ views.",
+    short: "Six athletes, six medals.",
     href: "/events/monster-smash-2026",
   },
   {
     img: ["events/app-vlasic-classic-2026/court-29.webp", "photo", "50% 66%"],
     name: "APP Tour, Highland Park",
     line: "Juan asked. Five full teams played its first wheelchair division.",
+    short: "Its first wheelchair division.",
     href: "/events/app-vlasic-classic-2026",
   },
   {
     icon: "participation",
     name: "Minnesota and Michigan",
     line: "Players come from both states.",
+    short: "Players come from both states.",
   },
 ];
-const REACH = () => {
+const REACH = (home) => {
   const thumb = (x) =>
     x.icon
       ? `<span class="mw-thumb mw-thumb--icon">${icon(x.icon, "fill")}</span>`
@@ -294,9 +302,19 @@ const REACH = () => {
     x.href
       ? `<a href="${x.href}"${x.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${x.name}</a>`
       : x.name;
+  const map = `<div class="mw-map"><div class="mw-ground"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async">${REACH_PLACES.map(([n, x, y, a]) => `<span class="mw-place mw-place--${a}${n === "Chicago" ? " is-home" : ""}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}</span>`).join("")}</div><p class="mw-key"><span>Where we help</span><span class="is-in">Where players come from</span></p></div>`;
+  if (home)
+    return [
+      map.replace('"mw-map"', '"mw-map rh-map"'),
+      `<ul class="rh-orgs">`,
+      ...REACH_ROWS.map(
+        (x) => `<li>${thumb(x)}<div><h3>${name(x)}</h3><p>${x.short}</p></div></li>`,
+      ),
+      `</ul>`,
+    ].join("\n");
   return [
     `<div class="mw-reach reveal">`,
-    `<div class="mw-map"><div class="mw-ground"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async">${REACH_PLACES.map(([n, x, y, a]) => `<span class="mw-place mw-place--${a}${n === "Chicago" ? " is-home" : ""}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}</span>`).join("")}</div><p class="mw-key"><span>Where we help</span><span class="is-in">Where players come from</span></p></div>`,
+    map,
     `<ul class="mw-orgs">`,
     ...REACH_ROWS.map(
       (x) =>
@@ -324,6 +342,15 @@ export function renderMoneyWall(opts, where = "page") {
   const label = o.title
     ? `aria-labelledby="${o.id}-title"`
     : `aria-label="${has("kind") ? "Other ways to help" : "The Chicago Classic"}"`;
+  if (o.home)
+    return [
+      `<section class="rh" id="${o.id}" aria-labelledby="${o.id}-title">`,
+      `<div class="wrap rh-grid">`,
+      `<div class="rh-head"><h2 id="${o.id}-title">${o.title}</h2><p class="rh-sub">${o.line}</p><p class="rh-go"><a href="/sponsorship#along" class="textlink">See who we work with <span class="arrow">${icon("arrow", "bold")}</span></a></p></div>`,
+      REACH(true),
+      `</div>`,
+      `</section>`,
+    ].join("\n");
   return [
     `<section${o.part ? ` data-part="${o.part}"` : ""} class="band mw" id="${o.id}" ${label}>`,
     `<div class="wrap">`,

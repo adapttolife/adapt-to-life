@@ -85,3 +85,53 @@ test("who it reaches: the same section on each page, never tied to a gift", () =
     /its own/,
   );
 });
+
+test("the home page draws the same places, a few words each", () => {
+  const home = read("public/index.html");
+  const [, html] =
+    home.match(/(<section class="rh" id="along"[\s\S]*?<\/section>)/) || [];
+  assert.ok(html);
+  assert.equal(stamp(home).html, home, "index: run `npm run module`");
+  for (const n of [
+    "Chicago Park District",
+    "Wisconsin Adaptive Sports Association",
+    "Lincolnway Special Recreation Association",
+    "Monster Smash, Cincinnati",
+    "APP Tour, Highland Park",
+    "Minnesota and Michigan",
+  ])
+    assert.ok(html.includes(n), n);
+  for (const [, line] of html.matchAll(/<\/h3><p>(.*?)<\/p>/g))
+    assert.ok(line.length <= 40, line);
+  assert.ok(!/\$|gift|donat|biggest|best/i.test(html.replace(/<[^>]+>/g, " ")));
+});
+
+test("the way to the US Open is a DUPR rating and the Player Lottery", () => {
+  assert.ok(wall.indexOf("A DUPR rating") < wall.indexOf("The Player Lottery"));
+  for (const f of ["donate", "selkirk", "numbers", "pickleball"])
+    assert.ok(!/\branking\b/i.test(read(`public/${f}.html`)), f);
+});
+
+test("the Classic's goal reads the same everywhere", () => {
+  for (const f of [
+    "donate",
+    "selkirk",
+    "sponsorship",
+    "chicago-classic",
+    "numbers",
+    "pickleball",
+  ])
+    assert.match(
+      read(`public/${f}.html`),
+      /free registration, transportation and hotels/i,
+      f,
+    );
+});
+
+test("the Selkirk proposal leads with Founding Partner and pitches no other paddle", () => {
+  const page = read("public/selkirk.html");
+  const at = (w) => page.indexOf(w);
+  assert.ok(at("Join us as a Founding Partner.") > 0);
+  assert.ok(at("Join us as a Founding Partner.") < at('id="library"'));
+  assert.ok(!/bread (&amp;|&|and) butter|bread-and-butter/i.test(page));
+});

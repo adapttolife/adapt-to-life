@@ -40,19 +40,8 @@
      for those two still say their numbers are not confirmed. */
   .cat-wrap{ width:min(1360px, 100%); margin-inline:auto; padding-inline:var(--gutter); }
 
-  /* 0. Shared PER4MAX two-page bar: pairs /per4max and /per4max-catalog. */
-  .p4-subnav{ border-top:1px solid var(--rule); border-bottom:1px solid var(--rule-strong); }
-  .p4-subnav-inner{ display:flex; align-items:center; gap:clamp(1.2rem,2.6vw,2.2rem); overflow-x:auto; scrollbar-width:none; }
-  .p4-subnav-inner::-webkit-scrollbar{ display:none; }
-  .p4-subnav a{ flex:none; display:inline-flex; align-items:center; gap:0.35rem; min-height:46px; border-bottom:2px solid transparent; color:var(--ink-soft); font:700 0.96rem/1 var(--font-body); white-space:nowrap; transition:color .18s var(--ease), border-color .18s var(--ease); }
-  .p4-subnav a:hover{ color:var(--ink); }
-  .p4-subnav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--orange-display); }
-  .p4-subnav a:focus-visible{ outline:2px solid var(--ink); outline-offset:-3px; border-radius:4px; }
-  .p4-subnav span{ font-weight:600; font-size:0.86em; font-variant-numeric:tabular-nums; color:var(--muted); }
-  .p4-subnav a[aria-current="page"] span{ color:var(--orange-ink); }
-
   /* 1. Masthead */
-  .cat-top{ padding:clamp(1.8rem,4.2vh,2.8rem) 0 clamp(1.5rem,3vw,2.4rem); }
+  .cat-top{ padding:clamp(6.2rem,12vh,8rem) 0 clamp(1.6rem,3.4vw,2.6rem); }
   .cat-top .cat-wrap{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(1rem,4vw,4rem); align-items:end; }
   .cat-top h1{ text-wrap:balance; }
   .cat-top .lead{ max-width:44ch; text-wrap:pretty; }
@@ -343,13 +332,6 @@ fill="currentColor" stroke="none">
 </header>
 
 <main>
-  <nav class="p4-subnav" aria-label="PER4MAX pages">
-    <div class="cat-wrap p4-subnav-inner">
-      <a href="/per4max">Pickleball chair &amp; guide</a>
-      <a href="/per4max-catalog" aria-current="page">Full 3D catalog<span>17</span></a>
-    </div>
-  </nav>
-
   <!-- 1. MASTHEAD -->
   <section class="cat-top" aria-labelledby="catTitle">
     <div class="cat-wrap">

@@ -40,19 +40,8 @@
      own source that those are not confirmed. Add them once PER4MAX confirms. Neither Adapt To Life nor Juan
      was on PER4MAX's Team PER4MAX pages that day, so the page never says so. */
 
-  /* 0. Shared PER4MAX two-page bar: pairs /per4max and /per4max-catalog. */
-  .p4-subnav{ background:var(--photo-black); border-bottom:1px solid rgba(249,247,242,0.14); }
-  .p4-subnav-inner{ display:flex; align-items:center; gap:clamp(1.2rem,2.6vw,2.2rem); overflow-x:auto; scrollbar-width:none; }
-  .p4-subnav-inner::-webkit-scrollbar{ display:none; }
-  .p4-subnav a{ flex:none; display:inline-flex; align-items:center; gap:0.35rem; min-height:46px; border-bottom:2px solid transparent; color:var(--cream-mute); font:700 0.96rem/1 var(--font-body); white-space:nowrap; transition:color .18s var(--ease), border-color .18s var(--ease); }
-  .p4-subnav a:hover{ color:var(--cream); }
-  .p4-subnav a[aria-current="page"]{ color:var(--cream); border-bottom-color:var(--orange); }
-  .p4-subnav a:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:-3px; border-radius:4px; }
-  .p4-subnav span{ font-weight:600; font-size:0.86em; font-variant-numeric:tabular-nums; color:var(--cream-faint); }
-  .p4-subnav a[aria-current="page"] span{ color:var(--orange); }
-
   /* 1. Hero: Juan in his own PER4MAX. */
-  .p4-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(86svh,800px); display:flex; align-items:center; padding:clamp(4.2rem,9vh,6.2rem) 0 clamp(3.4rem,8vh,5rem); background:var(--photo-black); color:var(--cream); }
+  .p4-hero{ position:relative; isolation:isolate; overflow:hidden; min-height:min(92svh,860px); display:flex; align-items:center; padding:clamp(7rem,14vh,9rem) 0 clamp(3.4rem,8vh,5rem); background:var(--photo-black); color:var(--cream); }
   .p4-hero h1, .cb h2, .p4-lineup h2, .p4-lineup h3{ color:var(--cream); }
   .p4-hero figure{ position:absolute; inset:0 -10% 0 10%; z-index:-2; margin:0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 26%); mask-image:linear-gradient(90deg, transparent, #000 26%); }
   .p4-hero figure img{ width:100%; height:100%; object-fit:cover; object-position:60% 60%; display:block; }
@@ -422,13 +411,6 @@ fill="currentColor" stroke="none">
 
 
 <main>
-
-  <nav class="p4-subnav on-dark" aria-label="PER4MAX pages">
-    <div class="wrap p4-subnav-inner">
-      <a href="/per4max" aria-current="page">Pickleball chair &amp; guide</a>
-      <a href="/per4max-catalog">Full 3D catalog<span>17</span></a>
-    </div>
-  </nav>
 
   <!-- 1. HERO: Juan Ortiz in his own PER4MAX basketball chair, our photo. -->
   <section class="p4-hero on-dark">

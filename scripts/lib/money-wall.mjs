@@ -13,7 +13,8 @@
 //   line   one short line under it.
 //   parts  which rows to show, always in this order: "pillars" (equipment,
 //          training, travel), "kind" (gifts besides money), "classic" (the
-//          Chicago Classic, last). Default: all three.
+//          Chicago Classic, last). Default: all three. "reach" (the programs
+//          and players past the weekly crew) is always a section of its own.
 //   order  true tags each pillar with how gifts reach it, the order
 //          every page and Givebutter state. A sponsor picks a part, so
 //          /selkirk leaves it off.
@@ -235,31 +236,104 @@ const CLASSIC = (h, o) =>
     `</article>`,
   ].join("\n");
 
-const PARTS = ["pillars", "kind", "classic"];
+// Who the work reaches past the weekly crew (Alec, Dec 23 2026: "show that ...
+// we're bringing people along with us"). It is the crew's time and coaching,
+// so nothing here says a gift pays for it. Each line is a fact another page
+// already states, except the last, which is Alec's word on Dec 23. The map is
+// public/images/reach/midwest.svg (state outlines: US Census Bureau).
+const REACH_PLACES = [
+  ["Minnesota", 17.5, 28, "mid"],
+  ["Michigan", 70.7, 47.5, "mid"],
+  ["Wisconsin", 44.5, 41.5, "mid"],
+  ["Chicago", 48.5, 66, "end"],
+  ["Cincinnati", 71.5, 87.5, "end"],
+];
+const REACH_ROWS = [
+  {
+    img: ["athletes/juan-portrait.webp", "photo", "50% 12%"],
+    name: "Chicago Park District",
+    line: "Juan Ortiz helped it start a free adaptive pickleball program.",
+    href: "/juan",
+  },
+  {
+    img: ["partners/wasa.webp", "logo"],
+    name: "Wisconsin Adaptive Sports Association",
+    line: "Our coaching helped it start pickleball.",
+    href: "https://www.wasa.org/",
+  },
+  {
+    img: ["partners/lwsra.webp", "logo"],
+    name: "Lincolnway Special Recreation Association",
+    line: "Clinics are scheduled.",
+    href: "https://lwsra.org/",
+  },
+  {
+    img: ["spooky-spokes/lunken-gold-podium.webp", "photo", "20% 40%"],
+    name: "Monster Smash, Cincinnati",
+    line: "Six athletes made the trip. Six medals.",
+    href: "/events/monster-smash-2026",
+  },
+  {
+    img: ["events/app-vlasic-classic-2026/court-29.webp", "photo", "50% 66%"],
+    name: "APP Tour, Highland Park",
+    line: "Juan asked, and it ran its first wheelchair division.",
+    href: "/events/app-vlasic-classic-2026",
+  },
+  {
+    icon: "participation",
+    name: "Minnesota and Michigan",
+    line: "Players come from both states.",
+  },
+];
+const REACH = () => {
+  const thumb = (x) =>
+    x.icon
+      ? `<span class="mw-thumb mw-thumb--icon">${icon(x.icon, "fill")}</span>`
+      : `<span class="mw-thumb mw-thumb--${x.img[1]}"><img src="/images/${x.img[0]}" alt="" width="96" height="96" loading="lazy" decoding="async"${x.img[2] ? ` style="object-position:${x.img[2]}"` : ""}></span>`;
+  const name = (x) =>
+    x.href
+      ? `<a href="${x.href}"${x.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${x.name}</a>`
+      : x.name;
+  return [
+    `<div class="mw-reach reveal">`,
+    `<div class="mw-map"><img src="/images/reach/midwest.svg" alt="Map of the Midwest: lines run from Chicago to Wisconsin and Cincinnati, and from Minnesota and Michigan to Chicago" width="900" height="860" loading="lazy" decoding="async">${REACH_PLACES.map(([n, x, y, a]) => `<span class="mw-place mw-place--${a}${n === "Chicago" ? " is-home" : ""}" style="left:${x}%;top:${y}%" aria-hidden="true">${n}</span>`).join("")}</div>`,
+    `<ul class="mw-orgs">`,
+    ...REACH_ROWS.map(
+      (x) =>
+        `<li>${thumb(x)}<div><h3 class="mw-name">${name(x)}</h3><p class="mw-what">${x.line}</p></div></li>`,
+    ),
+    `</ul>`,
+    `</div>`,
+  ].join("\n");
+};
+
+const PARTS = ["pillars", "reach", "kind", "classic"];
 
 export function renderMoneyWall(opts, where = "page") {
-  const o = { parts: PARTS, order: false, ask: true, ...opts };
+  const o = { parts: ["pillars", "kind", "classic"], order: false, ask: true, ...opts };
   if (!/^[a-z][a-z0-9-]*$/.test(o.id || ""))
     throw new Error(`${where}: money-wall needs an id`);
   for (const p of o.parts)
     if (!PARTS.includes(p)) throw new Error(`${where}: money-wall has no part "${p}"`);
   const has = (p) => o.parts.includes(p);
   if (has("pillars") && !o.title) throw new Error(`${where}: money-wall needs a title`);
+  if (has("reach") && o.parts.length > 1)
+    throw new Error(`${where}: money-wall "reach" is a section of its own`);
+  if (has("reach") && !o.title) throw new Error(`${where}: money-wall needs a title`);
   const h = has("pillars") ? "h3" : "h2";
-  const label = has("pillars")
+  const label = o.title
     ? `aria-labelledby="${o.id}-title"`
     : `aria-label="${has("kind") ? "Other ways to help" : "The Chicago Classic"}"`;
   return [
     `<section${o.part ? ` data-part="${o.part}"` : ""} class="band mw" id="${o.id}" ${label}>`,
     `<div class="wrap">`,
-    ...(has("pillars")
+    ...(o.title
       ? [
           `<div class="mw-top reveal"><h2 class="serif statement" id="${o.id}-title">${o.title}</h2>${o.line ? `<p class="mw-lead">${o.line}</p>` : ""}</div>`,
-          EQUIPMENT(o),
-          TRAINING(o),
-          TRAVEL(o),
         ]
       : []),
+    ...(has("pillars") ? [EQUIPMENT(o), TRAINING(o), TRAVEL(o)] : []),
+    ...(has("reach") ? [REACH()] : []),
     ...(has("kind") ? [KIND(h)] : []),
     ...(has("classic") ? [CLASSIC(h, o)] : []),
     `</div>`,

@@ -49,3 +49,31 @@ test("the pages that carry it are stamped", () => {
     assert.equal(stamp(page).html, page, `${f}: run \`npm run module\``);
   }
 });
+
+test("who it reaches: named, stated on another page, never tied to a gift", () => {
+  const reach = renderMoneyWall({
+    id: "along",
+    title: "We bring people along.",
+    parts: ["reach"],
+  });
+  for (const n of [
+    "Chicago Park District",
+    "Wisconsin Adaptive Sports Association",
+    "Lincolnway Special Recreation Association",
+    "Cincinnati",
+    "Minnesota and Michigan",
+  ])
+    assert.ok(reach.includes(n), n);
+  assert.ok(
+    read("public/juan.html").includes("Chicago Park District start a free adaptive"),
+  );
+  const words = reach.replace(/<[^>]+>/g, " ");
+  assert.ok(
+    !/\$|gift|donat|biggest|partner/i.test(words),
+    "no money, partner or biggest claim",
+  );
+  for (const [, f] of reach.matchAll(/src="(\/[^"]+)"/g))
+    assert.ok(existsSync(url("public" + f)), f);
+  for (const f of ["donate", "selkirk", "sponsorship"])
+    assert.ok(read(`public/${f}.html`).includes('id="along"'), f);
+});

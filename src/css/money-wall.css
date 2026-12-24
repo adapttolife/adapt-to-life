@@ -476,3 +476,109 @@
     margin-left: 0;
   }
 }
+
+/* Who it reaches: the Midwest from Chicago, and a row for each. */
+.mw-reach {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+  align-items: center;
+}
+.mw-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--night);
+}
+.mw-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mw-place {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.88rem, 1.5vw, 1.1rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--cream);
+  transform: translate(0, -50%);
+}
+.mw-place--mid {
+  transform: translate(-50%, -50%);
+}
+.mw-place--end {
+  transform: translate(-100%, -50%);
+}
+.mw-place.is-home {
+  font-weight: 900;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  color: var(--orange);
+}
+.mw-orgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mw-orgs li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.mw-orgs li:last-child {
+  border-bottom: 1px solid var(--rule-strong);
+}
+.mw-orgs .mw-what {
+  margin-top: 0.25rem;
+  max-width: none;
+}
+.mw-orgs a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.mw-thumb {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.mw-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mw-thumb--logo img {
+  padding: 0.4rem;
+  object-fit: contain;
+}
+.mw-thumb--icon {
+  background: var(--night);
+  color: var(--orange);
+}
+.mw-thumb--icon svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+@media (max-width: 900px) {
+  .mw-reach {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mw-place {
+    font-size: clamp(0.88rem, 2.5vw, 1.3rem);
+  }
+  .mw-place.is-home {
+    font-size: clamp(1.1rem, 3.2vw, 1.7rem);
+  }
+}

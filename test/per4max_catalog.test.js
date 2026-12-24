@@ -57,7 +57,8 @@ test("every model has its 3D file and both pictures", () => {
 });
 
 test("every PER4MAX link is tagged and counted", () => {
-  const links = [...html.matchAll(/<a [^>]*href="https:\/\/per4max\.com[^>]*>/g)].map(
+  const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? "";
+  const links = [...main.matchAll(/<a [^>]*href="https:\/\/per4max\.com[^>]*>/g)].map(
     ([a]) => a,
   );
   assert.ok(links.length >= 18, `${links.length} links`);
@@ -70,6 +71,6 @@ test("every PER4MAX link is tagged and counted", () => {
     );
   }
   for (const m of MODELS)
-    assert.ok(html.includes(`utm_content=${m.handle}"`), `${m.handle} has no link`);
+    assert.ok(main.includes(`utm_content=${m.handle}"`), `${m.handle} has no link`);
   assert.match(html, /src="\/js\/outbound[^"]*\.js/);
 });

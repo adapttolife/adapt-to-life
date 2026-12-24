@@ -12,6 +12,10 @@
 .mw-top .statement {
   margin: 0;
 }
+/* The title belongs to Equipment, so it sits closer than the pillars do. */
+.mw-top {
+  margin-bottom: calc(-1 * clamp(1.2rem, 2.8vw, 2.4rem));
+}
 .mw-lead {
   margin: 0.9rem 0 0;
   font-size: clamp(1.1rem, 1.7vw, 1.3rem);
@@ -103,7 +107,51 @@
   color: var(--ink-soft);
 }
 .mw-go {
-  margin: 0.9rem 0 0;
+  margin: 0.6rem 0 0;
+}
+.mw-go .textlink,
+.mw-with a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mw-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.35rem;
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--orange-ink);
+}
+.mw-line .mw-level {
+  vertical-align: baseline;
+  align-items: baseline;
+}
+.mw-body > .mw-level {
+  margin-bottom: 0.35rem;
+}
+.mw-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.mw-bars i {
+  width: 6px;
+  height: 8px;
+  border-radius: 1.5px;
+  background: var(--orange-ink);
+}
+.mw-bars i:nth-child(2) {
+  height: 12px;
+}
+.mw-bars i:nth-child(3) {
+  height: 16px;
+}
+.mw-bars .is-off {
+  background: var(--rule-strong);
 }
 
 /* Equipment: the chair, wide, with its price beside it. */
@@ -120,9 +168,9 @@
 /* Training: who plays, drawn one figure each, and the twelve months. */
 .mw-week {
   display: grid;
-  grid-template-columns: minmax(0, 15fr) minmax(0, 6fr) minmax(0, 11fr);
+  grid-template-columns: minmax(0, 15fr) minmax(0, 5fr) minmax(0, 10fr);
   gap: 1.4rem clamp(1.2rem, 3vw, 2.4rem);
-  align-items: end;
+  align-items: start;
   margin-bottom: clamp(1.4rem, 3vw, 2.1rem);
   padding: clamp(1.1rem, 2.4vw, 1.5rem) 0;
   border-block: 1px solid var(--rule-strong);
@@ -135,10 +183,10 @@
   color: var(--orange-ink);
 }
 .mw-figs--a {
-  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-template-columns: repeat(15, minmax(0, 34px));
 }
 .mw-figs--s {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 34px));
   color: var(--ink);
 }
 .mw-figs svg {
@@ -149,17 +197,17 @@
   fill: currentColor;
 }
 .mw-figs .is-maybe {
-  opacity: 0.42;
+  opacity: 0.6;
 }
 .mw-months {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 3px;
   margin: 0;
-  max-width: none;
+  max-width: 34rem;
 }
 .mw-months i {
-  padding: 0.42em 0;
+  padding: 0.7em 0;
   border-radius: 4px;
   background: var(--orange-ink);
   color: var(--paper);
@@ -216,41 +264,45 @@
   height: 38px;
 }
 
-/* Travel: four stops on one dashed road. */
+/* Travel: four stops on one dashed road, which ends at the US Open. */
 .mw-cards--path {
-  position: relative;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.8vw, 1.4rem);
 }
+.mw-cards--path .mw-card {
+  position: relative;
+}
 .mw-cards--path .mw-body {
   position: relative;
-  margin-top: 1.1rem;
-  padding-top: 1.35rem;
+  margin-top: 1rem;
+  padding-top: 2.5rem;
 }
 .mw-cards--path .mw-body::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: calc(-1 * clamp(0.9rem, 1.8vw, 1.4rem));
+  top: calc(0.95rem - 1.5px);
+  left: 2.35rem;
+  right: calc(0.45rem - clamp(0.9rem, 1.8vw, 1.4rem));
   border-top: 3px dashed var(--orange-ink);
 }
 .mw-cards--path .mw-card:last-child .mw-body::before {
-  right: 0;
+  display: none;
 }
 .mw-cards--path .mw-sum {
   font-size: clamp(1.9rem, 3.2vw, 2.5rem);
 }
 .mw-step {
-  flex: none;
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 50%;
   background: var(--orange-ink);
   color: var(--paper);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1;
 }
 
@@ -270,9 +322,10 @@
   gap: 0.75rem;
   min-height: clamp(9.5rem, 16vw, 12rem);
   padding: 1rem;
+  border: 1px solid var(--rule-strong);
   border-radius: 16px;
-  background: var(--night);
-  color: var(--cream);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
@@ -281,7 +334,10 @@
 .mw-kind svg {
   width: clamp(3rem, 5vw, 4rem);
   height: clamp(3rem, 5vw, 4rem);
-  color: var(--orange);
+  color: var(--orange-ink);
+}
+.mw-row--kind .btn.ghost {
+  border-color: var(--ink-soft);
 }
 .mw-row--kind .mw-go {
   margin-top: 1.3rem;
@@ -321,9 +377,6 @@
   letter-spacing: -0.035em;
   color: var(--orange);
 }
-.mw-goal span {
-  display: block;
-}
 .mw-classic .mw-line {
   margin-top: 1rem;
   max-width: 34ch;
@@ -351,6 +404,12 @@
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
+  .mw-cards--2 .mw-media {
+    aspect-ratio: 1;
+  }
+  .mw-week {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 760px) {
   .mw-head {
@@ -367,23 +426,39 @@
   .mw-classic {
     grid-template-columns: minmax(0, 1fr);
   }
-  .mw-week {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .mw-figs--s {
-    grid-template-columns: repeat(15, minmax(0, 1fr));
+    grid-template-columns: repeat(15, minmax(0, 34px));
+  }
+  .mw-cards--2 .mw-media {
+    aspect-ratio: 4 / 5;
   }
   .mw-cards {
     gap: 1.6rem 0.9rem;
   }
+  /* On a phone the road runs down the left, one stop under the next. */
   .mw-cards--path {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .mw-cards--path .mw-card {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem;
+    align-items: center;
+    padding-left: 2.7rem;
+  }
+  .mw-cards--path .mw-body {
+    position: static;
+    margin: 0;
+    padding: 0;
   }
   .mw-cards--path .mw-body::before {
-    right: -0.9rem;
-  }
-  .mw-cards--path .mw-card:nth-child(2n) .mw-body::before {
-    right: 0;
+    top: 2.3rem;
+    bottom: -1.1rem;
+    left: calc(0.95rem - 1.5px);
+    right: auto;
+    border-top: 0;
+    border-left: 3px dashed var(--orange-ink);
   }
   .mw-kind {
     grid-template-columns: repeat(2, minmax(0, 1fr));

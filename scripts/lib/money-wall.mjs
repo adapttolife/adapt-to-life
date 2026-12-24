@@ -14,9 +14,11 @@
 //   parts  which rows to show, always in this order: "pillars" (equipment,
 //          training, travel), "kind" (gifts besides money), "classic" (the
 //          Chicago Classic, last). Default: all three.
-//   order  true tags training and travel with where gifts start, the order
+//   order  true tags each pillar with how gifts reach it, the order
 //          every page and Givebutter state. A sponsor picks a part, so
 //          /selkirk leaves it off.
+//   ask    false leaves the button off the Classic, where the page makes its
+//          own ask (/selkirk).
 //   part   the data-part a page's own contents list follows (/selkirk).
 //
 // The amounts are the gift lines on /donate and the chair range on
@@ -32,17 +34,21 @@ export const PRICES = {
   usOpen: "$3,500",
 };
 
-const clip = (poster, src, w, h, cls = "") =>
-  `<figure class="clip mw-media${cls}" data-clip data-clip-nolink><video muted loop playsinline preload="none" poster="/videos/${poster}.webp" data-src="/videos/${src}.mp4" width="${w}" height="${h}" aria-hidden="true"></video></figure>`;
+const clip = (poster, src, w, h, { cls = "", pos = "" } = {}) =>
+  `<figure class="clip mw-media${cls}" data-clip data-clip-nolink aria-hidden="true"><video muted loop playsinline preload="none" poster="/videos/${poster}.webp" data-src="/videos/${src}.mp4" width="${w}" height="${h}"${pos ? ` style="object-position:${pos}"` : ""}></video></figure>`;
 const photo = (src, alt, w, h, pos = "") =>
   `<figure class="mw-media mw-photo"><img src="/images/${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ""}></figure>`;
 const head = (key, name, line, tag) =>
   `<header class="mw-head"><h3 class="mw-pillar">${icon(key, "duotone")}${name}</h3><p class="mw-line">${line}</p>${tag || ""}</header>`;
-const card = ({ media, step, name, sum, per, line }) =>
+// Alec's three levels, drawn as a three bar meter: drop-in, membership, travel.
+const level = (n) =>
+  `<span class="mw-level"><span class="mw-bars" aria-hidden="true">${[1, 2, 3].map((k) => `<i${k > n ? ' class="is-off"' : ""}></i>`).join("")}</span>Level ${n}</span>`;
+const card = ({ media, step, lvl, name, sum, per, line }) =>
   [
     `<li class="mw-card">`,
     `  ${media}`,
     `  <div class="mw-body">`,
+    ...(lvl ? [`    ${level(lvl)}`] : []),
     `    <h4 class="mw-name">${step ? `<span class="mw-step">${step}</span>` : ""}${name}</h4>`,
     ...(sum
       ? [`    <p class="mw-sum">${sum}${per ? `<small>${per}</small>` : ""}</p>`]
@@ -65,16 +71,21 @@ function people() {
   ].join("\n");
 }
 
-const EQUIPMENT = () =>
+const EQUIPMENT = (o) =>
   [
     `<article class="mw-row mw-row--equipment reveal">`,
-    head("equipment", "Equipment", "A chair built for the game."),
+    head(
+      "equipment",
+      "Equipment",
+      "A chair built for the game.",
+      o.order ? `<span class="tag tag--neutral">One athlete at a time</span>` : "",
+    ),
     `<div class="mw-hero">`,
     `  ${photo("athletes/juan-chair.webp", "Juan&rsquo;s sport wheelchair mid serve: green spokes, white frame, red rims, and orange casters", 1600, 1345, "50% 60%")}`,
     `  <div class="mw-body">`,
     `    <h4 class="mw-name">One sport chair</h4>`,
     `    <p class="mw-sum">${PRICES.chair}</p>`,
-    `    <p class="mw-what">Insurance doesn&rsquo;t cover it. We raise for one athlete at a time.</p>`,
+    `    <p class="mw-what">Insurance doesn&rsquo;t cover it.${o.order ? "" : " We raise for one athlete at a time."}</p>`,
     `    <p class="mw-go"><a class="textlink" href="/sport-wheelchair-cost">What a sport chair costs</a></p>`,
     `  </div>`,
     `</div>`,
@@ -93,14 +104,18 @@ const TRAINING = (o) =>
     people(),
     `<ul class="mw-cards mw-cards--2">`,
     card({
-      media: clip("ace/portrait-bob.40e7d9e3", "ace/portrait-bob.2779a160", 1080, 1350),
+      media: clip("crew/full-house.298ca1a8", "crew/full-house.3c1fb1b0", 720, 1280, {
+        pos: "50% 60%",
+      }),
+      lvl: 1,
       name: "Drop-in",
       sum: PRICES.dropIn,
       per: "a night, for one athlete",
-      line: "3 to 4 hours of pickleball a week.",
+      line: "A weekly session, 3 to 4 hours on court.",
     }),
     card({
-      media: clip("crew/full-house.298ca1a8", "crew/full-house.3c1fb1b0", 720, 1280),
+      media: clip("ace/portrait-bob.40e7d9e3", "ace/portrait-bob.2779a160", 1080, 1350),
+      lvl: 2,
       name: "Membership",
       sum: PRICES.membership,
       per: "a month, for one athlete",
@@ -120,7 +135,7 @@ const TRAVEL = (o) =>
     head(
       "travel",
       "Travel",
-      "The road to the US Open.",
+      `${level(3)} The road to the US Open.`,
       o.order ? `<span class="tag tag--neutral">Then here</span>` : "",
     ),
     `<ol class="mw-cards mw-cards--path">`,
@@ -133,21 +148,24 @@ const TRAVEL = (o) =>
       line: "Registration, travel and hotel.",
     }),
     card({
-      media: clip("road/juan-gold.bb6b50eb", "road/juan-gold.111a9886", 540, 960),
+      media: clip(
+        "road/amanda-bronze.8ecd35d6",
+        "road/amanda-bronze.c7643370",
+        540,
+        960,
+        { pos: "50% 30%" },
+      ),
       step: 2,
       name: "A ranking",
       line: "Built match by match.",
     }),
     card({
-      media: clip(
-        "road/naples-banner.82f5cfa7",
-        "road/naples-banner.18c520d9",
-        720,
-        1280,
-      ),
+      media: clip("road/naples-tent.1fdbd597", "road/naples-tent.0911e3d2", 540, 960, {
+        pos: "50% 70%",
+      }),
       step: 3,
       name: "The lottery",
-      line: "Free to enter in January. Names are drawn.",
+      line: "Free to enter. Names are drawn, so no place is promised.",
     }),
     card({
       media: photo(
@@ -161,44 +179,44 @@ const TRAVEL = (o) =>
       name: "The US Open",
       sum: PRICES.usOpen,
       per: "about one athlete",
-      line: "Naples, April 2027.",
+      line: "Naples, April 2027, if their name is drawn.",
     }),
     `</ol>`,
     `</article>`,
   ].join("\n");
 
-const KIND = () =>
+const KIND = (h) =>
   [
     `<article class="mw-row mw-row--kind reveal">`,
-    `<header class="mw-head"><h3 class="mw-pillar">Give gear, too.</h3><p class="mw-line">Brands and shops can stock the crew.</p></header>`,
+    `<header class="mw-head"><${h} class="mw-pillar">Give gear, too.</${h}><p class="mw-line">Brands and shops can stock the crew.</p></header>`,
     `<ul class="mw-kind">`,
     ...[
       ["pickleball", "Paddles"],
       ["clothing", "Clothing"],
       ["equipment", "Gear"],
       ["nutrition", "Protein shakes"],
-    ].map(([k, n]) => `<li>${icon(k, "duotone")}<span>${n}</span></li>`),
+    ].map(([k, n]) => `<li>${icon(k, "fill")}<span>${n}</span></li>`),
     `</ul>`,
     `<p class="mw-go"><a class="btn ghost" href="/contact?rsn=sponsor">Offer gear</a></p>`,
     `</article>`,
   ].join("\n");
 
-const CLASSIC = () =>
+const CLASSIC = (h, o) =>
   [
     `<article class="mw-classic dark reveal">`,
-    clip(
-      "classic/classic-short.b221801f",
-      "classic/classic-short.a941fd6e",
-      720,
-      900,
-      " mw-media--classic",
-    ),
+    clip("classic/classic-short.a35e98f9", "classic/classic-short.6878da85", 720, 900, {
+      cls: " mw-media--classic",
+    }),
     `<div class="mw-classic-text">`,
-    `  <h3 class="mw-pillar">The Chicago Classic</h3>`,
-    `  <p class="mw-goal"><span>Free registration.</span> <span>Free hotels.</span></p>`,
-    `  <p class="mw-line">Our goal for every athlete, on accessible courts. Now looking for sponsors.</p>`,
+    `  <${h} class="mw-pillar">The Chicago Classic</${h}>`,
+    `  <p class="mw-goal">Our goal: free registration and free hotels.</p>`,
+    `  <p class="mw-line">For every athlete, on accessible courts. Now looking for sponsors.</p>`,
     `  <p class="mw-at"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"><span>Date to come</span></p>`,
-    `  <p class="mw-go"><a class="btn" href="/chicago-classic#sponsor">Sponsor the Classic</a></p>`,
+    ...(o.ask
+      ? [
+          `  <p class="mw-go"><a class="btn" href="/chicago-classic#sponsor">Sponsor the Classic</a></p>`,
+        ]
+      : []),
     `</div>`,
     `</article>`,
   ].join("\n");
@@ -206,13 +224,14 @@ const CLASSIC = () =>
 const PARTS = ["pillars", "kind", "classic"];
 
 export function renderMoneyWall(opts, where = "page") {
-  const o = { parts: PARTS, order: false, ...opts };
+  const o = { parts: PARTS, order: false, ask: true, ...opts };
   if (!/^[a-z][a-z0-9-]*$/.test(o.id || ""))
     throw new Error(`${where}: money-wall needs an id`);
   for (const p of o.parts)
     if (!PARTS.includes(p)) throw new Error(`${where}: money-wall has no part "${p}"`);
   const has = (p) => o.parts.includes(p);
   if (has("pillars") && !o.title) throw new Error(`${where}: money-wall needs a title`);
+  const h = has("pillars") ? "h3" : "h2";
   const label = has("pillars")
     ? `aria-labelledby="${o.id}-title"`
     : `aria-label="${has("kind") ? "Other ways to help" : "The Chicago Classic"}"`;
@@ -222,13 +241,13 @@ export function renderMoneyWall(opts, where = "page") {
     ...(has("pillars")
       ? [
           `<div class="mw-top reveal"><h2 class="serif statement" id="${o.id}-title">${o.title}</h2>${o.line ? `<p class="mw-lead">${o.line}</p>` : ""}</div>`,
-          EQUIPMENT(),
+          EQUIPMENT(o),
           TRAINING(o),
           TRAVEL(o),
         ]
       : []),
-    ...(has("kind") ? [KIND()] : []),
-    ...(has("classic") ? [CLASSIC()] : []),
+    ...(has("kind") ? [KIND(h)] : []),
+    ...(has("classic") ? [CLASSIC(h, o)] : []),
     `</div>`,
     `</section>`,
   ].join("\n");

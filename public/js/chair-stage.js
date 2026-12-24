@@ -1393,7 +1393,7 @@ async function start() {
 
     const aspect = camera.aspect,
       tan = Math.tan((camera.fov * RAD) / 2);
-    const across = Math.min(aspect, 1.28);
+    const across = Math.min(aspect, panes.length > 1 ? 1.08 : 1.28);
     const dist = state.size / (2 * tan * across);
     const yaw = (state.yaw + state.dragYaw) * RAD,
       pitch = Math.max(-3, Math.min(74, state.pitch + state.dragPitch)) * RAD;

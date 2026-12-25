@@ -48,6 +48,21 @@ The crew's own badge, added 2026-11-05 at Alec's request. It is the crew's ident
 
 The website copy is `public/images/pickleball/wheelie-big-dills-badge.webp` (640 px, transparent), used on `/pickleball` and the sponsor page. `public/images/pickleball/ghost/wheelie-big-dills-crest.webp` (800 px, warm off-white linework on black) is the subtle screen-blended ghost seal behind the homepage Funding panel. Both PNGs are also in Drive, in the "The Wheelie Big Dills" folder.
 
+## Team PER4MAX Pickleball crest
+
+Production vector and high-resolution transparent PNG set of the Team PER4MAX Pickleball shield crest, built from the official PER4MAX shield frame and wordmark with a wheelchair pickleball athlete modeled on Juan Ortiz's concept and a completed bottom crest curve. All typography is converted to pure vector outlines with no font dependencies, masks or embedded rasters. Staged here for review and gear preparation; do not claim Team PER4MAX membership on `/per4max` until PER4MAX confirms.
+
+| File | Use it for |
+|---|---|
+| `team-per4max-pickleball/team-per4max-pickleball-crest.svg` | Primary Royal Blue (`#1F3B87`) and White vector master with outer blue patch keyline for light, dark and royal blue surfaces. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest.png` | Primary Royal Blue and White transparent PNG (1425 x 2048), ready for print, gear and sharing. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-white.svg` | Single-color white knockout vector on transparent for dark jerseys, hats, decals and dark web bands. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-white.png` | Single-color white transparent PNG (1425 x 2048). |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-black.svg` | Single-color black vector on transparent with natural lighting preserved for light apparel, vinyl and print. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-black.png` | Single-color black transparent PNG (1425 x 2048). |
+
+Web copies (`public/images/per4max/team-per4max-pickleball-crest.svg` and 1024 px `public/images/per4max/team-per4max-pickleball-crest.png`) are staged alongside the PER4MAX page assets.
+
 ## Icons and symbols (current, since 2026-10-29)
 
 One meaning, one picture, everywhere. Pages ask for a meaning (`giving`, `place`) and the symbol dictionary, `data/icons.mjs`, says which drawing that is. `npm run icons` pulls each drawing from its open-source package into `scripts/lib/icons.mjs`, and the tests fail if that file falls behind the dictionary.

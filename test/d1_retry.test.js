@@ -544,6 +544,7 @@ test("sibling scheduled cron sweepers recover from transient D1 errors", async (
 
   // 2. sweepGovernance
   const govStep = failOnce("D1_ERROR: internal error; reference = e_gov");
+  let govUpdates = 0;
   const govDb = {
     prepare(sql) {
       return {
@@ -551,8 +552,13 @@ test("sibling scheduled cron sweepers recover from transient D1 errors", async (
           return this;
         },
         async run() {
+          if (/^\s*UPDATE\b/i.test(sql)) govUpdates++;
           govStep(sql);
           return { meta: { changes: 0 } };
+        },
+        async first() {
+          govStep(sql);
+          return null;
         },
         async all() {
           govStep(sql);
@@ -563,6 +569,7 @@ test("sibling scheduled cron sweepers recover from transient D1 errors", async (
   };
   const govOut = await sweepGovernance({ GOV_DB: govDb }, { retryOpts: noSleep });
   assert.deepEqual(govOut, { emails: 0, invited: 0, finalized: 0, archives: 0 });
+  assert.equal(govUpdates, 0, "idle governance sweep issues zero UPDATE writes");
 
   // 3. sweepCrew
   let crewBatches = 0;
@@ -742,4 +749,87 @@ test("sibling scheduled cron sweepers recover from transient D1 errors", async (
     { retryOpts: noSleep },
   );
   assert.equal(shopErrors, 0, "transient D1 errors in shop backlogs are absorbed");
+});
+
+test("sweepGovernance runs reclaim and redaction UPDATEs only when needed and isolates item errors", async (t) => {
+  t.mock.method(console, "log", () => {});
+  const errors = [];
+  t.mock.method(console, "error", (...args) => errors.push(args.join(" ")));
+
+  const seenUpdates = [];
+  const attempts = new Map();
+  let emailClaims = 0;
+  let reachedArchiveSelect = false;
+
+  const db = {
+    prepare(sql) {
+      const normalized = sql.replace(/\s+/g, " ").trim();
+      return {
+        bind() {
+          return this;
+        },
+        async first() {
+          if (
+            normalized.startsWith(
+              "SELECT 1 FROM gov_email_outbox WHERE status = 'running'",
+            )
+          ) {
+            return { 1: 1 };
+          }
+          if (
+            normalized.startsWith(
+              "SELECT 1 FROM gov_email_outbox WHERE status = 'failed'",
+            )
+          ) {
+            return { 1: 1 };
+          }
+          if (normalized.startsWith("UPDATE gov_email_outbox SET status = 'running'")) {
+            emailClaims++;
+            if (emailClaims === 1) {
+              throw new Error("D1_ERROR: internal error; reference = e_item_fail");
+            }
+            return null;
+          }
+          return null;
+        },
+        async run() {
+          const n = (attempts.get(normalized) || 0) + 1;
+          attempts.set(normalized, n);
+          if (n === 1)
+            throw new Error("D1_ERROR: internal error; reference = e_upd_retry");
+          seenUpdates.push(normalized);
+          return { meta: { changes: 1 } };
+        },
+        async all() {
+          if (
+            normalized.startsWith(
+              "SELECT id FROM gov_email_outbox WHERE status = 'pending'",
+            )
+          ) {
+            return { results: [{ id: "mail-1" }, { id: "mail-2" }] };
+          }
+          if (normalized.includes("drive_attempts < ?")) {
+            reachedArchiveSelect = true;
+          }
+          return { results: [] };
+        },
+      };
+    },
+  };
+
+  const out = await sweepGovernance({ GOV_DB: db }, { retryOpts: noSleep });
+  assert.deepEqual(out, { emails: 0, invited: 0, finalized: 0, archives: 0 });
+  assert.equal(
+    seenUpdates.length,
+    2,
+    "reclaim and redaction UPDATEs both run (and recover from transient D1 error) when rows exist",
+  );
+  assert.equal(emailClaims, 2, "second due email still runs after first item throws");
+  assert.equal(
+    reachedArchiveSelect,
+    true,
+    "later sweep stages still run after an individual email item throws",
+  );
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /sweepGovernance email failed: mail-1/);
 });

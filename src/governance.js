@@ -3610,40 +3610,65 @@ export async function sweepGovernance(env, { retryOpts } = {}) {
   const origin = String(env.GOV_BASE_URL || "https://adapttolife.org").replace(/\/+$/, "");
 
   // 1. Reclaim stuck 'running' emails (>15m) inside 20h window; fail & redact anything past cap/window.
-  await withD1Retry(
+  // Steady-state ticks have no stuck 'running' or unredacted 'failed' rows; check with
+  // retryable reads first so idle 10-minute sweeps never open D1 write transactions.
+  const hasStuckEmail = await withD1Retry(
     () =>
       db
         .prepare(
-          `UPDATE gov_email_outbox
-           SET status = CASE WHEN created_at > ? AND attempts < ? THEN 'pending' ELSE 'failed' END,
-               last_error = COALESCE(last_error, 'Reclaimed after interrupted send'),
-               next_attempt_at = CASE WHEN created_at > ? AND attempts < ? THEN ? ELSE NULL END
-           WHERE status = 'running' AND claimed_at < ?`,
+          "SELECT 1 FROM gov_email_outbox WHERE status = 'running' AND claimed_at < ? LIMIT 1",
         )
-        .bind(
-          windowCut,
-          MAX_EMAIL_ATTEMPTS,
-          windowCut,
-          MAX_EMAIL_ATTEMPTS,
-          at,
-          staleEmailCut,
-        )
-        .run(),
+        .bind(staleEmailCut)
+        .first(),
     retryOpts,
   );
-  await withD1Retry(
+  if (hasStuckEmail) {
+    await withD1Retry(
+      () =>
+        db
+          .prepare(
+            `UPDATE gov_email_outbox
+             SET status = CASE WHEN created_at > ? AND attempts < ? THEN 'pending' ELSE 'failed' END,
+                 last_error = COALESCE(last_error, 'Reclaimed after interrupted send'),
+                 next_attempt_at = CASE WHEN created_at > ? AND attempts < ? THEN ? ELSE NULL END
+             WHERE status = 'running' AND claimed_at < ?`,
+          )
+          .bind(
+            windowCut,
+            MAX_EMAIL_ATTEMPTS,
+            windowCut,
+            MAX_EMAIL_ATTEMPTS,
+            at,
+            staleEmailCut,
+          )
+          .run(),
+      retryOpts,
+    );
+  }
+  const hasUnredactedFailure = await withD1Retry(
     () =>
       db
         .prepare(
-          `UPDATE gov_email_outbox
-           SET subject = CASE WHEN kind = 'code' THEN 'Verification code failed (redacted)' ELSE subject END,
-               text_body = '[redacted after failure]',
-               html_body = '[redacted after failure]'
-           WHERE status = 'failed' AND kind IN ('invite','code') AND text_body <> '[redacted after failure]'`,
+          "SELECT 1 FROM gov_email_outbox WHERE status = 'failed' AND kind IN ('invite','code') AND text_body <> '[redacted after failure]' LIMIT 1",
         )
-        .run(),
+        .first(),
     retryOpts,
   );
+  if (hasUnredactedFailure) {
+    await withD1Retry(
+      () =>
+        db
+          .prepare(
+            `UPDATE gov_email_outbox
+             SET subject = CASE WHEN kind = 'code' THEN 'Verification code failed (redacted)' ELSE subject END,
+                 text_body = '[redacted after failure]',
+                 html_body = '[redacted after failure]'
+             WHERE status = 'failed' AND kind IN ('invite','code') AND text_body <> '[redacted after failure]'`,
+          )
+          .run(),
+      retryOpts,
+    );
+  }
 
   const dueEmails =
     (
@@ -3660,8 +3685,12 @@ export async function sweepGovernance(env, { retryOpts } = {}) {
     ).results || [];
   let emails = 0;
   for (const r of dueEmails) {
-    const res = await processGovEmail(env, r.id);
-    if (res.status === "sent") emails++;
+    try {
+      const res = await processGovEmail(env, r.id);
+      if (res.status === "sent") emails++;
+    } catch (err) {
+      console.error("sweepGovernance email failed:", r.id, err?.message || err);
+    }
   }
 
   // 2. Rescue any stranded 'waiting' signers whose step is unlocked (e.g. request died right after commit).
@@ -3688,14 +3717,22 @@ export async function sweepGovernance(env, { retryOpts } = {}) {
     ).results || [];
   let invited = 0;
   for (const row of strandedSteps) {
-    const envRow = await withD1Retry(
-      () =>
-        db.prepare("SELECT * FROM gov_envelopes WHERE id = ?").bind(row.envelope_id).first(),
-      retryOpts,
-    );
-    if (!envRow) continue;
-    const issued = await sendInvitesForStep(env, origin, envRow, Number(row.step));
-    invited += issued.length;
+    try {
+      const envRow = await withD1Retry(
+        () =>
+          db.prepare("SELECT * FROM gov_envelopes WHERE id = ?").bind(row.envelope_id).first(),
+        retryOpts,
+      );
+      if (!envRow) continue;
+      const issued = await sendInvitesForStep(env, origin, envRow, Number(row.step));
+      invited += issued.length;
+    } catch (err) {
+      console.error(
+        "sweepGovernance invite rescue failed:",
+        row.envelope_id,
+        err?.message || err,
+      );
+    }
   }
 
   // 3. Recover any envelope where ALL signers signed (and for gated envelopes, all deliveries accepted)
@@ -3773,8 +3810,12 @@ export async function sweepGovernance(env, { retryOpts } = {}) {
     ).results || [];
   let archives = 0;
   for (const r of dueArchives) {
-    const res = await archiveExecutedToDrive(env, r.id);
-    if (res.status === "done") archives++;
+    try {
+      const res = await archiveExecutedToDrive(env, r.id);
+      if (res.status === "done") archives++;
+    } catch (err) {
+      console.error("sweepGovernance archive failed:", r.id, err?.message || err);
+    }
   }
 
   return { emails, invited, finalized, archives };

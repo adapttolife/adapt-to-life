@@ -48,6 +48,23 @@ The crew's own badge, added 2026-11-05 at Alec's request. It is the crew's ident
 
 The website copy is `public/images/pickleball/wheelie-big-dills-badge.webp` (640 px, transparent), used on `/pickleball` and the sponsor page. `public/images/pickleball/ghost/wheelie-big-dills-crest.webp` (800 px, warm off-white linework on black) is the subtle screen-blended ghost seal behind the homepage Funding panel. Both PNGs are also in Drive, in the "The Wheelie Big Dills" folder.
 
+## Team PER4MAX Pickleball crest
+
+Production single-path vector (SVG) and high-resolution transparent PNG set of the Team PER4MAX Pickleball shield crest, matching the official PER4MAX solid-silhouette sport shields (Softball, Tennis, Basketball, Football) with a Juan Ortiz-inspired wheelchair pickleball athlete in a rigid PER4MAX sport chair. Every SVG is a single pure compound `<path>` with no font dependencies, masks or embedded rasters. Staged here for review and gear preparation; do not claim Team PER4MAX membership on `/per4max` until PER4MAX confirms.
+
+| File | Use it for |
+|---|---|
+| `team-per4max-pickleball/team-per4max-pickleball-crest-black.svg` | Primary official silhouette master (Forehand pose, `#000000` on transparent) matching PER4MAX's official black sport shield series. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-black.png` | Primary Forehand black silhouette transparent PNG (1322 x 2048), ready for print, light gear and Willie. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-white.svg` | Forehand silhouette in pure white (`#FFFFFF` on transparent) for dark jerseys, hats, royal blue gear, decals and dark web bands. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-white.png` | Forehand white silhouette transparent PNG (1322 x 2048). |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-blue.svg` | Forehand silhouette in PER4MAX Royal Blue (`#1F3B87` on transparent) for light apparel, stickers and co-branded graphics. |
+| `team-per4max-pickleball/team-per4max-pickleball-crest-blue.png` | Forehand royal blue silhouette transparent PNG (1322 x 2048). |
+| `team-per4max-pickleball/team-per4max-pickleball-volley-black.svg` | Alternate High Volley pose in black (`#000000` on transparent), echoing PER4MAX's Tennis and Basketball vertical reach shields. |
+| `team-per4max-pickleball/team-per4max-pickleball-volley-black.png` | Alternate High Volley black silhouette transparent PNG (1322 x 2048). |
+
+Web copies (`public/images/per4max/team-per4max-pickleball-crest.svg`, `public/images/per4max/team-per4max-pickleball-crest-white.svg`, and 1024 px `public/images/per4max/team-per4max-pickleball-crest.png`) are staged alongside the PER4MAX page assets.
+
 ## Icons and symbols (current, since 2026-10-29)
 
 One meaning, one picture, everywhere. Pages ask for a meaning (`giving`, `place`) and the symbol dictionary, `data/icons.mjs`, says which drawing that is. `npm run icons` pulls each drawing from its open-source package into `scripts/lib/icons.mjs`, and the tests fail if that file falls behind the dictionary.

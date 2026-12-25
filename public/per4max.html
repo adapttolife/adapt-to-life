@@ -255,7 +255,12 @@
   .p4-story .prose + .prose{ margin-top:0.9rem; }
   .p4-story .statement + .prose{ margin-top:1.1rem; }
   .p4-story .p4-actions{ margin-top:1.5rem; }
+  .p4-crest{ margin-top:clamp(2.4rem,5vw,3.8rem); padding-top:clamp(2rem,4vw,3rem); border-top:2px solid var(--ink); display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(1.4rem,3.4vw,2.6rem); align-items:center; }
+  .p4-crest-mark{ width:clamp(88px,10vw,122px); height:auto; display:block; flex:none; }
+  .p4-crest h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.4vw,1.95rem); line-height:1.06; letter-spacing:-0.02em; text-wrap:balance; }
+  .p4-crest .prose{ margin-top:0.65rem; max-width:56ch; color:var(--ink-soft); }
   @media (max-width:860px){ .p4-story{ grid-template-columns:1fr; } }
+  @media (max-width:640px){ .p4-crest{ grid-template-columns:1fr; gap:1.1rem; } .p4-crest-mark{ width:96px; } }
 
   /* 5. Cost and paying for it. */
   .p4-cost{ background:var(--canvas); }
@@ -562,6 +567,15 @@ fill="currentColor" stroke="none">
         <p class="prose">When the U.S. men and women both won wheelchair basketball gold in Rio in 2016, they did it in PER4MAX chairs. Many of the people who build them use wheelchairs themselves.</p>
         <p class="prose">Juan&rsquo;s next chair will be a PER4MAX too, this one built for pickleball.</p>
         <div class="p4-actions"><a class="btn" href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=story" target="_blank" rel="noopener" data-out="per4max-site-story">Visit PER4MAX</a></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="p4-crest reveal">
+        <img class="p4-crest-mark" src="/images/per4max/team-per4max-pickleball-crest.svg" alt="Team PER4MAX Pickleball shield: solid silhouette of a wheelchair pickleball athlete modeled on Juan Ortiz swinging a paddle with a perforated ball inside the Team PER4MAX crest" width="661" height="1024" loading="lazy" decoding="async">
+        <div>
+          <h3>A pickleball shield for Team PER4MAX.</h3>
+          <p class="prose">PER4MAX uses the same solid-silhouette shield for basketball, tennis, football and softball. We drew a pickleball version modeled on Juan Ortiz in his chair, ready for our crew&rsquo;s gear and for Team PER4MAX.</p>
+        </div>
       </div>
     </div>
   </section>

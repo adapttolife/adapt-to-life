@@ -187,6 +187,17 @@ async function looksRight(page) {
           right,
         })),
       );
+    // Only a word too long for any line may break in the middle.
+    const texts = shown
+      .flatMap((el) => [...el.childNodes])
+      .filter((node) => node.nodeType === Node.TEXT_NODE);
+    const line = document.createRange();
+    const inTwo = (text, { index, 0: word }) => {
+      line.setStart(text, index);
+      line.setEnd(text, index + word.length);
+      const [first, ...rest] = line.getClientRects();
+      return rest.some(({ top }) => top - first.top > first.height / 2);
+    };
     const color = (el) => getComputedStyle(el).backgroundColor;
     return {
       sideways: root.scrollWidth - root.clientWidth,
@@ -194,6 +205,11 @@ async function looksRight(page) {
       spilling: shown
         .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
         .map((el) => el.textContent.trim()),
+      brokenWords: texts.flatMap((text) =>
+        [...text.data.matchAll(/\S+/g)]
+          .filter((found) => found[0].length < 16 && inTwo(text, found))
+          .map(([word]) => word),
+      ),
       hardToTap: controls.filter(({ size }) => Math.min(...size) < 44),
       cutOff: controls.filter((c) => c.left < 0 || c.right > innerWidth),
       underTheFooter: Math.max(0, Math.round(innerHeight - footer.bottom)),
@@ -209,6 +225,7 @@ async function looksRight(page) {
   expect.soft(found).toEqual({
     sideways: 0,
     spilling: [],
+    brokenWords: [],
     hardToTap: [],
     cutOff: [],
     underTheFooter: 0,

@@ -17,6 +17,7 @@
 
   function show(shelf) {
     shelves.get(shelf).forEach(function (v) {
+      if (!v.hasAttribute("data-lazy-poster")) return; // already shown
       v.poster = v.getAttribute("data-lazy-poster");
       v.removeAttribute("data-lazy-poster");
     });

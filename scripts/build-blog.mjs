@@ -878,6 +878,7 @@ function post(e, all) {
         wordCount: words(p.body),
         inLanguage: "en-US",
         isPartOf: { "@id": SITE + "/blog#blog" },
+        ...(p.video ? { video: { "@id": url + "#video" } } : {}),
         ...(p.sources?.length
           ? { citation: p.sources.map(([, , h]) => (h.startsWith("/") ? SITE + h : h)) }
           : {}),
@@ -905,8 +906,7 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
   const video = v
     ? `<figure class="yt">
         <div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.name)}" width="1280" height="720" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <figcaption>${v.caption}</figcaption>
-      </figure>`
+${v.caption ? `        <figcaption>${v.caption}</figcaption>\n` : ""}      </figure>`
     : "";
   if (v)
     ld["@graph"].push({
@@ -1065,7 +1065,7 @@ ${p.keyPoints.map((k) => `        <li>${k}</li>`).join("\n")}
       </ul>
     </aside>
     <div class="bp-body">
-${p.body.trim().replace("{{stats}}", stats).replace("{{video}}", video)}
+${p.body.trim().replace("{{stats}}", () => stats).replace("{{video}}", () => video)}
     </div>
     <div class="bp-end-share">
       <p class="bp-end-share-k">Share this story</p>

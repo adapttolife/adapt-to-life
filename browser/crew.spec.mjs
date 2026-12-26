@@ -14,17 +14,36 @@ const TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 // for the save menu that a headless Safari does not have. Like the real one, it
 // only opens from a fresh tap.
 function watch(apple) {
-  const seen = (window.seen = { moved: null, copied: null, saved: [], refuse: null });
-  if (PerformanceObserver.supportedEntryTypes.includes("layout-shift")) {
-    seen.moved = [];
+  const seen = (window.seen = { moved: [], waited: 0, saved: [] });
+  // Nothing may move as the page loads. Chrome counts that itself, and the count
+  // goes into a page's CLS. Safari does not, so also look at every frame for
+  // anything a person can see that is not where it was.
+  if (PerformanceObserver.supportedEntryTypes.includes("layout-shift"))
     new PerformanceObserver((list) => {
-      for (const shift of list.getEntries())
-        for (const { node, previousRect: from, currentRect: to } of shift.sources)
-          seen.moved.push(
-            `${node?.id || node?.className || node?.nodeName} from ${from.y} to ${to.y}`,
-          );
+      for (const { sources } of list.getEntries())
+        for (const { node, previousRect: was, currentRect: now } of sources)
+          seen.moved.push(`${node?.id || node?.className}: ${was.y} to ${now.y}`);
     }).observe({ type: "layout-shift", buffered: true });
-  }
+  const places = new Map();
+  const look = () => {
+    for (const el of document.querySelectorAll("h1,h2,h3,h4,p,a,button,input,img")) {
+      if (!el.checkVisibility({ visibilityProperty: true })) {
+        places.delete(el);
+        continue;
+      }
+      if (el.id === "crWait") seen.waited ||= performance.now();
+      const { x, y } = el.getBoundingClientRect();
+      const now = [x + scrollX, y + scrollY];
+      const was = places.get(el) || now;
+      if (Math.hypot(now[0] - was[0], now[1] - was[1]) > 1)
+        seen.moved.push(
+          `${el.id || el.name || el.textContent.trim()}: ${was} to ${now}`,
+        );
+      places.set(el, now);
+    }
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
   const write = navigator.clipboard.writeText.bind(navigator.clipboard);
   navigator.clipboard.writeText = (text) =>
     write(text).then(() => {
@@ -59,6 +78,22 @@ const BOT_CHECK = `(() => {
   give();
 })()`;
 
+// Our real font, fetched once and then served from here, so a slow minute at
+// Google cannot look like a page that moves.
+const fonts = new Map();
+async function keptFont(route) {
+  const url = route.request().url();
+  if (!fonts.has(url)) {
+    const res = await route.fetch();
+    fonts.set(url, {
+      contentType: res.headers()["content-type"],
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: await res.body(),
+    });
+  }
+  return route.fulfill(fonts.get(url));
+}
+
 const test = base.extend({
   apple: ["", { option: true }], // "iPhone" or "iPad": saves to Photos
   portal: async ({}, use) => {
@@ -77,13 +112,11 @@ const test = base.extend({
     await context.route(
       (url) => url.origin !== portal.url,
       (route) => {
-        const url = route.request().url();
-        if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url))
-          return route.continue();
-        strays.push(url);
+        strays.push(route.request().url());
         return route.abort();
       },
     );
+    await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, keptFont);
     await context.route(`${TURNSTILE}*`, (route) =>
       route.fulfill({ contentType: "text/javascript", body: BOT_CHECK }),
     );
@@ -97,6 +130,12 @@ const test = base.extend({
       const headers = { "Access-Control-Allow-Origin": "*" };
       return route.fulfill({ contentType, body, headers });
     });
+    if (!fonts.size) {
+      const first = await context.newPage();
+      await first.goto(`${portal.url}/crew`);
+      await first.evaluate(() => document.fonts.load("1em 'Sofia Sans'"));
+      await first.close();
+    }
     await use(context);
     expect(strays, "nothing else is asked for").toEqual([]);
   },
@@ -112,9 +151,10 @@ const test = base.extend({
   },
 });
 
+const CANNOT_SAVE_HERE = "which can’t save videos";
 const title = (page) => page.getByRole("heading", { level: 1 });
 const button = (where, name) => where.getByRole("button", { name });
-const moved = (page) => page.evaluate(() => window.seen.moved || []);
+const moved = (page) => page.evaluate(() => window.seen.moved);
 const sql = (portal, text, ...args) => portal.db.sql.prepare(text).run(...args);
 
 async function submitEmail(page, email) {
@@ -129,12 +169,16 @@ async function signIn(page, email = "sam@example.com") {
 
 // What has to be true of every state, on every screen.
 async function looksRight(page) {
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete));
   const { words, ...found } = await page.evaluate(() => {
     const root = document.documentElement;
     const footer = document.querySelector(".cr-foot").getBoundingClientRect();
+    const shown = [...document.querySelectorAll("body *")].filter((el) =>
+      el.checkVisibility(),
+    );
     // One rectangle for each line a link wraps onto.
-    const controls = [...document.querySelectorAll("a[href], button, input")]
-      .filter((el) => el.tabIndex >= 0 && el.checkVisibility())
+    const controls = shown
+      .filter((el) => el.matches("a[href], button, input") && el.tabIndex >= 0)
       .flatMap((el) =>
         [...el.getClientRects()].map(({ width, height, left, right }) => ({
           name: el.textContent.trim() || el.name,
@@ -146,11 +190,15 @@ async function looksRight(page) {
     const color = (el) => getComputedStyle(el).backgroundColor;
     return {
       sideways: root.scrollWidth - root.clientWidth,
+      // Wider than its own box, even where the page hides it.
+      spilling: shown
+        .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+        .map((el) => el.textContent.trim()),
       hardToTap: controls.filter(({ size }) => Math.min(...size) < 44),
       cutOff: controls.filter((c) => c.left < 0 || c.right > innerWidth),
       underTheFooter: Math.max(0, Math.round(innerHeight - footer.bottom)),
       onePageColor: color(root) === color(document.body),
-      broken: [...document.images].filter((i) => i.complete && !i.naturalWidth).length,
+      broken: [...document.images].filter((i) => !i.naturalWidth).length,
       words: [
         document.title,
         document.body.innerText,
@@ -160,6 +208,7 @@ async function looksRight(page) {
   });
   expect.soft(found).toEqual({
     sideways: 0,
+    spilling: [],
     hardToTap: [],
     cutOff: [],
     underTheFooter: 0,
@@ -257,6 +306,7 @@ test(
         await expect(
           page.getByRole("link", { name: update.link_label }),
         ).toHaveAttribute("href", update.link);
+      await expect(page.getByText(CANNOT_SAVE_HERE)).toBeHidden();
       await looksRight(page);
     });
 
@@ -346,20 +396,18 @@ test("long names and titles still fit", { tag: "@every" }, async ({ page, portal
     membersSql([
       {
         slug: "sam-example",
-        name: "Maximiliana-Alexandrina Featherstonehaugh",
+        name: "Maximilianaalexandrinabeatrice Featherstonehaugh",
         emails: ["sam@example.com"],
       },
     ]).sql,
   );
   sql(portal, "UPDATE crew_posts SET title = ?, link_label = ?", long, long);
   await signIn(page);
-  await expect(title(page)).toHaveText("Hi, Maximiliana-Alexandrina.");
+  await expect(title(page)).toHaveText("Hi, Maximilianaalexandrinabeatrice.");
   await expect(
     page.getByRole("article").first().getByRole("heading").first(),
   ).toHaveText(long);
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
-  ).toBeLessThanOrEqual(0);
+  await looksRight(page);
 });
 
 test("nothing to post: it says so, and sending clips is right there", async ({
@@ -394,6 +442,18 @@ test("a private account is told to tag us, and one we don't know gets both", asy
   await looksRight(page);
 });
 
+test("a font that comes late moves nothing", { tag: "@every" }, async ({ page }) => {
+  await page.route(/^https:\/\/fonts\.gstatic\.com\//, async (route) => {
+    await new Promise((later) => setTimeout(later, 300));
+    await route.fallback();
+  });
+  await page.goto("/crew");
+  await expect(title(page)).toHaveText("Athlete portal");
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  expect(await moved(page)).toEqual([]);
+});
+
 test("a slow answer says one moment, then nothing moves", async ({ page }) => {
   await page.route("**/api/crew/me", async (route) => {
     await new Promise((later) => setTimeout(later, 2000));
@@ -404,7 +464,33 @@ test("a slow answer says one moment, then nothing moves", async ({ page }) => {
   await expect(title(page)).toHaveText("Athlete portal");
   await expect(page.getByText("One moment…")).toBeHidden();
   await expect(page.getByText("Questions? Text Alec")).toBeVisible();
+  await page.waitForTimeout(500);
   expect(await moved(page)).toEqual([]);
+  const waited = await page.evaluate(() => window.seen.waited);
+  expect(waited, "a quick answer never flashes it").toBeGreaterThan(700);
+});
+
+test("an old browser, or the server a release is replacing, still gets the form", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(document, "fonts", { value: undefined }),
+  );
+  await page.route("**/api/crew/me", (route) =>
+    route.fulfill({ status: 401, json: { ok: false, error: "Sign in to continue." } }),
+  );
+  await page.goto("/crew");
+  await expect(title(page)).toHaveText("Athlete portal");
+});
+
+test.describe("with scripts turned off", () => {
+  test.use({ javaScriptEnabled: false });
+  test("it says what to do right away", async ({ page }) => {
+    await page.goto("/crew");
+    await expect(page.locator("noscript .cr-notice")).toBeVisible();
+    await expect(page.getByText("Questions? Text Alec")).toBeVisible({ timeout: 1000 });
+    await expect(page.getByText("One moment…")).toHaveCSS("display", "none");
+  });
 });
 
 test("with no connection it says so, and says who to ask", async ({ page }) => {
@@ -571,26 +657,16 @@ test("a blocked copy says how to copy by hand", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("only Instagram's and Facebook's own browsers get the open in Safari note", async ({
-  page,
-  browser,
-  portal,
-}) => {
-  await signIn(page);
-  const note = "which can’t save videos";
-  await expect(page.getByText(note)).toBeHidden();
-  const inside = await browser.newContext({
-    baseURL: portal.url,
-    ignoreHTTPSErrors: true,
+test.describe("in the browser inside Instagram", () => {
+  test.use({
     userAgent:
       "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0.0.0",
-    viewport: { width: 390, height: 700 },
-    storageState: await page.context().storageState(),
   });
-  const again = await inside.newPage();
-  await again.goto("/crew");
-  await expect(again.getByText(note)).toBeInViewport();
-  await inside.close();
+  test("a note says to open the page in Safari or Chrome", async ({ page }) => {
+    await signIn(page);
+    await expect(page.getByText(CANNOT_SAVE_HERE)).toBeInViewport();
+    await looksRight(page);
+  });
 });
 
 test("the keyboard reaches everything in order, with a ring you can see", async ({
@@ -598,8 +674,8 @@ test("the keyboard reaches everything in order, with a ring you can see", async 
   browserName,
 }) => {
   test.skip(browserName !== "chromium", "Safari only tabs to links if asked");
-  const next = async () => {
-    await page.keyboard.press("Tab");
+  const next = async (key = "Tab") => {
+    await page.keyboard.press(key);
     return page.evaluate(() => {
       const el = document.activeElement;
       const { outlineStyle, outlineWidth } = getComputedStyle(el);
@@ -624,6 +700,8 @@ test("the keyboard reaches everything in order, with a ring you can see", async 
   await page.keyboard.type("sam@example.com");
   await page.keyboard.press("Enter");
   await expect(title(page)).toBeFocused();
+  expect(await next("Shift+Tab")).toBe("Sign out");
+  await title(page).focus();
   const pack = ["Watch it first", "Save video (1 MB)", "Save cover", "Copy caption"];
   expect(await order(11)).toEqual([
     "Send us your clips",

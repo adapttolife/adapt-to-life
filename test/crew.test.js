@@ -392,10 +392,10 @@ test("caption rules: length, lines, web addresses", () => {
   assert.match(captionProblems(CAPTION.replaceAll(". ", ".\n")).join(), /two lines/);
   for (const address of ["https://a.b/c", "adapttolife.org/links", "bit.ly/x"])
     assert.match(
-      captionProblems(CAPTION.replace("the crew", address)).join(),
-      /web address/,
-      address,
+      captionProblems(CAPTION.replace("the crew", `${address} with us`)).join(),
+      new RegExp(`web address \\(${address}\\)`),
     );
+  assert.deepEqual(captionProblems(CAPTION.replace("the crew", "@atc.mobility")), []);
 });
 
 test("the house voice: no dashes, emoji, hashtags, or standing and walking words", () => {
@@ -407,18 +407,21 @@ test("the house voice: no dashes, emoji, hashtags, or standing and walking words
     ["Go team 🇺🇸", /an emoji/],
     ["1\ufe0f\u20e3 Save it", /an emoji/],
     ["Free #pickleball", /a hashtag/],
-    ["Wheelchair and standing players", /standing or walking/],
+    ["A standing ovation for Juan", /standing or walking/],
     ["Juan walks you through it", /standing or walking/],
     ["Step up to the line", /standing or walking/],
-    ["Stay on your feet", /standing or walking/],
+    ["Step\nonto the court", /standing or walking/],
+    ["Set foot on court", /standing or walking/],
+    ["Back on our own two feet", /standing or walking/],
   ])
     assert.match(voiceProblems(text).join(), problem, text);
-  assert.deepEqual(
-    voiceProblems(
-      "We understand. An outstanding night with @adapt_to_life_org, 1 to 3 p.m.",
-    ),
-    [],
-  );
+  for (const text of [
+    "We understand. An outstanding night with @adapt_to_life_org, 1 to 3 p.m.",
+    "Wheelchair and standing players share court #4 with Selkirk® paddles.",
+    "A free wheelchair and standing clinic. Bring a standing partner.",
+    "Two feet from the net, step one is the serve.",
+  ])
+    assert.deepEqual(voiceProblems(text), []);
   // Everything the crew sees is checked, not just captions.
   const { problems } = postRow({
     id: "u",
@@ -437,10 +440,9 @@ test("the house voice: no dashes, emoji, hashtags, or standing and walking words
 });
 
 test("every word on the page itself keeps the house voice", () => {
-  const html = read("public/crew.html").replace(
-    /<(script|style|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g,
-    "",
-  );
+  const html = read("public/crew.html")
+    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, "")
+    .replace(/&[mn]dash;/g, "\u2014");
   const page = [
     ...html.matchAll(/>([^<]*\w[^<]*)/g),
     ...html.matchAll(/(?:name="description" content|placeholder)="([^"]+)/g),

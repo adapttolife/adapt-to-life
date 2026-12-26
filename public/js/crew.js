@@ -396,18 +396,19 @@
   // The words wait a moment for our font, or they would jump when it lands. On
   // a slow connection they come in the phone's own font instead.
   var font = Promise.race([
-    document.fonts.load("1em 'Sofia Sans'").catch(function () {}),
+    Promise.resolve(document.fonts && document.fonts.load("1em 'Sofia Sans'")),
     new Promise(function (done) {
       setTimeout(done, 700);
     }),
-  ]);
+  ]).catch(function () {});
 
   function open() {
     return Promise.all([api("me"), font]).then(function (all) {
       var data = all[0];
-      if (!data.ok) throw new Error(data.error);
       if (data.member) render(data);
-      else show("sign-in");
+      // During a release the version before can still answer, with a 401.
+      else if (data.ok || data.status === 401) show("sign-in");
+      else throw new Error(data.error);
     });
   }
 

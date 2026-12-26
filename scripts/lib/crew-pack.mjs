@@ -4,22 +4,29 @@ import { randomUUID } from "node:crypto";
 import { cleanEmail } from "../../src/crew.js";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const WEB_ADDRESS = /https?:|[a-z0-9-]\.[a-z]{2,}/i;
+const HANDLE = /(?<![\w.])@[\w.]+/g; // @atc.mobility is a name, not an address
+const WEB_ADDRESS = /https?:\S*|[\w-]+\.[a-z]{2,}\S*/i;
 
 // The house voice for any words the crew reads or posts: no dashes, emoji or
 // hashtags, and nothing that assumes the reader stands or walks. The page's own
 // words are held to it too (test/crew.test.js, browser/crew.spec.mjs).
 const NOT_OUR_VOICE = [
   ["a dash", /[\p{Dash_Punctuation}\u2212]/u],
-  ["an emoji", /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u],
-  ["a hashtag", /#\w+/],
-  [
-    "a standing or walking word",
-    /\b(?:stand(?:s|ing)?|stood|walk(?:s|ed|ing|through)?|on (?:your|their|our|my|his|her) feet|step(?:s|ped|ping)? (?:up|in|into|forward))\b/i,
-  ],
+  ["an emoji", /(?![©®™])[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u],
+  ["a hashtag", /#[\p{N}_]*\p{L}+/u],
+  ...[
+    /\b(?:stand(?:s|ing)?|stood|walk(?:s|ed|ing|through)?)\b/i,
+    /\b(?:footsteps?|(?:on|set)\s+foot)\b/i,
+    /\bstep(?:s|ped|ping)?\s+(?:up|in(?:to)?|on(?:to)?|out|off|back|forward)\b/i,
+    /\bon\s+(?:(?:your|their|our|my|his|her|own|two)\s+)+feet\b/i,
+  ].map((pattern) => ["a standing or walking word", pattern]),
 ];
+// Hybrid games do have standing players, so saying that much is fine.
+const HYBRID =
+  /\b(?:wheelchair\s+and\s+standing|standing\s+(?:and\s+wheelchair|players?|partners?))\b/gi;
 export function voiceProblems(text) {
-  return NOT_OUR_VOICE.map(([what, pattern]) => [what, String(text).match(pattern)])
+  const words = String(text).replace(HYBRID, "");
+  return NOT_OUR_VOICE.map(([what, pattern]) => [what, words.match(pattern)])
     .filter(([, hit]) => hit)
     .map(([what, hit]) => `it has ${what} (${hit[0]})`);
 }
@@ -36,9 +43,10 @@ export function captionProblems(caption) {
   if (words < 15 || words > 30) problems.push(`it is ${words} words, not 15 to 30`);
   if (text.split("\n").filter((l) => l.trim()).length > 2)
     problems.push("it is more than two lines");
-  if (WEB_ADDRESS.test(text))
+  const [address] = text.replace(HANDLE, "").match(WEB_ADDRESS) || [];
+  if (address)
     problems.push(
-      "it has a web address: say link in the @adapt_to_life_org bio, and check adapttolife.org/links shows it",
+      `it has a web address (${address}): say link in the @adapt_to_life_org bio, and check adapttolife.org/links shows it`,
     );
   return problems;
 }

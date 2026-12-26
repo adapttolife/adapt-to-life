@@ -22,8 +22,9 @@ CREW_URL=<staging> npm run check:crew   # a deployed copy, signed in as sam@exam
 ```
 
 It does the whole visit (sign in, save, copy, send clips, come back, sign out) on an iPhone, an iPad,
-two Android sizes and both desktop browsers, then everything that can go wrong. A headless Safari has
-no save menu, so that part is a stand-in: **after a change to saving, try it on a real iPhone too.**
+two Android sizes and both desktop browsers, then everything that can go wrong. The first run asks the
+internet for our font and nothing else. A headless Safari has no save menu, so that part is a
+stand-in: **after a change to saving, try it on a real iPhone too.**
 A deployed run uses five of staging's six sign-ins a minute and one of the ten wrong emails an hour.
 
 ## What signing in means

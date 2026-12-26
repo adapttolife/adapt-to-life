@@ -15,15 +15,16 @@ const NOT_OUR_VOICE = [
   ["an emoji", /(?![©®™])[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u],
   ["a hashtag", /#[\p{N}_]*\p{L}+/u],
   ...[
-    /\b(?:stand(?:s|ing|outs?)?|stood|walk(?:s|ed|ing|through)?)\b/i,
-    /\b(?:foot(?:steps?|work)|(?:on|set)\s+foot|foot\s+forward)\b/i,
+    /\b(?:stand(?:s|ing|outs?|ups?)?|stood|walk(?:s|ed|ing|through)?)\b/i,
+    /\b(?:foot(?:ing|steps?|work)|(?:on|set|right|wrong)\s+foot)\b/i,
+    /\bfoot\s+(?:forward|in\s+the\s+door)\b/i,
     /\bstep(?:s|ped|ping)?\s+(?:up|in(?:to)?|on(?:to)?|out|off|back|forward)\b/i,
-    /\bon\s+(?:(?:your|their|our|my|his|her|own|two)\s+)+feet\b/i,
+    /\b(?:on|off)\s+(?:(?:your|their|our|my|his|her|own|two)\s+)+feet\b/i,
   ].map((pattern) => ["a standing or walking word", pattern]),
 ];
 // Hybrid games do have standing players, so saying that much is fine.
 const HYBRID =
-  /\b(?:wheelchair\s+(?:and|or)\s+standing|standing\s+(?:(?:and|or)\s+wheelchair|(?:athlete|friend|partner|player)s?))\b/gi;
+  /\b(?:wheelchair(?:,|\s+and|\s+or)\s+standing|standing\s+(?:(?:and|or)\s+wheelchair|(?:athlete|friend|opponent|partner|player|teammate)s?))\b/gi;
 export function voiceProblems(text) {
   const words = String(text).replace(HYBRID, "");
   return NOT_OUR_VOICE.map(([what, pattern]) => [what, words.match(pattern)])

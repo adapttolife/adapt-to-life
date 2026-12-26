@@ -414,6 +414,8 @@ test("the house voice: no dashes, emoji, hashtags, or standing and walking words
     ["Set foot on court", /standing or walking/],
     ["Back on our own two feet", /standing or walking/],
     ["Put your best foot forward", /standing or walking/],
+    ["Off on the right foot, and finding our footing", /standing or walking/],
+    ["They swept us off our feet", /standing or walking/],
     ["Great footwork from the standouts", /standing or walking/],
     ["A standout weekend", /standing or walking/],
   ])
@@ -423,6 +425,7 @@ test("the house voice: no dashes, emoji, hashtags, or standing and walking words
     "Wheelchair and standing players share court #4 with Selkirk® paddles.",
     "A free wheelchair and standing clinic. Bring a standing partner.",
     "Wheelchair athletes and standing athletes play together. Wheelchair or standing, come play.",
+    "Wheelchair, standing and hybrid games. Bring a friend or a standing teammate.",
     "Two feet from the net, step one is the serve.",
   ])
     assert.deepEqual(voiceProblems(text), []);

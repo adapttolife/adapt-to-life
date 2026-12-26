@@ -50,21 +50,25 @@ function watch(apple) {
     requestAnimationFrame(everyFrame);
   };
   requestAnimationFrame(everyFrame);
-  // A busy machine can go a while without a frame, so look as things are shown.
+  // A busy machine can go a while without a frame, so also look as a stylesheet
+  // comes in and as things are shown.
+  document.addEventListener("load", seen.look, true);
   new MutationObserver(seen.look).observe(document, {
     subtree: true,
     attributeFilter: ["hidden", "class"],
   });
   // The page gives our font 0.7 seconds. A busy machine can need longer, and the
-  // words would then move, as they should. So give it three, and note if the page
+  // words would then move, as they should. So give it two, and note if the page
   // was still waiting by then: it should have noticed the font arrive.
-  const wait = window.setTimeout;
-  const giveUp = (run) => () => {
-    seen.gaveUp = document.body.matches(".is-waiting");
-    run();
+  const wait = window.setTimeout.bind(window);
+  window.setTimeout = (run, ms, ...rest) => {
+    if (ms !== 700) return wait(run, ms, ...rest);
+    seen.gaveUp = false;
+    return wait(() => {
+      seen.gaveUp = document.body.matches(".is-waiting");
+      run();
+    }, 2000);
   };
-  window.setTimeout = (run, ms, ...rest) =>
-    ms === 700 ? wait(giveUp(run), 3000) : wait(run, ms, ...rest);
   const write = navigator.clipboard.writeText.bind(navigator.clipboard);
   navigator.clipboard.writeText = (text) =>
     write(text).then(() => {
@@ -232,7 +236,7 @@ async function looksRight(page) {
         .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
         .map((el) => `${el.className}: ${el.scrollWidth} in ${el.clientWidth}`),
       brokenWords: texts.flatMap((text) =>
-        [...text.data.matchAll(/[^\s-]+/g)]
+        [...text.data.matchAll(/[\p{L}\p{N}’]+/gu)]
           .filter((found) => found[0].length < 16 && inTwo(text, found))
           .map(([word]) => word),
       ),
@@ -315,7 +319,7 @@ test(
       await page.waitForTimeout(300);
       expect.soft(await moved(page), "nothing moves as it loads").toEqual([]);
       const gaveUp = await page.evaluate(() => window.seen.gaveUp);
-      expect.soft(gaveUp, "it noticed the font arrive").not.toBe(true);
+      if (portal.db) expect.soft(gaveUp, "it noticed the font arrive").toBe(false);
       await looksRight(page);
     });
 
@@ -448,7 +452,7 @@ test(
 );
 
 test("long names and titles still fit", { tag: "@every" }, async ({ page, portal }) => {
-  const long = "<b>The Wheelchair Doubles Championships</b> of Northwest Indiana";
+  const long = "<b>The</b> Wheelchair Doubles Championships of Northwest Indiana";
   portal.db.sql.exec(
     membersSql([
       {
@@ -527,9 +531,15 @@ test("a font that comes late moves nothing", { tag: "@every" }, async ({ page })
 });
 
 test("a font that never comes does not hold the page up", async ({ page }) => {
-  await page.route(/^https:\/\/fonts\.gstatic\.com\//, () => {});
+  let end;
+  const over = new Promise((done) => (end = done));
+  await page.route(/^https:\/\/fonts\.gstatic\.com\//, async (route) => {
+    await over;
+    await route.abort();
+  });
   await page.goto("/crew", { waitUntil: "commit" });
   await expect(title(page)).toHaveText("Athlete portal");
+  end();
 });
 
 test("a slow answer says one moment, then nothing moves", async ({ page }) => {

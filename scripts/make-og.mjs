@@ -190,7 +190,7 @@ const PHOTOS = {
   "per4max-apart": {
     file: "assets/3d/share-card/apart.webp",
     pos: "50% 50%",
-    subject: 506,
+    subject: 532,
   },
   "rcos-desktop": { compose: "rcosDesktop", pos: "50% 50%" },
   "ambassadors-pair": { compose: "ambassadorsPair", pos: "50% 50%" },
@@ -811,14 +811,16 @@ const CARDS = {
     page: "per4max.html",
     headline: "The chair is half <em>the game.</em>",
   },
-  // The 3D catalog (v2, Dec 24 2026): the same room, a court chair in pieces.
+  // The 3D catalog (v3, Dec 24 2026): exploded blueprint/schematic view of the
+  // Thunder Basketball — wider spread, luminous CAD wireframe edges, dashed
+  // assembly trajectories, anchor reticles, and concentric HUD calibration rings.
   "per4max-catalog": {
     variant: "studio",
     photo: "per4max-apart",
     eventLogo: { file: "assets/logos/per4max-light.svg", alt: "PER4MAX" },
     size: 92,
     measure: "430px",
-    out: "public/images/og/per4max-catalog-v2-3d.jpg",
+    out: "public/images/og/per4max-catalog-v3-blueprint.jpg",
     page: "per4max-catalog.html",
     headline: "What is a <em>sports chair?</em>",
   },

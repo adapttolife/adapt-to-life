@@ -48,16 +48,18 @@ def srgb(h, k=1.0):
 # the card is tall there, and where on the card that point lands (0 to 1).
 SHOT = {
     "court": dict(yaw=37, pitch=9, look=(0, 13.2, 1), tall=39.6, at=(0.708, 0.525)),
-    "apart": dict(yaw=37, pitch=10, look=(0, 18.2, 1), tall=53.4, at=(0.692, 0.51)),
+    "apart": dict(yaw=36, pitch=11, look=(0, 18.8, 1.5), tall=65.5, at=(0.696, 0.508)),
 }[KIND]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 bpy.ops.import_scene.gltf(filepath=SRC)
-lines = [o for o in bpy.data.objects if o.name.endswith("__lines")]
-for o in lines:
-    bpy.data.objects.remove(o)
-pieces = {o.name: o for o in bpy.data.objects if o.type == "MESH"}
+line_objs = {o.name[:-7]: o for o in bpy.data.objects if o.name.endswith("__lines")}
+if KIND != "apart":
+    for o in line_objs.values():
+        bpy.data.objects.remove(o)
+    line_objs = {}
+pieces = {o.name: o for o in bpy.data.objects if o.type == "MESH" and not o.name.endswith("__lines")}
 
 # Materials --------------------------------------------------------------------
 # Colors, metal and roughness come from the model. The rest is what a still can
@@ -163,17 +165,78 @@ def mesh(name, verts, faces, mat):
 
 # The chair in pieces ----------------------------------------------------------
 # Where each piece waits: `out` along its own axle, or `off` right, up, forward.
-# The page's stage has the same list, opened wider for a square picture.
+# The page's stage has the same list, opened wider for a dramatic blueprint spread.
 APART = {
-    "wheel": dict(out=6), "pin": dict(out=9), "rim": dict(out=9.8),
-    "caster": dict(off=(2, -2.6, 5)), "guard": dict(off=(3.5, 6, 0)),
-    "seat": dict(off=(0, 10.5, 2)), "back": dict(off=(0, 9.5, -6)), "bag": dict(off=(0, 5, -16)),
-    "fifth": dict(off=(0, -1, -9)), "foot": dict(off=(0, -2, 9)), "grip": dict(off=(0, 14, 5)),
-    "tip": dict(off=(3, -2, -7)), "bumper": {}, "frame": {},
+    "wheel": dict(out=9.0), "pin": dict(out=13.5), "rim": dict(out=15.0),
+    "caster": dict(off=(3.2, -3.0, 7.6)), "guard": dict(off=(5.4, 8.2, -0.4)),
+    "seat": dict(off=(0, 13.6, 2.6)), "back": dict(off=(0, 12.0, -8.8)), "bag": dict(off=(0, 6, -18)),
+    "fifth": dict(off=(0, -1.8, -10.5)), "foot": dict(off=(0, -3.6, 13.8)), "grip": dict(off=(0, 16, 6)),
+    "tip": dict(off=(3.6, -2.4, -9.2)), "bumper": {}, "frame": {},
 }
-LIFT = 4.5      # the frame floats, so the pieces under it clear the floor
+LIFT = 5.4      # the frame floats, so the pieces under it clear the floor
+
+
+def make_blueprint_wire(ob, radius, mat):
+    """Turn an edge-only `*__lines` CAD mesh into luminous blueprint filaments."""
+    mod = ob.modifiers.new("WireBlueprint", "NODES")
+    ng = bpy.data.node_groups.new(f"BPWire_{ob.name}", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    nt = ng.nodes
+    gi = nt.new("NodeGroupInput")
+    go = nt.new("NodeGroupOutput")
+    m2c = nt.new("GeometryNodeMeshToCurve")
+    prof = nt.new("GeometryNodeCurvePrimitiveCircle")
+    prof.inputs["Resolution"].default_value = 4
+    prof.inputs["Radius"].default_value = radius
+    c2m = nt.new("GeometryNodeCurveToMesh")
+    smat = nt.new("GeometryNodeSetMaterial")
+    smat.inputs["Material"].default_value = mat
+    ng.links.new(gi.outputs[0], m2c.inputs["Mesh"])
+    ng.links.new(m2c.outputs["Curve"], c2m.inputs["Curve"])
+    ng.links.new(prof.outputs["Curve"], c2m.inputs["Profile Curve"])
+    ng.links.new(c2m.outputs["Mesh"], smat.inputs["Geometry"])
+    ng.links.new(smat.outputs["Geometry"], go.inputs[0])
+    mod.node_group = ng
+
+
+def add_node_ring(center, axis_vec, r_inner, r_outer, mat):
+    """Small glowing blueprint reticle ring perpendicular to an explosion vector."""
+    d = axis_vec.normalized()
+    ref = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
+    u = d.cross(ref).normalized()
+    v = d.cross(u).normalized()
+    segs = 18
+    verts = []
+    for i in range(segs + 1):
+        a = i / segs * math.tau
+        rad_dir = u * math.cos(a) + v * math.sin(a)
+        verts.append(center + rad_dir * r_inner)
+        verts.append(center + rad_dir * r_outer)
+    faces = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(segs)]
+    return mesh("reticle", verts, faces, mat)
+
+
+def add_dashed_beam(start, delta, mat, w_in=0.072, step_in=1.25, duty=0.54):
+    dist_in = delta.length / INCH
+    n = max(3, int(dist_in / step_in))
+    w = w_in * INCH
+    qrot = delta.to_track_quat("Z", "Y")
+    for i in range(n):
+        p = start + delta * (i / n)
+        q = start + delta * ((i + duty) / n)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=w, depth=(q - p).length, location=(p + q) / 2)
+        c = bpy.context.object
+        c.rotation_mode = "QUATERNION"
+        c.rotation_quaternion = qrot
+        c.data.materials.append(mat)
+
+
 if KIND == "apart":
-    beam = glow("lead", ORANGE, 5.0)
+    beam = glow("lead", "#FF6D38", 8.5)
+    beam_hot = glow("lead_hot", "#FF9A5C", 13.0)
+    bp_edge = glow("bp_edge", "#FF7B42", 4.6)
+    bp_edge_soft = glow("bp_edge_soft", "#FF6530", 1.8)
     for name, ob in pieces.items():
         kind, _, side = name.partition("_")
         s = {"l": 1, "r": -1}.get(side, 0)
@@ -186,19 +249,34 @@ if KIND == "apart":
             off = Vector((s * x, y, z))
         mid = sum((ob.matrix_world @ Vector(c) for c in ob.bound_box), Vector()) / 8
         up = P(0, LIFT, 0)
-        ob.matrix_world = Matrix.Translation(P(*off) + up) @ ob.matrix_world
-        if off.length < 1 or kind in ("pin", "rim"):
+        delta_world = P(*off) + up
+        ob.matrix_world = Matrix.Translation(delta_world) @ ob.matrix_world
+        # Keep the CAD blueprint wireframe locked to every exploded piece
+        lob = line_objs.get(name)
+        if lob is not None:
+            lob.matrix_world = Matrix.Translation(delta_world) @ lob.matrix_world
+            if kind in ("frame", "bumper"):
+                make_blueprint_wire(lob, 0.00038, bp_edge_soft)
+            elif kind in ("wheel", "rim", "pin"):
+                make_blueprint_wire(lob, 0.00050, bp_edge)
+            else:
+                make_blueprint_wire(lob, 0.00058, bp_edge)
+        if off.length < 1:
+            continue
+        # Wheel/pin/rim share one continuous camber-axis beam from frame axle to pushrim
+        if kind in ("wheel", "pin"):
             continue
         a, d = mid + up, P(*off)
-        n = max(3, int(off.length / 1.3))
-        w = 0.055 * INCH
-        for i in range(n):
-            p, q = a + d * (i / n), a + d * ((i + 0.5) / n)
-            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=w, depth=(q - p).length, location=(p + q) / 2)
-            c = bpy.context.object
-            c.rotation_mode = "QUATERNION"
-            c.rotation_quaternion = d.to_track_quat("Z", "Y")
-            c.data.materials.append(beam)
+        if kind == "rim":
+            # Full axle beam from frame socket out through wheel hub, pin, and pushrim
+            add_dashed_beam(a, d, beam, w_in=0.082, step_in=1.25, duty=0.56)
+            add_node_ring(a, d, 0.36 * INCH, 0.56 * INCH, beam_hot)
+            add_node_ring(a + d * (APART["wheel"]["out"] / APART["rim"]["out"]), d, 0.42 * INCH, 0.62 * INCH, beam_hot)
+            add_node_ring(a + d, d, 0.32 * INCH, 0.50 * INCH, beam_hot)
+        else:
+            add_dashed_beam(a, d, beam, w_in=0.068, step_in=1.2, duty=0.54)
+            add_node_ring(a, d, 0.26 * INCH, 0.42 * INCH, beam_hot)
+            add_node_ring(a + d, d, 0.20 * INCH, 0.34 * INCH, beam_hot)
 else:
     # Beside the front wheel, the paddle turned so it stays narrow and clear of
     # the logo on the left.
@@ -217,17 +295,52 @@ def annulus(name, r0, r1, a0, a1, mat, y, step=math.radians(0.6)):
     return mesh(name, v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)], mat)
 
 
-hot, warm, faint = glow("hot", "#FF5F35", 9.0, 70), glow("warm", "#FF5F35", 3.6, 70), glow("faint", "#FF5F35", 0.42, 48)
-R = 33 if KIND == "court" else 38
-annulus("ring", R - 0.11, R + 0.11, 0, math.tau, hot, 0.02)
+hot, warm = glow("hot", "#FF5F35", 10.5, 76), glow("warm", "#FF5F35", 4.2, 76)
+faint = glow("faint", "#FF5F35", 1.15 if KIND == "apart" else 0.42, 56 if KIND == "apart" else 48)
+hud_hi = glow("hud_hi", "#FF7F47", 8.2, 74)
+hud_soft = glow("hud_soft", "#FF6436", 4.0, 70)
+R = 33 if KIND == "court" else 40
+annulus("ring", R - 0.13, R + 0.13, 0, math.tau, hot, 0.02)
 for i in range(72):
     a, big = i / 72 * math.tau, i % 6 == 0
-    annulus("tick", R + 0.9, R + (3.6 if big else 2.2), a - (0.0036 if big else 0.0022), a + (0.0036 if big else 0.0022),
+    annulus("tick", R + 0.9, R + (3.8 if big else 2.3), a - (0.0038 if big else 0.0023), a + (0.0038 if big else 0.0023),
             hot if big else warm, 0.02)
 for k in range(3):
-    annulus("arc", R + 5.4, R + 5.56, k * math.tau / 3 + 0.35, k * math.tau / 3 + 1.25, warm, 0.02)
-g = 0.025
-for i in range(-9, 10):       # the court grid, barely there
+    annulus("arc", R + 5.6, R + 5.78, k * math.tau / 3 + 0.35, k * math.tau / 3 + 1.25, warm, 0.02)
+
+if KIND == "apart":
+    # Iron Man / blueprint schematic workbench: inner ring, outer HUD arcs, crosshairs,
+    # floating mid-plane holographic calibration halo, and vertical elevation whiskers.
+    annulus("inner_ring", 22.0, 22.14, 0, math.tau, warm, 0.02)
+    for i in range(36):
+        a = i / 36 * math.tau
+        if i % 3 == 0:
+            annulus("inner_tick", 20.6, 22.0, a - 0.004, a + 0.004, hot, 0.02)
+    for a0, a1 in ((0.18, 0.92), (1.35, 2.15), (2.75, 3.65), (4.45, 5.45)):
+        annulus("outer_hud", R + 8.6, R + 8.85, a0, a1, hud_hi, 0.02)
+        for cap in (a0, a1):
+            annulus("outer_cap", R + 7.2, R + 9.4, cap - 0.004, cap + 0.004, hot, 0.02)
+    # Blueprint center crosshairs on the floor (X and Z axes)
+    cw = 0.06
+    for span in (22, 46):
+        mesh("axis_x", [P(-span, 0.02, -cw), P(span, 0.02, -cw), P(span, 0.02, cw), P(-span, 0.02, cw)], [(0, 1, 2, 3)], hud_soft)
+        mesh("axis_z", [P(-cw, 0.02, -span), P(cw, 0.02, -span), P(cw, 0.02, span), P(-cw, 0.02, span)], [(0, 1, 2, 3)], hud_soft)
+    # Floating holographic elevation ring segments around the exploded mid-plane (back/right arcs)
+    for a0, a1 in ((-0.35, 0.85), (1.25, 2.35), (2.85, 3.95)):
+        annulus("holo_mid", 34.4, 34.62, a0, a1, hud_soft, 19.5)
+        for cap in (a0, a1):
+            annulus("holo_cap", 33.2, 35.7, cap - 0.0045, cap + 0.0045, hud_hi, 19.5)
+    # Vertical CAD elevation whiskers connecting floor calibration ring to floating mid-plane halo
+    for ang in (0.85, 2.35, 3.95):
+        px, pz = 34.5 * math.sin(ang), 34.5 * math.cos(ang)
+        add_dashed_beam(P(px, 0.2, pz), P(0, 19.1, 0), hud_soft, w_in=0.048, step_in=1.6, duty=0.45)
+    # Upper dashed reference ring framing the lifted seat & backrest
+    for i in range(30):
+        a0 = i / 30 * math.tau
+        annulus("holo_top", 25.0, 25.18, a0, a0 + 0.11, hud_soft, 34.8)
+
+g = 0.032 if KIND == "apart" else 0.025
+for i in range(-9, 10):       # blueprint floor grid
     for along in (0, 1):
         a, b = (i * 12 - g, i * 12 + g), (-110, 110)
         xs, zs = (a, b) if along else (b, a)

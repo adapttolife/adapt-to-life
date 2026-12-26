@@ -6,7 +6,16 @@
     <atom:link href="https://adapttolife.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Stories from the adaptive sports community, tournament recaps, guides, and the numbers behind the athletes Adapt To Life supports.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Juan Ortiz and the Chicago Hornets in CBS Chicago’s Miracle Shots</title>
+      <link>https://adapttolife.org/blog/juan-ortiz-miracle-shots</link>
+      <guid isPermaLink="true">https://adapttolife.org/blog/juan-ortiz-miracle-shots</guid>
+      <pubDate>Sat, 26 Dec 2026 18:00:00 +0000</pubDate>
+      <dc:creator>Alec Tranel</dc:creator>
+      <category>Stories</category>
+      <description>Juan Ortiz and three more Chicago gunshot survivors watch their stories together in the CBS News Chicago special Miracle Shots. What they said about sport, recovery and each other.</description>
+    </item>
     <item>
       <title>Building Adaptive Sports Near Me with RCOS at RPI</title>
       <link>https://adapttolife.org/rcos</link>

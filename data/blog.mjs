@@ -295,6 +295,90 @@ export const LISTED = [
 //     sources: [[name, note, href]], og: { file, alt }, photo: { src, x, y, w, h, alt },
 //   },
 export const POSTS = {
+  // Juan in the CBS News Chicago special (Alec, Dec 25 2026: put the video on
+  // Juan's page and write a post from its transcript). Every quote is from the
+  // special (youtube.com/watch?v=gKrbWLZ5zNo), word for word, and each speaker
+  // was matched to the picture, because the captions name nobody. The captions
+  // also misspell names: "Marlon English" and "Kalisha Pettus" are CBS's own
+  // spellings (cbsnews.com/chicago/miracleshots), "Jorge Alfaro" is The
+  // Trace's; on air he goes by George. Anything not said in the special has
+  // its source beside it.
+  "juan-ortiz-miracle-shots": {
+    section: "stories",
+    title: "Juan Ortiz and the Chicago Hornets in CBS Chicago’s Miracle Shots",
+    short: "Juan Ortiz in Miracle Shots",
+    h1: "&ldquo;Sport opened doors for me.&rdquo;",
+    description:
+      "Juan Ortiz and three more Chicago gunshot survivors watch their stories together in the CBS News Chicago special Miracle Shots. What they said about sport, recovery and each other.",
+    dek: "Four Chicago gunshot survivors, one room, and what wheelchair basketball gave Juan Ortiz.",
+    lead: "In a new CBS News Chicago special, Juan Ortiz and three more gunshot survivors watch their stories together and talk about what came after.",
+    published: "2026-12-26",
+    author: "alec",
+    keyPoints: [
+      "Miracle Shots is a CBS News Chicago series, made with The Trace, about Chicagoans who were shot and survived.", // cbsnews.com/chicago/miracleshots
+      "The new special brings four of them together for the first time: Juan Ortiz, Jorge Alfaro, Kalisha Pettus and Marlon English.", // the video's description
+      "Juan plays wheelchair basketball for the Chicago Hornets and is Adapt To Life&rsquo;s first ambassador.",
+    ],
+    video: {
+      id: "gKrbWLZ5zNo",
+      name: "Four Chicago shooting survivors share their raw stories of recovery in \"Miracle Shots\" special",
+      description:
+        "Four Chicago gun violence survivors come together in one room for the first time to meet each other, watch their Miracle Shots episodes, and reflect on their recovery.",
+      uploadDate: "2026-12-25T16:33:38-08:00",
+      duration: "PT51M24S",
+      publisher: "CBS Chicago",
+      // Chapter times are YouTube's; Juan says his name at 40:03.
+      caption:
+        'Miracle Shots, CBS Chicago, 51 minutes. <a href="https://www.youtube.com/watch?v=gKrbWLZ5zNo&amp;t=2057s" target="_blank" rel="noopener">The Hornets begin at 34:17</a>, and <a href="https://www.youtube.com/watch?v=gKrbWLZ5zNo&amp;t=2403s" target="_blank" rel="noopener">Juan introduces himself at 40:03</a>. It includes police video, and survivors describe being shot.',
+    },
+    body: `
+      <p>When someone is shot in Chicago, the news usually tells us that night. We rarely hear from that person again. Miracle Shots goes back and asks. The CBS News Chicago series, made with the nonprofit newsroom The Trace, lets survivors tell the story in their own voices.</p>
+      <p>The new special puts four of them in one room for the first time. They watch each other&rsquo;s episodes, and then they talk. One of them is Juan Ortiz, a Chicago Hornets player and Adapt To Life&rsquo;s first ambassador.</p>
+      {{video}}
+      <h2>&ldquo;That&rsquo;s my family&rdquo;</h2>
+      <p>Juan grew up around Humboldt Park. He was 14 when he was shot, and he has used a wheelchair ever since. In the special he remembers what he promised God in the moments after: &ldquo;I&rsquo;ll change the person that I am.&rdquo;</p>
+      <p>Then he found wheelchair basketball. Jorge Alfaro, George to his players, coached Juan in high school and coaches the Hornets now. Jorge was 10 when a gun that kids were playing with went off and hit him in the back. He has played wheelchair sports since he was 16.</p>
+      <blockquote>
+        <p>&ldquo;Sport opened doors for me that taught me how to live the rest of my life.&rdquo;</p>
+        <cite>Juan Ortiz, in Miracle Shots</cite>
+      </blockquote>
+      <p>The Trace <a href="https://www.thetrace.org/2026/06/chicago-hornets-shooting-adaptive-sports/" target="_blank" rel="noopener">filled in the years between</a>. Juan left high school, earned his GED at 22 and enrolled in college, then went on to study for a master&rsquo;s degree. Today he is an IT director, married, with three kids. He told The Trace that nearly three quarters of the Hornets started using wheelchairs because they were shot.</p>
+      <p>&ldquo;That&rsquo;s my family,&rdquo; he says of the team. &ldquo;Those are the people that know me most.&rdquo;</p>
+      <h2>&ldquo;More of a chess game&rdquo;</h2>
+      <p>Juan knows some people see wheelchair basketball and think it&rsquo;s cute. He hopes the footage shows them how competitive it is. He calls the pick and roll &ldquo;a deadly move,&rdquo; and says the sport &ldquo;becomes more of a chess game and a positioning game.&rdquo;</p>
+      <p>The cameras followed the Hornets as they chased nationals, which the team hadn&rsquo;t reached in a decade. They qualified. Then injuries and work schedules caught up with the roster, and The Trace reports that they had to withdraw. Jorge isn&rsquo;t done. &ldquo;We&rsquo;re coming back,&rdquo; he says in the episode.</p>
+      <h2>The wins and the losses</h2>
+      <p>Nobody in the room pretends this is easy. Juan talks about his kids learning to ride a bike, and the grief of not being able to help them. He says he hates having to use his chair, and in the same breath he says it &ldquo;opens up the world.&rdquo; Both are true for him, and he says so to people who understand.</p>
+      <p>Then there is Jorge, talking about the teenager he used to coach. &ldquo;I&rsquo;m just proud of you,&rdquo; he tells Juan. &ldquo;I love you, bro.&rdquo;</p>
+      <h2>Three more people to meet</h2>
+      <p><strong>Marlon English</strong> was shot in 2015, while he was part of the push for a trauma center on the South Side. The activists won, and he went to the victory party with his cast still on. He turned to urban farming, and he cofounded Stick Talk, which works with young people and survivors of gun violence. &ldquo;I got a lot of things to lose and I got purpose,&rdquo; he says. <a href="https://www.cbsnews.com/chicago/video/marlon-english/" target="_blank" rel="noopener">Watch Marlon&rsquo;s episode</a>.</p>
+      <p><strong>Kalisha Pettus</strong> was shot five times in 2024 and lost her left leg. She had to fight for disability benefits while she was still recovering. Now she is lifting again and coaching at her gym, including other amputees. About her personalized prosthetic leg in the summer: &ldquo;I&rsquo;m always wearing shorts and I love showing it off.&rdquo; <a href="https://www.cbsnews.com/chicago/video/kalisha-pettus/" target="_blank" rel="noopener">Watch Kalisha&rsquo;s episode</a>.</p>
+      <p><strong>Jorge Alfaro</strong> has a message for anyone newly hurt who feels alone: &ldquo;Keep reaching. You&rsquo;re going to touch my hand.&rdquo; <a href="https://www.cbsnews.com/chicago/video/the-chicago-hornets/" target="_blank" rel="noopener">Watch the Hornets episode</a>.</p>
+      <h2>&ldquo;It&rsquo;s really all of us&rdquo;</h2>
+      <p>CBS counts nearly 30,000 people who were shot in Chicago over the past decade and survived. Juan pictures &ldquo;a whole stadium full of people.&rdquo; It is easy to say it happens in a different community, on a different block. He doesn&rsquo;t accept that. &ldquo;How do we all become accountable for it?&rdquo; he asks. &ldquo;It&rsquo;s really all of us.&rdquo;</p>
+      <h2>What Juan is building now</h2>
+      <p>Juan found pickleball in 2025 at a Chicago Park District clinic. A year later he asked the APP Tour for a wheelchair division and got its first. He plays with Chicago Pickleball: Wheelie Big Dills, a crew Adapt To Life funds and supports, and he hosts a podcast, <a href="https://www.youtube.com/playlist?list=PLicbd8EPPD71aI6Zbk-yNmMmWPufZo6UP" target="_blank" rel="noopener">Chicago Grit</a>, where people like him tell their own stories. His first guest was Jorge.</p>
+      <p><a href="/juan">Read more about Juan</a>, from the Hall of Fame to his road to the US Open.</p>
+    `,
+    cta: {
+      kicker: "Hustle &amp; Heart Fund",
+      heading: "Help an athlete get on court",
+      copy: "A $15 donation covers an athlete&rsquo;s night on court at Open Court clubs across the Chicago area.",
+      href: "/donate?amount=15&amp;utm_source=blog&amp;utm_medium=web&amp;utm_campaign=blog-juan-ortiz-miracle-shots",
+      secondaryLabel: "Meet Juan",
+      secondaryHref: "/juan",
+    },
+    sources: [
+      ["Miracle Shots special", "CBS Chicago on YouTube, December 25, 2026", "https://www.youtube.com/watch?v=gKrbWLZ5zNo"],
+      ["Miracle Shots: The Voices of Gunshot Survivors", "every episode, from CBS News Chicago", "https://www.cbsnews.com/chicago/miracleshots/"],
+      ["Meet the Gunshot Survivors Who Are Healing Through Wheelchair Basketball", "The Trace, June 23, 2026", "https://www.thetrace.org/2026/06/chicago-hornets-shooting-adaptive-sports/"],
+      ["Juan Ortiz", "his pickleball story, on his page", "/juan"],
+    ],
+    sourceNote: "Quotes are from the special. Names are spelled the way CBS News Chicago and The Trace print them.",
+    og: { file: "blog-juan-ortiz-miracle-shots-v1-card.jpg", alt: "Sport opened doors for me. Adapt To Life. Juan Ortiz on court in his sport wheelchair, looking back over his shoulder." },
+    // Juan on court in black and white, as shot; /juan's own thumbnail is the color swing.
+    photo: { src: "public/images/athletes/juan-court.webp", x: 0, y: 0, w: 1998, h: 1332, alt: "Juan Ortiz in his sport wheelchair on an indoor court, looking back over his shoulder" },
+  },
   // Brian Liss (Alec, Nov 13 2026: "I know we don't have Brian page done yet
   // but we can still 'set it up' and reference it here", from the Selkirk
   // page; he and Juan "want to be apart of this"). Built only from words and

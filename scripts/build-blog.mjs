@@ -473,6 +473,17 @@ const STYLE = `<style>
   }
 </style>`;
 
+// Only on posts with a film.
+const FILM_STYLE = `
+<style>
+  /* A YouTube film: 16:9, no-cookie host, loaded as it nears the screen, with
+     YouTube's own controls. Same frame as /juan's. */
+  .yt{ margin:1.9rem 0 0; }
+  .yt-frame{ position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:var(--r-md); background:var(--night); }
+  .yt-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .yt figcaption{ margin-top:0.8rem; font-size:0.95rem; line-height:1.55; color:var(--ink-soft); }
+</style>`;
+
 function head({ title, desc, url, og, ogAlt, type, published, ld, extra = "" }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -867,6 +878,7 @@ function post(e, all) {
         wordCount: words(p.body),
         inLanguage: "en-US",
         isPartOf: { "@id": SITE + "/blog#blog" },
+        ...(p.video ? { video: { "@id": url + "#video" } } : {}),
         ...(p.sources?.length
           ? { citation: p.sources.map(([, , h]) => (h.startsWith("/") ? SITE + h : h)) }
           : {}),
@@ -886,6 +898,29 @@ function post(e, all) {
 ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join("\n")}
       </ul>`
     : "";
+  // A post about a film on YouTube: `video` in data/blog.mjs, placed in the
+  // body with {{video}}. No-cookie host, lazy, YouTube's own controls (FILM_STYLE).
+  const v = p.video;
+  if (Boolean(v) !== p.body.includes("{{video}}"))
+    throw new Error(`${e.slug}: video and {{video}} go together`);
+  const video = v
+    ? `<figure class="yt">
+        <div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.name)}" width="1280" height="720" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+${v.caption ? `        <figcaption>${v.caption}</figcaption>\n` : ""}      </figure>`
+    : "";
+  if (v)
+    ld["@graph"].push({
+      "@type": "VideoObject",
+      "@id": url + "#video",
+      name: v.name,
+      description: v.description,
+      thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`,
+      uploadDate: v.uploadDate,
+      duration: v.duration,
+      embedUrl: `https://www.youtube.com/embed/${v.id}`,
+      url: `https://www.youtube.com/watch?v=${v.id}`,
+      publisher: { "@type": "Organization", name: v.publisher },
+    });
   const hasClip = p.body.includes("data-clip");
   const clipsTag = hasClip
     ? versionHtml('<script src="/js/clips.js" defer></script>\n')
@@ -990,6 +1025,7 @@ ${p.stats.map(([n, l]) => `        <li><b>${n}</b><span>${l}</span></li>`).join(
       type: "article",
       published: p.published,
       ld,
+      extra: v ? FILM_STYLE : "",
     }) +
     `
 <main>
@@ -1029,7 +1065,7 @@ ${p.keyPoints.map((k) => `        <li>${k}</li>`).join("\n")}
       </ul>
     </aside>
     <div class="bp-body">
-${p.body.trim().replace("{{stats}}", stats)}
+${p.body.trim().replace("{{stats}}", () => stats).replace("{{video}}", () => video)}
     </div>
     <div class="bp-end-share">
       <p class="bp-end-share-k">Share this story</p>

@@ -89,6 +89,20 @@
       ],
       "subjectOf": [
         {
+          "@type": "VideoObject",
+          "name": "Four Chicago shooting survivors share their raw stories of recovery in \"Miracle Shots\" special",
+          "description": "Four Chicago gun violence survivors, Juan Ortiz among them, come together in one room for the first time to meet each other, watch their Miracle Shots episodes, and reflect on their recovery.",
+          "thumbnailUrl": "https://i.ytimg.com/vi/gKrbWLZ5zNo/maxresdefault.jpg",
+          "uploadDate": "2026-12-25T16:33:38-08:00",
+          "duration": "PT51M24S",
+          "embedUrl": "https://www.youtube.com/embed/gKrbWLZ5zNo",
+          "url": "https://www.youtube.com/watch?v=gKrbWLZ5zNo",
+          "publisher": {
+            "@type": "Organization",
+            "name": "CBS Chicago"
+          }
+        },
+        {
           "@type": "Article",
           "headline": "Juan Ortiz Is Building a Bigger Future for Wheelchair Pickleball",
           "datePublished": "2026-12-15",
@@ -241,7 +255,17 @@
   .jn-pull{ margin-top:1.3rem; padding-top:1rem; border-top:1px solid var(--hairline); font-family:var(--font-display); font-weight:800; font-size:1.14rem; line-height:1.38; color:var(--ink); max-width:48ch; }
   .jn-pull + .jn-pull{ margin-top:1rem; }
 
-  /* Chapter 7: In the news */
+  /* Chapter 7: In the news, the CBS special first */
+  .jn-film{ margin-top:1.8rem; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(1.4rem,3.4vw,2.8rem); align-items:center; }
+  /* A YouTube film: 16:9, no-cookie host, loaded as it nears the screen, with
+     YouTube's own controls. Same frame as a blog post's (scripts/build-blog.mjs). */
+  .yt{ margin:0; }
+  .yt-frame{ position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:18px; background:var(--night); }
+  .yt-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .jn-film h3{ margin-top:0.55rem; font-family:var(--font-display); font-weight:900; font-size:clamp(1.55rem,2.5vw,2.1rem); letter-spacing:-0.025em; line-height:1.06; color:var(--ink); }
+  .jn-film-n{ margin-top:0.8rem; color:var(--ink-soft); line-height:1.56; }
+  .jn-film-links{ display:flex; flex-wrap:wrap; gap:0.7rem 1.4rem; margin-top:1.2rem; }
+  @media (max-width:860px){ .jn-film{ grid-template-columns:1fr; } }
   .jn-news{ list-style:none; padding:0; margin:1.8rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.9rem,2vw,1.35rem); }
   @media (max-width:760px){ .jn-news{ grid-template-columns:1fr; } }
   .jn-news > li{ display:flex; }
@@ -544,6 +568,24 @@ fill="currentColor" stroke="none">
   <section class="band tint" id="news">
     <div class="wrap">
       <h2 class="serif h2 reveal" style="margin-top:0.8rem;">What others have said about Juan.</h2>
+      <!-- The Miracle Shots special (CBS Chicago, Dec 25 2026). Its captions
+           name nobody; the quote was matched to Juan on screen. The post is
+           data/blog.mjs, juan-ortiz-miracle-shots. -->
+      <article class="jn-film reveal">
+        <figure class="yt">
+          <div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/gKrbWLZ5zNo?rel=0" title="Four Chicago shooting survivors share their raw stories of recovery in &quot;Miracle Shots&quot; special" width="1280" height="720" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        </figure>
+        <div>
+          <span class="jn-news-src"><b>Watch</b> CBS Chicago &middot; December 25, 2026</span>
+          <h3>Miracle Shots, the special</h3>
+          <p class="jn-film-n">Four Chicago gunshot survivors, together in one room for the first time. Juan and his Hornets coach, Jorge Alfaro, are two of them. It runs 51 minutes and includes police video, and survivors describe being shot.</p>
+          <p class="jn-pull">&ldquo;Sport opened doors for me that taught me how to live the rest of my life.&rdquo;</p>
+          <div class="jn-film-links">
+            <a class="textlink" href="/blog/juan-ortiz-miracle-shots">Read the story</a>
+            <a class="textlink" href="https://www.youtube.com/watch?v=gKrbWLZ5zNo&amp;t=2057s" rel="noopener" target="_blank">Start at the Hornets, 34:17</a>
+          </div>
+        </div>
+      </article>
       <ul class="jn-news reveal">
         <li><a class="jn-news-card" href="https://empowerpickleball.com/juan-ortiz-wheelchair-pickleball/" rel="noopener" target="_blank">
           <span class="jn-news-src">Empower Pickleball &middot; December 15, 2026</span>
@@ -648,9 +690,9 @@ fill="currentColor" stroke="none">
         <a href="/blog">All posts</a>
       </div>
       <ul class="more-blog-list">
+        <li><a href="/blog/juan-ortiz-miracle-shots"><img src="/images/blog/juan-ortiz-miracle-shots-480.cebdc3fd.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="more-blog-s">Stories</span><span class="more-blog-t">Juan Ortiz in Miracle Shots</span></a></li>
         <li><a href="/blog/brian-liss"><img src="/images/blog/brian-liss-480.0376a648.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="more-blog-s">Stories</span><span class="more-blog-t">Brian Liss</span></a></li>
         <li><a href="/karen"><img src="/images/blog/karen-480.4e68cbc2.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="more-blog-s">Stories</span><span class="more-blog-t">Karen Atkinson</span></a></li>
-        <li><a href="/tim"><img src="/images/blog/tim-480.cdc21d10.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="more-blog-s">Stories</span><span class="more-blog-t">Tim Gruensfelder</span></a></li>
       </ul>
     </div>
   </section>

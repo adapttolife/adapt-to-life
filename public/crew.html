@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
-<link rel="stylesheet" href="/css/crew.css?v=594909db">
+<link rel="stylesheet" href="/css/crew.css?v=1355ba71">
 </head>
-<body class="cr-body">
+<body class="cr-body is-waiting">
 <!-- The athlete portal. Unlisted: never link it from a public page. What it
      shows comes from /api/crew/me after sign-in (docs/CREW-PORTAL.md). -->
 <header class="cr-top dark">
@@ -57,12 +57,12 @@ fill="currentColor" stroke="none">
 
 <main class="cr-main">
   <div class="wrap">
-    <p class="cr-notice" id="crWait" role="status" hidden></p>
+    <p class="cr-notice" id="crWait" role="status">One moment…</p>
     <noscript><p class="cr-notice">This page needs JavaScript. Please turn it on, or text Alec for the video.</p></noscript>
 
     <section class="cr-in" id="crSignIn" hidden>
       <h1>Athlete portal</h1>
-      <p class="cr-lead">For Chicago Pickleball: Wheelie Big Dills. Get videos ready to post, and send us your clips.</p>
+      <p class="cr-lead">For Chicago Pickleball: Wheelie Big Dills. Grab videos to post, and send us your clips.</p>
       <form id="crForm" novalidate>
         <label for="crEmail">Your email</label>
         <input id="crEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="crMsg crNoCode">
@@ -70,13 +70,16 @@ fill="currentColor" stroke="none">
         <div class="cf-turnstile" data-sitekey="0x4AAAAAADrOxscajsf1zBC2" data-appearance="interaction-only"></div>
         <button class="btn" type="submit">Continue</button>
         <p class="cr-msg" id="crMsg" role="alert"></p>
-        <p class="cr-note" id="crNoCode">Use the email Alec has for you. No password and no code. This phone stays signed in for 90 days.</p>
+        <p class="cr-note" id="crNoCode">Use the email Alec has for you. No password and no code. You stay signed in for 90 days.</p>
       </form>
     </section>
 
     <div id="crHome" hidden>
       <h1 id="crHello" tabindex="-1">Hi.</h1>
-      <p class="cr-lead" id="crLead">Post these from your own account. Each one takes four quick steps.</p>
+      <div id="crLead">
+        <p class="cr-lead">Post these from your own account. Each one has everything you need.</p>
+        <a class="cr-link" data-send href="https://videos.adapttolife.org/share" target="_blank" rel="noopener noreferrer">Send us your clips</a>
+      </div>
       <p class="cr-notice" id="crInApp" hidden>You&rsquo;re in Instagram or Facebook&rsquo;s browser, which can&rsquo;t save videos. Open its menu and choose to open this page in Safari or Chrome.</p>
 
       <section class="cr-sec" aria-labelledby="crPostH">
@@ -90,7 +93,7 @@ fill="currentColor" stroke="none">
           <h2 id="crSendH">Send us your clips</h2>
           <p>Court video, photos, anything from your phone. We use them in the next videos.</p>
         </div>
-        <a class="btn" id="crSend" href="https://videos.adapttolife.org/share" target="_blank" rel="noopener noreferrer">Send clips</a>
+        <a class="btn" data-send href="https://videos.adapttolife.org/share" target="_blank" rel="noopener noreferrer">Send clips</a>
       </section>
 
       <section class="cr-sec" id="crNextSec" aria-labelledby="crNextH" hidden>
@@ -102,10 +105,10 @@ fill="currentColor" stroke="none">
 </main>
 
 <footer class="cr-foot">
-  <div class="wrap">Questions? Text Alec, or email <a href="mailto:hello@adapttolife.org">hello@adapttolife.org</a>.</div>
+  <div class="wrap">Questions? Text Alec, or email <a class="cr-link" href="mailto:hello@adapttolife.org">hello@adapttolife.org</a>.</div>
 </footer>
 
-<script src="/js/crew.js?v=ea88556b" defer></script>
+<script src="/js/crew.js?v=87e6ceec" defer></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>
 </html>

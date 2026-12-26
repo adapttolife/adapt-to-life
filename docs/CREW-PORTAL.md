@@ -4,13 +4,27 @@ A phone page for Chicago Pickleball: Wheelie Big Dills. A person signs in with t
 finished video and its cover, copies the caption, and sends clips back. It is not a member system.
 Anything that is not one of those jobs belongs somewhere else.
 
-| Part   | Where                                                          |
-| ------ | -------------------------------------------------------------- |
-| Page   | `public/crew.html`, `public/js/crew.js`, `src/css/crew.css`    |
-| Server | `src/crew.js` (`/api/crew/me`, `sign-in`, `sign-out`, `tap`)   |
-| Data   | D1 `atl-crew` (staging: `atl-crew-staging`), `schema/crew.sql` |
-| Run it | `cfrun node scripts/crew.mjs`                                  |
-| Tests  | `test/crew.test.js`                                            |
+| Part   | Where                                                               |
+| ------ | ------------------------------------------------------------------- |
+| Page   | `public/crew.html`, `public/js/crew.js`, `src/css/crew.css`         |
+| Server | `src/crew.js` (`/api/crew/me`, `sign-in`, `sign-out`, `tap`)        |
+| Data   | D1 `atl-crew` (staging: `atl-crew-staging`), `schema/crew.sql`      |
+| Run it | `cfrun node scripts/crew.mjs`                                       |
+| Tests  | `test/crew.test.js` (every build), `npm run check:crew` (see below) |
+
+## Check it in a browser
+
+After any change to the page or its server code:
+
+```sh
+npm run check:crew                      # this checkout: the real page and Worker code, made-up people
+CREW_URL=<staging> npm run check:crew   # a deployed copy, signed in as sam@example.com
+```
+
+It does the whole visit (sign in, save, copy, send clips, come back, sign out) on an iPhone, an iPad,
+two Android sizes and both desktop browsers, then everything that can go wrong. A headless Safari has
+no save menu, so that part is a stand-in: **after a change to saving, try it on a real iPhone too.**
+A deployed run uses five of staging's six sign-ins a minute and one of the ten wrong emails an hour.
 
 ## What signing in means
 
@@ -74,12 +88,16 @@ A video goes on the page **after our own post is confirmed live**, never before.
 }
 ```
 
-`cfrun node scripts/crew.mjs post pack.json` checks the caption, and that the video, cover and watch
-page all open, before it shows the change. Add `--yes` to write it.
+`cfrun node scripts/crew.mjs post pack.json` checks the words, and that the video, cover and watch
+page all open, before it shows the change. Add `--yes` to write it. Give a pack an `ends_at` when its
+words stop being true, so an old date never sits on the page.
 
-Captions: one or two lines, 15 to 30 words, no emoji, hashtags or dashes outside a link, and never
-announce who is talking. To give one person their own words, add
-`"captions": { "sam-example": "..." }`, keyed by their slug.
+Every word on the page keeps the house voice: no dashes, emoji, hashtags, or standing and walking
+words (`voiceProblems` in `scripts/lib/crew-pack.mjs`; the tests hold the page itself to it). Captions
+are also one or two lines and 15 to 30 words, with no web address, because nobody can tap one there.
+Say "Link in the @adapt_to_life_org bio" and check that `/links` shows it. Never announce who is
+talking. To give one person their own words, add `"captions": { "sam-example": "..." }`, keyed by
+their slug.
 
 Same-video collaborator invites would put one video on our profile twice, so accept a crew invite
 only for a different cut, with Alec's yes.

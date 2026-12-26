@@ -4,24 +4,42 @@ import { randomUUID } from "node:crypto";
 import { cleanEmail } from "../../src/crew.js";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const URLS = /\b(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:org|com|net|is)(?:\/[^\s]*)?/gi;
+const WEB_ADDRESS = /https?:|[a-z0-9-]\.[a-z]{2,}/i;
 
-// The crew's caption rules (Alec, Dec 21 2026): one or two lines, 15 to 30
-// words, no emoji, no hashtags, no dashes outside a link. Returns what is
-// wrong, in words. Never saying who is talking in the video is the one rule a
-// person still has to check.
+// The house voice for any words the crew reads or posts: no dashes, emoji or
+// hashtags, and nothing that assumes the reader stands or walks. The page's own
+// words are held to it too (test/crew.test.js, browser/crew.spec.mjs).
+const NOT_OUR_VOICE = [
+  ["a dash", /[\p{Dash_Punctuation}\u2212]/u],
+  ["an emoji", /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u],
+  ["a hashtag", /#\w+/],
+  [
+    "a standing or walking word",
+    /\b(?:stand(?:s|ing)?|stood|walk(?:s|ed|ing|through)?|on (?:your|their|our|my|his|her) feet|step(?:s|ped|ping)? (?:up|in|into|forward))\b/i,
+  ],
+];
+export function voiceProblems(text) {
+  return NOT_OUR_VOICE.map(([what, pattern]) => [what, String(text).match(pattern)])
+    .filter(([, hit]) => hit)
+    .map(([what, hit]) => `it has ${what} (${hit[0]})`);
+}
+
+// Captions are also one or two lines, 15 to 30 words (Alec, Dec 21 2026), with
+// no web address, because nobody can tap one there. Returns what is wrong, in
+// words. Never saying who is talking in the video is the one rule a person
+// still has to check.
 export function captionProblems(caption) {
   const text = String(caption || "").trim();
   if (!text) return ["it is empty"];
-  const problems = [];
+  const problems = voiceProblems(text);
   const words = text.split(/\s+/).length;
   if (words < 15 || words > 30) problems.push(`it is ${words} words, not 15 to 30`);
   if (text.split("\n").filter((l) => l.trim()).length > 2)
     problems.push("it is more than two lines");
-  if (/\p{Extended_Pictographic}/u.test(text)) problems.push("it has an emoji");
-  if (/#\w/.test(text)) problems.push("it has a hashtag");
-  if (/[-\u2010-\u2015]/.test(text.replace(URLS, "")))
-    problems.push("it has a dash outside a link");
+  if (WEB_ADDRESS.test(text))
+    problems.push(
+      "it has a web address: say link in the @adapt_to_life_org bio, and check adapttolife.org/links shows it",
+    );
   return problems;
 }
 
@@ -45,6 +63,9 @@ export function postRow(input, now = new Date().toISOString()) {
   if (!["pack", "update"].includes(p.kind))
     problems.push("kind must be pack or update");
   if (!p.title) problems.push("title is missing");
+  // Not location_tip: a place keeps its own name, hyphens and all.
+  for (const field of ["title", "body", "link_label"])
+    for (const m of voiceProblems(p[field] || "")) problems.push(`${field}: ${m}`);
   const row = {
     id: p.id,
     lane: "crew",

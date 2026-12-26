@@ -5,12 +5,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import worker from "../src/index.js";
 import { handleCrew, LIMITS, networkOf, sweepCrew } from "../src/crew.js";
+import { RATE_LIMITED } from "../src/turnstile.js";
 import {
   captionProblems,
   membersSql,
   postRow,
   postSql,
   removeSql,
+  voiceProblems,
 } from "../scripts/lib/crew-pack.mjs";
 import { sqliteD1 } from "./helpers/form-db.js";
 
@@ -19,7 +21,7 @@ const NOW = Date.parse("2026-12-24T18:00:00Z");
 const HOUR = 3600_000;
 const ORIGIN = "https://adapttolife.org";
 const CAPTION =
-  "Come play with the crew. Learn to Play Hybrid is Saturday, January 30, 1 to 3 p.m. at The Picklr Mount Prospect. It's free and every level is welcome.";
+  "Come play with the crew. Learn to Play Hybrid is Saturday, January 30, 1 to 3 p.m. at The Picklr Mount Prospect. It’s free and every level is welcome.";
 const PACK = {
   id: "picklr",
   kind: "pack",
@@ -101,6 +103,11 @@ async function signIn(email = "one@example.test", opts = {}) {
   assert.equal(r.status, 200, r.data.error);
   return r.set.split(";")[0];
 }
+// Nobody signed in is a plain answer, never a failed request.
+async function assertSignedOut(opts) {
+  const { status, data } = await call("me", opts);
+  assert.deepEqual([status, data], [200, { ok: true, member: null }]);
+}
 
 test("an email on the list gets in, in any case, and is remembered for 90 days", async () => {
   const r = await call("sign-in", { body: { email: " ONE.work@Example.test " } });
@@ -111,8 +118,11 @@ test("an email on the list gets in, in any case, and is remembered for 90 days",
   );
   const cookie = r.set.split(";")[0];
   assert.equal((await call("me", { cookie })).data.member.name, "Test One");
-  assert.equal((await call("me", { cookie, now: NOW + 89 * 24 * HOUR })).status, 200);
-  assert.equal((await call("me", { cookie, now: NOW + 91 * 24 * HOUR })).status, 401);
+  assert.equal(
+    (await call("me", { cookie, now: NOW + 89 * 24 * HOUR })).data.member.name,
+    "Test One",
+  );
+  await assertSignedOut({ cookie, now: NOW + 91 * 24 * HOUR });
   // The database never holds a usable cookie.
   const { token_hash } = env.CREW_DB.sql
     .prepare("SELECT token_hash FROM crew_sessions")
@@ -124,11 +134,8 @@ test("anyone else is refused, and nothing shows without signing in", async () =>
   const r = await call("sign-in", { body: { email: "stranger@example.test" } });
   assert.equal(r.status, 403);
   assert.equal(r.set, null);
-  assert.equal((await call("me")).status, 401);
-  assert.equal(
-    (await call("me", { cookie: `__Host-atl_crew=${"0".repeat(64)}` })).status,
-    401,
-  );
+  await assertSignedOut();
+  await assertSignedOut({ cookie: `__Host-atl_crew=${"0".repeat(64)}` });
   assert.equal(
     (await call("tap", { body: { kind: "video", post: "picklr" } })).status,
     401,
@@ -308,7 +315,7 @@ test("an alert that cannot be sent never blocks the crew", async () => {
 test("removing a person signs them out and keeps them out", async () => {
   const cookie = await signIn();
   env.CREW_DB.sql.exec(removeSql("test-one"));
-  assert.equal((await call("me", { cookie })).status, 401);
+  await assertSignedOut({ cookie });
   assert.equal(
     (await call("sign-in", { body: { email: "one@example.test" } })).status,
     403,
@@ -319,7 +326,7 @@ test("signing out ends that sign-in", async () => {
   const cookie = await signIn();
   const out = await call("sign-out", { cookie, body: {} });
   assert.match(out.set, /Max-Age=0$/);
-  assert.equal((await call("me", { cookie })).status, 401);
+  await assertSignedOut({ cookie });
 });
 
 test("dropping an email from the members file signs that person out; adding one does not", async () => {
@@ -328,9 +335,9 @@ test("dropping an email from the members file signs that person out; adding one 
   env.CREW_DB.sql.exec(
     membersSql([{ ...person, emails: ["two@example.test", "new@example.test"] }]).sql,
   );
-  assert.equal((await call("me", { cookie })).status, 200);
+  assert.ok((await call("me", { cookie })).data.member);
   env.CREW_DB.sql.exec(membersSql([{ ...person, emails: ["new@example.test"] }]).sql);
-  assert.equal((await call("me", { cookie })).status, 401);
+  await assertSignedOut({ cookie });
   assert.equal(
     (await call("sign-in", { body: { email: "two@example.test" } })).status,
     403,
@@ -345,7 +352,7 @@ test("the sweep forgets old activity and expired sign-ins, and keeps the rest", 
     env.CREW_DB.sql.prepare("SELECT COUNT(*) n FROM crew_events").get().n,
     0,
   );
-  assert.equal((await call("me", { cookie, now: NOW + 31 * 24 * HOUR })).status, 200);
+  assert.ok((await call("me", { cookie, now: NOW + 31 * 24 * HOUR })).data.member);
   await sweepCrew(env, NOW + 91 * 24 * HOUR);
   assert.equal(
     env.CREW_DB.sql.prepare("SELECT COUNT(*) n FROM crew_sessions").get().n,
@@ -356,7 +363,7 @@ test("the sweep forgets old activity and expired sign-ins, and keeps the rest", 
 
 test("the site Worker routes to it, and answers plainly before the database is bound", async () => {
   const res = await worker.fetch(new Request(`${ORIGIN}/api/crew/me`), env, {});
-  assert.equal(res.status, 401);
+  assert.deepEqual(await res.json(), { ok: true, member: null });
   assert.equal(res.headers.get("Cache-Control"), "private, no-store");
   assert.equal(
     (await worker.fetch(new Request(`${ORIGIN}/api/crew/me`), {}, {})).status,
@@ -373,26 +380,90 @@ test("an IPv6 home counts as one network", () => {
   assert.equal(networkOf("203.0.113.5"), "203.0.113.5");
 });
 
-test("caption rules: length, lines, emoji, hashtags, dashes", () => {
+test("caption rules: length, lines, web addresses", () => {
   assert.deepEqual(captionProblems(CAPTION), []);
   assert.deepEqual(
     captionProblems(
-      "The 2027 US Open Pickleball lottery opens January 13. It's free to enter and every entry gets the same shot. Dates are at adapttolife.org/us-open-2027.",
+      "The 2027 US Open Pickleball lottery is open January 13 to 19. It’s free to enter and every entry gets the same shot. Link in the @adapt_to_life_org bio.",
     ),
     [],
   );
   assert.match(captionProblems("Too short.")[0], /2 words/);
-  assert.match(captionProblems(`${CAPTION} #pickleball`).join(), /hashtag/);
-  assert.match(captionProblems(CAPTION.replace("free", "free 🎉")).join(), /emoji/);
-  assert.match(
-    captionProblems(CAPTION.replace(". It's", " \u2014 it's")).join(),
-    /dash/,
-  );
-  assert.match(
-    captionProblems(CAPTION.replace("every level", "first-timers")).join(),
-    /dash/,
-  );
   assert.match(captionProblems(CAPTION.replaceAll(". ", ".\n")).join(), /two lines/);
+  for (const address of ["https://a.b/c", "adapttolife.org/links", "bit.ly/x"])
+    assert.match(
+      captionProblems(CAPTION.replace("the crew", address)).join(),
+      /web address/,
+      address,
+    );
+});
+
+test("the house voice: no dashes, emoji, hashtags, or standing and walking words", () => {
+  for (const [text, problem] of [
+    ["The lottery is open \u2014 enter now", /a dash/],
+    ["January 13\u201319", /a dash/],
+    ["Every first-timer is welcome", /a dash/],
+    ["Free 🎉", /an emoji/],
+    ["Go team 🇺🇸", /an emoji/],
+    ["1\ufe0f\u20e3 Save it", /an emoji/],
+    ["Free #pickleball", /a hashtag/],
+    ["Wheelchair and standing players", /standing or walking/],
+    ["Juan walks you through it", /standing or walking/],
+    ["Step up to the line", /standing or walking/],
+    ["Stay on your feet", /standing or walking/],
+  ])
+    assert.match(voiceProblems(text).join(), problem, text);
+  assert.deepEqual(
+    voiceProblems(
+      "We understand. An outstanding night with @adapt_to_life_org, 1 to 3 p.m.",
+    ),
+    [],
+  );
+  // Everything the crew sees is checked, not just captions.
+  const { problems } = postRow({
+    id: "u",
+    kind: "update",
+    title: "Walk in night",
+    body: "Free \u2014 for all",
+    link: "https://adapttolife.org/events",
+    link_label: "Sign up 🎉",
+    live_at: PACK.live_at,
+  });
+  assert.deepEqual(
+    problems.map((p) => p.split(":")[0]),
+    ["title", "body", "link_label"],
+  );
+  assert.deepEqual(postRow({ ...PACK, location_tip: "Winston-Salem" }).problems, []);
+});
+
+test("every word on the page itself keeps the house voice", () => {
+  const html = read("public/crew.html").replace(
+    /<(script|style|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g,
+    "",
+  );
+  const page = [
+    ...html.matchAll(/>([^<]*\w[^<]*)/g),
+    ...html.matchAll(/(?:name="description" content|placeholder)="([^"]+)/g),
+  ].map((m) => m[1].trim());
+  // What the scripts can say: every quoted text with a space in it.
+  const said = ["public/js/crew.js", "src/crew.js"].flatMap((file) =>
+    [
+      ...read(file)
+        .replace(/^\s*\/\/.*$/gm, "")
+        .matchAll(/"((?:[^"\\\n]|\\.)*)"/g),
+    ]
+      .map((m) => m[1])
+      .filter((text) => text.includes(" ") && text !== "private, no-store"),
+  );
+  for (const known of ["Continue", "you@example.com", "Coming up"])
+    assert.ok(page.includes(known), `the check reads "${known}"`);
+  for (const known of [
+    "In Instagram, tap Tag people, then Invite collaborators, and pick us.",
+    "That’s a lot of tries. Please wait an hour, or text Alec.",
+  ])
+    assert.ok(said.includes(known), `the check reads "${known}"`);
+  for (const text of [...page, ...said, RATE_LIMITED.error])
+    assert.deepEqual(voiceProblems(text), [], text);
 });
 
 test("a post file with a mistake is refused in words", () => {

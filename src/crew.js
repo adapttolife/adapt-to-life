@@ -363,8 +363,11 @@ export async function handleCrew(request, env, url, ctx, now = Date.now()) {
     if (action === "sign-in") return await signIn(request, env, ctx, now);
     if (action === "sign-out") return await signOut(request, env);
     const member = await currentMember(request, env, now);
+    // The page asks this on every visit. "Nobody yet" is an answer, not an
+    // error, or every first visit would show a failed request.
+    if (action === "me")
+      return member ? await home(env, member, now) : json({ ok: true, member: null });
     if (!member) return json({ ok: false, error: "Sign in to continue." }, 401);
-    if (action === "me") return await home(env, member, now);
     return await tap(request, env, ctx, member, now);
   } catch (err) {
     console.error("crew request failed:", action, err?.message || err);

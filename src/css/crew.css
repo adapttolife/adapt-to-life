@@ -1,7 +1,36 @@
 /* The athlete portal (public/crew.html). One job per block, in the order a
    thumb reaches them: post a video, send clips, see what is next. */
-.cr-body {
+
+/* Every other page ends in a dark footer, so the site puts night behind the
+   page. This one ends in beige: without this a short page has a black band
+   under it. This stylesheet loads on /crew and nowhere else. */
+html {
   background: var(--canvas);
+}
+.cr-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--canvas);
+}
+
+/* Until the page knows whether to show the form or the videos it draws nothing
+   that would have to move. After a moment it says so, and if the script never
+   arrives the footer still shows how to reach us. */
+#crWait {
+  margin-top: 0; /* any margin here would move the page when this line goes */
+}
+.is-waiting #crWait {
+  animation: cr-late 1ms 0.8s backwards;
+}
+.is-waiting .cr-foot {
+  animation: cr-late 1ms 5s backwards;
+}
+@keyframes cr-late {
+  from {
+    visibility: hidden;
+  }
 }
 .cr-body ::selection {
   background: var(--orange);
@@ -41,7 +70,8 @@
   outline-offset: 2px;
 }
 .cr-main {
-  min-height: 70vh;
+  flex: 1 0 auto;
+  overflow-wrap: anywhere; /* a long word breaks before it leaves its card */
   padding-block: clamp(2.2rem, 6vw, 4rem) clamp(3.5rem, 8vw, 6rem);
 }
 .cr-top .wrap,
@@ -59,12 +89,31 @@
 .cr-main [hidden] {
   display: none !important;
 }
+/* Focus moves here after signing in, so a screen reader says who it is. It is
+   a heading, not a control, so it gets no ring. */
+#crHello:focus {
+  outline: 0;
+}
 .cr-lead {
   margin: 0.9rem 0 0;
-  max-width: 34rem;
+  max-width: 34em;
   color: var(--ink-soft);
-  font-size: 1.12rem;
+  font-size: 1.06em; /* em, so it stays above the body text at every width */
   line-height: 1.5;
+  text-wrap: balance;
+}
+.cr-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--orange-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cr-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* Sign in */
@@ -102,7 +151,8 @@
   justify-content: center;
   font-size: 1.04rem;
 }
-.cr-in .cf-turnstile:not(:empty) {
+/* Always there, so Continue does not drop as the bot check loads. */
+.cr-in .cf-turnstile {
   margin-top: 0.8rem;
 }
 .cr-note {
@@ -137,13 +187,14 @@
 }
 .cr-sec > h2 {
   margin: 0 0 1.1rem;
-  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-size: clamp(1.6rem, 6.4vw, 2.1rem);
 }
 
-/* One video and its four steps */
+/* One video and its four steps. The cover and the title give a little on the
+   smallest phones, so a word like Championships still fits on one line. */
 .cr-pack {
   display: grid;
-  grid-template-columns: 6.6rem minmax(0, 1fr);
+  grid-template-columns: clamp(5rem, 27vw, 6.6rem) minmax(0, 1fr);
   column-gap: 1.1rem;
   padding: 1.1rem;
   border-radius: var(--r-xl);
@@ -167,31 +218,16 @@
   height: 100%;
   object-fit: cover;
 }
-.cr-cover:focus-visible,
-.cr-watch:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
 .cr-title {
   align-self: center;
 }
 .cr-title h3 {
   margin: 0;
-  font-size: clamp(1.45rem, 5vw, 1.95rem);
+  font-size: clamp(1.25rem, 6vw, 1.95rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.028em;
   text-wrap: pretty;
-}
-.cr-watch {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 0.2rem;
-  color: var(--orange-ink);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .cr-steps {
   grid-column: 1 / -1;
@@ -230,7 +266,6 @@
   color: var(--ink);
   font-size: 1.06em;
   white-space: pre-line;
-  overflow-wrap: anywhere;
   user-select: all;
   -webkit-user-select: all;
 }
@@ -243,6 +278,8 @@
 .cr-acts .btn {
   min-height: 48px;
   justify-content: center;
+  text-align: center;
+  white-space: normal; /* in a wider font, two lines and not past the card */
   font-variant-numeric: tabular-nums;
 }
 .cr-acts .btn[aria-disabled="true"] {
@@ -254,14 +291,16 @@
   color: var(--cream);
 }
 .cr-step .cr-status {
+  margin-top: 0.6rem; /* clear of the button above it */
   color: var(--ink);
   font-weight: 600;
 }
 .cr-step .cr-status:empty {
   margin: 0;
 }
-.cr-status a {
-  color: var(--orange-ink);
+.cr-status .cr-link {
+  display: flex; /* a line of its own, under the words */
+  width: fit-content;
 }
 
 /* Send us your clips: the page's one dark block */
@@ -276,7 +315,7 @@
 .cr-send h2 {
   margin: 0;
   color: var(--cream);
-  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-size: clamp(1.6rem, 6.4vw, 2.1rem);
 }
 .cr-send p {
   margin: 0.55rem 0 0;
@@ -309,24 +348,14 @@
   color: var(--ink-soft);
   line-height: 1.5;
 }
-.cr-next a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--orange-ink);
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
 .cr-foot {
-  padding-block: 1.6rem 2rem;
+  padding-block: 1rem 1.4rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.92rem;
 }
-.cr-foot a {
+.cr-foot .cr-link {
   color: var(--ink);
-  font-weight: 600;
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 479px) {

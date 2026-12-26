@@ -187,7 +187,7 @@ html {
 }
 .cr-sec > h2 {
   margin: 0 0 1.1rem;
-  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-size: clamp(1.6rem, 6.4vw, 2.1rem);
 }
 
 /* One video and its four steps. The cover and the title give a little on the
@@ -278,6 +278,8 @@ html {
 .cr-acts .btn {
   min-height: 48px;
   justify-content: center;
+  text-align: center;
+  white-space: normal; /* in a wider font, two lines and not past the card */
   font-variant-numeric: tabular-nums;
 }
 .cr-acts .btn[aria-disabled="true"] {
@@ -289,6 +291,7 @@ html {
   color: var(--cream);
 }
 .cr-step .cr-status {
+  margin-top: 0.6rem; /* clear of the button above it */
   color: var(--ink);
   font-weight: 600;
 }
@@ -312,7 +315,7 @@ html {
 .cr-send h2 {
   margin: 0;
   color: var(--cream);
-  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-size: clamp(1.6rem, 6.4vw, 2.1rem);
 }
 .cr-send p {
   margin: 0.55rem 0 0;

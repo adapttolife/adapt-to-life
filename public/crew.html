@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
-<link rel="stylesheet" href="/css/crew.css?v=c5797561">
+<link rel="stylesheet" href="/css/crew.css?v=3c299cf7">
 <noscript><style>#crWait{display:none}.is-waiting .cr-foot{animation:none}</style></noscript>
 </head>
 <body class="cr-body is-waiting">
@@ -109,7 +109,9 @@ fill="currentColor" stroke="none">
   <div class="wrap">Questions? Text Alec, or email <a class="cr-link" href="mailto:hello@adapttolife.org">hello@adapttolife.org</a>.</div>
 </footer>
 
-<script src="/js/crew.js?v=d97f65ef" defer></script>
+<!-- No defer: Safari runs a deferred script before the stylesheets are in. Until
+     then it knows of no font to wait for, and the words would jump. -->
+<script src="/js/crew.js?v=267f282a"></script>
 <script src="/js/turnstile-lazy.js?v=2cb79a58" defer></script>
 </body>
 </html>

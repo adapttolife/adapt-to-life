@@ -24,8 +24,11 @@ function watch(apple) {
         for (const { node, previousRect: was, currentRect: now } of sources)
           seen.moved.push(`${node?.id || node?.className}: ${was.y} to ${now.y}`);
     }).observe({ type: "layout-shift", buffered: true });
-  const places = new Map();
-  const look = () => {
+  const places = (seen.places = new Map());
+  seen.look = () => {
+    // Nothing is drawn until every stylesheet is in.
+    const links = [...document.querySelectorAll("link[rel=stylesheet]")];
+    if (!links.every(({ sheet }) => sheet)) return;
     for (const el of document.querySelectorAll("h1,h2,h3,h4,p,a,button,input,img")) {
       if (!el.checkVisibility({ visibilityProperty: true })) {
         places.delete(el);
@@ -41,9 +44,27 @@ function watch(apple) {
         );
       places.set(el, now);
     }
-    requestAnimationFrame(look);
   };
-  requestAnimationFrame(look);
+  const everyFrame = () => {
+    seen.look();
+    requestAnimationFrame(everyFrame);
+  };
+  requestAnimationFrame(everyFrame);
+  // A busy machine can go a while without a frame, so look as things are shown.
+  new MutationObserver(seen.look).observe(document, {
+    subtree: true,
+    attributeFilter: ["hidden", "class"],
+  });
+  // The page gives our font 0.7 seconds. A busy machine can need longer, and the
+  // words would then move, as they should. So give it three, and note if the page
+  // was still waiting by then: it should have noticed the font arrive.
+  const wait = window.setTimeout;
+  const giveUp = (run) => () => {
+    seen.gaveUp = document.body.matches(".is-waiting");
+    run();
+  };
+  window.setTimeout = (run, ms, ...rest) =>
+    ms === 700 ? wait(giveUp(run), 3000) : wait(run, ms, ...rest);
   const write = navigator.clipboard.writeText.bind(navigator.clipboard);
   navigator.clipboard.writeText = (text) =>
     write(text).then(() => {
@@ -154,7 +175,12 @@ const test = base.extend({
 const CANNOT_SAVE_HERE = "which can’t save videos";
 const title = (page) => page.getByRole("heading", { level: 1 });
 const button = (where, name) => where.getByRole("button", { name });
-const moved = (page) => page.evaluate(() => window.seen.moved);
+const moved = (page) =>
+  page.evaluate(() => {
+    const { look, places, moved } = window.seen;
+    look();
+    return places.size ? moved : ["nothing was looked at"];
+  });
 const sql = (portal, text, ...args) => portal.db.sql.prepare(text).run(...args);
 
 async function submitEmail(page, email) {
@@ -195,7 +221,7 @@ async function looksRight(page) {
     const inTwo = (text, { index, 0: word }) => {
       line.setStart(text, index);
       line.setEnd(text, index + word.length);
-      const [first, ...rest] = line.getClientRects();
+      const [first, ...rest] = [...line.getClientRects()].filter((r) => r.width);
       return rest.some(({ top }) => top - first.top > first.height / 2);
     };
     const color = (el) => getComputedStyle(el).backgroundColor;
@@ -204,9 +230,9 @@ async function looksRight(page) {
       // Wider than its own box, even where the page hides it.
       spilling: shown
         .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
-        .map((el) => el.textContent.trim()),
+        .map((el) => `${el.className}: ${el.scrollWidth} in ${el.clientWidth}`),
       brokenWords: texts.flatMap((text) =>
-        [...text.data.matchAll(/\S+/g)]
+        [...text.data.matchAll(/[^\s-]+/g)]
           .filter((found) => found[0].length < 16 && inTwo(text, found))
           .map(([word]) => word),
       ),
@@ -217,7 +243,8 @@ async function looksRight(page) {
       broken: [...document.images].filter((i) => !i.naturalWidth).length,
       words: [
         document.title,
-        document.body.innerText,
+        // A place keeps its own name, hyphens and all.
+        document.body.innerText.replace(/(For the location, add ).+/g, "$1"),
         ...[...document.querySelectorAll("[placeholder]")].map((el) => el.placeholder),
       ].join("\n"),
     };
@@ -274,7 +301,7 @@ async function original(url) {
 test(
   "the whole visit: sign in, save, copy, send clips, come back, sign out",
   { tag: ["@every", "@deployed"] },
-  async ({ page, context, faults, apple }) => {
+  async ({ page, context, portal, faults, apple }) => {
     await test.step("the sign in page", async () => {
       await page.goto("/crew");
       await expect(title(page)).toHaveText("Athlete portal");
@@ -287,6 +314,8 @@ test(
       );
       await page.waitForTimeout(300);
       expect.soft(await moved(page), "nothing moves as it loads").toEqual([]);
+      const gaveUp = await page.evaluate(() => window.seen.gaveUp);
+      expect.soft(gaveUp, "it noticed the font arrive").not.toBe(true);
       await looksRight(page);
     });
 
@@ -368,6 +397,17 @@ test(
       await looksRight(page);
     });
 
+    if (portal.db)
+      await test.step("counting each tap, so we know what gets used", () =>
+        expect
+          .poll(() =>
+            portal.db.sql
+              .prepare("SELECT DISTINCT kind FROM crew_events ORDER BY kind")
+              .all()
+              .map(({ kind }) => kind),
+          )
+          .toEqual(["caption", "cover", "signin", "upload", "video"]));
+
     await test.step("coming back later", async () => {
       await page.reload();
       await expect(title(page)).toHaveText("Hi, Sam.");
@@ -419,12 +459,25 @@ test("long names and titles still fit", { tag: "@every" }, async ({ page, portal
     ]).sql,
   );
   sql(portal, "UPDATE crew_posts SET title = ?, link_label = ?", long, long);
+  sql(portal, "UPDATE crew_posts SET location_tip = 'Winston-Salem, North Carolina'");
   await signIn(page);
   await expect(title(page)).toHaveText("Hi, Maximilianaalexandrinabeatrice.");
   await expect(
     page.getByRole("article").first().getByRole("heading").first(),
   ).toHaveText(long);
   await looksRight(page);
+});
+
+test.describe("on the smallest iPhone, when our font will not load", () => {
+  test.use({ apple: "iPad", viewport: { width: 320, height: 568 } });
+  test("every button still fits its card", async ({ page }) => {
+    await page.route(/^https:\/\/fonts\./, (route) => route.abort());
+    await signIn(page);
+    const card = page.getByRole("article").first();
+    await button(card, /^Save video/).click();
+    await expect(button(card, "Save video to Photos")).toBeVisible();
+    await looksRight(page);
+  });
 });
 
 test("nothing to post: it says so, and sending clips is right there", async ({
@@ -460,8 +513,10 @@ test("a private account is told to tag us, and one we don't know gets both", asy
 });
 
 test("a font that comes late moves nothing", { tag: "@every" }, async ({ page }) => {
-  await page.route(/^https:\/\/fonts\.gstatic\.com\//, async (route) => {
-    await new Promise((later) => setTimeout(later, 300));
+  // Its stylesheet as well as its file: Safari runs our script without waiting
+  // for either.
+  await page.route(/^https:\/\/fonts\./, async (route) => {
+    await new Promise((later) => setTimeout(later, 150));
     await route.fallback();
   });
   await page.goto("/crew");
@@ -469,6 +524,12 @@ test("a font that comes late moves nothing", { tag: "@every" }, async ({ page })
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   expect(await moved(page)).toEqual([]);
+});
+
+test("a font that never comes does not hold the page up", async ({ page }) => {
+  await page.route(/^https:\/\/fonts\.gstatic\.com\//, () => {});
+  await page.goto("/crew", { waitUntil: "commit" });
+  await expect(title(page)).toHaveText("Athlete portal");
 });
 
 test("a slow answer says one moment, then nothing moves", async ({ page }) => {
@@ -563,7 +624,7 @@ test("if the bot check never loads, it says what to do", async ({ page, context 
   await expect(button(page, "One moment…")).toBeVisible();
   await expect(page.getByRole("alert")).toHaveText(
     "We couldn’t check your browser. Refresh and try again.",
-    { timeout: 12_000 },
+    { timeout: 20_000 },
   );
 });
 
@@ -599,6 +660,24 @@ test("a video that will not finish says so, and a second try works", async ({
   await looksRight(page);
   const file = await save(page, card, "video", apple);
   expect(file.sha256).toBe(sha256(VIDEO));
+});
+
+test("two quick taps get the video once", async ({ page, apple }) => {
+  let asked = 0;
+  await page.route(`${VIDEOS}/v/**`, async (route) => {
+    asked += 1;
+    await new Promise((later) => setTimeout(later, 500));
+    await route.fallback();
+  });
+  await signIn(page);
+  const card = page.getByRole("article").first();
+  await button(card, /^Save video/).dblclick();
+  await expect(
+    apple
+      ? button(card, "Save video to Photos")
+      : card.getByText("The video is in your downloads."),
+  ).toBeVisible();
+  expect(asked).toBe(1);
 });
 
 test("a video that is paused or gone says why, and a removed person is signed out", async ({

@@ -393,8 +393,8 @@
     });
   });
 
-  // The words wait a moment for our font, or they would jump when it lands. On
-  // a slow connection they come in the phone's own font instead.
+  // The words wait a moment for our font, or they would jump when it lands (see
+  // crew.html). On a slow connection they come in the phone's own font instead.
   var font = Promise.race([
     Promise.resolve(document.fonts && document.fonts.load("1em 'Sofia Sans'")),
     new Promise(function (done) {

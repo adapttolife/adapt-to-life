@@ -57,7 +57,7 @@ export default defineConfig({
   outputDir: path.join(tmpdir(), "check-crew"),
   fullyParallel: true,
   // Staging takes six sign-ins a minute, so a deployed run goes one at a time.
-  workers: deployed ? 1 : 4,
+  workers: deployed ? 1 : 2,
   timeout: deployed ? 90_000 : 30_000,
   quiet: true,
   reporter: "list",

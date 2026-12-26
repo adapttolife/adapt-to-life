@@ -255,7 +255,12 @@
   .p4-story .prose + .prose{ margin-top:0.9rem; }
   .p4-story .statement + .prose{ margin-top:1.1rem; }
   .p4-story .p4-actions{ margin-top:1.5rem; }
+  .p4-crest{ margin-top:clamp(2.4rem,5vw,3.8rem); padding-top:clamp(2rem,4vw,3rem); border-top:2px solid var(--ink); display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(1.4rem,3.4vw,2.6rem); align-items:center; }
+  .p4-crest-mark{ width:clamp(88px,10vw,122px); height:auto; display:block; flex:none; }
+  .p4-crest h3{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.4vw,1.95rem); line-height:1.06; letter-spacing:-0.02em; text-wrap:balance; }
+  .p4-crest .prose{ margin-top:0.65rem; max-width:56ch; color:var(--ink-soft); }
   @media (max-width:860px){ .p4-story{ grid-template-columns:1fr; } }
+  @media (max-width:640px){ .p4-crest{ grid-template-columns:1fr; gap:1.1rem; } .p4-crest-mark{ width:96px; } }
 
   /* 5. Cost and paying for it. */
   .p4-cost{ background:var(--canvas); }
@@ -564,6 +569,15 @@ fill="currentColor" stroke="none">
         <div class="p4-actions"><a class="btn" href="https://per4max.com/?utm_source=adapttolife&amp;utm_medium=partner&amp;utm_campaign=per4max_partner&amp;utm_content=story" target="_blank" rel="noopener" data-out="per4max-site-story">Visit PER4MAX</a></div>
       </div>
     </div>
+    <div class="wrap">
+      <div class="p4-crest reveal">
+        <img class="p4-crest-mark" src="/images/per4max/team-per4max-pickleball-crest.svg" alt="Team PER4MAX Pickleball shield: solid silhouette of a wheelchair pickleball athlete modeled on Juan Ortiz swinging a paddle with a perforated ball inside the Team PER4MAX crest" width="661" height="1024" loading="lazy" decoding="async">
+        <div>
+          <h3>A pickleball shield for Team PER4MAX.</h3>
+          <p class="prose">PER4MAX uses the same solid-silhouette shield for basketball, tennis, football and softball. We drew a pickleball version modeled on Juan Ortiz in his chair, ready for our crew&rsquo;s gear and for Team PER4MAX.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 5. COST. The range is our own guide's (/sport-wheelchair-cost). PER4MAX's
@@ -591,6 +605,7 @@ fill="currentColor" stroke="none">
         <dl class="reveal">
           <div><dt>Borrow first</dt><dd>Some programs keep sport chairs to try. <a href="/adaptive-sports-near-me">Find one near you</a> and ask before you buy.</dd></div>
           <div><dt>Challenged Athletes Foundation</dt><dd>Equipment grants for people with a permanent physical disability. PER4MAX is one of its preferred vendors, and the foundation pays the vendor directly. Applications are closed and <a href="https://www.challengedathletes.org/grants/adaptive-sports-equipment-grants/" target="_blank" rel="noopener">open again in fall 2027</a>.</dd></div>
+          <div><dt>Kelly Brush Foundation</dt><dd>Active Fund grants for U.S. residents with paralysis from a spinal cord injury, covering sport chairs and other adaptive gear. The foundation pays equipment vendors directly and does not reimburse past purchases. <a href="https://kellybrushfoundation.org/theactivefund" target="_blank" rel="noopener">Read the Active Fund guidelines</a>.</dd></div>
           <div><dt>Veterans Affairs</dt><dd>PER4MAX works with VA hospitals. Veterans can ask the prosthetics office at their VA medical center about sports equipment.</dd></div>
           <div><dt>The Hustle &amp; Heart Fund</dt><dd>Our own fund supports equipment, training, and travel. We raise for sport chairs one athlete at a time. <a href="/apply">Apply for support</a>.</dd></div>
         </dl>

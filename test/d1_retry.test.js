@@ -46,15 +46,19 @@ test("isTransientD1Error matches Cloudflare D1 platform blips and rejects SQL/sc
   assert.equal(isTransientD1Error(null), false);
 });
 
-test("withD1Retry retries transient D1 errors with backoff, warns, and succeeds when D1 recovers", async (t) => {
+test("withD1Retry retries transient D1 errors with backoff, logs at info without error keywords, and succeeds when D1 recovers", async (t) => {
+  const logs = [];
   const warnings = [];
+  const errors = [];
+  t.mock.method(console, "log", (...args) => logs.push(args.join(" ")));
   t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
+  t.mock.method(console, "error", (...args) => errors.push(args.join(" ")));
   let calls = 0;
   const waits = [];
   const value = await withD1Retry(
     async () => {
       calls++;
-      if (calls < 3) {
+      if (calls < 4) {
         throw new Error("D1_ERROR: internal error; reference = e_test_123");
       }
       return "ok";
@@ -62,13 +66,24 @@ test("withD1Retry retries transient D1 errors with backoff, warns, and succeeds 
     { sleep: async (ms) => waits.push(ms), random: () => 0 },
   );
 
+  assert.equal(MAX_ATTEMPTS, 4);
   assert.equal(value, "ok");
-  assert.equal(calls, 3);
-  assert.deepEqual(waits, [250, 500]);
-  assert.equal(warnings.length, 2, "each absorbed retry emits a console.warn");
+  assert.equal(calls, 4);
+  assert.deepEqual(waits, [500, 1000, 2000]);
+  assert.equal(logs.length, 3, "each absorbed retry emits an info console.log");
+  assert.equal(warnings.length, 0, "absorbed retries must not emit console.warn");
+  assert.equal(errors.length, 0, "absorbed retries must not emit console.error");
+  for (const line of logs) {
+    assert.doesNotMatch(
+      line,
+      /error|d1_error/i,
+      "retry info log avoids error keywords that trigger log-based issue alerts",
+    );
+  }
 });
 
-test("withD1Retry gives up after MAX_ATTEMPTS on sustained D1 outages", async () => {
+test("withD1Retry gives up after MAX_ATTEMPTS on sustained D1 outages", async (t) => {
+  t.mock.method(console, "log", () => {});
   let calls = 0;
   await assert.rejects(
     withD1Retry(
@@ -349,7 +364,7 @@ test("QR gift sync recovers from a transient D1 internal error", async () => {
 });
 
 test("refund lookup and followup scheduling retry transient D1 errors instead of silently skipping", async (t) => {
-  t.mock.method(console, "warn", () => {});
+  t.mock.method(console, "log", () => {});
   let refundAttempts = 0;
   let followupAttempts = 0;
   const db = {
@@ -406,7 +421,7 @@ test("refund lookup and followup scheduling retry transient D1 errors instead of
 const noSleep = { sleep: async () => {}, random: () => 0 };
 
 test("sweepSignups retries transient D1 network loss and skips UPDATE RETURNING in steady state", async (t) => {
-  t.mock.method(console, "warn", () => {});
+  t.mock.method(console, "log", () => {});
   let stuckChecks = 0;
   let dueChecks = 0;
   let updates = 0;
@@ -452,7 +467,7 @@ test("sweepSignups retries transient D1 network loss and skips UPDATE RETURNING 
 });
 
 test("sweepSignups does not blindly retry UPDATE RETURNING when a stuck running row exists", async (t) => {
-  t.mock.method(console, "warn", () => {});
+  t.mock.method(console, "log", () => {});
   let updates = 0;
   const db = {
     prepare(sql) {
@@ -490,7 +505,7 @@ test("sweepSignups does not blindly retry UPDATE RETURNING when a stuck running 
 });
 
 test("sibling scheduled cron sweepers recover from transient D1 errors", async (t) => {
-  t.mock.method(console, "warn", () => {});
+  t.mock.method(console, "log", () => {});
   const failOnce = (msg = "D1_ERROR: Network connection lost.") => {
     const counts = new Map();
     return (key) => {

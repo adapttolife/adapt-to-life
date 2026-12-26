@@ -17,6 +17,11 @@ export const MAX_METRICS_WINDOW_DAYS = 365;
 export const MAX_ACCOUNT_SCOPE_BATCH = 25;
 export const WATCH_HUB_VIDEO_RE = /^https:\/\/videos\.adapttolife\.org\/v\/[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\.mp4$/;
 export const WATCH_HUB_POSTER_RE = /^https:\/\/videos\.adapttolife\.org\/poster\/[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\.jpg$/;
+export const PUBLIC_IMAGE_JPEG_RE =
+  /^https:\/\/(?:videos\.adapttolife\.org\/(?:poster|i)\/|adapttolife\.org\/images\/|media\.zernio\.com\/)[^\s"']+\.jpe?g$/i;
+const DRIVE_HOST_RE = /(?:^|\.)(?:drive|docs)\.google\.com$/i;
+const VIDEO_EXT_RE = /\.(?:mp4|mov|m4v|webm)$/i;
+const IMAGE_EXT_RE = /\.(?:jpe?g|png|webp|gif)$/i;
 
 const CANONICAL_PLATFORMS = new Set(["instagram", "facebook", "linkedin", "twitter", "youtube"]);
 const STAGE_A_FORBIDDEN_KEYS = [
@@ -35,7 +40,6 @@ const STAGE_A_ALLOWED_INPUT_KEYS = new Set([
   "isDraft",
   "externalId",
   "tags",
-  "hashtags",
   "mentions",
   "metadata",
   "profileId",
@@ -48,6 +52,26 @@ const STAGE_A_ALLOWED_PLATFORM_KEYS = new Set([
   "customMedia",
   "platformOptions",
 ]);
+const IG_ALLOWED_PLATFORM_OPTIONS = new Set([
+  "contentType",
+  "shareToFeed",
+  "collaborators",
+  "userTags",
+  "locationId",
+  "thumbnailUrl",
+  "thumbOffset",
+  "audioName",
+  "firstComment",
+  "trialParams",
+  "isAiGenerated",
+  "commentsEnabled",
+  "muteAudio",
+  "audioConfiguration",
+  "poll",
+  "isPaidPartnership",
+  "brandedContentSponsors",
+]);
+const IG_STORY_ALLOWED_OPTIONS = new Set(["contentType", "userTags", "isAiGenerated", "muteAudio"]);
 const UUID_NAMESPACE_URL = Buffer.from("6ba7b8119dad11d180b400c04fd430c8", "hex");
 
 export function normalizeZernioPlatform(raw) {
@@ -66,11 +90,16 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+/** Canonical SHA-256 hex digest of a Stage A payload (binds approval references to exact content). */
+export function computePayloadSha(body) {
+  return createHash("sha256").update(stableJson(body)).digest("hex");
+}
+
 /** Deterministic RFC 4122 UUIDv5 Idempotency-Key over postId + body sha16. */
 export function buildIdempotencyKey(externalId, body) {
   const postId = String(externalId || "").trim();
   if (!postId) throw new Error("EMPTY_EXTERNAL_ID: externalId is required for Idempotency-Key.");
-  const bodySha16 = createHash("sha256").update(stableJson(body)).digest("hex").slice(0, 16);
+  const bodySha16 = computePayloadSha(body).slice(0, 16);
   const name = `adapttolife.org/social/${postId}/${bodySha16}`;
   const hash = createHash("sha1").update(UUID_NAMESPACE_URL).update(name).digest();
   hash[6] = (hash[6] & 0x0f) | 0x50;
@@ -335,12 +364,144 @@ export function summarizeAnalytics(posts, { days = null, now = new Date() } = {}
   return { days, totals, byPlatform, topPosts };
 }
 
+function assertNoDriveUrl(url, label) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error(`MEDIA_NOT_WATCH_HUB: ${label} must be a valid https:// URL, got "${url}".`);
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error(`MEDIA_NOT_WATCH_HUB: ${label} must use https://, got "${url}".`);
+  }
+  if (DRIVE_HOST_RE.test(parsed.hostname)) {
+    throw new Error(`MEDIA_NOT_WATCH_HUB: Google Drive links are banned in ${label}, got "${url}".`);
+  }
+  return parsed;
+}
+
+function validateMediaList(items, label = "mediaItems") {
+  const out = [];
+  for (const item of items) {
+    const type = item?.type === "image" ? "image" : "video";
+    const url = String(item?.url || "").trim();
+    const parsed = assertNoDriveUrl(url, label);
+    if (type === "video") {
+      if (IMAGE_EXT_RE.test(parsed.pathname)) {
+        throw new Error(`MEDIA_INVALID: type="video" cannot point to an image URL ("${url}").`);
+      }
+      if (!WATCH_HUB_VIDEO_RE.test(url)) {
+        throw new Error(
+          `MEDIA_NOT_WATCH_HUB: Zernio video media must be a Watch Hub URL (https://videos.adapttolife.org/v/<slug>.mp4), got "${url}".`,
+        );
+      }
+    } else {
+      if (VIDEO_EXT_RE.test(parsed.pathname)) {
+        throw new Error(`MEDIA_INVALID: type="image" cannot point to a video URL ("${url}").`);
+      }
+      if (!PUBLIC_IMAGE_JPEG_RE.test(url)) {
+        throw new Error(
+          `MEDIA_NOT_WATCH_HUB: Zernio image media must be a public ATL/Zernio JPEG (.jpg/.jpeg) URL, got "${url}".`,
+        );
+      }
+    }
+    const clean = { type, url };
+    if (item.thumbnail) {
+      const thumb = String(item.thumbnail).trim();
+      if (!WATCH_HUB_POSTER_RE.test(thumb)) {
+        throw new Error(`MEDIA_NOT_WATCH_HUB: thumbnail must be a Watch Hub poster URL, got "${thumb}".`);
+      }
+      clean.thumbnail = thumb;
+    }
+    if (typeof item.altText === "string" && item.altText.trim()) {
+      clean.altText = item.altText.trim();
+    }
+    out.push(clean);
+  }
+  return out;
+}
+
+function validateInstagramPlatformOptions(opts, mediaItems) {
+  if (!opts || typeof opts !== "object" || Array.isArray(opts)) {
+    throw new Error("INVALID_COMBINATION: Instagram platformOptions must be an object.");
+  }
+  const clean = { ...opts };
+  const isStory = clean.contentType === "story";
+  const isCarousel = mediaItems.length > 1;
+  const isSinglePhoto = !isStory && mediaItems.length === 1 && mediaItems[0]?.type === "image";
+  const isReel = !isStory && mediaItems.length === 1 && mediaItems[0]?.type === "video";
+  const isVideoStory = isStory && mediaItems.length === 1 && mediaItems[0]?.type === "video";
+
+  for (const key of Object.keys(clean)) {
+    if (!IG_ALLOWED_PLATFORM_OPTIONS.has(key)) {
+      throw new Error(`UNKNOWN_FIELD: Instagram platformOptions.${key} is refused by Zernio API v2.`);
+    }
+    if (isStory && !IG_STORY_ALLOWED_OPTIONS.has(key)) {
+      throw new Error(`INVALID_COMBINATION: Instagram Story forbids platformOptions.${key}.`);
+    }
+  }
+  if (clean.isAiGenerated !== undefined && clean.isAiGenerated !== false) {
+    throw new Error("BRAND_RULE: platformOptions.isAiGenerated must be false or omitted for Adapt To Life.");
+  }
+  clean.isAiGenerated = false;
+
+  if (clean.collaborators !== undefined) {
+    if (!Array.isArray(clean.collaborators) || clean.collaborators.length > 3) {
+      throw new Error("INVALID_COMBINATION: Instagram collaborators allows at most 3 usernames.");
+    }
+  }
+  if (clean.trialParams !== undefined) {
+    if (!isReel) {
+      throw new Error("INVALID_COMBINATION: trialParams is only allowed on Reels.");
+    }
+    if (clean.trialParams?.graduationStrategy !== "MANUAL") {
+      throw new Error('INVALID_COMBINATION: trialParams.graduationStrategy must be "MANUAL" (never SS_PERFORMANCE).');
+    }
+  }
+  if (clean.locationId !== undefined && !/^\d+$/.test(String(clean.locationId))) {
+    throw new Error(`INVALID_COMBINATION: locationId must be a numeric Facebook Page ID, got "${clean.locationId}".`);
+  }
+  if (clean.thumbnailUrl !== undefined) {
+    if (!isReel) {
+      throw new Error("INVALID_COMBINATION: thumbnailUrl is only allowed on Reels.");
+    }
+    assertNoDriveUrl(String(clean.thumbnailUrl).trim(), "platformOptions.thumbnailUrl");
+  }
+  if (clean.commentsEnabled === false && clean.firstComment) {
+    throw new Error("INVALID_COMBINATION: firstComment cannot be set when commentsEnabled is false.");
+  }
+  if (clean.userTags !== undefined) {
+    if (!Array.isArray(clean.userTags)) {
+      throw new Error("INVALID_COMBINATION: userTags must be an array.");
+    }
+    for (const tag of clean.userTags) {
+      if (!tag?.username) throw new Error("INVALID_COMBINATION: each userTag requires username.");
+      if (isSinglePhoto || isCarousel || isVideoStory) {
+        const xOk = typeof tag.x === "number" && tag.x >= 0 && tag.x <= 1;
+        const yOk = typeof tag.y === "number" && tag.y >= 0 && tag.y <= 1;
+        if (!xOk || !yOk) {
+          throw new Error("INVALID_COMBINATION: userTags require x and y in 0..1 on photos, carousels, and video Stories.");
+        }
+      }
+      if (isCarousel) {
+        const idx = tag.mediaIndex ?? 0;
+        if (!Number.isInteger(idx) || idx < 0 || idx >= mediaItems.length) {
+          throw new Error(`INVALID_COMBINATION: carousel userTag mediaIndex ${idx} is out of range.`);
+        }
+      }
+    }
+  }
+  return clean;
+}
+
 /**
  * Stage A (unattended draft staging) per Zernio OpenAPI v2 (`POST /v2/posts`):
  * Always emits `isDraft: true` ONLY — never combines `isDraft` with
  * `requiresApproval` (invalid per Zernio OpenAPI), refuses `publishNow`,
- * `scheduledFor`, `queuedFromProfile`, `queueId`, `dryRun`, unknown fields
- * (including v1's `platformSpecificData` — use `platformOptions`), and Drive URLs.
+ * `scheduledFor`, `queuedFromProfile`, `queueId`, `dryRun`, `hashtags`,
+ * unknown fields (including v1's `platformSpecificData` — use `platformOptions`),
+ * and Drive URLs. Validates Instagram `platformOptions` per format and promotes
+ * Reel Watch Hub posters into `platformOptions.thumbnailUrl`.
  */
 export function buildSafeDraftPostPayload(input) {
   if (!input || typeof input !== "object") {
@@ -370,13 +531,13 @@ export function buildSafeDraftPostPayload(input) {
     }
   }
 
-  const content = String(input.content || "").trim();
-  if (!content) {
-    throw new Error("EMPTY_CONTENT: Post content is required.");
-  }
   if (!Array.isArray(input.platforms) || input.platforms.length === 0) {
     throw new Error("UNKNOWN_ACCOUNT: At least one target platform with accountId is required.");
   }
+
+  const rawMediaItems = Array.isArray(input.mediaItems) && input.mediaItems.length > 0
+    ? validateMediaList(input.mediaItems, "mediaItems")
+    : [];
 
   const platforms = input.platforms.map((target) => {
     if (!target?.platform || !target?.accountId) {
@@ -395,45 +556,46 @@ export function buildSafeDraftPostPayload(input) {
     }
     const platform = normalizeZernioPlatform(target.platform);
     const out = { platform, accountId: String(target.accountId).trim() };
-    if (target.platformOptions && typeof target.platformOptions === "object") {
+    if (target.customContent !== undefined) out.customContent = target.customContent;
+    let effectiveMedia = rawMediaItems;
+    if (target.customMedia !== undefined) {
+      if (!Array.isArray(target.customMedia) || target.customMedia.length === 0) {
+        throw new Error("MEDIA_INVALID: customMedia must be a non-empty array.");
+      }
+      out.customMedia = validateMediaList(target.customMedia, "customMedia");
+      effectiveMedia = out.customMedia;
+    }
+    if (platform === "instagram") {
+      if (effectiveMedia.length === 0) {
+        throw new Error("INSTAGRAM_NEEDS_MEDIA: Instagram drafts require at least one validated media item.");
+      }
+      const rawOpts = { ...(target.platformOptions && typeof target.platformOptions === "object" ? target.platformOptions : {}) };
+      // Auto-promote Watch Hub Reel poster into platformOptions.thumbnailUrl (where Meta/Zernio v2 reads it)
+      const isReel = rawOpts.contentType !== "story" && effectiveMedia.length === 1 && effectiveMedia[0]?.type === "video";
+      if (isReel && !rawOpts.thumbnailUrl && effectiveMedia[0].thumbnail) {
+        rawOpts.thumbnailUrl = effectiveMedia[0].thumbnail;
+      }
+      out.platformOptions = validateInstagramPlatformOptions(rawOpts, effectiveMedia);
+    } else if (target.platformOptions && typeof target.platformOptions === "object") {
       out.platformOptions = { ...target.platformOptions };
     }
-    if (target.customContent !== undefined) out.customContent = target.customContent;
-    if (target.customMedia !== undefined) out.customMedia = target.customMedia;
     return out;
   });
 
-  const mediaItems = [];
-  if (Array.isArray(input.mediaItems) && input.mediaItems.length > 0) {
-    for (const item of input.mediaItems) {
-      const url = String(item?.url || "").trim();
-      if (!WATCH_HUB_VIDEO_RE.test(url)) {
-        throw new Error(
-          `MEDIA_NOT_WATCH_HUB: Zernio media must be a Watch Hub URL (https://videos.adapttolife.org/v/<slug>.mp4), got "${url}".`,
-        );
-      }
-      const clean = { type: item.type === "image" ? "image" : "video", url };
-      if (item.thumbnail) {
-        const thumb = String(item.thumbnail).trim();
-        if (!WATCH_HUB_POSTER_RE.test(thumb)) {
-          throw new Error(`MEDIA_NOT_WATCH_HUB: thumbnail must be a Watch Hub poster URL, got "${thumb}".`);
-        }
-        clean.thumbnail = thumb;
-      }
-      mediaItems.push(clean);
-    }
-  }
-
-  if (platforms.some((p) => p.platform === "instagram") && mediaItems.length === 0) {
-    throw new Error("INSTAGRAM_NEEDS_MEDIA: Instagram drafts require at least one Watch Hub media item.");
+  const allIgStories = platforms.every(
+    (p) => p.platform === "instagram" && p.platformOptions?.contentType === "story",
+  );
+  const content = String(input.content || "").trim();
+  if (!allIgStories && !content) {
+    throw new Error("EMPTY_CONTENT: Post content is required.");
   }
 
   const body = {
-    content,
+    content: allIgStories ? "" : content,
     platforms,
     isDraft: true,
   };
-  if (mediaItems.length > 0) body.mediaItems = mediaItems;
+  if (rawMediaItems.length > 0) body.mediaItems = rawMediaItems;
   if (input.externalId) body.externalId = String(input.externalId).trim();
   if (Array.isArray(input.tags) && input.tags.length > 0) body.tags = input.tags;
   if (input.metadata && typeof input.metadata === "object") body.metadata = input.metadata;
@@ -485,28 +647,61 @@ export function buildReviewDecisionPayload({ decision, alecYes, comment } = {}) 
   return payload;
 }
 
-/** Stage A write via `POST /v2/posts` (`client.v2.posts.createPost`). */
+/** Stage A write via `POST /v2/posts` (`client.v2.posts.createPost`). Asserts returned status is `draft`. */
 export async function createSafeDraftPost(client, input) {
   const body = buildSafeDraftPostPayload(input);
   const idempotencyKey = body.externalId ? buildIdempotencyKey(body.externalId, body) : undefined;
-  return withV2Retry(() =>
+  const post = await withV2Retry(() =>
     client.v2.posts.createPost({ body, ...(idempotencyKey ? { idempotencyKey } : {}) }),
   );
+  if (post?.status && post.status !== "draft") {
+    throw new Error(`STAGE_A_NOT_DRAFT: expected status="draft" after Stage A create, got "${post.status}".`);
+  }
+  return post;
 }
 
-/** Stage B write via `PATCH /v2/posts/{postId}` (`client.v2.posts.updatePost`). */
+/**
+ * Stage B write via `PATCH /v2/posts/{postId}` (`client.v2.posts.updatePost`).
+ * Asserts returned status is `pending_approval`; if Zernio returns `scheduled`
+ * (ignoring requiresApproval), immediately rolls back to `{ isDraft: true }` and throws.
+ */
 export async function holdPostForApproval(client, postId, input, opts = {}) {
   const body = buildHoldForApprovalUpdate(input, opts);
-  return withV2Retry(() => client.v2.posts.updatePost({ path: { postId }, body }));
+  const updated = await withV2Retry(() => client.v2.posts.updatePost({ path: { postId }, body }));
+  if (updated?.status && updated.status !== "pending_approval") {
+    if (updated.status === "scheduled" && client.v2?.posts?.updatePost) {
+      await withV2Retry(() =>
+        client.v2.posts.updatePost({ path: { postId }, body: { isDraft: true } }),
+      );
+    }
+    throw new Error(
+      `STAGE_B_DID_NOT_HOLD: expected status="pending_approval" after Stage B PATCH, got "${updated.status}" (reverted to draft if scheduled).`,
+    );
+  }
+  return updated;
 }
 
 /**
  * Stage C write via `POST /v2/posts/{postId}/reviews` (`client.v2.posts.createPostReview`).
- * If approving a post whose `scheduledFor` has passed starts an async publish job (202),
- * polls `GET /v2/jobs/job_post_{postId}` via `client.v2.waitForJob` until it finishes.
+ * Refuses to approve inside the 10-minute lead window if `scheduledFor` is supplied (approving
+ * a past or imminent `scheduledFor` publishes immediately). If approving starts an async publish
+ * job (202), polls `GET /v2/jobs/job_post_{postId}` via `client.v2.waitForJob` until it finishes.
  */
-export async function reviewHeldPost(client, postId, input, { waitForJob = true, timeoutMs = 120_000 } = {}) {
+export async function reviewHeldPost(
+  client,
+  postId,
+  input,
+  { waitForJob = true, timeoutMs = 120_000, scheduledFor = null, now = new Date() } = {},
+) {
   const body = buildReviewDecisionPayload(input);
+  if (body.decision === "approve" && scheduledFor) {
+    const ts = Date.parse(String(scheduledFor));
+    if (!Number.isFinite(ts) || ts < now.getTime() + MIN_SCHEDULE_LEAD_MS) {
+      throw new Error(
+        "SCHEDULE_TOO_SOON: refusing Stage C approve inside 10 minutes of scheduledFor (re-schedule first).",
+      );
+    }
+  }
   const post = await withV2Retry(() => client.v2.posts.createPostReview({ path: { postId }, body }));
   if (waitForJob && post?.status === "publishing" && post?.id && client.v2?.waitForJob) {
     const job = await client.v2.waitForJob(`job_post_${post.id}`, { timeoutMs });

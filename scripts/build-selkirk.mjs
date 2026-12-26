@@ -38,11 +38,13 @@ function formatSeconds(sec) {
 
 function renderLessonCard(lesson, series) {
   const isJuan = lesson.voice === "juan";
-  const voiceClass = isJuan ? "skg-voice skg-voice--juan" : "skg-voice skg-voice--preview";
+  const voiceClass = isJuan
+    ? "skg-voice skg-voice--juan"
+    : "skg-voice skg-voice--preview";
   const aria = `Lesson ${lesson.code}: ${lesson.title}. ${series.title}, ${lesson.duration} seconds, ${lesson.voiceLabel}, captions on screen.`;
   return `        <li class="skg-card" data-voice="${esc(lesson.voice)}" data-series="${esc(series.id)}" data-code="${esc(lesson.code)}">
           <figure>
-            <video controls playsinline preload="none" poster="${esc(lesson.poster)}" width="720" height="1280" src="${esc(lesson.video)}" aria-label="${esc(aria)}"></video>
+            <video controls playsinline preload="none" data-lazy-poster="${esc(lesson.poster)}" width="720" height="1280" src="${esc(lesson.video)}" aria-label="${esc(aria)}"></video>
             <figcaption>
               <div class="skg-card-top">
                 <span class="skg-code">${esc(lesson.code)}</span>
@@ -87,12 +89,10 @@ export function renderSelkirkGallery() {
   );
   const previewCount = totalLessons - juanCount;
 
-  const headerDark = shell.header.replace(
-    /<header class="nav([^"]*)">/,
-    (_, rest) =>
-      rest.includes("over-dark")
-        ? `<header class="nav${rest}">`
-        : `<header class="nav over-dark${rest}">`,
+  const headerDark = shell.header.replace(/<header class="nav([^"]*)">/, (_, rest) =>
+    rest.includes("over-dark")
+      ? `<header class="nav${rest}">`
+      : `<header class="nav over-dark${rest}">`,
   );
 
   // Pull existing versioned asset tags if present so re-runs stay idempotent.
@@ -100,6 +100,7 @@ export function renderSelkirkGallery() {
   let stageCssHref = "/css/selkirk-stage.css";
   let stageJsSrc = "/js/selkirk-stage.js";
   let clipsJsSrc = "/js/clips.js";
+  let postersJsSrc = "/js/lazy-posters.js";
   if (existsSync(OUT)) {
     const prev = readFileSync(OUT, "utf8");
     const m = prev.match(/href="(\/css\/selkirk-gallery\.css(?:\?v=[a-f0-9]+)?)"/);
@@ -110,10 +111,17 @@ export function renderSelkirkGallery() {
     if (jm) stageJsSrc = jm[1];
     const cm = prev.match(/src="(\/js\/clips\.js(?:\?v=[a-f0-9]+)?)"/);
     if (cm) clipsJsSrc = cm[1];
+    const pm = prev.match(/src="(\/js\/lazy-posters\.js(?:\?v=[a-f0-9]+)?)"/);
+    if (pm) postersJsSrc = pm[1];
   }
   if (stageJsSrc === "/js/selkirk-stage.js") {
-    const proposalHtml = readFileSync(join(ROOT, "public/selkirk-proposal.html"), "utf8");
-    const stageMatch = proposalHtml.match(/src="(\/js\/selkirk-stage\.js(?:\?v=[a-f0-9]+)?)"/);
+    const proposalHtml = readFileSync(
+      join(ROOT, "public/selkirk-proposal.html"),
+      "utf8",
+    );
+    const stageMatch = proposalHtml.match(
+      /src="(\/js\/selkirk-stage\.js(?:\?v=[a-f0-9]+)?)"/,
+    );
     if (stageMatch) stageJsSrc = stageMatch[1];
   }
   if (clipsJsSrc === "/js/clips.js") {
@@ -367,6 +375,7 @@ ${shell.navJs}
   })();
 </script>
 <script src="${clipsJsSrc}" defer></script>
+<script src="${postersJsSrc}" defer></script>
 ${shell.tail}
 </body>
 </html>

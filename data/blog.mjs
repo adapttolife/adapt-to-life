@@ -295,6 +295,99 @@ export const LISTED = [
 //     sources: [[name, note, href]], og: { file, alt }, photo: { src, x, y, w, h, alt },
 //   },
 export const POSTS = {
+  // Juan on the Rolling Forward Podcast with Zack Sikora (Alec, Dec 26 2026:
+  // embed the episode on /juan beside Miracle Shots and write a post from the
+  // full verbatim transcript). Every quote is from the episode
+  // (youtube.com/watch?v=xgFo__On-Vo, published Dec 10 2026, 3:13:03), word
+  // for word. Names: Zack Sikora, Mike Frogley, Mo. Anything outside the
+  // episode carries its source beside it.
+  "juan-ortiz-rolling-forward": {
+    section: "stories",
+    title: "Juan Ortiz on the Rolling Forward Podcast",
+    short: "Juan Ortiz on Rolling Forward",
+    h1: "&ldquo;When life challenges you, take the challenge.&rdquo;",
+    description:
+      "Juan Ortiz joins Zack Sikora on the Rolling Forward Podcast to talk about growing up in Chicago, being shot at 14, wheelchair basketball, marriage, trauma therapy and pickleball.",
+    dek: "Three hours with Zack Sikora on growing up in Chicago, being shot at 14, marriage, therapy and starting over in pickleball.",
+    lead: "In a three hour episode of the Rolling Forward Podcast, Juan Ortiz sits down with Zack Sikora to talk through growing up in Chicago, the night he was shot at 14, and the family and community he built after.",
+    published: "2026-12-26",
+    author: "alec",
+    keyPoints: [
+      "Juan Ortiz joined host Zack Sikora on the Rolling Forward Podcast on December 10, 2026, for a conversation lasting more than three hours.", // youtube.com/watch?v=xgFo__On-Vo
+      "He talks candidly about joining a Chicago gang as a young teenager, surviving a shooting at 14, finding wheelchair basketball at Spalding, trauma therapy and raising three kids.",
+      "He also explains why wheelchair pickleball hooked him after 25 years in basketball and softball, and how Chicago Adaptive Sports and Adapt To Life support local athletes.",
+    ],
+    video: {
+      id: "xgFo__On-Vo",
+      name: "Growing Up in Chicago Gangs | Juan Ortiz - Rolling Forward Podcast",
+      description:
+        "Juan Ortiz joins Zack Sikora on the Rolling Forward Podcast for a three hour conversation about growing up in Chicago, surviving a shooting at 14, finding wheelchair basketball, fatherhood, trauma therapy and building wheelchair pickleball.",
+      uploadDate: "2026-12-10",
+      duration: "PT3H13M3S",
+      publisher: "Rolling Forward with Zack Sikora",
+      // Timestamps from the full transcript: basketball story begins at 6:42 (402s),
+      // pickleball and what comes next begins at 2:54:17 (10457s).
+      caption:
+        'Rolling Forward with Zack Sikora, three hours and 13 minutes. <a href="https://www.youtube.com/watch?v=xgFo__On-Vo&amp;t=402s" target="_blank" rel="noopener">Finding wheelchair basketball at 6:42</a>, and <a href="https://www.youtube.com/watch?v=xgFo__On-Vo&amp;t=10457s" target="_blank" rel="noopener">pickleball and what comes next at 2:54:17</a>. Juan speaks candidly about gang violence, being shot at 14 and trauma recovery.',
+    },
+    body: `
+      <p>Zack Sikora opens the episode by asking Juan Ortiz what he is most proud of. Juan does not start with a trophy or a title. He talks about sitting in the home he and his wife built in a Chicago suburb, 15 miles from the blocks where he grew up, raising three kids who know a different world.</p>
+      <p>Then Zack asks what else people should know about who he is today. Juan leads with &ldquo;I&rsquo;m a pickleballer,&rdquo; playing 12 to 16 hours a week. The two of them met as teenagers on opposite sides of junior wheelchair basketball courts, Juan with the Spalding Bulldogs in Chicago and Zack with Turnstone. Over the next three hours, they go all the way back.</p>
+      {{video}}
+      <h2>Growing up in Chicago</h2>
+      <p>Before gangs entered his life at 13, Juan&rsquo;s world was a big family block. His dad was one of eight, aunts and uncles lived on the same street, and his grandmother lived upstairs. Summers meant backyard basketball games to 100 or 150 points on a plywood hoop nailed together by the neighbors.</p>
+      <p>Juan speaks with deep respect for both of his parents. When he was eight, doctors told his family his mother was dying of stage four lymphoma; thirty years later she is still here after surviving three rounds of chemotherapy. His father, without a high school diploma, worked third shift in manufacturing and rose into process improvement. &ldquo;It wasn&rsquo;t that I didn&rsquo;t have good parents,&rdquo; Juan says. &ldquo;It was my own choices.&rdquo;</p>
+      <p>He is honest about why a 13 year old gets pulled in. Getting to high school meant crossing three or four gang territories, getting chased and getting jumped. Being with a group felt safer than being alone, and selling weed brought home money to help his mom, including buying an air conditioner their apartment did not have. Looking back, he says it sounds backward, yet at the time it felt like safety and opportunity.</p>
+      <h2>At 14, and the hallway at Spalding</h2>
+      <p>In February 1998, at 14, Juan was shot three times in a retaliation shooting on his block, the third bullet hitting his spine. A neighbor who was a nurse came outside and stayed with him until the ambulance arrived. Because of his age, paramedics took him to Children&rsquo;s Memorial Hospital.</p>
+      <p>Nobody at the hospital told him plainly that he was paralyzed. After ten days in intensive care, he transferred to a rehab hospital, where a mentor in a wheelchair rolled a chair beside his bed and told him, &ldquo;That chair is for you.&rdquo; Later, Juan met with his old gang leaders to end that chapter for good. &ldquo;No disrespect, but I never want to see you or talk to you again,&rdquo; he told them. Of the 33 teenagers on his block in that gang, he says only three are still alive today.</p>
+      <p>He spent the next eight months inside his mother&rsquo;s apartment, convinced his life was over. Going back to school felt terrifying, from the loud yellow bus lift in front of neighborhood kids to rolling down an unfamiliar hallway at Spalding. Then another student in a sport chair zoomed past, pivoted and rolled back.</p>
+      <blockquote>
+        <p>&ldquo;Hey, you look like you can play sports.&rdquo;</p>
+        <cite>What a Spalding teammate told Juan in the hallway</cite>
+      </blockquote>
+      <p>Juan was offended at first. The student kept inviting him to the gym at lunch, watched him take a shot and told the team they had a shooter. Soon Juan was skipping lunch every day to play wheelchair basketball, traveling to tournaments and watching older wheelchair athletes with college degrees, jobs and families. It was the first time he realized &ldquo;life didn&rsquo;t end.&rdquo;</p>
+      <p>Years later, on a road trip with the Chicago Hornets, five teammates sitting in a hotel room realized they had all grown up in rival gangs across Chicago. Now they called each other brothers.</p>
+      <h2>Mo, fatherhood and trauma therapy</h2>
+      <p>At 22, tired of where his life was headed, Juan listened to Coach Mike Frogley and went to the University of Illinois. That summer, in 2005, he met his wife Mo, a Division I softball player interning in recreation therapy with his Chicago Cubs wheelchair softball team. After a year downstate, Juan transferred back home to build a life with her, even knowing his Illinois teammates were about to win a national title. They married in 2012 and now have a 10 year old daughter and eight year old twins.</p>
+      <p>Much of the middle of the episode is about the long tail of trauma. For years Juan told himself he was fine, until trauma therapy helped him face what he had kept quiet, including the fear he felt whenever his young kids got sick and the self doubt he carried into marriage. When he got stuck grieving the able bodied teenager he had been, Mo set him straight.</p>
+      <blockquote>
+        <p>&ldquo;I never met him. I never knew him. Like I met you in a chair. I fell in love with you in a chair.&rdquo;</p>
+        <cite>Juan, recounting what his wife Mo told him</cite>
+      </blockquote>
+      <p>He does not sugarcoat what is hard, like watching Mo teach the kids to ride bikes when he could not hold the bike seat beside them. He also lights up talking about what his kids gained: his twins learned at three and four to climb into the car and buckle their own car seats, and his eight year old son now comes with him to weekend pickleball open play.</p>
+      <h2>A rookie again in pickleball</h2>
+      <p>After 25 years in basketball and softball, national championships and induction into the Wheelchair Softball Hall of Fame, Juan felt like he was going through the motions. Picking up a paddle at a Chicago Park District clinic changed that. &ldquo;I have to start from square one,&rdquo; he says. That rookie challenge hooked him.</p>
+      <p>He loves that pickleball lets him play with his family and compete directly against able bodied players in local open play and a park district league. He tells Zack about emailing the APP Tour to ask for a wheelchair bracket in Highland Park, and then seeing the APP add wheelchair brackets in Las Vegas without anyone having to ask.</p>
+      <p>Juan says he does not set out to be an inspiration for strangers. The person he shares these stories for is the teenager sitting in a rehab hospital right now who thinks life is over. Near the close, Zack asks for one takeaway from the whole conversation.</p>
+      <blockquote>
+        <p>&ldquo;When life challenges you, take the challenge.&rdquo;</p>
+        <cite>Juan Ortiz, on the Rolling Forward Podcast</cite>
+      </blockquote>
+      <h2>What he is building in Chicago</h2>
+      <p>Before signing off, Juan talks about serving on the board of <a href="/chicago-adaptive-sports">Chicago Adaptive Sports</a>, partnering with Adapt To Life on indoor court time and tournament travel for local athletes, and hosting his own <a href="https://www.youtube.com/playlist?list=PLicbd8EPPD71aI6Zbk-yNmMmWPufZo6UP" target="_blank" rel="noopener">Chicago Grit</a> podcast so other disabled Chicagoans can tell their stories in their own voices.</p>
+      <p>Zack closes by asking Juan back for a second episode on his adult career and championships. <a href="/juan">Read more about Juan</a>, or <a href="/blog/juan-ortiz-miracle-shots">watch him in CBS Chicago&rsquo;s Miracle Shots special</a>.</p>
+    `,
+    cta: {
+      kicker: "Hustle &amp; Heart Fund",
+      heading: "Help an athlete get on court",
+      copy: "A $15 donation covers an athlete&rsquo;s night on court at Open Court clubs across the Chicago area.",
+      href: "/donate?amount=15&amp;utm_source=blog&amp;utm_medium=web&amp;utm_campaign=blog-juan-ortiz-rolling-forward",
+      secondaryLabel: "Meet Juan",
+      secondaryHref: "/juan",
+    },
+    sources: [
+      ["Growing Up in Chicago Gangs | Juan Ortiz", "Rolling Forward with Zack Sikora on YouTube, December 10, 2026", "https://www.youtube.com/watch?v=xgFo__On-Vo"],
+      ["Rolling Forward with Zack Sikora", "YouTube channel", "https://www.youtube.com/@Wheelz3.14"],
+      ["Chicago Grit", "Juan&rsquo;s podcast playlist on YouTube", "https://www.youtube.com/playlist?list=PLicbd8EPPD71aI6Zbk-yNmMmWPufZo6UP"],
+      ["Juan Ortiz", "his ambassador page on Adapt To Life", "/juan"],
+    ],
+    sourceNote: "Quotes are from the December 10, 2026 Rolling Forward Podcast episode, transcribed from YouTube captions.",
+    og: { file: "blog-juan-ortiz-rolling-forward-v1-card.jpg", alt: "When life challenges you, take the challenge. Adapt To Life. Juan Ortiz in his white sport wheelchair holding his paddle on an indoor court." },
+    // Full color frame of Juan in his PER4MAX chair with his paddle up (distinct
+    // from Miracle Shots' monochrome court frame and /juan's action shot).
+    photo: { src: "assets/photos/paddle-raise.jpg", x: 0, y: 0, w: 3900, h: 2600, alt: "Juan Ortiz in his white sport wheelchair with green spokes, raising his pickleball paddle on an indoor court" },
+  },
   // Juan in the CBS News Chicago special (Alec, Dec 25 2026: put the video on
   // Juan's page and write a post from its transcript). Every quote is from the
   // special (youtube.com/watch?v=gKrbWLZ5zNo), word for word, and each speaker

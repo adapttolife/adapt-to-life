@@ -633,6 +633,15 @@ const CARDS = {
     page: "blog.html",
     headline: "Building adaptive sports, <em>in public.</em>",
   },
+  "blog-juan-ortiz-rolling-forward": {
+    ...ATHLETE,
+    photo: "paddle-raise",
+    size: 62,
+    measure: "13ch",
+    out: "public/images/og/blog-juan-ortiz-rolling-forward-v1-card.jpg",
+    page: "blog/juan-ortiz-rolling-forward.html",
+    headline: "&ldquo;When life challenges you, <em>take the challenge.</em>&rdquo;",
+  },
   "blog-juan-ortiz-miracle-shots": {
     ...ATHLETE,
     photo: "juan-serve",

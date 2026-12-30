@@ -5,16 +5,20 @@
 // by `npm run selkirk`. Never hand-edit public/selkirk.html.
 
 export const PARTNERSHIP = {
-  title: "Adapt To Life and Selkirk Sport | Adaptive Pickleball Video Gallery",
+  title: "Adaptive pickleball lessons for Selkirk Sport | Adapt To Life",
   description:
-    "Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.",
-  headlinePrefix: "Play ",
-  headlineAccent: "together.",
+    "Our proposal for Selkirk Sport, opening with Juan Ortiz’s first lesson, and the adaptive and hybrid pickleball lessons written from coach Ryan Anthony’s coaching.",
+  eyebrow: "For Selkirk Sport",
+  headlinePrefix: "Start with our ",
+  headlineAccent: "proposal.",
   subhead:
-    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life and Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.",
-  proposalPrompt: "Looking for the partnership proposal?",
-  proposalCta: "Open it here",
+    "Who we are, Juan Ortiz’s first lesson, and the year ahead we’d love to build with Selkirk, on one page.",
+  proposalCta: "Read our proposal",
   proposalHref: "/selkirk-proposal",
+  libraryCta: "Or browse the lessons below",
+  libraryTitle: "The lesson library",
+  libraryLead:
+    "35 adaptive pickleball lessons and real court stories from Adapt To Life, written from coach Ryan Anthony’s coaching, with Lesson 1 narrated by Juan Ortiz.",
 };
 
 export const FEATURED_SAMPLE = {
@@ -30,7 +34,7 @@ export const FEATURED_SAMPLE = {
   video: "/videos/lessons/hybrid-return.1700e220.mp4",
   poster: "/videos/lessons/hybrid-return.11c0870c.webp",
   summary:
-    "Our flagship hybrid doubles lesson, now recorded in Juan Ortiz’s real voice. Every court dimension is drawn to scale, every shot is slowed down for clarity, and the closing card carries Presented by Selkirk.",
+    "Our flagship hybrid doubles lesson, now recorded in Juan Ortiz’s real voice. Every court dimension is drawn to scale, every shot is slowed down for clarity, and this sample ends on a Presented by Selkirk card, made for this proposal so you can see how a lesson could look on Selkirk TV.",
   points: [
     "Why a deep middle return buys your partner time at the kitchen line",
     "How a wheelchair athlete and a standing partner cover space without crowding",
@@ -556,11 +560,11 @@ export const UPCOMING_QUEUE = {
         "Short documentary cuts introducing Selkirk Advocate Juan Ortiz and two time US Open medalist Brian Liss.",
     },
     {
-      status: "Queued",
+      status: "Proposed",
       category: "Selkirk TV topics",
-      title: "New lessons chosen with Selkirk Academy",
+      title: "New lessons on topics Selkirk helps choose",
       detail:
-        "Additional hybrid, wheelchair doubles, and clinic topics shaped with Selkirk TV and national champion coach Ryan Anthony.",
+        "If we work together: more hybrid, wheelchair doubles, and clinic topics, written from coach Ryan Anthony’s coaching.",
     },
   ],
 };

@@ -389,6 +389,11 @@ test("no First priority, no six seats, and the numbers as a route", () => {
     assert.ok(!html.includes("First priority"), `${f} says First priority`);
     for (const re of RETIRED)
       assert.ok(!re.test(html), `${f} still carries the retired six story: ${re}`);
+    // Alec, Dec 29 2026 (9:55 PM CT): the Selkirk Six stays on the Selkirk
+    // proposal only, with no seat, price per athlete or promised place
+    // (test/selkirk_gallery.test.js guards its lines).
+    if (f !== "selkirk-proposal.html")
+      assert.ok(!/Selkirk Six/i.test(html), `${f}: the Selkirk Six belongs on /selkirk-proposal only`);
   }
   const road6 = read("public/road.html");
   const list = road6.slice(

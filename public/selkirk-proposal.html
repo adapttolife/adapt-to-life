@@ -165,8 +165,8 @@
      ========================================================================== */
   .sk-lede-2{ margin-top:0.9rem; font-weight:700; font-size:1.1rem; color:var(--cream); max-width:46ch; }
   .sk-record{ padding:clamp(1.4rem,3.5vw,2.4rem) 0 clamp(3rem,6vw,4.5rem); }
-  .sk-stats{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
-  @media (max-width:980px){ .sk-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .sk-stats{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
+  @media (max-width:760px){ .sk-stats{ grid-template-columns:minmax(0,1fr); } }
   .sk-stats li{ display:grid; gap:0.35rem; align-content:start; padding:clamp(1rem,2.4vw,1.3rem); border-radius:22px; background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
   .sk-stats b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.6rem,7vw,3.6rem); line-height:0.9; letter-spacing:-0.04em; color:var(--gold); }
   .sk-stats li.o b{ color:var(--orange); }
@@ -210,8 +210,8 @@
   .sk-reach-hero{ margin-top:clamp(1.8rem,3.4vw,2.4rem); display:grid; gap:0.4rem; padding:clamp(1.4rem,3.4vw,2.2rem); border-radius:24px; background:var(--night); color:var(--cream); box-shadow:0 30px 70px -38px rgba(0,0,0,0.6); }
   .sk-reach-hero b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(3.6rem,15vw,8.5rem); line-height:0.9; letter-spacing:-0.05em; color:var(--orange); }
   .sk-reach-hero span{ font-size:clamp(1.05rem,2.4vw,1.35rem); font-weight:700; line-height:1.35; max-width:30ch; }
-  .sk-reach-tiles{ list-style:none; margin:clamp(0.8rem,1.6vw,1rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
-  @media (max-width:980px){ .sk-reach-tiles{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .sk-reach-tiles{ list-style:none; margin:clamp(0.8rem,1.6vw,1rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
+  @media (max-width:760px){ .sk-reach-tiles{ grid-template-columns:minmax(0,1fr); } }
   .sk-reach-tiles li{ display:grid; gap:0.45rem; align-content:start; padding:clamp(1.1rem,2.6vw,1.5rem); border-radius:20px; background:var(--canvas); border:1px solid var(--hairline); }
   .sk-reach-tiles b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.2rem,6vw,3rem); line-height:0.95; letter-spacing:-0.04em; color:var(--orange-ink); }
   .sk-reach-tiles span{ color:var(--ink-soft); line-height:1.45; }
@@ -292,10 +292,10 @@
      Arrows show on wider screens when a shelf has more than fits. A new
      lesson goes at the end of its shelf with the small New tag. */
   .sk-library-lead{ margin:1rem auto 0; max-width:62ch; }
-  .sk-lib-facts{ list-style:none; margin:clamp(1.4rem,3vw,1.9rem) auto 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.6rem; max-width:760px; }
+  .sk-lib-facts{ list-style:none; margin:clamp(1.4rem,3vw,1.9rem) auto 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.6rem; max-width:620px; }
   .sk-lib-facts li{ display:grid; gap:0.1rem; align-content:center; padding:0.75rem 1rem; border-radius:16px; background:var(--paper); border:1px solid var(--hairline); text-align:center; font-size:0.86rem; color:var(--muted); }
   .sk-lib-facts b{ font-family:var(--font-display); font-weight:900; font-size:1.3rem; line-height:1.1; color:var(--ink); }
-  @media (max-width:560px){ .sk-lib-facts{ grid-template-columns:repeat(2,minmax(0,1fr)); } .sk-lib-facts b{ font-size:1.12rem; } }
+  @media (max-width:560px){ .sk-lib-facts{ gap:0.4rem; } .sk-lib-facts li{ padding:0.7rem 0.5rem; } .sk-lib-facts b{ font-size:1.05rem; } }
   .sk-shelf{ margin-top:clamp(2.2rem,4.4vw,3.2rem); }
   .sk-shelf-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding-bottom:0.9rem; border-bottom:1px solid var(--hairline); }
   .sk-shelf-head .sk-step-n{ display:block; }
@@ -652,7 +652,7 @@ fill="currentColor" stroke="none">
   </div>
   <p class="sk-toc-title">The proposal</p>
   <ol class="sk-toc-parts">
-    <li class="part" data-part="01"><a href="#record"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="duotone"><g fill="currentColor"><path d="M200 48a24 24 0 1 1-24-24a24 24 0 0 1 24 24" opacity=".2"/><path d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></g></svg><span class="t">Who we are</span></a>
+    <li class="part" data-part="01"><a href="#watch"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="duotone"><g fill="currentColor"><path d="M200 48a24 24 0 1 1-24-24a24 24 0 0 1 24 24" opacity=".2"/><path d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></g></svg><span class="t">Who we are</span></a>
       <ol class="sub"><li><a href="#watch">The first lesson</a></li><li><a href="#record">The crew</a></li></ol></li>
     <li class="part" data-part="02"><a href="#together"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="community" data-style="duotone"><g fill="currentColor"><path d="M168 144a40 40 0 1 1-40-40a40 40 0 0 1 40 40M64 56a32 32 0 1 0 32 32a32 32 0 0 0-32-32m128 0a32 32 0 1 0 32 32a32 32 0 0 0-32-32" opacity=".2"/><path d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1 0-16a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.85 8a57 57 0 0 0-98.15 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></g></svg><span class="t">The bigger game</span></a>
       <ol class="sub"><li><a href="#together">Playing together</a></li><li><a href="#coach">Ryan Anthony</a></li></ol></li>
@@ -689,7 +689,7 @@ fill="currentColor" stroke="none">
 </section>
 
 <!-- ======================= JUAN'S LESSON ======================== -->
-<section class="dark sk-watch" id="watch" aria-label="Juan Ortiz's first lesson">
+<section data-part="01" class="dark sk-watch" id="watch" aria-label="Juan Ortiz's first lesson">
   <div class="wrap sk-watch-inner">
     <span class="eyebrow orange">The first lesson</span>
     <p class="sk-watch-line">Here is one of them. Juan Ortiz narrates our first hybrid doubles lesson, so you can see how a lesson could look on Selkirk TV.</p>
@@ -1097,7 +1097,7 @@ fill="currentColor" stroke="none">
         <li><b>More memberships</b><span>Unlimited play for more athletes, so they can train to compete.</span></li>
         <li><b>More weeks on court</b><span>More nights of court time, week to week, all year.</span></li>
         <li><b>More equipment</b><span>Tires and tubes, paddles, demo equipment and nets.</span></li>
-        <li><b>The Chicago Classic</b><span>Help putting it on, with our goal of free registration, transportation and hotels for every athlete.</span></li>
+        <li><b>The Chicago Classic</b><span>Help putting it on, for the athletes who come to play.</span></li>
       </ul>
       <p class="sk-grow-close">The more we raise, the more equipment we can buy, the more training we can support, and the more travel we can cover, so athletes compete all year and at the US Open if their names come up.</p>
     </div>
@@ -1176,7 +1176,7 @@ fill="currentColor" stroke="none">
           <li><b>First call on naming the Chicago Classic,</b> presented by Adapt To Life, once it has a date.</li>
           <li><b>Your logo beside our goal,</b> and room to plan several seasons.</li>
         </ul>
-        <details class="sk-more"><summary>Ideas to build together</summary><ul class="perks"><li>An adaptive and hybrid instructor certification with PCI</li><li>Adaptive nights at more clubs through your Advocates</li></ul></details>
+        <details class="sk-more"><summary>Ideas to build together</summary><ul class="perks"><li>Adaptive nights at more clubs through your Advocates</li></ul></details>
       </article>
       <article class="sk-step reveal">
         <div class="sk-card-head"><span class="ix-tile sm" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="duotone"><g fill="currentColor"><path d="M128 32a96 96 0 1 0 96 96a96 96 0 0 0-96-96m-20 136V88l64 40Z" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.78l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></g></svg></span><div><span class="sk-step-n">Alongside it</span><h3 class="serif">The lessons and the gear</h3></div></div>

@@ -219,6 +219,43 @@
   .sk-crew .bb-crew-card{ background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
   .sk-record-lede{ margin-top:0.6rem; max-width:60ch; color:var(--cream-mute); }
   @media (max-width:560px){ .sk-phone{ width:min(100%,240px); } }
+  /* How giving grows (Dec 30 2026): one split bar for the $50,000 goal, then
+     four columns that rise with the partnership. .sk-tbd marks a number Alec
+     still has to give; the PR lists every one. */
+  .sk-grow-lead{ max-width:60ch; margin-top:0.8rem; }
+  .sk-grow-share{ margin-top:0.9rem; font-size:1rem; color:var(--ink); }
+  .sk-tbd{ display:inline-block; padding:0.05rem 0.55rem; border:1.5px dashed var(--gold-ink); border-radius:999px; background:rgba(246,190,0,0.16); color:var(--gold-ink); font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; vertical-align:0.08em; white-space:nowrap; }
+  .sk-grow-split, .sk-grow-ladder, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .sk-grow-h3{ font-size:clamp(1.2rem,2.4vw,1.5rem); color:var(--night); }
+  .sk-grow-total{ margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,5vw,2.8rem); line-height:1; color:var(--orange-ink); }
+  .sk-grow-total span{ font-size:1rem; font-weight:700; color:var(--muted); }
+  .sk-split{ display:flex; gap:3px; margin-top:1rem; height:22px; border-radius:999px; overflow:hidden; }
+  .sk-split-seg{ flex:0 0 var(--w); }
+  .sk-split-seg.sk-split--rest{ flex:1 1 auto; min-width:10px; }
+  .sk-split--week{ --c:var(--orange); }
+  .sk-split--road{ --c:var(--night); }
+  .sk-split--rest{ --c:var(--gold); }
+  .sk-split-seg{ background:var(--c); }
+  .sk-split-key{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .sk-split-key li{ display:grid; gap:0.15rem; padding-left:0.8rem; border-left:4px solid var(--c); }
+  .sk-split-key b, .sk-ladder-cols b{ font-family:var(--font-display); font-weight:900; font-size:1.35rem; color:var(--night); }
+  .sk-split-key .k, .sk-ladder-cols .k{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.12em; text-transform:uppercase; color:var(--orange-ink); }
+  .sk-split-key span:not(.k), .sk-ladder-cols span:not(.k):not(.sk-col){ font-size:0.95rem; line-height:1.45; color:var(--ink-soft); }
+  .sk-grow-note{ margin-top:1.1rem; font-size:0.95rem; color:var(--ink-soft); }
+  .sk-ladder-cols{ list-style:none; margin:1.2rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.7rem,2vw,1.2rem); align-items:start; }
+  .sk-ladder-cols li{ display:grid; gap:0.2rem; align-content:start; }
+  .sk-ladder-cols .sk-col{ display:block; height:calc(var(--h) * 2.2px); min-height:26px; margin-top:calc((100 - var(--h)) * 2.2px); margin-bottom:0.6rem; border-radius:10px 10px 4px 4px; background:linear-gradient(to top, var(--orange-ink), var(--orange)); }
+  .sk-ladder-cols li:not(.top) .sk-col{ opacity:0.78; }
+  .sk-ladder-cols li.top .sk-col{ box-shadow:0 18px 30px -18px var(--orange-glow); }
+  .sk-grow-ideas{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.9rem; }
+  .sk-grow-ideas li{ display:grid; gap:0.3rem; padding:0.9rem 1rem; border:1px dashed var(--rule-strong); border-radius:var(--r-lg); }
+  .sk-grow-ideas b{ color:var(--night); }
+  .sk-grow-ideas span{ font-size:0.95rem; color:var(--ink-soft); }
+  @media (max-width:760px){
+    .sk-split-key, .sk-grow-ideas{ grid-template-columns:1fr; }
+    .sk-ladder-cols{ grid-template-columns:1fr; gap:0.9rem; }
+    .sk-ladder-cols .sk-col{ height:12px; min-height:0; width:calc(var(--h) * 1%); min-width:44px; margin-top:0; margin-bottom:0.55rem; border-radius:999px; }
+  }
   /* Play together: the idea, beside the first hybrid lesson. */
   .sk-tog-inner{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(1.8rem,4.5vw,4rem); align-items:center; }
   @media (max-width:880px){ .sk-tog-inner{ grid-template-columns:1fr; } }
@@ -605,7 +642,7 @@ fill="currentColor" stroke="none">
     <li class="part" data-part="04"><a href="#stories"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="stories" data-style="duotone"><g fill="currentColor"><path d="M144 69.09v101.82l-93.76 28.76A8 8 0 0 1 40 192V48a8 8 0 0 1 10.24-7.67Z" opacity=".2"/><path d="m228.54 86.66l-176.06-54A16 16 0 0 0 32 48v144a16 16 0 0 0 16 16a16 16 0 0 0 4.52-.65L136 181.73V192a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16v-29.9l28.54-8.75A16.09 16.09 0 0 0 240 138v-36a16.09 16.09 0 0 0-11.46-15.34M136 165l-88 27V48l88 27Zm48 27h-32v-15.18l32-9.82Zm40-54h-.11L152 160.08V79.92l71.89 22h.11v36Z"/></g></svg><span class="t">Where your name goes</span></a>
       <ol class="sub"><li><a href="#stories">Stories</a></li><li><a href="#clubs">Clubs</a></li><li><a href="#along">Programs</a></li><li><a href="#next">Tournaments</a></li><li><a href="#reach">Reach</a></li></ol></li>
     <li class="part" data-part="05"><a href="#tiers"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="duotone"><g fill="currentColor"><path d="M240 104L56 168V40Z" opacity=".2"/><path d="m242.63 96.44l-184-64A8 8 0 0 0 48 40v176a8 8 0 0 0 16 0v-42.31l178.63-62.13a8 8 0 0 0 0-15.12M64 156.75V51.25L215.65 104Z"/></g></svg><span class="t">The partnership</span></a>
-      <ol class="sub"><li><a href="#tiers">Founding Partner</a></li><li><a href="#where">Where it goes</a></li><li><a href="#terms">Terms</a></li><li><a href="#ask">The ask</a></li></ol></li>
+      <ol class="sub"><li><a href="#tiers">Founding Partner</a></li><li><a href="#grow">How giving grows</a></li><li><a href="#where">Where it goes</a></li><li><a href="#terms">Terms</a></li><li><a href="#ask">The ask</a></li></ol></li>
   </ol>
   <a class="btn sk-toc-cta" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="reply" data-style="bold"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>Write to us</a>
 </nav>
@@ -1098,6 +1135,56 @@ fill="currentColor" stroke="none">
 </section>
 
 <!-- ============================ MONEY =========================== -->
+<!-- ===================== HOW GIVING GROWS ======================
+     Alec, Dec 30 2026: "The more we grow, the more we give." Every figure here
+     is already on the site (campaigns.json, this proposal's tiers, /road).
+     A [To confirm] chip marks a number Alec still has to give; none is invented. -->
+<section data-part="05" class="band sk-grow" id="grow" aria-labelledby="skGrowHead">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">05 &middot; How giving grows</span>
+      <h2 class="serif h2 reveal" id="skGrowHead" style="margin-top:0.7rem;">The more we grow, the more we give.</h2>
+      <p class="prose reveal sk-grow-lead">Sponsorships go to the Hustle &amp; Heart Fund, which pays for the crew&rsquo;s court time, travel and gear. If your name goes on a part, your money pays for that part.</p>
+      <p class="sk-grow-share reveal"><b>Share that reaches athletes and programs:</b> <span class="sk-tbd" data-placeholder="program-share">To confirm</span></p>
+    </div>
+
+    <div class="sk-grow-split reveal">
+      <h3 class="serif sk-grow-h3">Where a Founding Partnership goes</h3>
+      <p class="sk-grow-total">$50,000 <span>and up, for the year</span></p>
+      <div class="sk-split" role="img" aria-label="The $50,000 goal: $27,180 for every week on court, $21,000 for the road to the US Open, the rest toward the Chicago Classic.">
+        <span class="sk-split-seg sk-split--week" style="--w:54.36%"></span>
+        <span class="sk-split-seg sk-split--road" style="--w:42%"></span>
+        <span class="sk-split-seg sk-split--rest"></span>
+      </div>
+      <ul class="sk-split-key">
+        <li class="sk-split--week"><b>$27,180</b><span class="k">Every week</span><span>Court time for 10 to 15 athletes a night, all year, plus memberships for ten so they can train to compete.</span></li>
+        <li class="sk-split--road"><b>$21,000</b><span class="k">The road to the US Open</span><span>About 21 tournament trips: registration, travel and hotel, ending in Naples in April 2027.</span></li>
+        <li class="sk-split--rest"><b>The rest</b><span class="k">The Chicago Classic</span><span>Toward free registration, transportation and hotels for every athlete.</span></li>
+      </ul>
+      <p class="sk-grow-note">Equipment sits outside the goal: we raise for a sport chair one athlete at a time. Above $50,000: <span class="sk-tbd" data-placeholder="above-goal">To confirm</span></p>
+    </div>
+
+    <div class="sk-grow-ladder reveal">
+      <h3 class="serif sk-grow-h3">As the partnership grows</h3>
+      <ol class="sk-ladder-cols" aria-label="Four ways in, from the library to Founding Partner">
+        <li style="--h:20"><span class="sk-col" aria-hidden="true"></span><b>$10,000</b><span class="k">The library</span><span>A year&rsquo;s license to every lesson. Anything the lessons don&rsquo;t use goes to the Hustle &amp; Heart Fund.</span></li>
+        <li style="--h:31"><span class="sk-col" aria-hidden="true"></span><b>$15,480</b><span class="k">Train to Compete</span><span>A year of unlimited sessions for ten athletes.</span></li>
+        <li style="--h:42"><span class="sk-col" aria-hidden="true"></span><b>$21,000</b><span class="k">The road</span><span>About 21 tournament trips for the crew, this season.</span></li>
+        <li style="--h:100" class="top"><span class="sk-col" aria-hidden="true"></span><b>$50,000+</b><span class="k">Founding Partner</span><span>The whole year: court time, Train to Compete and the road, with the rest toward the Chicago Classic.</span></li>
+      </ol>
+    </div>
+
+    <div class="sk-grow-more reveal">
+      <h3 class="serif sk-grow-h3">Growing past the goal</h3>
+      <p class="prose">Ideas to build together, with the figures still to agree.</p>
+      <ul class="sk-grow-ideas">
+        <li><b>A Selkirk paddle that gives back</b><span>Part of each sale goes to the Hustle &amp; Heart Fund: <span class="sk-tbd" data-placeholder="paddle-share">To confirm</span></span></li>
+        <li><b>Adaptive clinics at more clubs</b><span>Through your Advocates, at Open Court clubs. One clinic: <span class="sk-tbd" data-placeholder="clinic-cost">To confirm</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- money-wall {"id":"where","title":"Where your money goes.","line":"The US Open, and every week before it.","parts":["pillars","classic"],"ask":false,"part":"05"} -->
 <section data-part="05" class="band mw" id="where" aria-labelledby="where-title">
 <div class="wrap">

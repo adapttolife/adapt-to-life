@@ -98,3 +98,22 @@ test("/selkirk-proposal preserves the Founding Partner proposal and links to /se
   );
   assert.ok(!/bread (&amp;|and) butter|bread-and-butter/i.test(page));
 });
+
+test("/selkirk-proposal says where the money goes, with figures from campaigns.json only", () => {
+  const page = read("public/selkirk-proposal.html");
+  const at = (w) => page.indexOf(w);
+  assert.ok(at('id="tiers"') < at('id="grow"') && at('id="grow"') < at('id="where"'), "between the tiers and the money wall");
+  const grow = page.slice(at('id="grow"'), at('id="where"'));
+  assert.ok(grow.includes("The more we grow, the more we give."));
+  const { campaigns } = JSON.parse(read("public/data/campaigns.json"));
+  const wbd = campaigns.find((c) => c.slug === "wheelie-big-dills");
+  const money = (n) => "$" + n.toLocaleString("en-US");
+  assert.ok(grow.includes(money(wbd.goal)), "the goal");
+  for (const part of wbd.parts) assert.ok(grow.includes(money(part.goal)), `${part.label} amount`);
+  for (const [k, v] of Object.entries({ "$10,000": "library", "$15,480": "Train to Compete" }))
+    assert.ok(page.slice(at('id="tiers"'), at('id="grow"')).includes(k), `${v} matches the tiers`);
+  // Placeholders stay marked, so nothing reads as a real number until Alec gives it.
+  const tbd = [...grow.matchAll(/data-placeholder="([^"]+)">To confirm</g)].map((m) => m[1]);
+  assert.deepEqual(tbd.sort(), ["above-goal", "clinic-cost", "paddle-share", "program-share"]);
+  assert.ok(!/[\u2013\u2014]/.test(grow.replace(/<!--[\s\S]*?-->/g, "")), "no dashes in the copy");
+});

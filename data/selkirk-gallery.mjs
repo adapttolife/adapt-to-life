@@ -7,7 +7,7 @@
 export const PARTNERSHIP = {
   title: "Adaptive pickleball lessons for Selkirk Sport | Adapt To Life",
   description:
-    "Our proposal for Selkirk Sport, opening with Juan Ortiz’s first lesson, and the adaptive and hybrid pickleball lessons written from coach Ryan Anthony’s coaching.",
+    "Our proposal for Selkirk Sport, with Juan Ortiz’s first lesson and 35 adaptive and hybrid pickleball lessons written from coach Ryan Anthony’s coaching.",
   eyebrow: "For Selkirk Sport",
   headlinePrefix: "Start with our ",
   headlineAccent: "proposal.",

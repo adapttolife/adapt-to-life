@@ -305,7 +305,7 @@ ${queueItems}
       </div>
       <div class="skg-footer-actions">
         <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)}</a>
-        <a class="btn ghost" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life">Write to our team</a>
+        <a class="btn ghost" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life">Write to us</a>
       </div>
     </div>
   </section>

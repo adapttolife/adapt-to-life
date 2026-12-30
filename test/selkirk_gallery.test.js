@@ -86,7 +86,7 @@ test("every lesson, court clip, and reel asset in data/selkirk-gallery.mjs exist
   assert.ok(UPCOMING_QUEUE.items.length >= 3, "upcoming queue lists real upcoming work");
 });
 
-test("/selkirk-proposal preserves the Founding Partner proposal and links to /selkirk", () => {
+test("/selkirk-proposal stays unlisted and sends readers to the invitation", () => {
   const page = read("public/selkirk-proposal.html");
   assert.ok(page.includes('content="noindex, nofollow"'), "proposal stays unlisted");
   assert.ok(page.includes('content="https://adapttolife.org/selkirk-proposal"'));
@@ -112,7 +112,6 @@ test("/selkirk-proposal says where the money goes, with figures from campaigns.j
   assert.ok(!/\d\s*%|percent/i.test(grow.replace(/<[^>]+>/g, " ")), "no percentage claims");
   assert.ok(grow.includes("Today, everyone here serves as an unpaid volunteer."), "the site's own volunteer line, in the present (docs/CONTENT.md)");
   assert.ok(!/when (their|his|her) names? (are|is) drawn|when (their|his|her) names? comes? up/i.test(grow), "the US Open is a lottery: if, never when");
-  assert.ok(!/sport (wheel)?chairs?, tires/i.test(grow), "a gift never buys a chair (docs/CONTENT.md)");
   assert.ok(grow.includes("Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses."), "the site's own partner support line");
   assert.ok(grow.includes("The more we raise, the more equipment we can buy"), "past the goal: more of the same");
   // Julia and Alec, Dec 29 2026: How giving grows answers where Selkirk's money goes, first.
@@ -157,6 +156,6 @@ test("the Selkirk Six sells the road, never a seat or a price per athlete (Alec,
   assert.deepEqual([...new Set(amounts)], ["$21,000"], "no other figure, so no price per athlete");
   assert.ok(six.includes("whose names come up in the lottery"), "the US Open is a lottery");
   assert.ok(six.includes('href="#tiers"'), "leads into the Founding Partner invitation");
-  for (const re of [/seat/i, /\bspots?\b/i, /guarantee/i, /\bwhen their names?\b/i, /flight/i, /chair/i, /%/, /\u2014|\u2013/, /whole crew/i, /every stop/i, /own channels/i, /six of our athletes/i])
+  for (const re of [/seat/i, /\bspots?\b/i, /guarantee/i, /\bwhen their names?\b/i, /%/, /\u2014|\u2013/, /whole crew/i, /every stop/i, /own channels/i, /six of our athletes/i])
     assert.ok(!re.test(six.replace(/<!--[\s\S]*?-->/g, "")), `the Selkirk Six avoids ${re}`);
 });

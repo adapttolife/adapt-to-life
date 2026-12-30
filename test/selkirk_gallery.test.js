@@ -136,3 +136,20 @@ test("the Selkirk pages are unlisted: open by link, never linked, listed or inde
   const band = read("public/events.html").match(/<aside class="brand-band"[\s\S]*?<\/aside>/)[0];
   assert.ok(!/selkirk/i.test(band), "Selkirk is not shown as a partner in the brand band");
 });
+
+test("the Selkirk Six sells the road, never a seat or a price per athlete (Alec, Dec 29 2026)", () => {
+  const page = read("public/selkirk-proposal.html");
+  const at = page.indexOf('id="six"');
+  assert.ok(at > page.indexOf('id="grow"') && at < page.indexOf('id="where"'), "right after How giving grows");
+  const six = page.slice(at, page.indexOf("</section>", at));
+  const road = JSON.parse(read("public/data/campaigns.json"))
+    .campaigns.find((c) => c.slug === "wheelie-big-dills").parts.find((p) => p.key === "send-6");
+  assert.ok(six.includes(`$${road.goal.toLocaleString("en-US")}`), "the road's own goal");
+  assert.ok(six.includes(`About ${road.math[0].qty} tournament trips`), "the road's own trips");
+  const amounts = six.match(/\$[\d,]+/g) || [];
+  assert.deepEqual([...new Set(amounts)], ["$21,000"], "no other figure, so no price per athlete");
+  assert.ok(six.includes("whose names come up in the lottery"), "the US Open is a lottery");
+  assert.ok(six.includes('href="#ask"'), "leads into the Founding Partner ask");
+  for (const re of [/seat/i, /\bspot/i, /guarantee/i, /\bwhen their names?\b/i, /flight/i, /chair/i, /%/, /\u2014|\u2013/])
+    assert.ok(!re.test(six.replace(/<!--[\s\S]*?-->/g, "")), `the Selkirk Six avoids ${re}`);
+});

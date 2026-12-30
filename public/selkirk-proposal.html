@@ -259,6 +259,20 @@
   .sk-watch .sk-feature{ width:min(100%, 360px, calc((100svh - 240px) * 9 / 16)); min-width:min(100%,240px); }
   .sk-watch .sk-feature video{ box-shadow:0 34px 60px -26px rgba(0,0,0,0.85), 0 0 0 1px rgba(249,247,242,0.10); }
   .sk-tog-inner--solo{ grid-template-columns:minmax(0,1fr); max-width:860px; }
+  /* The Selkirk Six (Alec, Dec 29 2026, 9:43 PM): the road, with six athletes
+     carrying Selkirk's name. Money and lottery lines match /road and campaigns.json. */
+  .sk-six-inner{ display:grid; grid-template-columns:minmax(0,0.75fr) minmax(0,1.25fr); gap:clamp(1.6rem,4vw,3.5rem); align-items:start; }
+  .sk-six-clip{ border-radius:20px; transform:rotate(2deg); box-shadow:0 34px 60px -26px rgba(0,0,0,0.75); }
+  .sk-six-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.6rem; }
+  .sk-six-card{ padding:1.1rem 1.2rem; border-radius:var(--r-xl); background:rgba(249,247,242,0.05); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.12); }
+  .sk-six-card h3{ margin:0; font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.12em; text-transform:uppercase; color:var(--orange); }
+  .sk-six-card ul{ list-style:none; margin:0.7rem 0 0; padding:0; display:grid; gap:0.6rem; }
+  .sk-six-card li{ font-size:0.98rem; line-height:1.45; color:var(--cream-mute); }
+  .sk-six-card li b{ color:var(--cream); }
+  .sk-six-price{ font-family:var(--font-display); font-weight:900; font-size:1.6rem; color:var(--cream); }
+  .sk-six-note{ margin-top:1.2rem; max-width:60ch; color:var(--cream-mute); }
+  .sk-six .actions{ display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:1.6rem; }
+  @media (max-width:880px){ .sk-six-inner{ grid-template-columns:1fr; } .sk-six-clip{ width:min(100%,260px); margin-inline:auto; } .sk-six-cols{ grid-template-columns:1fr; } }
   /* Play together: the idea, beside the first hybrid lesson. */
   .sk-tog-inner{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(1.8rem,4.5vw,4rem); align-items:center; }
   @media (max-width:880px){ .sk-tog-inner{ grid-template-columns:1fr; } }
@@ -645,7 +659,7 @@ fill="currentColor" stroke="none">
     <li class="part" data-part="04"><a href="#stories"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="stories" data-style="duotone"><g fill="currentColor"><path d="M144 69.09v101.82l-93.76 28.76A8 8 0 0 1 40 192V48a8 8 0 0 1 10.24-7.67Z" opacity=".2"/><path d="m228.54 86.66l-176.06-54A16 16 0 0 0 32 48v144a16 16 0 0 0 16 16a16 16 0 0 0 4.52-.65L136 181.73V192a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16v-29.9l28.54-8.75A16.09 16.09 0 0 0 240 138v-36a16.09 16.09 0 0 0-11.46-15.34M136 165l-88 27V48l88 27Zm48 27h-32v-15.18l32-9.82Zm40-54h-.11L152 160.08V79.92l71.89 22h.11v36Z"/></g></svg><span class="t">Where your name goes</span></a>
       <ol class="sub"><li><a href="#stories">Stories</a></li><li><a href="#clubs">Clubs</a></li><li><a href="#along">Programs</a></li><li><a href="#next">Tournaments</a></li><li><a href="#reach">Reach</a></li></ol></li>
     <li class="part" data-part="05"><a href="#tiers"><svg class="sk-toc-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="duotone"><g fill="currentColor"><path d="M240 104L56 168V40Z" opacity=".2"/><path d="m242.63 96.44l-184-64A8 8 0 0 0 48 40v176a8 8 0 0 0 16 0v-42.31l178.63-62.13a8 8 0 0 0 0-15.12M64 156.75V51.25L215.65 104Z"/></g></svg><span class="t">The partnership</span></a>
-      <ol class="sub"><li><a href="#tiers">Founding Partner</a></li><li><a href="#grow">How giving grows</a></li><li><a href="#where">Where it goes</a></li><li><a href="#terms">Terms</a></li><li><a href="#ask">The ask</a></li></ol></li>
+      <ol class="sub"><li><a href="#tiers">Founding Partner</a></li><li><a href="#grow">How giving grows</a></li><li><a href="#six">The Selkirk Six</a></li><li><a href="#where">Where it goes</a></li><li><a href="#terms">Terms</a></li><li><a href="#ask">The ask</a></li></ol></li>
   </ol>
   <a class="btn sk-toc-cta" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="reply" data-style="bold"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>Write to us</a>
 </nav>
@@ -1192,6 +1206,46 @@ fill="currentColor" stroke="none">
         <li><b>A paddle that gives back</b><span>Part of each sale goes to the Hustle &amp; Heart Fund, for athletes, programs and the work we support, the way your Parkinson&rsquo;s Foundation paddles work.</span></li>
         <li><b>Clinics that leave gear behind</b><span>Our clinics run on volunteers: the coaches and athletes who lead them give their time, and we bring our own paddles and demo paddles. With more support, we leave paddles and nets with the club, program or athletes we visit, so the game keeps growing beyond Chicago.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= THE SELKIRK SIX ======================
+     Alec, Dec 29 2026: six athletes carry Selkirk's name down the road.
+     The money is the road's own season ($21,000, about 21 trips for the crew,
+     from campaigns.json); never a seat, a price per athlete or a promised
+     place: the US Open is a lottery. -->
+<section data-part="05" class="dark band-lg sk-six" id="six" aria-labelledby="skSixHead">
+  <div class="wrap sk-six-inner">
+    <figure class="clip sk-six-clip reveal" data-clip><video muted loop playsinline preload="none" poster="/videos/road/naples-banner.82f5cfa7.webp" data-src="/videos/road/naples-banner.18c520d9.mp4" width="720" height="1280" aria-hidden="true"></video><figcaption class="clip-cap"><b>The US Open</b><span>Naples, Apr 2026</span></figcaption></figure>
+    <div class="sk-six-copy">
+      <span class="eyebrow orange reveal">The Selkirk Six</span>
+      <h2 class="serif display reveal" id="skSixHead" style="margin-top:1rem;">Six athletes down the road, with Selkirk beside them.</h2>
+      <p class="lead sub reveal" style="color:var(--cream-mute);">The Road to the US Open is the crew&rsquo;s season of tournaments, ending in Naples. With the road in its name, as Founding Partner or on its own, Selkirk would back six of our athletes on it: the Selkirk Six, chosen with the crew, each one saying yes first.</p>
+      <div class="sk-six-cols">
+        <div class="sk-six-card reveal">
+          <h3>What it covers</h3>
+          <ul>
+            <li><span class="sk-six-price">$21,000</span><br>for the season</li>
+            <li>About 21 tournament trips for the crew: entry fees, travel and accessible rooms.</li>
+            <li>The last stop is the US Open in Naples, April 2027, for athletes whose names come up in the lottery.</li>
+          </ul>
+        </div>
+        <div class="sk-six-card reveal">
+          <h3>How Selkirk shows up</h3>
+          <ul>
+            <li><b>Your name on the six,</b> and on the road: The Road to the US Open, presented by Selkirk, on the road page and in posts from the stops ahead.</li>
+            <li><b>End cards:</b> &ldquo;Presented by Selkirk&rdquo; closing the videos from the road, and every pickleball video and post as Founding Partner.</li>
+            <li><b>Selkirk paddles for the six,</b> through the gear sponsorship.</li>
+            <li><b>Stories from the road</b> for Selkirk&rsquo;s own channels, with each athlete&rsquo;s yes.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sk-six-note reveal">No one can promise a place at the US Open. What Selkirk backs is the season: six athletes carrying its name, and the whole crew on every stop.</p>
+      <div class="actions reveal">
+        <a class="btn" href="#ask">Join us as a Founding Partner</a>
+        <a class="btn ghost" href="/road">See the road</a>
+      </div>
     </div>
   </div>
 </section>

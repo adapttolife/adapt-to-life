@@ -5,13 +5,13 @@
 // by `npm run selkirk`. Never hand-edit public/selkirk.html.
 
 export const PARTNERSHIP = {
-  title: "Adapt To Life and Selkirk Sport | Adaptive Pickleball Video Gallery",
+  title: "Adaptive pickleball lessons for Selkirk Sport | Adapt To Life",
   description:
     "Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.",
   headlinePrefix: "Play ",
   headlineAccent: "together.",
   subhead:
-    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life and Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.",
+    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life, gathered for Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.",
   proposalPrompt: "Looking for the partnership proposal?",
   proposalCta: "Open it here",
   proposalHref: "/selkirk-proposal",
@@ -556,11 +556,11 @@ export const UPCOMING_QUEUE = {
         "Short documentary cuts introducing Selkirk Advocate Juan Ortiz and two time US Open medalist Brian Liss.",
     },
     {
-      status: "Queued",
+      status: "Proposed",
       category: "Selkirk TV topics",
-      title: "New lessons chosen with Selkirk Academy",
+      title: "New lessons on topics Selkirk helps choose",
       detail:
-        "Additional hybrid, wheelchair doubles, and clinic topics shaped with Selkirk TV and national champion coach Ryan Anthony.",
+        "If we work together: more hybrid, wheelchair doubles, and clinic topics, written from national champion coach Ryan Anthony’s coaching.",
     },
   ],
 };

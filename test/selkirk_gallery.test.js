@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+const require_fs = () => ({ readdirSync, statSync });
 import {
   FEATURED_SAMPLE,
   SERIES,
@@ -119,4 +120,27 @@ test("/selkirk-proposal says where the money goes, with figures from campaigns.j
   assert.ok(grow.includes("Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses."), "the site's own partner support line");
   assert.ok(grow.includes("The more we raise, the more equipment we can buy"), "past the goal: more of the same");
   assert.ok(!/[\u2013\u2014]/.test(grow.replace(/<!--[\s\S]*?-->/g, "")), "no dashes in the copy");
+});
+
+test("the Selkirk pages are unlisted: open by link, never linked, listed or indexed (Alec, Dec 29 2026)", () => {
+  const { readdirSync, statSync } = require_fs();
+  const pages = [];
+  (function walk(d) {
+    for (const f of readdirSync(new URL("../" + d, import.meta.url))) {
+      const p = d + "/" + f;
+      if (statSync(new URL("../" + p, import.meta.url)).isDirectory()) walk(p);
+      else if (f.endsWith(".html")) pages.push(p);
+    }
+  })("public");
+  const selkirk = (p) => /^public\/selkirk(-proposal)?\.html$|^public\/selkirk\//.test(p);
+  for (const p of pages.filter(selkirk)) {
+    assert.match(read(p), /<meta name="robots" content="noindex, nofollow">/, `${p} is noindex`);
+  }
+  for (const p of pages.filter((p) => !selkirk(p))) {
+    assert.ok(!/href="(https:\/\/adapttolife\.org)?\/selkirk/.test(read(p)), `${p} links into the Selkirk pages`);
+  }
+  for (const f of ["public/sitemap.xml", "public/llms.txt"])
+    assert.ok(!/adapttolife\.org\/selkirk/.test(read(f)), `${f} lists a Selkirk page`);
+  const band = read("public/events.html").match(/<aside class="brand-band"[\s\S]*?<\/aside>/)[0];
+  assert.ok(!/selkirk/i.test(band), "Selkirk is not shown as a partner in the brand band");
 });

@@ -4,6 +4,9 @@
 //   node scripts/build-selkirk.mjs          write public/selkirk.html
 //   node scripts/build-selkirk.mjs --check  fail if public/selkirk.html is out of date
 //
+// Unlisted (Alec, Dec 29 2026): noindex, out of the sitemap, and no page
+// outside the Selkirk pages links here. Selkirk is not a partner yet.
+//
 // Edit data/selkirk-gallery.mjs, not public/selkirk.html. Future voiceover
 // swaps and new series drop in from data alone.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -195,6 +198,7 @@ export function renderSelkirkGallery() {
 <meta name="color-scheme" content="light only">
 <title>${esc(PARTNERSHIP.title)}</title>
 <meta name="description" content="${esc(PARTNERSHIP.description)}">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://adapttolife.org/selkirk">
 ${meta}
 ${shell.head}

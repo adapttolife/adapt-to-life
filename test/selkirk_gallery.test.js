@@ -19,51 +19,41 @@ test("public/selkirk.html is up to date with data/selkirk-gallery.mjs", () => {
   assert.equal(page, renderSelkirkGallery(), "Run `npm run selkirk`");
 });
 
-test("/selkirk and /selkirk-proposal share the animated Center Court hero component", () => {
-  const gallery = read("public/selkirk.html");
+test("/selkirk-proposal opens on the court title sequence, then Juan's H01, then the proposal (Alec, Dec 29 2026)", () => {
   const proposal = read("public/selkirk-proposal.html");
-
-  for (const [name, page] of [
-    ["/selkirk", gallery],
-    ["/selkirk-proposal", proposal],
-  ]) {
-    assert.match(page, /href="\/css\/selkirk-stage\.css\?v=[0-9a-f]+"/, `${name} loads shared selkirk-stage.css`);
-    assert.match(page, /src="\/js\/selkirk-stage\.js\?v=[0-9a-f]+"/, `${name} loads shared selkirk-stage.js`);
-    assert.ok(
-      page.includes('{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}'),
-      `${name} maps vendored three.js`,
-    );
-  }
-
+  assert.match(proposal, /href="\/css\/selkirk-stage\.css\?v=[0-9a-f]+"/, "loads shared selkirk-stage.css");
+  assert.match(proposal, /src="\/js\/selkirk-stage\.js\?v=[0-9a-f]+"/, "loads shared selkirk-stage.js");
   assert.ok(
-    gallery.includes(selkirkStageSection({ scrollHref: "#skgStart" })),
-    "/selkirk embeds the shared court hero targeting #skgStart",
+    proposal.includes('{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}'),
+    "maps vendored three.js",
   );
   assert.ok(
-    proposal.includes(selkirkStageSection({ scrollHref: "#skStart" })),
-    "/selkirk-proposal embeds the exact same shared court hero targeting #skStart",
+    proposal.includes(selkirkStageSection({ scrollHref: "#watch" })),
+    "embeds the shared court hero, its cue pointing at Juan's lesson",
   );
-  assert.ok(
-    gallery.indexOf('class="sk-stage"') < gallery.indexOf('id="skgStart"'),
-    "court hero opens above the gallery header",
-  );
-  assert.ok(
-    !proposal.includes(".sk-stage{"),
-    "/selkirk-proposal uses shared /css/selkirk-stage.css rather than inline .sk-stage rules",
-  );
+  assert.ok(!proposal.includes(".sk-stage{"), "uses shared /css/selkirk-stage.css");
+  const stage = proposal.indexOf('class="sk-stage"');
+  const watch = proposal.indexOf('id="watch"');
+  const hero = proposal.indexOf('id="skStart"');
+  assert.ok(stage > 0 && stage < watch && watch < hero, "title sequence, then the lesson, then the proposal");
+  const watchSection = proposal.slice(watch, hero);
+  assert.ok(watchSection.includes(FEATURED_SAMPLE.video), "H01 plays right under the title sequence");
+  assert.ok(watchSection.includes('preload="metadata"'), "H01 poster and length load at once");
+  assert.equal(proposal.split(FEATURED_SAMPLE.video).length - 1, 2, "H01 appears at the top and in the library only");
+  const order = ["record", "founding", "together", "coach", "library", "tiers", "grow", "where", "terms", "ask"]
+    .map((id) => proposal.indexOf(`id="${id}"`));
+  assert.ok(order.every((n, i) => n > hero && (i === 0 || n > order[i - 1])), "the proposal keeps its order");
 });
 
-test("/selkirk leads with the partnership proposal link and Juan-voiced H01 sample", () => {
+test("/selkirk opens with one door to the whole proposal, then the lessons", () => {
   const page = read("public/selkirk.html");
-  assert.ok(page.includes('href="/selkirk-proposal"'), "links to /selkirk-proposal");
-  assert.ok(page.includes("Looking for the partnership proposal?"));
+  assert.ok(!page.includes('class="sk-stage"'), "the title sequence plays once, on the proposal");
+  const door = page.indexOf('href="/selkirk-proposal"');
+  assert.ok(door > 0 && door < page.indexOf('id="lessons"'), "Read our proposal is the first thing on the page");
+  assert.ok(page.includes("Read our proposal"));
+  assert.ok(page.indexOf('id="lessons"') < page.indexOf('id="play-together"'), "the library follows");
   assert.ok(page.includes("Narrated by Juan Ortiz"));
   assert.ok(page.includes(FEATURED_SAMPLE.video), "includes featured H01 video");
-  assert.ok(page.includes(FEATURED_SAMPLE.poster), "includes featured H01 poster");
-  assert.ok(
-    page.indexOf('href="/selkirk-proposal"') < page.indexOf('id="play-together"'),
-    "proposal link sits above the gallery shelves",
-  );
 });
 
 test("every lesson, court clip, and reel asset in data/selkirk-gallery.mjs exists on disk", () => {
@@ -91,7 +81,7 @@ test("/selkirk-proposal preserves the Founding Partner proposal and links to /se
   const page = read("public/selkirk-proposal.html");
   assert.ok(page.includes('content="noindex, nofollow"'), "proposal stays unlisted");
   assert.ok(page.includes('content="https://adapttolife.org/selkirk-proposal"'));
-  assert.ok(page.includes('href="/selkirk"'), "links back to /selkirk video gallery");
+  assert.ok(page.includes('href="/selkirk#lessons"'), "links to the lessons on /selkirk");
   assert.ok(page.indexOf("Join us as a Founding Partner.") > 0);
   assert.ok(
     page.indexOf("Join us as a Founding Partner.") < page.indexOf('id="library"'),

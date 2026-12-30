@@ -7,14 +7,18 @@
 export const PARTNERSHIP = {
   title: "Adaptive pickleball lessons for Selkirk Sport | Adapt To Life",
   description:
-    "Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.",
-  headlinePrefix: "Play ",
-  headlineAccent: "together.",
+    "Our proposal for Selkirk Sport, opening with Juan Ortiz’s first lesson, and the adaptive and hybrid pickleball lessons written from national champion coach Ryan Anthony’s coaching.",
+  eyebrow: "For Selkirk Sport",
+  headlinePrefix: "Start with our ",
+  headlineAccent: "proposal.",
   subhead:
-    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life, gathered for Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.",
-  proposalPrompt: "Looking for the partnership proposal?",
-  proposalCta: "Open it here",
+    "It opens with Juan Ortiz narrating our first hybrid doubles lesson, then sets out the year ahead we’d love to build with Selkirk.",
+  proposalCta: "Read our proposal",
   proposalHref: "/selkirk-proposal",
+  libraryCta: "Or browse the lessons below",
+  libraryTitle: "The lesson library",
+  libraryLead:
+    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 narrated by Juan Ortiz.",
 };
 
 export const FEATURED_SAMPLE = {

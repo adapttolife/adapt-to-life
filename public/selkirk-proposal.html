@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
+<link rel="preload" as="image" href="/videos/lessons/hybrid-return.11c0870c.webp">
 <link rel="stylesheet" href="/css/money-wall.css?v=57bcf0d7">
 <link rel="stylesheet" href="/css/selkirk-stage.css?v=0d037b52">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
@@ -221,9 +222,8 @@
   @media (max-width:560px){ .sk-phone{ width:min(100%,240px); } }
   /* How giving grows (Dec 30 2026): one split bar for the $50,000 goal, then
      four columns that rise with the partnership. Every figure is one already on the site. */
-  .sk-grow-lead{ max-width:60ch; margin-top:0.8rem; }
   .sk-grow-share{ margin-top:0.9rem; font-size:1rem; color:var(--ink); }
-  .sk-grow-split, .sk-grow-ladder, .sk-grow-past, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .sk-grow-split, .sk-grow-past, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
   .sk-grow-h3{ font-size:clamp(1.2rem,2.4vw,1.5rem); color:var(--night); }
   .sk-grow-total{ margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,5vw,2.8rem); line-height:1; color:var(--orange-ink); }
   .sk-grow-total span{ font-size:1rem; font-weight:700; color:var(--muted); }
@@ -236,15 +236,10 @@
   .sk-split-seg{ background:var(--c); }
   .sk-split-key{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
   .sk-split-key li{ display:grid; gap:0.15rem; padding-left:0.8rem; border-left:4px solid var(--c); }
-  .sk-split-key b, .sk-ladder-cols b{ font-family:var(--font-display); font-weight:900; font-size:1.35rem; color:var(--night); }
-  .sk-split-key .k, .sk-ladder-cols .k{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.12em; text-transform:uppercase; color:var(--orange-ink); }
-  .sk-split-key span:not(.k), .sk-ladder-cols span:not(.k):not(.sk-col){ font-size:0.95rem; line-height:1.45; color:var(--ink-soft); }
+  .sk-split-key b{ font-family:var(--font-display); font-weight:900; font-size:1.35rem; color:var(--night); }
+  .sk-split-key .k{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.12em; text-transform:uppercase; color:var(--orange-ink); }
+  .sk-split-key span:not(.k){ font-size:0.95rem; line-height:1.45; color:var(--ink-soft); }
   .sk-grow-note{ margin-top:1.1rem; font-size:0.95rem; color:var(--ink-soft); }
-  .sk-ladder-cols{ list-style:none; margin:1.2rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.7rem,2vw,1.2rem); align-items:start; }
-  .sk-ladder-cols li{ display:grid; gap:0.2rem; align-content:start; }
-  .sk-ladder-cols .sk-col{ display:block; height:calc(var(--h) * 2.2px); min-height:26px; margin-top:calc((100 - var(--h)) * 2.2px); margin-bottom:0.6rem; border-radius:10px 10px 4px 4px; background:linear-gradient(to top, var(--orange-ink), var(--orange)); }
-  .sk-ladder-cols li:not(.top) .sk-col{ opacity:0.78; }
-  .sk-ladder-cols li.top .sk-col{ box-shadow:0 18px 30px -18px var(--orange-glow); }
   .sk-grow-ideas{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.9rem; }
   .sk-grow-ideas li{ display:grid; gap:0.3rem; align-content:start; padding:0.9rem 1rem; border:1px dashed var(--rule-strong); border-radius:var(--r-lg); }
   .sk-grow-ideas b{ color:var(--night); }
@@ -255,9 +250,15 @@
   .sk-grow-ideas span{ font-size:0.95rem; color:var(--ink-soft); }
   @media (max-width:760px){
     .sk-split-key, .sk-grow-ideas, .sk-grow-four{ grid-template-columns:1fr; }
-    .sk-ladder-cols{ grid-template-columns:1fr; gap:0.9rem; }
-    .sk-ladder-cols .sk-col{ height:12px; min-height:0; width:calc(var(--h) * 1%); min-width:44px; margin-top:0; margin-bottom:0.55rem; border-radius:999px; }
   }
+  /* Juan's lesson right under the title sequence (Alec and Juan, Dec 29 2026):
+     the voiceover is the first thing Selkirk watches, then the proposal. */
+  .sk-watch{ padding:clamp(2rem,5vw,3.6rem) 0 clamp(2.4rem,6vw,4.2rem); }
+  .sk-watch-inner{ display:grid; justify-items:center; text-align:center; gap:1.1rem; }
+  .sk-watch-line{ margin:0; max-width:40ch; font-size:clamp(1.05rem,2.2vw,1.25rem); line-height:1.45; color:var(--cream); }
+  .sk-watch .sk-feature{ width:min(100%, 360px, calc((100svh - 240px) * 9 / 16)); min-width:min(100%,240px); }
+  .sk-watch .sk-feature video{ box-shadow:0 34px 60px -26px rgba(0,0,0,0.85), 0 0 0 1px rgba(249,247,242,0.10); }
+  .sk-tog-inner--solo{ grid-template-columns:minmax(0,1fr); max-width:860px; }
   /* Play together: the idea, beside the first hybrid lesson. */
   .sk-tog-inner{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(1.8rem,4.5vw,4rem); align-items:center; }
   @media (max-width:880px){ .sk-tog-inner{ grid-template-columns:1fr; } }
@@ -618,7 +619,7 @@ fill="currentColor" stroke="none">
   </div>
   <div class="sk-stage-copy">
     <p class="sk-stage-kicker">Adapt To Life <svg class="sk-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg> Selkirk Sport</p>
-    <a class="sk-stage-cue" href="#skStart"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg><span>Scroll</span></a>
+    <a class="sk-stage-cue" href="#watch"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg><span>Scroll</span></a>
   </div>
 </section>
 <script>
@@ -650,6 +651,18 @@ fill="currentColor" stroke="none">
 </nav>
 <main>
 
+<!-- ======================= JUAN'S LESSON ======================== -->
+<section class="dark sk-watch" id="watch" aria-label="Juan Ortiz's first lesson">
+  <div class="wrap sk-watch-inner">
+    <span class="eyebrow orange">Start here</span>
+    <p class="sk-watch-line">Juan Ortiz narrates our first hybrid doubles lesson, written from coach Ryan Anthony&rsquo;s coaching, so you can see how a lesson could look on Selkirk TV.</p>
+    <figure class="sk-feature">
+      <video controls playsinline preload="metadata" poster="/videos/lessons/hybrid-return.11c0870c.webp" width="720" height="1280" src="/videos/lessons/hybrid-return.1700e220.mp4" aria-label="Lesson: your return sets up your partner. Hybrid doubles, 99 seconds, narrated by Juan Ortiz, captions on screen."></video>
+      <figcaption><b>Your return sets up your partner</b><span class="sk-meta">Narrated by Juan Ortiz<span class="sk-dur-w"><i class="sym sym--time sk-dur" aria-hidden="true"></i>99 seconds</span></span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============================ HERO ============================ -->
 <section class="dark bb-hero sk-hero" id="skStart">
   <div class="bb-hero-glow" aria-hidden="true"></div>
@@ -660,9 +673,8 @@ fill="currentColor" stroke="none">
       <p class="lead sub reveal" style="color:var(--cream-mute);">In pickleball, a player in a wheelchair and a standing player can share a court, and even a team. Adapt To Life has already made thirty-five short lessons for that game. We have a national champion coach, and a crew of wheelchair players who bring home medals.</p>
       <p class="sk-lede-2 reveal">We&rsquo;d love Selkirk to join us as a Founding Partner for the year ahead, in a partnership that&rsquo;s good for both of us.</p>
       <div class="actions reveal">
-        <a class="btn" href="#together"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
-        <a class="btn ghost" href="#founding"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="bold"><path fill="currentColor" d="m243.94 92.67l-184-64A12 12 0 0 0 44 40v176a12 12 0 0 0 24 0v-39.47l175.94-61.2a12 12 0 0 0 0-22.66M68 151.12V56.88L203.47 104Z"/></svg>See the invitation</a>
-        <a class="btn ghost" href="/selkirk">Browse the video gallery</a>
+        <a class="btn" href="#founding"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="bold"><path fill="currentColor" d="m243.94 92.67l-184-64A12 12 0 0 0 44 40v176a12 12 0 0 0 24 0v-39.47l175.94-61.2a12 12 0 0 0 0-22.66M68 151.12V56.88L203.47 104Z"/></svg>See the invitation</a>
+        <a class="btn ghost" href="/selkirk#lessons">Browse the video gallery</a>
       </div>
     </div>
     <div class="bb-trio reveal">
@@ -713,7 +725,7 @@ fill="currentColor" stroke="none">
 
 <!-- ======================== PLAY TOGETHER ======================= -->
 <section data-part="02" class="dark band-lg sk-tog" id="together" aria-labelledby="skTogHead">
-  <div class="wrap sk-tog-inner">
+  <div class="wrap sk-tog-inner sk-tog-inner--solo">
     <div class="sk-tog-copy">
       <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="community" data-style="regular"><path fill="currentColor" d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1-7.37-4.89a8 8 0 0 1 0-6.22A8 8 0 0 1 192 112a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.84 8a57 57 0 0 0-98.16 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></svg>02 &middot; The bigger game</span>
       <h2 class="serif display reveal" id="skTogHead" style="margin-top:1rem;">The biggest audience for this game is standing up.</h2>
@@ -722,10 +734,6 @@ fill="currentColor" stroke="none">
       <p class="lead sub reveal" style="color:var(--cream);">That&rsquo;s where we see the biggest reach and the biggest impact: not only building wheelchair pickleball, but building the sport together.</p>
       <blockquote class="sk-tog-q reveal"><p>&ldquo;Hybrid is, I would say, probably one of the most important divisions for us, because it really emphasizes the inclusivity of playing with a standing player.&rdquo;</p><p class="sk-tog-who">Ryan Anthony, our coach, in the Marshall Independent, 2024</p></blockquote>
     </div>
-    <figure class="sk-feature reveal">
-      <video controls playsinline preload="none" poster="/videos/lessons/hybrid-return.11c0870c.webp" width="720" height="1280" src="/videos/lessons/hybrid-return.1700e220.mp4" aria-label="Lesson: your return sets up your partner. Hybrid doubles, 99 seconds, narrated by Juan Ortiz, captions on screen."></video>
-      <figcaption><b>Your return sets up your partner</b><span class="sk-meta">Narrated by Juan Ortiz<span class="sk-dur-w"><i class="sym sym--time sk-dur" aria-hidden="true"></i>99 seconds</span></span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -1144,9 +1152,8 @@ fill="currentColor" stroke="none">
 <section data-part="05" class="band sk-grow" id="grow" aria-labelledby="skGrowHead">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow reveal">05 &middot; How giving grows</span>
+      <span class="eyebrow reveal">How giving grows</span>
       <h2 class="serif h2 reveal" id="skGrowHead" style="margin-top:0.7rem;">The more we grow, the more we give.</h2>
-      <p class="prose reveal sk-grow-lead">Sponsorships go to the Hustle &amp; Heart Fund, which pays for the crew&rsquo;s court time, travel and gear. If your name goes on a part, your money pays for that part.</p>
       <p class="sk-grow-share reveal">Today, everyone here serves as an unpaid volunteer. Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses.</p>
     </div>
 
@@ -1164,16 +1171,6 @@ fill="currentColor" stroke="none">
         <li class="sk-split--rest"><b>The rest</b><span class="k">The Chicago Classic</span><span>Toward free registration, transportation and hotels for every athlete.</span></li>
       </ul>
       <p class="sk-grow-note">Equipment sits outside the goal: we raise for a sport chair one athlete at a time.</p>
-    </div>
-
-    <div class="sk-grow-ladder reveal">
-      <h3 class="serif sk-grow-h3">As the partnership grows</h3>
-      <ol class="sk-ladder-cols" aria-label="Four ways in, from the library to Founding Partner">
-        <li style="--h:20"><span class="sk-col" aria-hidden="true"></span><b>$10,000</b><span class="k">The library</span><span>A license of its own, for a year of every lesson. Anything the lessons don&rsquo;t use goes to the Hustle &amp; Heart Fund.</span></li>
-        <li style="--h:31"><span class="sk-col" aria-hidden="true"></span><b>$15,480</b><span class="k">Train to Compete</span><span>A year of unlimited sessions for ten athletes.</span></li>
-        <li style="--h:42"><span class="sk-col" aria-hidden="true"></span><b>$21,000</b><span class="k">The road</span><span>About 21 tournament trips for the crew, this season.</span></li>
-        <li style="--h:100" class="top"><span class="sk-col" aria-hidden="true"></span><b>$50,000+</b><span class="k">Founding Partner</span><span>The whole year: court time, Train to Compete and the road, with the rest toward the Chicago Classic.</span></li>
-      </ol>
     </div>
 
     <div class="sk-grow-past reveal">
@@ -1324,7 +1321,7 @@ fill="currentColor" stroke="none">
     <p class="lead sub reveal" style="color:var(--cream);">Everything here is a starting point: tell us what you&rsquo;d add, cut or change, and we&rsquo;ll shape the next version together. Better yet, come play a game from a sport chair with the crew. We&rsquo;ll save you a chair.</p>
     <div class="actions reveal" style="display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:2rem;">
       <a class="btn" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="reply" data-style="bold"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>Write to us</a>
-      <a class="btn ghost" href="#together"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
+      <a class="btn ghost" href="#watch"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
     </div>
     <p class="sk-sign reveal"><span><b>Juan Ortiz</b>, Adapt To Life Ambassador, Chicago Pickleball: Wheelie Big Dills</span><span><b>Pete Petersen</b>, Adapt To Life Leadership, Coach</span><span><b>Ryan Anthony</b>, Adapt To Life Leadership, Coach</span><span><b>Alec Tranel</b>, Founder and Executive Director, Adapt To Life</span></p>
   </div>

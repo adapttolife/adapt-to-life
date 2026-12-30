@@ -705,7 +705,7 @@ export function lineup(THREE, { shared, PAINTED, mount }, name) {
           float metal = step(2.5, vTone) + step(vTone, 0.5);
           vec3 lit = base * d + vec3(1.0, 0.94, 0.86) * s * (0.16 + 0.42 * metal) + hot * f * mix(0.1, 0.2, metal);
           ${PAINTED}
-          vec3 c = mix(holo, lit, painted) + hot * wet * 0.5;
+          vec3 c = mix(holo, lit, painted);
           c += hot * uGlow * (0.1 + f * 0.75);
           float edge = 1.0 - smoothstep(0.0, 1.6, uScan - vY);
           c += hot * edge * step(vY, uScan) * step(uScan, 80.0);

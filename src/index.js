@@ -1548,9 +1548,15 @@ export default {
       "/team.html": "/about#team",
       "/team/": "/about#team",
     };
+    // The Selkirk proposal lives inline on /selkirk now (Dec 29 2026): Selkirk
+    // gets one link. Any old proposal link lands on the proposal part.
+    MERGED["/selkirk-proposal"] = MERGED["/selkirk-proposal.html"] = MERGED["/selkirk-proposal/"] =
+      "/selkirk#proposal";
     if (MERGED[url.pathname]) {
+      // The query string goes before the fragment, or the browser drops it.
+      const [path, hash] = MERGED[url.pathname].split("#");
       return Response.redirect(
-        `${url.origin}${MERGED[url.pathname]}${url.search}`,
+        `${url.origin}${path}${url.search}${hash ? "#" + hash : ""}`,
         301,
       );
     }

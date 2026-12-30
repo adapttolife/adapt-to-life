@@ -19,52 +19,7 @@ test("public/selkirk.html is up to date with data/selkirk-gallery.mjs", () => {
   assert.equal(page, renderSelkirkGallery(), "Run `npm run selkirk`");
 });
 
-test("/selkirk and /selkirk-proposal share the animated Center Court hero component", () => {
-  const gallery = read("public/selkirk.html");
-  const proposal = read("public/selkirk-proposal.html");
 
-  for (const [name, page] of [
-    ["/selkirk", gallery],
-    ["/selkirk-proposal", proposal],
-  ]) {
-    assert.match(page, /href="\/css\/selkirk-stage\.css\?v=[0-9a-f]+"/, `${name} loads shared selkirk-stage.css`);
-    assert.match(page, /src="\/js\/selkirk-stage\.js\?v=[0-9a-f]+"/, `${name} loads shared selkirk-stage.js`);
-    assert.ok(
-      page.includes('{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}'),
-      `${name} maps vendored three.js`,
-    );
-  }
-
-  assert.ok(
-    gallery.includes(selkirkStageSection({ scrollHref: "#skgStart" })),
-    "/selkirk embeds the shared court hero targeting #skgStart",
-  );
-  assert.ok(
-    proposal.includes(selkirkStageSection({ scrollHref: "#skStart" })),
-    "/selkirk-proposal embeds the exact same shared court hero targeting #skStart",
-  );
-  assert.ok(
-    gallery.indexOf('class="sk-stage"') < gallery.indexOf('id="skgStart"'),
-    "court hero opens above the gallery header",
-  );
-  assert.ok(
-    !proposal.includes(".sk-stage{"),
-    "/selkirk-proposal uses shared /css/selkirk-stage.css rather than inline .sk-stage rules",
-  );
-});
-
-test("/selkirk leads with the partnership proposal link and Juan-voiced H01 sample", () => {
-  const page = read("public/selkirk.html");
-  assert.ok(page.includes('href="/selkirk-proposal"'), "links to /selkirk-proposal");
-  assert.ok(page.includes("Looking for the partnership proposal?"));
-  assert.ok(page.includes("Narrated by Juan Ortiz"));
-  assert.ok(page.includes(FEATURED_SAMPLE.video), "includes featured H01 video");
-  assert.ok(page.includes(FEATURED_SAMPLE.poster), "includes featured H01 poster");
-  assert.ok(
-    page.indexOf('href="/selkirk-proposal"') < page.indexOf('id="play-together"'),
-    "proposal link sits above the gallery shelves",
-  );
-});
 
 test("every lesson, court clip, and reel asset in data/selkirk-gallery.mjs exists on disk", () => {
   const total = SERIES.reduce((n, s) => n + s.lessons.length, 0);
@@ -145,4 +100,22 @@ test("the Selkirk pages are unlisted: open by link, never linked, listed or inde
     assert.ok(!/adapttolife\.org\/selkirk/.test(read(f)), `${f} lists a Selkirk page`);
   const band = read("public/events.html").match(/<aside class="brand-band"[\s\S]*?<\/aside>/)[0];
   assert.ok(!/selkirk/i.test(band), "Selkirk is not shown as a partner in the brand band");
+});
+
+test("/selkirk is the one door: Juan's lesson, then the proposal, the lessons and one way to write back", () => {
+  const page = read("public/selkirk.html");
+  const at = (s) => page.indexOf(s);
+  const watch = page.slice(at('id="watch"'), at('class="s1-nav"'));
+  assert.ok(watch.includes(FEATURED_SAMPLE.video) && watch.includes(FEATURED_SAMPLE.poster), "Juan's H01 leads");
+  assert.match(watch, /<video controls playsinline preload="metadata"/, "native controls, sound on tap");
+  assert.ok(!page.includes('class="sk-stage"'), "no title sequence in front of the lesson");
+  const order = ['id="watch"', 'class="s1-nav"', 'id="proposal"', 'id="together"', 'id="record"', 'id="founding"',
+    'id="tiers"', 'id="grow"', 'id="where"', 'id="terms"', 'id="lessons"', 'id="play-together"', 'id="community"', 'id="contact"', 'id="ask"'];
+  for (let i = 1; i < order.length; i++) assert.ok(at(order[i - 1]) >= 0 && at(order[i - 1]) < at(order[i]), `${order[i - 1]} before ${order[i]}`);
+  for (const a of ["#watch", "#proposal", "#lessons", "#contact"]) assert.ok(page.includes(`<li><a href="${a}">`), `nav has ${a}`);
+  const together = page.slice(at('id="together"'), at('id="record"'));
+  assert.ok(!together.includes(FEATURED_SAMPLE.video), "the lesson is not repeated in The bigger game");
+  for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes(`id="${id}"`), `#${id} exists`);
+  assert.ok(!/data-part=|<!-- \/?money-wall/.test(page.slice(at('id="proposal"'), at('id="contact"'))), "carried sections are clean");
+  assert.ok(!/selkirk-proposal/.test(page.replace(/<!--[\s\S]*?-->/g, "")), "no link to the old proposal URL");
 });

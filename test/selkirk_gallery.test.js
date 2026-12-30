@@ -150,6 +150,6 @@ test("the Selkirk Six sells the road, never a seat or a price per athlete (Alec,
   assert.deepEqual([...new Set(amounts)], ["$21,000"], "no other figure, so no price per athlete");
   assert.ok(six.includes("whose names come up in the lottery"), "the US Open is a lottery");
   assert.ok(six.includes('href="#ask"'), "leads into the Founding Partner ask");
-  for (const re of [/seat/i, /\bspot/i, /guarantee/i, /\bwhen their names?\b/i, /flight/i, /chair/i, /%/, /\u2014|\u2013/])
+  for (const re of [/seat/i, /\bspots?\b/i, /guarantee/i, /\bwhen their names?\b/i, /flight/i, /chair/i, /%/, /\u2014|\u2013/, /whole crew/i, /every stop/i, /own channels/i, /six of our athletes/i])
     assert.ok(!re.test(six.replace(/<!--[\s\S]*?-->/g, "")), `the Selkirk Six avoids ${re}`);
 });

@@ -222,7 +222,9 @@
   @media (max-width:560px){ .sk-phone{ width:min(100%,240px); } }
   /* How giving grows (Dec 30 2026): one split bar for the $50,000 goal, then
      four columns that rise with the partnership. Every figure is one already on the site. */
-  .sk-grow-share{ margin-top:0.9rem; font-size:1rem; color:var(--ink); }
+  .sk-grow-where{ margin-top:clamp(1.4rem,3vw,2rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .sk-grow-ideas.sk-grow-three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:880px){ .sk-grow-ideas.sk-grow-three{ grid-template-columns:1fr; } }
   .sk-grow-split, .sk-grow-past, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
   .sk-grow-h3{ font-size:clamp(1.2rem,2.4vw,1.5rem); color:var(--night); }
   .sk-grow-total{ margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,5vw,2.8rem); line-height:1; color:var(--orange-ink); }
@@ -1061,7 +1063,15 @@ fill="currentColor" stroke="none">
     <div class="sec-head">
       <span class="eyebrow reveal">05 &middot; How giving grows</span>
       <h2 class="serif h2 reveal" id="skGrowHead" style="margin-top:0.7rem;">The more we grow, the more we give.</h2>
-      <p class="sk-grow-share reveal">Today, everyone here serves as an unpaid volunteer. Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses.</p>
+    </div>
+
+    <div class="sk-grow-where reveal">
+      <h3 class="serif sk-grow-h3">Where Selkirk&rsquo;s money goes</h3>
+      <ul class="sk-grow-ideas sk-grow-three">
+        <li><b>To the Hustle &amp; Heart Fund</b><span>Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses.</span></li>
+        <li><b>Your name, your part</b><span>If your name goes on a part, your money pays for that part.</span></li>
+        <li><b>Volunteers, today</b><span>Today, everyone here serves as an unpaid volunteer.</span></li>
+      </ul>
     </div>
 
     <div class="sk-grow-split reveal">
@@ -1194,7 +1204,7 @@ fill="currentColor" stroke="none">
       </article>
     </div>
     <p class="sk-fine"><b>The library.</b> It&rsquo;s a license, so we invoice it: one price for the year, covering every lesson we&rsquo;ve made, every one we make during the year and every update to them. It isn&rsquo;t exclusive: the lessons stay on our own channels too. Anything the lessons don&rsquo;t use goes to the Hustle &amp; Heart Fund.</p>
-    <p class="sk-fine"><b>Backing the crew.</b> Sponsorships go to the Hustle &amp; Heart Fund. If your name goes on it, your money pays for it. Each part carries one sponsor&rsquo;s name at a time, for its year or season, held by the first sponsor to sign, except where a founding partner has first call. If a part is already paid for, in full or in part, the money it doesn&rsquo;t need goes to the rest of the year&rsquo;s goal, and we tell you where before you give. Other sponsorships and gifts fill every week first, then the road to the US Open. Adapt To Life is a recognized 501(c)(3) nonprofit (EIN 41-3213344). Sponsorships may be tax deductible to the extent allowed by law, and we provide documentation for each partnership. Because some levels include benefits, check with your tax advisor on the deductible portion.</p>
+    <p class="sk-fine"><b>Backing the crew.</b> Each part carries one sponsor&rsquo;s name at a time, for its year or season, held by the first sponsor to sign, except where a founding partner has first call. If a part is already paid for, in full or in part, the money it doesn&rsquo;t need goes to the rest of the year&rsquo;s goal, and we tell you where before you give. Other sponsorships and gifts fill every week first, then the road to the US Open. Adapt To Life is a recognized 501(c)(3) nonprofit (EIN 41-3213344). Sponsorships may be tax deductible to the extent allowed by law, and we provide documentation for each partnership. Because some levels include benefits, check with your tax advisor on the deductible portion.</p>
   </div>
 </section>
 

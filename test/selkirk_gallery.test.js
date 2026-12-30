@@ -115,6 +115,9 @@ test("/selkirk-proposal says where the money goes, with figures from campaigns.j
   assert.ok(!/sport (wheel)?chairs?, tires/i.test(grow), "a gift never buys a chair (docs/CONTENT.md)");
   assert.ok(grow.includes("Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses."), "the site's own partner support line");
   assert.ok(grow.includes("The more we raise, the more equipment we can buy"), "past the goal: more of the same");
+  // Julia and Alec, Dec 29 2026: How giving grows answers where Selkirk's money goes, first.
+  const where = grow.indexOf("Where Selkirk&rsquo;s money goes");
+  assert.ok(where > 0 && where < grow.indexOf("Where the year&rsquo;s goal goes"), "where the money goes, before the goal's split");
   assert.ok(!/[\u2013\u2014]/.test(grow.replace(/<!--[\s\S]*?-->/g, "")), "no dashes in the copy");
 });
 

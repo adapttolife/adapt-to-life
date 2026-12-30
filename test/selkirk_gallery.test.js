@@ -116,7 +116,9 @@ test("/selkirk-proposal says where the money goes, with figures from campaigns.j
   // Alec, Dec 29 2026: no placeholders left, and no "100%" or percentage claim.
   assert.ok(!grow.includes("To confirm") && !grow.includes("sk-tbd"), "no placeholders");
   assert.ok(!/\d\s*%|percent/i.test(grow.replace(/<[^>]+>/g, " ")), "no percentage claims");
-  assert.ok(grow.includes("Everyone here serves as an unpaid volunteer."), "the site's own volunteer line (/about)");
+  assert.ok(grow.includes("Today, everyone here serves as an unpaid volunteer."), "the site's own volunteer line, in the present (docs/CONTENT.md)");
+  assert.ok(!/when (their|his|her) names? (are|is) drawn|when (their|his|her) names? comes? up/i.test(grow), "the US Open is a lottery: if, never when");
+  assert.ok(!/sport (wheel)?chairs?, tires/i.test(grow), "a gift never buys a chair (docs/CONTENT.md)");
   assert.ok(grow.includes("Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses."), "the site's own partner support line");
   assert.ok(grow.includes("The more we raise, the more equipment we can buy"), "past the goal: more of the same");
   assert.ok(!/[\u2013\u2014]/.test(grow.replace(/<!--[\s\S]*?-->/g, "")), "no dashes in the copy");

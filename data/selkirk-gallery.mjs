@@ -34,7 +34,7 @@ export const FEATURED_SAMPLE = {
   video: "/videos/lessons/hybrid-return.1700e220.mp4",
   poster: "/videos/lessons/hybrid-return.11c0870c.webp",
   summary:
-    "Our flagship hybrid doubles lesson, now recorded in Juan Ortiz’s real voice. Every court dimension is drawn to scale, every shot is slowed down for clarity, and the closing card carries Presented by Selkirk.",
+    "Our flagship hybrid doubles lesson, now recorded in Juan Ortiz’s real voice. Every court dimension is drawn to scale, every shot is slowed down for clarity, and this sample ends on a Presented by Selkirk card, made for this proposal so you can see how a lesson could look on Selkirk TV.",
   points: [
     "Why a deep middle return buys your partner time at the kitchen line",
     "How a wheelchair athlete and a standing partner cover space without crowding",

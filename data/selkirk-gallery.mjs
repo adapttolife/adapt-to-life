@@ -5,16 +5,14 @@
 // by `npm run selkirk`. Never hand-edit public/selkirk.html.
 
 export const PARTNERSHIP = {
-  title: "Adaptive pickleball lessons for Selkirk Sport | Adapt To Life",
+  title: "For Selkirk Sport: Juan Ortiz’s first lesson and our proposal | Adapt To Life",
   description:
-    "Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.",
-  headlinePrefix: "Play ",
-  headlineAccent: "together.",
-  subhead:
-    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life, gathered for Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.",
-  proposalPrompt: "Looking for the partnership proposal?",
-  proposalCta: "Open it here",
-  proposalHref: "/selkirk-proposal",
+    "Juan Ortiz narrates the first adaptive pickleball lesson for Selkirk Sport. Our Founding Partner proposal and all thirty five lessons, on one page.",
+  headline: "The first lesson, in Juan Ortiz’s voice.",
+  framing:
+    "A hybrid doubles lesson written from national champion coach Ryan Anthony’s coaching, with Selkirk’s name on it so you can see how a lesson would look on Selkirk TV. Our proposal and every lesson are below.",
+  libraryLead:
+    "Three series, under ninety seconds each, phone first with captions. Lesson 1 carries Juan’s voice; the rest are preview cuts with a temporary voice.",
 };
 
 export const FEATURED_SAMPLE = {

@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f0e0d">
 <meta name="color-scheme" content="light only">
-<title>Adaptive pickleball lessons for Selkirk Sport | Adapt To Life</title>
-<meta name="description" content="Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.">
+<title>For Selkirk Sport: Juan Ortiz’s first lesson and our proposal | Adapt To Life</title>
+<meta name="description" content="Juan Ortiz narrates the first adaptive pickleball lesson for Selkirk Sport. Our Founding Partner proposal and all thirty five lessons, on one page.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://adapttolife.org/selkirk">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Adaptive pickleball lessons for Selkirk Sport | Adapt To Life">
-<meta property="og:description" content="Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.">
+<meta property="og:title" content="For Selkirk Sport: Juan Ortiz’s first lesson and our proposal | Adapt To Life">
+<meta property="og:description" content="Juan Ortiz narrates the first adaptive pickleball lesson for Selkirk Sport. Our Founding Partner proposal and all thirty five lessons, on one page.">
 <meta property="og:image" content="https://adapttolife.org/images/og/selkirk-v5-x.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Adapt To Life and Selkirk. The two logos, one above the other, with a yellow X between them, on a dark background.">
 <meta property="og:url" content="https://adapttolife.org/selkirk">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Adaptive pickleball lessons for Selkirk Sport | Adapt To Life">
-<meta name="twitter:description" content="Watch adaptive and hybrid pickleball lessons created with national champion coach Ryan Anthony and narrated by Juan Ortiz, plus real court stories from Chicago Pickleball: Wheelie Big Dills.">
+<meta name="twitter:title" content="For Selkirk Sport: Juan Ortiz’s first lesson and our proposal | Adapt To Life">
+<meta name="twitter:description" content="Juan Ortiz narrates the first adaptive pickleball lesson for Selkirk Sport. Our Founding Partner proposal and all thirty five lessons, on one page.">
 <meta name="twitter:image" content="https://adapttolife.org/images/og/selkirk-v5-x.jpg">
 <meta name="twitter:image:alt" content="Adapt To Life and Selkirk. The two logos, one above the other, with a yellow X between them, on a dark background.">
 <link rel="icon" type="image/svg+xml" href="/images/favicon-v2-option2.svg">
@@ -30,12 +30,544 @@
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
+<link rel="preload" as="image" href="/videos/lessons/hybrid-return.11c0870c.webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/money-wall.css?v=57bcf0d7">
 <link rel="stylesheet" href="/css/selkirk-gallery.css?v=c2e4fb19">
 <link rel="stylesheet" href="/css/selkirk-stage.css?v=0d037b52">
 <script type="importmap">{"imports":{"three":"/js/vendor/three-0.170.0/three.module.min.js"}}</script>
 <link rel="modulepreload" href="/js/vendor/three-0.170.0/three.module.min.js">
 <script type="module" src="/js/selkirk-stage.js?v=1b3cbf8e"></script>
 <noscript><style>.sk-stage-poster,.sk-stage-copy{ opacity:1 !important; transform:none !important; }</style></noscript>
+<style>
+/* The proposal's own styles, carried with its sections. */
+
+  /* ==========================================================================
+     /selkirk: the shared partner page styles (bb-*), then this page's own (sk-*).
+     ========================================================================== */
+  .bb-hero{ position:relative; overflow:hidden; padding-top:clamp(5rem,11vh,7rem); padding-bottom:clamp(3rem,6vw,4.5rem); }
+  .bb-hero-glow{ position:absolute; inset:auto -20% -55% 30%; height:78%; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,92,57,0.30) 0%, transparent 65%); pointer-events:none; }
+  .bb-hero-inner{ position:relative; display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
+  .bb-hero-copy .display{ margin-top:1.4rem; max-width:15ch; }
+  .bb-hero-copy .sub{ max-width:50ch; }
+  .bb-code{ margin-top:1.6rem; display:inline-flex; flex-wrap:wrap; align-items:center; gap:0.6rem 1rem; padding:0.9rem 1.1rem; border:1px dashed rgba(255,92,57,0.6); border-radius:16px; background:rgba(255,92,57,0.06); }
+  .bb-code-label{ font-family:var(--font-label); font-weight:800; font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--cream-mute); }
+  .bb-code-chip{ font-family:var(--font-display); font-weight:900; font-size:clamp(1.6rem,3.2vw,2.2rem); letter-spacing:0.01em; color:var(--orange); }
+  .bb-copy{ font:inherit; font-family:var(--font-label); font-weight:700; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream); background:transparent; border:1px solid rgba(247,244,238,0.3); border-radius:999px; padding:0.5rem 0.9rem; cursor:pointer; }
+  .bb-copy:hover, .bb-copy:focus-visible{ border-color:var(--orange); color:var(--orange); }
+  .bb-hero .actions{ margin-top:1.6rem; display:flex; flex-wrap:wrap; gap:0.8rem; }
+  .bb-disclose{ margin-top:1.2rem; font-size:0.86rem; color:var(--cream-faint); max-width:52ch; }
+  @media (max-width:880px){
+    .bb-hero{ padding-top:clamp(3.9rem,8vh,5.4rem); }
+    .bb-hero-inner{ grid-template-columns:1fr; }
+    .bb-hero-copy .display{ max-width:none; font-size:clamp(2.1rem,7.9vw,2.85rem); }
+  }
+
+  .bb-steps{ list-style:none; padding:0; margin:clamp(2.4rem,4vw,3.4rem) 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.2rem,2.6vw,2rem); }
+  @media (max-width:760px){ .bb-steps{ grid-template-columns:1fr; } }
+  .bb-step{ background:var(--canvas); border:1px solid rgba(59,59,70,0.09); border-radius:18px; padding:clamp(1.5rem,2.8vw,2.1rem); }
+  .bb-step-head{ display:flex; align-items:center; justify-content:space-between; }
+  .bb-step-n{ font-family:var(--font-label); font-size:0.72rem; font-weight:700; letter-spacing:0.18em; color:var(--orange-ink); }
+  .bb-step h3{ margin-top:0.9rem; }
+  .bb-step p{ margin-top:0.5rem; font-size:0.98rem; }
+  .bb-note{ margin-top:clamp(1.6rem,2.6vw,2.2rem); font-size:0.9rem; color:var(--muted); max-width:62ch; margin-inline:auto; text-align:center; }
+
+  .bb-feat{ display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); border-radius:22px; overflow:hidden; background:var(--night); color:var(--cream); box-shadow:0 30px 70px -34px rgba(0,0,0,0.6); }
+  .bb-feat figure{ margin:0; }
+  .bb-feat figure img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .bb-feat-body{ padding:clamp(1.6rem,3.4vw,2.6rem); align-self:center; }
+  .bb-feat h2{ margin-top:0.6rem; color:var(--cream); }
+  .bb-feat-body > p{ margin-top:0.9rem; color:var(--cream-mute); }
+  .bb-q{ margin-top:1.2rem !important; padding-left:1rem; border-left:3px solid var(--orange); color:var(--cream) !important; font-weight:600; }
+  .bb-feat .textlink{ margin-top:1.4rem; color:var(--orange); }
+  @media (max-width:760px){ .bb-feat{ grid-template-columns:1fr; } .bb-feat figure{ max-height:420px; } }
+
+  .bb-grid{ list-style:none; padding:0; margin:clamp(2.4rem,4vw,3.4rem) 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.9rem,2vw,1.6rem); }
+  @media (max-width:900px){ .bb-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.8rem; } }
+  .bb-grid > li{ display:flex; }
+  .bb-p{ width:100%; display:flex; flex-direction:column; color:inherit; text-decoration:none; background:var(--paper); border:1px solid var(--hairline); border-radius:18px; overflow:hidden; padding-bottom:1.1rem; transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease, border-color .35s ease; }
+  .bb-p:hover{ transform:translateY(-5px); border-color:rgba(255,92,57,0.45); box-shadow:0 24px 50px -30px rgba(59,59,70,0.45); }
+  .bb-p:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:3px; }
+  .bb-p-img{ display:block; aspect-ratio:1; background:var(--paper); }
+  .bb-p-img img{ width:100%; height:100%; object-fit:cover; display:block; mix-blend-mode:multiply; }
+  .bb-p-tag{ margin:0.9rem 1rem 0; font-family:var(--font-label); font-size:0.62rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange-ink); }
+  .bb-p-name{ margin:0.35rem 1rem 0; font-weight:700; font-size:1rem; line-height:1.25; }
+  .bb-p-note{ margin:0.3rem 1rem 0; font-size:0.88rem; color:var(--ink-soft); }
+  .bb-p-go{ margin:0.8rem 1rem 0; font-family:var(--font-label); font-size:0.66rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange-ink); display:inline-flex; align-items:center; gap:0.3rem; }
+  .bb-p-go .arrow svg{ width:0.9em; height:0.9em; }
+  .bb-more{ margin-top:clamp(1.8rem,3vw,2.4rem); text-align:center; }
+
+  .bb-faq{ margin-top:clamp(2rem,3.4vw,2.8rem); max-width:var(--reading); margin-inline:auto; }
+  .bb-faq details{ border-bottom:1px solid var(--hairline); padding:1.05rem 0; }
+  .bb-faq details:first-child{ border-top:1px solid var(--hairline); }
+  .bb-faq summary{ cursor:pointer; font-weight:700; }
+  .bb-faq details p{ margin-top:0.6rem; color:var(--ink-soft); }
+
+  /* Who plays it: the crew, cut out on night cards like /pickleball's. */
+  .bb-crew{ list-style:none; padding:0; margin:clamp(2.2rem,4vw,3.2rem) 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.4vw,1.6rem); }
+  @media (max-width:980px){ .bb-crew{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:640px){ .bb-crew{ grid-template-columns:1fr; } }
+  .bb-crew-card{ position:relative; display:flex; flex-direction:column; background:var(--night); color:var(--cream); border-radius:22px; padding:clamp(1.1rem,2vw,1.5rem); box-shadow:0 30px 70px -38px rgba(0,0,0,0.6); }
+  .bb-crew-card img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:14px; background:var(--night-raised); }
+  .bb-crew-tag{ position:absolute; top:1.65rem; left:1.65rem; z-index:1; padding:0.32rem 0.75rem; border-radius:999px; background:var(--orange); color:var(--night); font-family:var(--font-label); font-weight:800; font-size:0.66rem; letter-spacing:0.16em; text-transform:uppercase; line-height:1; box-shadow:0 6px 18px rgba(0,0,0,0.35); }
+  .bb-crew-card h3{ margin-top:1rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.6rem,2.6vw,2.1rem); letter-spacing:-0.03em; color:var(--cream); }
+  .bb-crew-card > p{ margin-top:0.6rem; color:var(--cream-mute); line-height:1.5; }
+  .bb-crew-card > p.bb-crew-win{ margin-top:0.35rem; color:var(--orange); font-weight:700; }
+  .bb-crew-card > p.bb-q{ color:var(--cream) !important; }
+  .bb-crew-links{ margin-top:auto !important; padding-top:1.2rem; display:flex; flex-wrap:wrap; gap:0.5rem 1.4rem; }
+  .bb-crew-links .textlink{ color:var(--orange); }
+  .bb-family-links{ margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:0.5rem 1.6rem; }
+
+  /* Hero: three medal clips, fanned like a hand of paddles. */
+  .bb-o{ color:var(--orange); }
+  .bb-trio{ position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.55rem,1.4vw,1rem); align-items:start; padding:clamp(0.4rem,1.6vw,1rem) 0 clamp(0.6rem,2vw,1.4rem); }
+  .bb-trio .clip{ border-radius:18px; box-shadow:0 34px 60px -26px rgba(0,0,0,0.75), inset 0 0 0 1px rgba(249,247,242,0.08); }
+  .bb-trio-a{ transform:rotate(-4deg); margin-top:clamp(1rem,3vw,2rem); }
+  .bb-trio-b{ z-index:1; }
+  .bb-trio-c{ transform:rotate(4deg); margin-top:clamp(1rem,3vw,2rem); }
+  .bb-trio .clip-cap{ padding:2.2rem 0.65rem 0.7rem; }
+  .bb-trio .clip-cap b{ font-size:0.98rem; }
+  @media (max-width:880px){ .bb-trio{ order:-1; width:min(100%,460px); margin-inline:auto; } }
+
+  /* The medals the crew brought home, in the medal colors /ace uses. */
+  .bb-medals{ padding:clamp(0.4rem,1vw,0.8rem) 0 clamp(3rem,6vw,4.5rem); }
+  .bb-tally{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
+  @media (max-width:980px){ .bb-tally{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .bb-tally li{ --m:var(--gold); display:grid; justify-items:start; align-content:start; padding:clamp(0.95rem,2.4vw,1.3rem); border-radius:22px; background:linear-gradient(160deg, color-mix(in srgb, var(--m) 18%, transparent), color-mix(in srgb, var(--m) 4%, transparent) 70%); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--m) 40%, transparent); }
+  .bb-tally .s{ --m:var(--cream-mute); }
+  .bb-tally .b{ --m:#d9904f; }
+  .bb-medal-svg{ width:clamp(2.2rem,6vw,3rem); height:auto; color:var(--m); filter:drop-shadow(0 4px 14px color-mix(in srgb, var(--m) 45%, transparent)); }
+  .bb-tally b{ margin-top:0.6rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.8rem,4.6vw,2.6rem); line-height:0.95; letter-spacing:-0.03em; color:var(--cream); }
+  .bb-tally span{ margin-top:0.45rem; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--m); }
+  .bb-tally small{ margin-top:0.3rem; font-size:0.88rem; line-height:1.35; color:var(--cream-mute); }
+  @media (max-width:600px){
+    .bb-tally{ grid-template-columns:1fr; }
+    .bb-tally li{ grid-template-columns:auto minmax(0,1fr); column-gap:1rem; align-items:center; }
+    .bb-tally .bb-medal-svg{ grid-row:span 3; }
+    .bb-tally b{ margin-top:0; }
+  }
+
+  /* What the code has already done: one number, no math. */
+  .bb-sofar-inner{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:clamp(1.6rem,4vw,3.5rem); align-items:center; }
+  @media (max-width:820px){ .bb-sofar-inner{ grid-template-columns:1fr; } }
+  .bb-big{ margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(4.8rem,17vw,9rem); line-height:0.9; letter-spacing:-0.05em; color:var(--orange-ink); }
+  .bb-big-cap{ margin-top:0.9rem; font-size:1.05rem; line-height:1.55; max-width:46ch; color:var(--ink-soft); }
+  .bb-sofar-act{ display:grid; gap:1rem; justify-items:start; padding:clamp(1.3rem,3vw,1.9rem); border-radius:22px; background:var(--canvas); border:1px solid var(--hairline); }
+  .bb-sofar-lead{ font-weight:700; font-size:1.1rem; }
+  .bb-code.bb-code-light{ margin-top:0; }
+  .bb-code-light .bb-code-label{ color:var(--muted); }
+
+  /* Juan's line about the sport, as big as the page allows. */
+  .bb-quote-fig{ margin:0 auto; max-width:60rem; }
+  .bb-quote blockquote{ margin:0; }
+  .bb-quote blockquote p{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.75rem,4.4vw,3.3rem); line-height:1.12; letter-spacing:-0.02em; color:var(--cream); text-wrap:balance; }
+  .bb-quote figcaption{ margin-top:1.4rem; font-family:var(--font-label); font-weight:800; font-size:0.76rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--cream-mute); }
+
+  .bb-credit{ margin-top:0.8rem; font-size:0.86rem; color:var(--muted); }
+
+  /* ==========================================================================
+     /selkirk: an unlisted page for one reader (noindex, not in the sitemap,
+     not linked from the site). Shared parts are bb-*, its own sections sk-*.
+     ========================================================================== */
+  .sk-lede-2{ margin-top:0.9rem; font-weight:700; font-size:1.1rem; color:var(--cream); max-width:46ch; }
+  .sk-record{ padding:clamp(1.4rem,3.5vw,2.4rem) 0 clamp(3rem,6vw,4.5rem); }
+  .sk-stats{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
+  @media (max-width:980px){ .sk-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .sk-stats li{ display:grid; gap:0.35rem; align-content:start; padding:clamp(1rem,2.4vw,1.3rem); border-radius:22px; background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
+  .sk-stats b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.6rem,7vw,3.6rem); line-height:0.9; letter-spacing:-0.04em; color:var(--gold); }
+  .sk-stats li.o b{ color:var(--orange); }
+  .sk-stats span{ font-weight:800; color:var(--cream); line-height:1.25; }
+  .sk-stats small{ font-size:0.86rem; line-height:1.35; color:var(--cream-mute); }
+  .sk-stats .stat-ic-row{ margin-bottom:0.2rem; }
+  .sk-found-inner{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+  @media (max-width:880px){ .sk-found-inner{ grid-template-columns:1fr; } }
+  .sk-found-sum, .sk-lead-sum{ margin:1rem 0 0.7rem; max-width:none; font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(3.2rem,9vw,5.6rem); line-height:0.92; letter-spacing:-0.045em; color:var(--orange-ink); }
+  .sk-found-sum span, .sk-lead-sum span{ font-size:0.42em; letter-spacing:-0.02em; white-space:nowrap; }
+  .sk-found-gets{ list-style:none; margin:clamp(1.4rem,3vw,2rem) 0 0; padding:0; border-bottom:1px solid var(--rule-strong); }
+  .sk-found-gets li{ display:grid; grid-template-columns:2rem minmax(0,1fr); gap:1rem; padding:1.1rem 0; border-top:1px solid var(--rule-strong); }
+  .sk-found-ic{ width:2rem; height:2rem; color:var(--orange-ink); }
+  .sk-found-gets h3{ margin:0; font-family:var(--font-display); font-weight:900; font-size:1.3rem; line-height:1.2; }
+  .sk-found-gets p{ margin:0.25rem 0 0; line-height:1.45; color:var(--ink-soft); }
+  .sk-phone{ position:relative; display:block; justify-self:center; width:min(100%,290px); padding:10px; border-radius:40px; background:var(--night); box-shadow:0 40px 80px -36px rgba(15,14,13,0.6), inset 0 0 0 1px rgba(249,247,242,0.12); transform:rotate(2deg); text-decoration:none; transition:transform .35s cubic-bezier(.2,.7,.3,1); }
+  .sk-phone:hover{ transform:rotate(0deg) translateY(-4px); }
+  .sk-phone:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:4px; }
+  .sk-phone img{ display:block; width:100%; height:auto; border-radius:31px; }
+  .sk-phone-cap{ display:block; text-wrap:balance; padding:0.75rem 0 0.35rem; text-align:center; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream); }
+  .sk-next-inner{ display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:clamp(1.6rem,4vw,3.5rem); align-items:center; }
+  .sk-next-copy .sub + .sub, .sk-close .sub + .sub{ margin-top:0.9rem; }
+  .sk-next-clip{ border-radius:20px; transform:rotate(-2deg); box-shadow:0 34px 60px -26px rgba(0,0,0,0.75); }
+  @media (max-width:880px){ .sk-next-inner{ grid-template-columns:1fr; } .sk-next-clip{ width:min(100%,300px); margin-inline:auto; } }
+  .sk-logos{ list-style:none; margin:clamp(2rem,3.6vw,2.6rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
+  .sk-logos li{ display:grid; justify-items:center; align-content:center; gap:0.6rem; padding:clamp(1rem,2.6vw,1.5rem) 0.6rem; border-radius:20px; background:var(--paper); border:1px solid var(--hairline); }
+  .sk-logos a{ display:flex; align-items:center; justify-content:center; min-height:52px; }
+  .sk-logos img{ height:clamp(30px,5vw,48px); width:auto; max-width:100%; }
+  .sk-logos img.is-bh{ height:clamp(48px,8vw,68px); }
+  .sk-logos span{ font-family:var(--font-label); font-weight:700; font-size:0.66rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); text-align:center; }
+  ul.ticks{ list-style:none; padding:0; margin:1.2rem 0 0; display:grid; gap:0.75rem; }
+  ul.ticks li{ display:grid; grid-template-columns:1.1rem minmax(0,1fr); gap:0.6rem; }
+  ul.ticks li::before{ content:""; width:0.55rem; height:0.55rem; border-radius:50%; background:var(--orange); margin-top:0.55rem; }
+  .sk-build-split{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(1.4rem,4vw,3rem); align-items:start; margin-top:clamp(1.6rem,3vw,2.2rem); }
+  @media (max-width:820px){ .sk-build-split{ grid-template-columns:1fr; } }
+  .sk-build-lead{ margin:1rem auto 0; max-width:58ch; }
+  .sk-build-list{ margin-top:0; max-width:62ch; }
+  .sk-pete{ margin:0; }
+  .sk-pete img{ display:block; width:100%; height:auto; border-radius:22px; box-shadow:0 30px 60px -34px rgba(15,14,13,0.55); }
+  .sk-pete figcaption{ margin-top:0.7rem; font-size:0.9rem; line-height:1.4; color:var(--ink-soft); }
+  .sk-reach-hero{ margin-top:clamp(1.8rem,3.4vw,2.4rem); display:grid; gap:0.4rem; padding:clamp(1.4rem,3.4vw,2.2rem); border-radius:24px; background:var(--night); color:var(--cream); box-shadow:0 30px 70px -38px rgba(0,0,0,0.6); }
+  .sk-reach-hero b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(3.6rem,15vw,8.5rem); line-height:0.9; letter-spacing:-0.05em; color:var(--orange); }
+  .sk-reach-hero span{ font-size:clamp(1.05rem,2.4vw,1.35rem); font-weight:700; line-height:1.35; max-width:30ch; }
+  .sk-reach-tiles{ list-style:none; margin:clamp(0.8rem,1.6vw,1rem) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.6rem,2vw,1rem); }
+  @media (max-width:980px){ .sk-reach-tiles{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .sk-reach-tiles li{ display:grid; gap:0.45rem; align-content:start; padding:clamp(1.1rem,2.6vw,1.5rem); border-radius:20px; background:var(--canvas); border:1px solid var(--hairline); }
+  .sk-reach-tiles b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(2.2rem,6vw,3rem); line-height:0.95; letter-spacing:-0.04em; color:var(--orange-ink); }
+  .sk-reach-tiles span{ color:var(--ink-soft); line-height:1.45; }
+  .sk-crew{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (max-width:760px){ .sk-crew{ grid-template-columns:1fr; } }
+  .sk-crew .bb-crew-card{ background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
+  .sk-record-lede{ margin-top:0.6rem; max-width:60ch; color:var(--cream-mute); }
+  @media (max-width:560px){ .sk-phone{ width:min(100%,240px); } }
+  /* How giving grows (Dec 30 2026): one split bar for the $50,000 goal, then
+     four columns that rise with the partnership. Every figure is one already on the site. */
+  .sk-grow-lead{ max-width:60ch; margin-top:0.8rem; }
+  .sk-grow-share{ margin-top:0.9rem; font-size:1rem; color:var(--ink); }
+  .sk-grow-split, .sk-grow-ladder, .sk-grow-past, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .sk-grow-h3{ font-size:clamp(1.2rem,2.4vw,1.5rem); color:var(--night); }
+  .sk-grow-total{ margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,5vw,2.8rem); line-height:1; color:var(--orange-ink); }
+  .sk-grow-total span{ font-size:1rem; font-weight:700; color:var(--muted); }
+  .sk-split{ display:flex; gap:3px; margin-top:1rem; height:22px; border-radius:999px; overflow:hidden; }
+  .sk-split-seg{ flex:0 0 var(--w); }
+  .sk-split-seg.sk-split--rest{ flex:1 1 auto; min-width:10px; }
+  .sk-split--week{ --c:var(--orange); }
+  .sk-split--road{ --c:var(--night); }
+  .sk-split--rest{ --c:var(--gold); }
+  .sk-split-seg{ background:var(--c); }
+  .sk-split-key{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .sk-split-key li{ display:grid; gap:0.15rem; padding-left:0.8rem; border-left:4px solid var(--c); }
+  .sk-split-key b, .sk-ladder-cols b{ font-family:var(--font-display); font-weight:900; font-size:1.35rem; color:var(--night); }
+  .sk-split-key .k, .sk-ladder-cols .k{ font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.12em; text-transform:uppercase; color:var(--orange-ink); }
+  .sk-split-key span:not(.k), .sk-ladder-cols span:not(.k):not(.sk-col){ font-size:0.95rem; line-height:1.45; color:var(--ink-soft); }
+  .sk-grow-note{ margin-top:1.1rem; font-size:0.95rem; color:var(--ink-soft); }
+  .sk-ladder-cols{ list-style:none; margin:1.2rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(0.7rem,2vw,1.2rem); align-items:start; }
+  .sk-ladder-cols li{ display:grid; gap:0.2rem; align-content:start; }
+  .sk-ladder-cols .sk-col{ display:block; height:calc(var(--h) * 2.2px); min-height:26px; margin-top:calc((100 - var(--h)) * 2.2px); margin-bottom:0.6rem; border-radius:10px 10px 4px 4px; background:linear-gradient(to top, var(--orange-ink), var(--orange)); }
+  .sk-ladder-cols li:not(.top) .sk-col{ opacity:0.78; }
+  .sk-ladder-cols li.top .sk-col{ box-shadow:0 18px 30px -18px var(--orange-glow); }
+  .sk-grow-ideas{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.9rem; }
+  .sk-grow-ideas li{ display:grid; gap:0.3rem; align-content:start; padding:0.9rem 1rem; border:1px dashed var(--rule-strong); border-radius:var(--r-lg); }
+  .sk-grow-ideas b{ color:var(--night); }
+  .sk-grow-four{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .sk-grow-four li{ border-style:solid; border-color:var(--rule); }
+  .sk-grow-close{ margin-top:1.1rem; font-weight:700; color:var(--night); max-width:70ch; }
+  @media (max-width:980px){ .sk-grow-four{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .sk-grow-ideas span{ font-size:0.95rem; color:var(--ink-soft); }
+  @media (max-width:760px){
+    .sk-split-key, .sk-grow-ideas, .sk-grow-four{ grid-template-columns:1fr; }
+    .sk-ladder-cols{ grid-template-columns:1fr; gap:0.9rem; }
+    .sk-ladder-cols .sk-col{ height:12px; min-height:0; width:calc(var(--h) * 1%); min-width:44px; margin-top:0; margin-bottom:0.55rem; border-radius:999px; }
+  }
+  /* Play together: the idea, beside the first hybrid lesson. */
+  .sk-tog-inner{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(1.8rem,4.5vw,4rem); align-items:center; }
+  @media (max-width:880px){ .sk-tog-inner{ grid-template-columns:1fr; } }
+  .sk-tog-copy .sub + .sub{ margin-top:0.9rem; }
+  .sk-tog-q{ margin:1.6rem 0 0; padding-left:1rem; border-left:3px solid var(--orange); }
+  .sk-tog-q p{ color:var(--cream); font-weight:600; line-height:1.5; }
+  .sk-tog-q .sk-tog-who{ margin-top:0.55rem; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream-mute); }
+  .sk-feature{ margin:0; justify-self:center; width:min(100%,340px); }
+  .sk-feature video{ display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:22px; background:var(--canvas); box-shadow:0 34px 60px -26px rgba(0,0,0,0.75); }
+  .sk-feature figcaption{ margin-top:0.8rem; display:grid; gap:0.2rem; text-align:center; }
+  .sk-feature figcaption b{ font-family:var(--font-display); font-weight:900; font-size:1.1rem; line-height:1.2; color:var(--cream); }
+  .sk-feature figcaption span{ font-size:0.9rem; color:var(--cream-mute); }
+  /* The library: three shelves, one per series, each a swipe row on every
+     screen (oldest lesson first; Alec, Nov 23: the earlier ones are the best).
+     Arrows show on wider screens when a shelf has more than fits. A new
+     lesson goes at the end of its shelf with the small New tag. */
+  .sk-library-lead{ margin:1rem auto 0; max-width:62ch; }
+  .sk-lib-facts{ list-style:none; margin:clamp(1.4rem,3vw,1.9rem) auto 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.6rem; max-width:760px; }
+  .sk-lib-facts li{ display:grid; gap:0.1rem; align-content:center; padding:0.75rem 1rem; border-radius:16px; background:var(--paper); border:1px solid var(--hairline); text-align:center; font-size:0.86rem; color:var(--muted); }
+  .sk-lib-facts b{ font-family:var(--font-display); font-weight:900; font-size:1.3rem; line-height:1.1; color:var(--ink); }
+  @media (max-width:560px){ .sk-lib-facts{ grid-template-columns:repeat(2,minmax(0,1fr)); } .sk-lib-facts b{ font-size:1.12rem; } }
+  .sk-shelf{ margin-top:clamp(2.2rem,4.4vw,3.2rem); }
+  .sk-shelf-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding-bottom:0.9rem; border-bottom:1px solid var(--hairline); }
+  .sk-shelf-head .sk-step-n{ display:block; }
+  .sk-shelf-head h3{ margin-top:0.3rem; font-size:clamp(1.45rem,2.8vw,1.85rem); }
+  .sk-shelf-head .who{ margin-top:0.2rem; color:var(--muted); font-size:0.95rem; }
+  .sk-shelf-nav{ display:flex; gap:0.45rem; flex:none; }
+  .sk-shelf-nav[hidden]{ display:none; }
+  .sk-shelf-btn{ width:44px; height:44px; border-radius:999px; border:1px solid var(--hairline); background:var(--paper); color:var(--ink); font-size:1.1rem; cursor:pointer; display:grid; place-items:center; transition:background .15s, opacity .15s; }
+  .sk-shelf-btn:hover{ background:var(--orange); color:var(--night); border-color:var(--orange); }
+  .sk-shelf-btn:disabled{ opacity:0.35; cursor:default; background:var(--paper); color:var(--ink); border-color:var(--hairline); }
+  .sk-shelf-btn .sk-back{ transform:rotate(180deg); }
+  @media (max-width:640px){ .sk-shelf-nav{ display:none !important; } }
+  .sk-previews{ --gap:clamp(0.7rem,1.6vw,1rem); list-style:none; margin:1.1rem 0 0; padding:0 0 0.6rem; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 4 * var(--gap)) / 5); gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:thin; }
+  @media (max-width:980px){ .sk-previews{ grid-auto-columns:calc((100% - 3 * var(--gap)) / 3.4); } }
+  @media (max-width:640px){ .sk-previews{ --gap:0.7rem; grid-auto-columns:58%; margin-right:calc(-1 * var(--gutter, 1.25rem)); padding-right:var(--gutter, 1.25rem); } }
+  @media (prefers-reduced-motion: reduce){ .sk-previews{ scroll-behavior:auto; } }
+  .sk-previews > li{ scroll-snap-align:start; }
+  .sk-previews figure{ margin:0; }
+  .sk-previews video{ display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:18px; background:var(--canvas); border:1px solid var(--hairline); }
+  .sk-previews figcaption{ margin-top:0.55rem; display:grid; gap:0.15rem; }
+  .sk-previews figcaption b{ font-family:var(--font-display); font-weight:900; font-size:1.02rem; line-height:1.2; }
+  .sk-previews figcaption span{ color:var(--muted); font-size:0.9rem; line-height:1.35; }
+  .sk-previews .sk-new-tag{ justify-self:start; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange-ink); }
+  .sk-previews-note{ margin-top:clamp(1.6rem,3vw,2rem); color:var(--muted); font-size:0.92rem; max-width:62ch; }
+  /* Ryan: the coach whose name goes on the lessons. */
+  .sk-coach-inner{ display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:clamp(1.8rem,4.5vw,4rem); align-items:center; }
+  @media (max-width:880px){ .sk-coach-inner{ grid-template-columns:1fr; } }
+  .sk-coach-photo{ margin:0; justify-self:center; width:min(100%,440px); background:radial-gradient(ellipse 60% 50% at 50% 68%, rgba(255,92,57,0.28) 0%, transparent 70%); }
+  .sk-coach-photo img{ display:block; width:100%; height:auto; filter:drop-shadow(0 18px 30px rgba(0,0,0,0.5)); }
+  .sk-wins{ list-style:none; margin:1.4rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.6rem,1.6vw,0.9rem); }
+  @media (max-width:520px){ .sk-wins{ grid-template-columns:1fr; } }
+  .sk-wins li{ display:grid; gap:0.3rem; align-content:start; padding:clamp(0.9rem,2.2vw,1.15rem); border-radius:18px; background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
+  .sk-wins b{ font-family:var(--font-display); font-weight:900; font-style:italic; font-size:clamp(1.5rem,3.4vw,1.9rem); line-height:1; letter-spacing:-0.02em; color:var(--gold); }
+  .sk-wins li.s b{ color:var(--cream-mute); }
+  .sk-wins span{ font-size:0.92rem; line-height:1.4; color:var(--cream); }
+  .sk-coach .bb-q{ margin-top:1.4rem !important; }
+  .sk-q-src{ margin-top:0.55rem; padding-left:1rem; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream-mute); }
+  /* Where it can grow. */
+  .sk-ladder-head{ margin-top:clamp(2.2rem,4vw,3rem); font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+  .sk-ladder{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; counter-reset:step; }
+  @media (max-width:980px){ .sk-ladder{ grid-template-columns:1fr; } }
+  @media (max-width:980px){ .sk-ladder{ gap:6px; } .sk-ladder li{ padding:0.8rem 0.95rem; } }
+  .sk-ladder li{ counter-increment:step; display:grid; gap:0.35rem; align-content:start; padding:1rem 1.05rem; border-radius:18px; background:var(--paper); border:1px dashed var(--hairline); }
+  .sk-ladder li.now{ border:1.5px solid var(--orange); background:rgba(255,92,57,0.06); }
+  .sk-ladder b{ font-family:var(--font-display); font-weight:900; font-size:1.1rem; }
+  .sk-ladder b::before{ content:counter(step) ". "; color:var(--orange-ink); }
+  .sk-ladder span{ font-size:0.92rem; line-height:1.45; color:var(--ink-soft); }
+  /* Both ways: what each side brings. */
+  .sk-both{ margin-top:clamp(1.8rem,3.4vw,2.4rem); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  @media (max-width:760px){ .sk-both{ grid-template-columns:1fr; } }
+  .sk-both > div{ background:var(--paper); border:1px solid var(--hairline); border-radius:22px; padding:clamp(1.3rem,3vw,2rem); }
+  .sk-both h3{ font-family:var(--font-display); font-weight:900; font-size:clamp(1.3rem,2.6vw,1.6rem); }
+  .sk-both-note{ margin-top:1.3rem; text-align:center; color:var(--muted); }
+  .sk-steps{ display:grid; gap:12px; margin-top:clamp(2rem,3.6vw,2.6rem); }
+  .sk-step{ background:var(--paper); border:1px solid var(--hairline); border-radius:22px; padding:clamp(1.3rem,3vw,2rem); }
+  .sk-step-n{ font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange-ink); }
+  .sk-step h3{ margin-top:0.4rem; font-size:clamp(1.5rem,3vw,1.9rem); }
+  .sk-step-when{ margin-top:0.3rem; color:var(--muted); font-size:0.95rem; }
+  .sk-step-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,2rem); margin-top:1.1rem; }
+  @media (max-width:760px){ .sk-step-cols{ grid-template-columns:1fr; } }
+  .sk-step h4{ font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin:0 0 0.5rem; }
+  .sk-step ul{ margin:0; padding-left:1.1rem; display:grid; gap:0.5rem; }
+  .sk-step ul li::marker{ color:var(--orange); }
+  .sk-step .price-note{ display:block; font-size:0.86rem; line-height:1.45; color:var(--muted); margin:0 0 0.45rem; }
+  .sk-step .price{ display:block; font-family:var(--font-display); font-weight:900; font-size:1.25rem; color:var(--orange-ink); margin-bottom:0.15rem; }
+  .sk-lead.dark{ background:var(--night); border-color:var(--night); color:var(--cream); padding:clamp(1.5rem,4vw,2.8rem); }
+  .sk-lead h3{ color:var(--cream); font-size:clamp(1.8rem,3.6vw,2.4rem); }
+  .sk-lead .sk-step-n, .sk-lead-sum, .sk-lead .sk-more summary{ color:var(--orange); }
+  .sk-lead-what{ max-width:52ch; font-size:1.1rem; line-height:1.5; color:var(--cream); }
+  .sk-lead h4{ margin:1.6rem 0 0; color:var(--cream-mute); }
+  .sk-step .sk-lead-gets{ list-style:none; margin:0.7rem 0 0.8rem; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(1.4rem,4vw,3rem); }
+  .sk-lead-gets li{ padding:0.85rem 0; border-top:1px solid rgba(249,247,242,0.16); line-height:1.45; color:var(--cream-mute); }
+  .sk-lead-gets b{ color:var(--cream); }
+  .sk-lead .perks{ color:var(--cream-mute); }
+  @media (max-width:760px){ .sk-step .sk-lead-gets{ grid-template-columns:1fr; } }
+  .sk-pick{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:0.9rem; align-items:stretch; margin-top:1.1rem; }
+  @media (max-width:760px){ .sk-pick{ grid-template-columns:1fr; } }
+  .sk-pick > div{ border:1px solid var(--hairline); border-radius:16px; padding:1rem 1.1rem; background:var(--canvas); }
+  .sk-pick .or{ align-self:center; text-align:center; font-family:var(--font-label); font-weight:800; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+  .sk-pick .perks{ margin:0.7rem 0 0; padding-left:1.05rem; display:grid; gap:0.4rem; font-size:0.95rem; }
+  .sk-pick .perks li::marker{ color:var(--orange); }
+  .sk-pick > div > h4{ margin-bottom:0.35rem; }
+  .sk-step-foot{ margin-top:1rem; font-size:0.95rem; color:var(--ink-soft); }
+  .sk-together{ margin-top:1.1rem; padding:0.9rem 1rem; border-radius:14px; background:rgba(255,92,57,0.08); border:1px dashed rgba(255,92,57,0.5); }
+  .sk-together b{ color:var(--orange-ink); }
+  .sk-together-dark{ margin-top:1.2rem; color:var(--cream-mute); background:rgba(255,92,57,0.10); }
+  .sk-together-dark b{ color:var(--orange); }
+  .sk-more summary{ display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-weight:700; color:var(--orange-ink); list-style:none; }
+  .sk-more summary::-webkit-details-marker{ display:none; }
+  .sk-more summary::after{ content:""; width:0.95rem; height:0.95rem; margin-left:0.5rem; background:currentColor; -webkit-mask:var(--icon-more) center/contain no-repeat; mask:var(--icon-more) center/contain no-repeat; transition:transform .2s ease; }
+  .sk-more[open] summary::after{ transform:rotate(45deg); }
+  @media (prefers-reduced-motion:reduce){ .sk-more summary::after{ transition:none; } }
+  .sk-more summary:focus-visible{ outline:2px solid var(--orange-ink); outline-offset:3px; border-radius:4px; }
+  .sk-more .perks{ margin-top:0.3rem; }
+  .sk-fine{ margin-top:1.4rem; font-size:0.9rem; line-height:1.55; color:var(--ink-soft); max-width:80ch; }
+  .sk-fine + .sk-fine{ margin-top:0.7rem; }
+  .sk-fine b{ color:var(--ink); }
+  .sk-sign{ margin-top:2rem; color:var(--cream-mute); line-height:1.55; }
+  .sk-sign b{ color:var(--cream); }
+  /* One signer to a line. A title that wraps hangs under the name, so it never
+     runs into the next signer. */
+  .sk-sign span{ display:block; padding-left:1.1em; text-indent:-1.1em; }
+  .sk-sign span + span{ margin-top:0.5rem; }
+  /* Contents: a rail beside the proposal on wide screens, a sheet behind a
+     button on phones. The page stays the same length; this only moves you. */
+  .sk-doc section[id]{ scroll-margin-top:70px; }
+  .sk-toc{ display:none; }
+  .sk-toc-top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .sk-toc-for{ font-family:var(--font-label); font-weight:800; font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); }
+  .sk-toc-close{ display:none; font:inherit; font-size:1.5rem; line-height:1; width:40px; height:40px; border-radius:999px; border:1px solid rgba(249,247,242,0.18); background:transparent; color:var(--cream); cursor:pointer; }
+  .sk-toc-title{ margin-top:0.35rem; font-family:var(--font-display); font-weight:900; font-size:1.2rem; color:var(--cream); }
+  .sk-toc-parts{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; gap:0.3rem; }
+  .sk-toc .part > a{ display:grid; grid-template-columns:1.25rem minmax(0,1fr); column-gap:0.75rem; align-items:center; padding:0.45rem 0.65rem; border-radius:12px; color:var(--cream-mute); text-decoration:none; font-weight:700; line-height:1.25; transition:background .2s ease, color .2s ease; }
+  .sk-toc-ic{ width:1.25rem; height:1.25rem; color:var(--cream-faint); transition:color .2s ease; }
+  .sk-toc .part > a:hover .sk-toc-ic{ color:var(--cream-mute); }
+  .sk-toc .part > a:hover{ color:var(--cream); background:rgba(249,247,242,0.05); }
+  .sk-toc .part.active > a{ color:var(--cream); background:rgba(255,92,57,0.14); }
+  .sk-toc .part.active > a .sk-toc-ic{ color:var(--orange); }
+  .sk-toc a:focus-visible, .sk-toc button:focus-visible{ outline:2px solid var(--orange-hot); outline-offset:2px; }
+  .sk-toc .sub{ list-style:none; display:none; margin:0.15rem 0 0.45rem 2.65rem; padding:0; }
+  .sk-toc .part.active .sub{ display:grid; }
+  .sk-toc .sub a{ display:block; padding:0.32rem 0.6rem; font-size:0.88rem; line-height:1.3; color:var(--cream-mute); text-decoration:none; border-left:2px solid rgba(249,247,242,0.12); }
+  .sk-toc .sub a:hover{ color:var(--cream); }
+  .sk-toc .sub a.active{ color:var(--orange); border-left-color:var(--orange); }
+  .sk-toc-cta{ margin-top:0.9rem; align-self:flex-start; }
+  @media (min-width:1200px){
+    .sk-doc{ display:grid; grid-template-columns:260px minmax(0,1fr); }
+    .sk-toc{ display:flex; flex-direction:column; position:sticky; top:70px; align-self:start; height:calc(100vh - 70px); overflow-y:auto; padding:2rem 1.3rem 1.6rem 1.6rem; background:var(--night); color:var(--cream); border-right:1px solid rgba(249,247,242,0.08); }
+    .sk-toc-cta{ margin-top:auto; }
+    .sk-toc-btn, .sk-toc-veil{ display:none !important; }
+    /* The rail's edge fills down in orange as you read (--read, 0 to 1). */
+    .sk-toc{ background:linear-gradient(rgba(255,92,57,0.75), rgba(255,92,57,0.75)) right top / 2px calc(var(--read, 0) * 100%) no-repeat, var(--night); }
+  }
+  @media (max-width:1199px){
+    .sk-toc.open{ display:flex; flex-direction:column; position:fixed; left:0; right:0; bottom:0; z-index:70; max-height:90vh; overflow-y:auto; padding:1.1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); background:var(--night); color:var(--cream); border-radius:22px 22px 0 0; box-shadow:0 -24px 60px rgba(0,0,0,0.45); }
+    .sk-toc.open .sk-toc-close{ display:inline-flex; align-items:center; justify-content:center; }
+    /* On the sheet every part shows its sections on a line beneath it, with a
+       dot between them. Each dot sits just before its link, and the one that
+       starts a line falls outside the list's edge, so a wrapped line never
+       starts with a dot. */
+    .sk-toc.open .part .sub{ display:flex; flex-wrap:wrap; align-items:center; column-gap:1.1rem; overflow:hidden; margin:0 0 0.15rem 2.45rem; padding:2px 0 2px 3px; }
+    .sk-toc.open .sub li{ display:flex; align-items:center; margin-left:-1.1rem; }
+    .sk-toc.open .sub li::before{ content:"\00B7"; content:"\00B7" / ""; flex:none; width:1.1rem; text-align:center; color:var(--cream-faint); }
+    .sk-toc.open .sub a{ padding:0.35rem 0; border-left:0; color:var(--cream-faint); }
+    .sk-toc.open .sub a:hover{ color:var(--cream); }
+    .sk-toc.open .sub a.active{ color:var(--orange); }
+    .sk-toc-veil{ position:fixed; inset:0; z-index:65; background:rgba(15,14,13,0.55); }
+    .sk-toc-btn{ position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:60; display:inline-flex; align-items:center; gap:0.55rem; max-width:calc(100% - 32px); padding:0.75rem 1.1rem; border-radius:999px; border:1.5px solid rgba(255,92,57,0.6); background:var(--night); color:var(--cream); box-shadow:0 16px 36px -12px rgba(0,0,0,0.6); font:inherit; font-family:var(--font-label); font-weight:800; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; white-space:nowrap; cursor:pointer; transform:translate(-50%, 160%); transition:transform .3s cubic-bezier(.2,.7,.3,1); }
+    .sk-toc-btn.show{ transform:translate(-50%, 0); }
+    /* The pill fills from the left as you read, so it doubles as a progress bar. */
+    .sk-toc-btn{ background:linear-gradient(90deg, rgba(255,92,57,0.2) calc(var(--read, 0) * 100%), rgba(255,92,57,0) 0) var(--night); }
+    .sk-toc-btn-ic{ display:inline-flex; }
+    .sk-toc-btn .sk-toc-btn-ic svg{ width:1.15rem; height:1.15rem; color:var(--orange); }
+    .sk-toc-btn svg{ width:0.9rem; height:0.9rem; flex:none; }
+    .sk-toc-caret{ transform:rotate(180deg); }
+  }
+  /* The sheet rises from the bottom edge and slides back down, like a phone's own sheets. */
+  @media (max-width:1199px) and (prefers-reduced-motion: no-preference){
+    .sk-toc.open{ animation:skSheetIn .38s cubic-bezier(.2,.85,.25,1) both; }
+    .sk-toc.open.closing{ animation:skSheetOut .24s cubic-bezier(.5,0,.9,.4) both; }
+    .sk-toc-veil:not([hidden]){ animation:skVeilIn .3s ease both; }
+    .sk-toc-veil.closing{ animation:skVeilOut .24s ease both; }
+  }
+  @keyframes skSheetIn{ from{ transform:translateY(100%); } to{ transform:none; } }
+  @keyframes skSheetOut{ from{ transform:none; } to{ transform:translateY(100%); } }
+  @keyframes skVeilIn{ from{ opacity:0; } }
+  @keyframes skVeilOut{ to{ opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .sk-toc-btn{ transition:none; } }
+  /* Icons, all from the site's dictionary (data/icons.mjs): one meaning, one
+     picture. Each part keeps one symbol, in the contents and on its eyebrow;
+     list rows trade the dot for what the row is about; medals wear their
+     colors. The words beside an icon always say the same thing. */
+  .sk-btn-ic{ width:1.15em; height:1.15em; flex:none; }
+  .sk-wins b{ display:flex; align-items:center; gap:0.5rem; }
+  .sk-wins .medal{ width:1.65rem; height:1.65rem; }
+  .sk-facts{ list-style:none; margin:1.1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.7rem 1.4rem; }
+  @media (max-width:560px){ .sk-facts{ grid-template-columns:1fr; } }
+  .sk-facts li{ display:grid; grid-template-columns:1.35rem minmax(0,1fr); gap:0.65rem; align-items:start; color:var(--cream); line-height:1.4; }
+  .sk-fact-ic{ width:1.35rem; height:1.35rem; color:var(--orange); }
+  .sk-card-head{ display:grid; grid-template-columns:44px minmax(0,1fr); gap:0.9rem; align-items:center; }
+  .sk-card-head h3{ margin-top:0.15rem; }
+  .sk-rung-ic{ width:1.5rem; height:1.5rem; color:var(--orange-ink); }
+  @media (max-width:980px){ .sk-ladder li{ grid-template-columns:1.5rem minmax(0,1fr); column-gap:0.75rem; } .sk-rung-ic{ grid-row:span 2; margin-top:0.05rem; } }
+  ul.ticks.ic li{ grid-template-columns:1.35rem minmax(0,1fr); gap:0.7rem; }
+  ul.ticks.ic li::before{ display:none; }
+  .sk-li-ic{ width:1.35rem; height:1.35rem; margin-top:0.1rem; color:var(--orange-ink); }
+  .dark .sk-li-ic{ color:var(--orange); }
+  .sk-meta{ display:flex; flex-wrap:wrap; align-items:center; column-gap:0.6rem; row-gap:0.1rem; }
+  .sk-feature .sk-meta{ justify-content:center; }
+  .sk-dur-w{ display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; }
+  .sk-dur{ color:var(--orange-ink); }
+  .dark .sk-dur{ color:var(--orange); }
+  .sk-logos span{ display:grid; justify-items:center; row-gap:0.3rem; }
+  .sk-logos .sym{ color:var(--orange-ink); }
+  .clip-cap span .sym{ margin-right:0.3em; color:var(--orange); }
+  .sk-reach-logos{ display:flex; gap:0.6rem; color:var(--cream-mute); }
+  .sk-logo{ width:1.4rem; height:1.4rem; }
+  .sk-reach-ic{ width:1.6rem; height:1.6rem; color:var(--orange-ink); }
+  .sk-step-when .sym{ margin-right:0.4em; color:var(--orange-ink); }
+  .sk-price-ic{ width:1.1em; height:1.1em; margin-right:0.35em; vertical-align:-0.15em; }
+  /* ---- The closing: at the ask the court lights up again and the last ball
+     rolls to a stop on Selkirk's emblem, then "Your serve." js/selkirk-stage.js
+     builds it once the band is well on screen. Without 3D, the line stands alone.
+     (The opening title sequence styles live in shared /css/selkirk-stage.css.) */
+  .sk-serve{ position:relative; margin:calc(-1 * var(--pad-lg)) 0 clamp(2.2rem,5vw,3.6rem); height:min(125vw, 74svh); min-height:420px; max-height:760px; overflow:hidden; background:var(--photo-black); isolation:isolate; }
+  .sk-serve::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(to bottom, rgba(23,21,19,0), rgba(23,21,19,0.82) 62%, var(--night)); pointer-events:none; }
+  .sk-serve canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .8s ease; }
+  .sk-serve.is-live canvas{ opacity:1; }
+  .sk-serve.is-capture canvas{ transition:none; }
+  .sk-serve-line{ position:absolute; z-index:1; left:0; right:0; bottom:clamp(0.6rem,3vh,1.8rem); margin:0; padding:0 1rem; text-align:center; font-family:var(--font-display); font-weight:900; font-size:clamp(2.6rem,11vw,5.2rem); line-height:1; letter-spacing:-0.02em; color:var(--cream); text-shadow:0 2px 28px rgba(0,0,0,0.6); opacity:0; transform:translateY(14px); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .sk-serve.is-settled .sk-serve-line, .sk-serve.is-fallback .sk-serve-line{ opacity:1; transform:none; }
+  /* The full stop is the ball: the same optic yellow, with its holes, standing
+     on the baseline where the period was. The period stays in the text, unseen,
+     for screen readers and copying. When the line comes in, the ball drops into
+     place and bounces twice to rest. */
+  .sk-serve-line em{ white-space:nowrap; }
+  .sk-stop{ position:relative; }
+  .sk-stop-t{ position:absolute; left:0; bottom:0; color:transparent; text-shadow:none; }
+  .sk-ball{ display:inline-block; width:0.26em; height:0.26em; margin:0 0 0 0.035em; vertical-align:-0.012em; overflow:visible; filter:drop-shadow(0 0.03em 0.04em rgba(0,0,0,0.45)); }
+  .sk-ball .body{ fill:#DFF23D; }
+  .sk-ball .holes{ fill:rgba(0,0,0,0.3); }
+  .sk-ball .lit0{ stop-color:#FCFFE6; stop-opacity:0.8; }
+  .sk-ball .lit1{ stop-color:#FCFFE6; stop-opacity:0; }
+  .sk-ball .sh0{ stop-color:#000000; stop-opacity:0; }
+  .sk-ball .sh1{ stop-color:#000000; stop-opacity:0.42; }
+  @media (prefers-reduced-motion: no-preference){
+    .sk-serve.is-settled .sk-ball{ animation:skDrop 1s .55s both; }
+  }
+  @keyframes skDrop{
+    0%{ transform:translateY(-1.15em); opacity:0; animation-timing-function:cubic-bezier(.55,0,1,.45); }
+    12%{ opacity:1; }
+    44%{ transform:translateY(0); animation-timing-function:cubic-bezier(0,.55,.45,1); }
+    64%{ transform:translateY(-0.24em); animation-timing-function:cubic-bezier(.55,0,1,.45); }
+    82%{ transform:translateY(0); animation-timing-function:cubic-bezier(0,.55,.45,1); }
+    91%{ transform:translateY(-0.05em); animation-timing-function:cubic-bezier(.55,0,1,.45); }
+    100%{ transform:translateY(0); }
+  }
+  .sk-serve.is-fallback{ height:auto; min-height:0; padding-top:var(--pad-lg); background:none; }
+  .sk-serve.is-fallback::after, .sk-serve.is-fallback canvas{ display:none; }
+  .sk-serve.is-fallback .sk-serve-line{ position:static; text-shadow:none; }
+  @media (min-width:900px){ .sk-serve{ height:min(64vh, 700px); } }
+  /* Once a scene has settled, a tap or click on it plays it again, with sound. */
+  .sk-serve.is-live.is-settled{ cursor:pointer; }
+
+.sk-stage-poster,.sk-stage-copy{ opacity:1 !important; transform:none !important; }
+</style>
+<style>
+  /* One door (Dec 29 2026): Juan's lesson first, the proposal inline, the
+     library below, one way to write back. */
+  .s1-watch{ padding-top:clamp(1.6rem,4vh,3rem); padding-bottom:clamp(2.2rem,5vw,3.4rem); }
+  .s1-watch-inner{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
+  .s1-lockup{ display:flex; align-items:center; gap:0.7rem; margin:0; }
+  .s1-lockup img:first-child{ height:clamp(30px,6vw,40px); width:auto; }
+  .s1-lockup img:last-child{ height:clamp(15px,3vw,21px); width:auto; }
+  .s1-lockup .sk-x{ width:1.1rem; height:1.1rem; margin:0; }
+  .s1-watch h1{ margin-top:1rem; max-width:16ch; }
+  .s1-watch .sub{ margin-top:1rem; max-width:48ch; color:var(--cream-mute); }
+  .s1-watch .actions{ margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.8rem; }
+  .s1-video{ margin:0; justify-self:center; width:min(100%, 360px, calc((100svh - 230px) * 9 / 16)); }
+  .s1-video video{ display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:22px; background:var(--canvas); box-shadow:0 34px 60px -26px rgba(0,0,0,0.85), 0 0 0 1px rgba(249,247,242,0.10); }
+  .s1-video figcaption{ margin-top:0.8rem; display:grid; gap:0.2rem; text-align:center; }
+  .s1-video figcaption b{ font-family:var(--font-display); font-weight:900; font-size:1.1rem; color:var(--cream); }
+  .s1-video figcaption span{ font-size:0.9rem; color:var(--cream-mute); }
+  .s1-nav{ position:sticky; top:70px; z-index:40; background:rgba(15,14,13,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--hairline-dark); }
+  .s1-nav ol{ list-style:none; margin:0 auto; padding:0 var(--gutter,1.25rem); max-width:var(--wrap); display:flex; gap:0.3rem; overflow-x:auto; scrollbar-width:none; }
+  .s1-nav a{ display:block; padding:0.85rem 0.9rem; font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.12em; text-transform:uppercase; color:var(--cream-mute); text-decoration:none; border-bottom:2px solid transparent; white-space:nowrap; }
+  .s1-nav a:hover, .s1-nav a[aria-current="true"]{ color:var(--cream); border-bottom-color:var(--orange); }
+  .s1-nav a:focus-visible{ outline:2px solid var(--orange); outline-offset:-2px; }
+  .s1-part{ scroll-margin-top:118px; }
+  .s1-part section[id]{ scroll-margin-top:118px; }
+  .s1-part .sk-tog-inner{ grid-template-columns:minmax(0,1fr); max-width:860px; }
+  .s1-lessons-head{ padding-top:clamp(2.4rem,6vw,4rem); }
+  .s1-lessons-head .skg-filters{ margin-top:1.2rem; }
+  @media (max-width:880px){
+    .s1-watch-inner{ grid-template-columns:1fr; gap:0; }
+    .s1-watch-copy{ display:contents; }
+    .s1-lockup{ order:1; justify-content:center; }
+    .s1-watch h1{ order:2; text-align:center; margin:0.9rem auto 0; font-size:clamp(1.7rem,6.6vw,2.3rem); max-width:18ch; }
+    .s1-video{ order:3; margin-top:1.1rem; width:min(82vw, 330px, calc((100svh - 330px) * 9 / 16)); }
+    .s1-watch .sub{ order:4; margin:1.4rem auto 0; text-align:center; }
+    .s1-watch .actions{ order:5; justify-content:center; }
+  }
+</style>
 </head>
 <body>
 
@@ -120,86 +652,316 @@ fill="currentColor" stroke="none">
   </div>
 </header>
 
-<!-- ======================= TITLE SEQUENCE ======================= -->
-<section class="sk-stage" data-stage data-sound="/audio/selkirk-stage.e3c49299.m4a" aria-label="Adapt To Life and Selkirk Sport">
-  <canvas aria-hidden="true"></canvas>
-  <div class="sk-stage-poster" aria-hidden="true">
-    <img class="p-atl" src="/images/selkirk/stage/atl-primary-light.svg" alt="" width="638" height="216">
-    <svg class="sk-x p-x" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg>
-    <img class="p-sel" src="/images/selkirk/stage/selkirk-lockup.svg" alt="" width="946" height="125">
-  </div>
-  <div class="sk-stage-copy">
-    <p class="sk-stage-kicker">Adapt To Life <svg class="sk-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg> Selkirk Sport</p>
-    <a class="sk-stage-cue" href="#skgStart"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg><span>Scroll</span></a>
-  </div>
-</section>
-<script>
-  // If the title sequence hasn't started within 8 seconds (a slow or blocked
-  // script), show the flat lockup instead of an empty dark screen.
-  setTimeout(function () { var s = document.querySelector("[data-stage]"); if (s && !s.dataset.started) s.classList.add("is-fallback"); }, 8000);
-</script>
-
 <main id="main">
-  <section class="dark skg-hero" id="skgStart" aria-labelledby="skgHeroTitle">
-    <div class="wrap skg-hero-inner">
-      <h1 class="serif" id="skgHeroTitle">Play <em>together.</em></h1>
-      <p class="skg-hero-sub">Thirty five adaptive pickleball lessons and real court stories from Adapt To Life, gathered for Selkirk Sport. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 newly narrated by Selkirk Advocate Juan Ortiz.</p>
-      <div class="skg-proposal-bar">
-        <p>Looking for the partnership proposal?</p>
-        <a class="skg-proposal-link" href="/selkirk-proposal">Open it here <svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow" data-style="bold"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+  <section class="dark s1-watch s1-part" id="watch" aria-labelledby="s1Title">
+    <div class="wrap s1-watch-inner">
+      <div class="s1-watch-copy">
+        <p class="s1-lockup"><img src="/images/selkirk/stage/atl-primary-light.svg" alt="Adapt To Life" width="638" height="216"><svg class="sk-x" viewBox="0 0 100 100" role="img" aria-label="for" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg><img src="/images/selkirk/stage/selkirk-lockup.svg" alt="Selkirk Sport" width="946" height="125"></p>
+        <h1 class="serif display" id="s1Title">The first lesson, in Juan Ortiz’s voice.</h1>
+        <p class="lead sub">A hybrid doubles lesson written from national champion coach Ryan Anthony’s coaching, with Selkirk’s name on it so you can see how a lesson would look on Selkirk TV. Our proposal and every lesson are below.</p>
+        <div class="actions">
+          <a class="btn" href="#proposal">See the proposal</a>
+          <a class="btn ghost" href="#lessons">Browse all 35 lessons</a>
+        </div>
       </div>
-      <ul class="skg-stats" aria-label="Gallery overview">
-        <li><b>35</b><span>Adaptive lessons ready to watch</span></li>
-        <li><b>3</b><span>Series across hybrid, wheelchair, and coaching</span></li>
-        <li><b>1 live</b><span>Lesson narrated by Juan Ortiz, 34 queued</span></li>
-        <li><b>9:16</b><span>Phone first video with captions on screen</span></li>
-      </ul>
+      <figure class="s1-video">
+        <video controls playsinline preload="metadata" poster="/videos/lessons/hybrid-return.11c0870c.webp" width="720" height="1280" src="/videos/lessons/hybrid-return.1700e220.mp4" aria-label="Selkirk TV sample lesson: Your return sets up your partner. Hybrid doubles, narrated by Juan Ortiz, captions on screen."></video>
+        <figcaption><b>Your return sets up your partner</b><span>Narrated by Juan Ortiz &middot; 99 seconds</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <nav class="skg-bar" aria-label="Jump to gallery sections">
-    <div class="wrap skg-bar-inner">
-      <div class="skg-jumps">
-        <a href="#featured">Sample<span>H01</span></a>
-        <a href="#play-together">Play Together<span>18</span></a>
-        <a href="#wheelchair-game">Wheelchair<span>12</span></a>
-        <a href="#coach-it">Coach It<span>5</span></a>
-        <a href="#community">Community</a>
-        <a href="#upcoming">Upcoming</a>
+  <nav class="s1-nav" aria-label="On this page">
+    <ol>
+      <li><a href="#watch">Watch</a></li>
+      <li><a href="#proposal">Proposal</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <div class="s1-part" id="proposal">
+<section class="dark band-lg sk-tog" id="together" aria-labelledby="skTogHead">
+  <div class="wrap sk-tog-inner">
+    <div class="sk-tog-copy">
+      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="community" data-style="regular"><path fill="currentColor" d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1-7.37-4.89a8 8 0 0 1 0-6.22A8 8 0 0 1 192 112a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.84 8a57 57 0 0 0-98.16 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></svg>The bigger game</span>
+      <h2 class="serif display reveal" id="skTogHead" style="margin-top:1rem;">The biggest audience for this game is standing up.</h2>
+      <p class="lead sub reveal" style="color:var(--cream-mute);">In hybrid doubles, each team has one player in a wheelchair and one standing. The US Open and the USA Pickleball National Championships both run hybrid divisions. Our own Pete Petersen and Alec Tranel won hybrid silver at the 2025 US Open, and every adaptive night at our clubs puts chairs on the courts beside the clubs&rsquo; own members.</p>
+      <p class="lead sub reveal" style="color:var(--cream-mute);">Those standing players are Selkirk TV&rsquo;s audience. What Selkirk TV hasn&rsquo;t had is a lesson on playing with, and against, a player in a chair: where to stand, which balls to take, and how one shot sets up a partner. We looked through close to fifty of its courses and couldn&rsquo;t find one.</p>
+      <p class="lead sub reveal" style="color:var(--cream);">That&rsquo;s where we see the biggest reach and the biggest impact: not only building wheelchair pickleball, but building the sport together.</p>
+      <blockquote class="sk-tog-q reveal"><p>&ldquo;Hybrid is, I would say, probably one of the most important divisions for us, because it really emphasizes the inclusivity of playing with a standing player.&rdquo;</p><p class="sk-tog-who">Ryan Anthony, our coach, in the Marshall Independent, 2024</p></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="dark sk-record" id="record" aria-labelledby="skRecordHead">
+  <div class="wrap">
+    <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="regular"><path fill="currentColor" d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></svg>Who we are</span>
+    <h2 class="serif h2 reveal" id="skRecordHead" style="margin-top:0.7rem; color:var(--cream);">What the crew has done.</h2>
+    <p class="sk-record-lede reveal">Chicago Pickleball: Wheelie Big Dills is the wheelchair pickleball crew Adapt To Life funds and supports.</p>
+    <ul class="sk-stats reveal">
+      <li><span class="stat-ic-row medals" aria-hidden="true"><svg class="medal g" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal g" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal s" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal s" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal b" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal b" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg></span><b>6</b><span>medals at Monster Smash</span><small>Two gold, two silver and two bronze, October 2026</small></li>
+      <li><span class="stat-ic-row medals" aria-hidden="true"><svg class="medal s" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal b" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg></span><b>2</b><span>US Open medals for Brian Liss</span><small>Silver and bronze. Six medals in all, two of them gold</small></li>
+      <li><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tournament" data-style="duotone"><g fill="currentColor"><path d="M200 48v63.1c0 39.7-31.75 72.6-71.45 72.9A72 72 0 0 1 56 112V48Z" opacity=".2"/><path d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></g></svg></span><b>2</b><span>US Open appearances for Robby Wolf</span><small>Plus singles bronze and doubles silver at Monster Smash</small></li>
+      <li class="o"><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic o" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="duotone"><g fill="currentColor"><path d="M200 48a24 24 0 1 1-24-24a24 24 0 0 1 24 24" opacity=".2"/><path d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></g></svg></span><b>1st</b><span>wheelchair division in APP Tour history</span><small>Juan asked for it, and five full teams played</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sk-found" id="founding" aria-labelledby="skFoundHead">
+  <div class="wrap sk-found-inner">
+    <div>
+      <span class="eyebrow reveal">The invitation</span>
+      <h2 class="serif display reveal" id="skFoundHead" style="margin-top:0.7rem;">Join us as a Founding Partner.</h2>
+      <p class="sk-found-sum reveal">$50,000 <span>and up</span></p>
+      <p class="prose reveal">Your name on the whole year ahead: court time, Train to Compete and the road, with the rest toward the Chicago Classic.</p>
+      <ul class="sk-found-gets reveal">
+        <li><svg class="sk-found-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg><div><h3>The closing card</h3><p>&ldquo;Presented by Selkirk&rdquo; or &ldquo;Sponsored by Selkirk&rdquo; at the end of every pickleball video and post.</p></div></li>
+        <li><svg class="sk-found-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="stories" data-style="duotone"><g fill="currentColor"><path d="M144 69.09v101.82l-93.76 28.76A8 8 0 0 1 40 192V48a8 8 0 0 1 10.24-7.67Z" opacity=".2"/><path d="m228.54 86.66l-176.06-54A16 16 0 0 0 32 48v144a16 16 0 0 0 16 16a16 16 0 0 0 4.52-.65L136 181.73V192a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16v-29.9l28.54-8.75A16.09 16.09 0 0 0 240 138v-36a16.09 16.09 0 0 0-11.46-15.34M136 165l-88 27V48l88 27Zm48 27h-32v-15.18l32-9.82Zm40-54h-.11L152 160.08V79.92l71.89 22h.11v36Z"/></g></svg><div><h3>One spotlight video</h3><p>Dedicated to Selkirk, and shared with you as a joint post.</p></div></li>
+      </ul>
+      <div class="actions reveal" style="margin-top:1.6rem;"><a class="btn" href="#tiers">See the partnership</a></div>
+    </div>
+    <a class="sk-phone reveal" href="#tiers">
+      <img src="/images/selkirk/founding-end-card.webp" alt="The Founding Partner closing card: Presented by Selkirk, with the Adapt To Life logo" width="540" height="960" loading="lazy" decoding="async">
+      <span class="sk-phone-cap">Every pickleball video and post</span>
+    </a>
+  </div>
+</section>
+
+<section class="band tint sk-tiers" id="tiers" aria-labelledby="skTiersHead">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="regular"><path fill="currentColor" d="m242.63 96.44l-184-64A8 8 0 0 0 48 40v176a8 8 0 0 0 16 0v-42.31l178.63-62.13a8 8 0 0 0 0-15.12M64 156.75V51.25L215.65 104Z"/></svg>The partnership</span>
+      <h2 class="serif h2 reveal" id="skTiersHead" style="margin-top:0.7rem;">The whole year, together.</h2>
+    </div>
+    <div class="sk-steps">
+      <article class="sk-step sk-lead dark reveal">
+        <div class="sk-card-head"><span class="ix-tile sm" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="connections" data-style="duotone"><g fill="currentColor"><path d="m200 152l-40 40l-64-16l-56-40l32.68-65.37L128 56l55.32 14.63l.28 1.37H144l-45.66 44.29a8 8 0 0 0 1.38 12.42C117.23 139.9 141 139.13 160 120Z" opacity=".2"/><path d="m254.3 107.91l-25.52-51.06a16 16 0 0 0-21.47-7.15l-24.87 12.43l-52.39-13.86a8.14 8.14 0 0 0-4.1 0L73.56 62.13L48.69 49.7a16 16 0 0 0-21.47 7.15L1.7 107.9a16 16 0 0 0 7.15 21.47l27 13.51l55.49 39.63a8.1 8.1 0 0 0 2.71 1.25l64 16a8 8 0 0 0 7.6-2.1l55.07-55.08l26.42-13.21a16 16 0 0 0 7.15-21.46Zm-54.89 33.37L165 113.72a8 8 0 0 0-10.68.61C136.51 132.27 116.66 130 104 122l43.24-42h31.81l27.21 54.41ZM41.53 64L62 74.22l-25.57 51.05L16 115.06Zm116 119.13l-58.11-14.52l-49.2-35.14l28-56L128 64.28l9.8 2.59l-45 43.68l-.08.09a16 16 0 0 0 2.72 24.81c20.56 13.13 45.37 11 64.91-5L188 152.66Zm62-57.87l-25.52-51L214.47 64L240 115.06Zm-87.75 92.67a8 8 0 0 1-7.75 6.06a8 8 0 0 1-1.95-.24l-41.67-10.42a7.9 7.9 0 0 1-2.71-1.25l-26.35-18.82a8 8 0 0 1 9.3-13l25.11 17.94L126 208.24a8 8 0 0 1 5.82 9.7Z"/></g></svg></span><div><span class="sk-step-n">Our invitation</span><h3 class="serif">Founding Partner</h3></div></div>
+        <p class="sk-lead-sum">$50,000 <span>and up</span></p>
+        <p class="sk-lead-what">The year ahead: court time, Train to Compete and the road, with the rest toward the Chicago Classic.</p>
+        <h4>What Selkirk gets</h4>
+        <ul class="sk-lead-gets">
+          <li><b>The closing card.</b> &ldquo;Presented by Selkirk&rdquo; or &ldquo;Sponsored by Selkirk&rdquo; at the end of every pickleball video and post.</li>
+          <li><b>One spotlight video,</b> dedicated to Selkirk.</li>
+          <li><b>Court time, Train to Compete and the road,</b> all in your name.</li>
+          <li><b>The only paddle brand</b> we name as a crew sponsor, for the year.</li>
+          <li><b>First call on naming the Chicago Classic,</b> presented by Adapt To Life, once it has a date.</li>
+          <li><b>Your logo beside our goal,</b> and room to plan several seasons.</li>
+        </ul>
+        <details class="sk-more"><summary>Ideas to build together</summary><ul class="perks"><li>An adaptive and hybrid instructor certification with PCI</li><li>A paddle that sends part of each sale to the Hustle &amp; Heart Fund, the way your Parkinson&rsquo;s Foundation paddles work</li><li>Adaptive nights at more clubs through your Advocates</li></ul></details>
+      </article>
+      <article class="sk-step reveal">
+        <div class="sk-card-head"><span class="ix-tile sm" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="duotone"><g fill="currentColor"><path d="M128 32a96 96 0 1 0 96 96a96 96 0 0 0-96-96m-20 136V88l64 40Z" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.78l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></g></svg></span><div><span class="sk-step-n">Alongside it</span><h3 class="serif">The lessons and the gear</h3></div></div>
+        <p class="sk-step-when"><i class="sym sym--time" aria-hidden="true"></i>Ready this winter</p>
+        <div class="sk-pick sk-pick-and">
+          <div><h4>The library</h4><span class="price"><svg class="sk-price-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="regular"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.78l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></svg>$10,000 for the year</span>A year&rsquo;s license to show every lesson we&rsquo;ve made, every one we make during the year and every update, on Selkirk TV, at Selkirk Academy and on Selkirk&rsquo;s own channels.
+            <details class="sk-more"><summary aria-label="What Selkirk gets: the library">What Selkirk gets</summary><ul class="perks"><li>Six new lessons written from Ryan Anthony&rsquo;s coaching, already made, and the next ones on topics Selkirk helps choose</li><li>Selkirk&rsquo;s name at the start of each lesson, and its logo at the end</li><li>Selkirk paddles in the players&rsquo; hands in the six new lessons</li><li>First call on renewing the library each year</li></ul></details></div>
+          <span class="or">and</span>
+          <div><h4>Gear for the crew</h4><span class="price"><svg class="sk-price-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pickleball" data-style="regular"><path fill="currentColor" d="M9.377 16.721q-.846 0-1.64-.312T6.31 15.47l-3.608-3.62q-.348-.348-.525-.785T2 10.169t.177-.907t.525-.816l3.783-3.802q.348-.348.785-.525t.896-.177t.907.177t.816.545L13.47 8.27q.635.639.952 1.437q.318.798.318 1.65q0 .887-.351 1.761t-1.02 1.562l5.251 5.252q.146.146.156.347t-.156.366t-.354.165t-.353-.165l-5.253-5.252q-.686.67-1.548.998q-.862.33-1.736.33m9.754-7.953q-1.197 0-2.029-.845q-.833-.846-.833-2.043t.833-2.039T19.131 3t2.043.846t.845 2.042t-.845 2.039t-2.043.842"/></svg>Paddles</span>New paddles for the athletes we support, and Growth Program paddles for new players at Open Court clubs, given as a sponsorship.
+            <details class="sk-more"><summary aria-label="What Selkirk gets: gear for the crew">What Selkirk gets</summary><ul class="perks"><li>A thank you across our social channels, and your name on our supporters wall</li><li>Your name and logo on the thank you sign at our table when the crew is at a club event, a clinic or a tournament, where the host allows it</li><li>Photos of your gear in use, in our own thank you posts</li></ul></details></div>
+        </div>
+        <p class="sk-step-foot">The library is a license of its own, separate from the Founding Partnership. Both come with a short recap every month.</p>
+      </article>
+      <article class="sk-step reveal">
+        <div class="sk-card-head"><span class="ix-tile sm" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="event" data-style="duotone"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg></span><div><span class="sk-step-n">Or start with one part</span><h3 class="serif">Put your name on a season</h3></div></div>
+        <p class="sk-step-when"><i class="sym sym--time" aria-hidden="true"></i>This season&rsquo;s road is open now; the next one starts after Naples</p>
+        <div class="sk-pick">
+          <div><span class="price"><svg class="sk-price-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="travel" data-style="regular"><path fill="currentColor" d="m185.33 114.21l29.14-27.42l.17-.17a32 32 0 0 0-45.26-45.26c0 .06-.11.11-.17.17l-27.42 29.14l-83-30.2a8 8 0 0 0-8.39 1.86l-24 24a8 8 0 0 0 1.22 12.31l63.89 42.59L76.69 136H56a8 8 0 0 0-5.65 2.34l-24 24A8 8 0 0 0 29 175.42l36.82 14.73l14.7 36.75l.06.16a8 8 0 0 0 13.18 2.47l23.87-23.88A8 8 0 0 0 120 200v-20.69l14.76-14.76l42.59 63.89a8 8 0 0 0 12.31 1.22l24-24a8 8 0 0 0 1.86-8.39Zm-.07 97.23l-42.59-63.88a8 8 0 0 0-5.87-3.56h-.79a8 8 0 0 0-5.66 2.35l-24 24A8 8 0 0 0 104 176v20.69l-13.07 13.07L79.43 181a8 8 0 0 0-4.43-4.43l-28.74-11.5L59.32 152H80a8 8 0 0 0 5.66-2.34l24-24a8 8 0 0 0-1.22-12.32l-63.88-42.6l13.5-13.49l83.22 30.26a8 8 0 0 0 8.56-2l30.94-32.91a16 16 0 0 1 22.62 22.63l-32.87 30.93a8 8 0 0 0-2 8.56l30.26 83.22Z"/></svg>$21,000 for the season</span>The Road to the US Open, presented by Selkirk: about 21 tournament trips for the crew. This season&rsquo;s road ends at the US Open in Naples in April 2027, and it&rsquo;s open to one sponsor&rsquo;s name until someone signs.
+            <details class="sk-more"><summary aria-label="What Selkirk gets: the road">What Selkirk gets</summary><ul class="perks"><li>The only sponsor on the road</li><li>The only paddle brand we name as a crew sponsor, for the season</li><li>Your logo on the road page and the Wheelie Big Dills page</li><li>Your name in posts from the stops ahead</li><li>A spotlight on the partnership across our social channels</li><li>Your logo on our donate page, plus every thank you that comes with gear</li></ul></details></div>
+          <span class="or">or</span>
+          <div><span class="price"><svg class="sk-price-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="training" data-style="regular"><path fill="currentColor" d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></svg>$15,480 a year</span>Train to Compete, presented by Selkirk: a year of unlimited sessions for ten athletes, with your name on the program.
+            <details class="sk-more"><summary aria-label="What Selkirk gets: Train to Compete">What Selkirk gets</summary><ul class="perks"><li>The only sponsor named on Train to Compete for the year</li><li>The only paddle brand we name as a crew sponsor, for the year</li><li>Every thank you that comes with gear</li></ul></details></div>
+        </div>
+        <p class="sk-step-foot">Every level, from Teammate to Founding Partner, is on <a class="textlink" href="/sponsorship#tiers" style="font:inherit;letter-spacing:inherit;">our sponsorship page</a>.</p>
+      </article>
+    </div>
+    <p class="sk-fine"><b>The library.</b> It&rsquo;s a license, so we invoice it: one price for the year, covering every lesson we&rsquo;ve made, every one we make during the year and every update to them. It isn&rsquo;t exclusive: the lessons stay on our own channels too. Anything the lessons don&rsquo;t use goes to the Hustle &amp; Heart Fund.</p>
+    <p class="sk-fine"><b>Backing the crew.</b> Sponsorships go to the Hustle &amp; Heart Fund. If your name goes on it, your money pays for it. Each part carries one sponsor&rsquo;s name at a time, for its year or season, held by the first sponsor to sign, except where a founding partner has first call. If a part is already paid for, in full or in part, the money it doesn&rsquo;t need goes to the rest of the year&rsquo;s goal, and we tell you where before you give. Other sponsorships and gifts fill every week first, then the road to the US Open. Equipment sits outside the $50,000 goal: we raise for a sport chair one athlete at a time. Adapt To Life is a recognized 501(c)(3) nonprofit (EIN 41-3213344). Sponsorships may be tax deductible to the extent allowed by law, and we provide documentation for each partnership. Because some levels include benefits, check with your tax advisor on the deductible portion.</p>
+  </div>
+</section>
+
+<section class="band sk-grow" id="grow" aria-labelledby="skGrowHead">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">How giving grows</span>
+      <h2 class="serif h2 reveal" id="skGrowHead" style="margin-top:0.7rem;">The more we grow, the more we give.</h2>
+      <p class="prose reveal sk-grow-lead">Sponsorships go to the Hustle &amp; Heart Fund, which pays for the crew&rsquo;s court time, travel and gear. If your name goes on a part, your money pays for that part.</p>
+      <p class="sk-grow-share reveal">Today, everyone here serves as an unpaid volunteer. Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses.</p>
+    </div>
+
+    <div class="sk-grow-split reveal">
+      <h3 class="serif sk-grow-h3">Where a Founding Partnership goes</h3>
+      <p class="sk-grow-total">$50,000 <span>and up, for the year</span></p>
+      <div class="sk-split" role="img" aria-label="The $50,000 goal: $27,180 for every week on court, $21,000 for the road to the US Open, the rest toward the Chicago Classic.">
+        <span class="sk-split-seg sk-split--week" style="--w:54.36%"></span>
+        <span class="sk-split-seg sk-split--road" style="--w:42%"></span>
+        <span class="sk-split-seg sk-split--rest"></span>
+      </div>
+      <ul class="sk-split-key">
+        <li class="sk-split--week"><b>$27,180</b><span class="k">Every week</span><span>Court time for 10 to 15 athletes a night, all year, plus memberships for ten so they can train to compete.</span></li>
+        <li class="sk-split--road"><b>$21,000</b><span class="k">The road to the US Open</span><span>About 21 tournament trips: registration, travel and hotel, ending in Naples in April 2027.</span></li>
+        <li class="sk-split--rest"><b>The rest</b><span class="k">The Chicago Classic</span><span>Toward free registration, transportation and hotels for every athlete.</span></li>
+      </ul>
+      <p class="sk-grow-note">Equipment sits outside the goal: we raise for a sport chair one athlete at a time.</p>
+    </div>
+
+    <div class="sk-grow-ladder reveal">
+      <h3 class="serif sk-grow-h3">As the partnership grows</h3>
+      <ol class="sk-ladder-cols" aria-label="Four ways in, from the library to Founding Partner">
+        <li style="--h:20"><span class="sk-col" aria-hidden="true"></span><b>$10,000</b><span class="k">The library</span><span>A license of its own, for a year of every lesson. Anything the lessons don&rsquo;t use goes to the Hustle &amp; Heart Fund.</span></li>
+        <li style="--h:31"><span class="sk-col" aria-hidden="true"></span><b>$15,480</b><span class="k">Train to Compete</span><span>A year of unlimited sessions for ten athletes.</span></li>
+        <li style="--h:42"><span class="sk-col" aria-hidden="true"></span><b>$21,000</b><span class="k">The road</span><span>About 21 tournament trips for the crew, this season.</span></li>
+        <li style="--h:100" class="top"><span class="sk-col" aria-hidden="true"></span><b>$50,000+</b><span class="k">Founding Partner</span><span>The whole year: court time, Train to Compete and the road, with the rest toward the Chicago Classic.</span></li>
+      </ol>
+    </div>
+
+    <div class="sk-grow-past reveal">
+      <h3 class="serif sk-grow-h3">Past $50,000, more of the same</h3>
+      <p class="prose">Past the goal, more support buys more of the same, for the athletes we support now and the ones coming next. Growing the program means being ready for the people on their way.</p>
+      <ul class="sk-grow-ideas sk-grow-four">
+        <li><b>More memberships</b><span>Unlimited play for more athletes, so they can train to compete.</span></li>
+        <li><b>More weeks on court</b><span>More nights of court time, week to week, all year.</span></li>
+        <li><b>More equipment</b><span>Tires and tubes, paddles, demo equipment and nets. Sport chairs we keep raising one athlete at a time.</span></li>
+        <li><b>The Chicago Classic</b><span>Help hosting it, with our goal of free registration, transportation and hotels for every athlete.</span></li>
+      </ul>
+      <p class="sk-grow-close">The more we raise, the more equipment we can buy, the more training we can support, and the more travel we can cover, so athletes compete all year and at the US Open if their names come up.</p>
+    </div>
+
+    <div class="sk-grow-more reveal">
+      <h3 class="serif sk-grow-h3">Growing past Chicago</h3>
+      <p class="prose">Two ways the partnership can reach further.</p>
+      <ul class="sk-grow-ideas">
+        <li><b>A paddle that gives back</b><span>Part of each sale goes to the Hustle &amp; Heart Fund, for athletes, programs and the work we support, the way your Parkinson&rsquo;s Foundation paddles work.</span></li>
+        <li><b>Clinics that leave gear behind</b><span>Our clinics run on volunteers: the coaches and athletes who lead them give their time, and we bring our own paddles and demo paddles. With more support, we leave paddles and nets with the club, program or athletes we visit, so the game keeps growing beyond Chicago.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band mw" id="where" aria-labelledby="where-title">
+<div class="wrap">
+<div class="mw-top reveal"><h2 class="serif statement" id="where-title">Where your money goes.</h2><p class="mw-lead">The US Open, and every week before it.</p></div>
+<article class="mw-row mw-row--equipment reveal">
+<header class="mw-head"><h3 class="mw-pillar"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="equipment" data-style="duotone"><g fill="currentColor"><path d="M232 120v72a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8v-72Z" opacity=".2"/><path d="M224 64h-48v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16M96 56a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96ZM32 80h192v32h-32v-8a8 8 0 0 0-16 0v8H80v-8a8 8 0 0 0-16 0v8H32Zm192 112H32v-64h32v8a8 8 0 0 0 16 0v-8h96v8a8 8 0 0 0 16 0v-8h32z"/></g></svg>Equipment</h3><p class="mw-line">A chair built for the game.</p></header>
+<div class="mw-hero">
+  <figure class="mw-media mw-photo"><img src="/images/athletes/juan-chair.webp" alt="Juan&rsquo;s sport wheelchair mid serve: green spokes, white frame, red rims, and orange casters" width="1600" height="1345" loading="lazy" decoding="async" style="object-position:50% 60%"></figure>
+  <div class="mw-body">
+    <h4 class="mw-name">One sport chair</h4>
+    <p class="mw-sum">$4,000 to $6,000</p>
+    <p class="mw-what">Insurance doesn&rsquo;t cover it. We raise one chair at a time, outside our $50,000 goal.</p>
+    <p class="mw-go"><a class="textlink" href="/sport-wheelchair-cost">What a sport chair costs</a><a class="textlink" href="/per4max#chair">See how one works</a></p>
+  </div>
+</div>
+</article>
+<article class="mw-row reveal">
+<header class="mw-head"><h3 class="mw-pillar"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="training" data-style="duotone"><g fill="currentColor"><path d="M176 128a48 48 0 1 1-48-48a48 48 0 0 1 48 48" opacity=".2"/><path d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></g></svg>Training</h3><p class="mw-line">Time on court.</p></header>
+<div class="mw-week">
+  <div class="mw-crowd"><p class="mw-figs mw-figs--a" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg><svg class="ix-svg is-maybe" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="fill"><path fill="currentColor" d="M144 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m16 112a8 8 0 0 0-8 8a48 48 0 1 1-48-48a8 8 0 0 0 0-16a64 64 0 1 0 64 64a8 8 0 0 0-8-8m40-32h-58.18l17.12-29.78a8 8 0 0 0-2.57-10.69A96 96 0 0 0 42.91 94a8 8 0 1 0 10.18 12.33a80.09 80.09 0 0 1 88-9.17L121.06 132a8 8 0 0 0 6.94 12h62.24l-14.08 70.43a8 8 0 0 0 6.27 9.41a7.8 7.8 0 0 0 1.57.16a8 8 0 0 0 7.83-6.43l16-80A8 8 0 0 0 200 128"/></svg></p><p class="mw-count"><b>10 to 15</b> wheelchair athletes</p></div>
+  <div class="mw-crowd"><p class="mw-figs mw-figs--s" aria-hidden="true"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="standing" data-style="fill"><path fill="currentColor" d="M95.89 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m132.23 73.14C226.4 120.11 185.55 96 128 96s-98.4 24.11-100.12 25.14a8 8 0 0 0 8.24 13.72c.36-.22 34.91-20.6 83.88-22.68V149l-62 69.69a8 8 0 1 0 12 10.62L128 164l58 65.27a8 8 0 0 0 12-10.62L136 149v-36.81c48.77 2.08 83.53 22.46 83.88 22.67a8 8 0 1 0 8.24-13.72"/></svg></p><p class="mw-count"><b>About 5</b> standing players</p></div>
+  <div class="mw-crowd mw-crowd--year"><p class="mw-months" aria-hidden="true"><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i><i>S</i><i>O</i><i>N</i><i>D</i></p><p class="mw-count"><b>Weekly,</b> all year</p></div>
+</div>
+<ul class="mw-cards mw-cards--2">
+<li class="mw-card">
+  <figure class="clip mw-media" data-clip data-clip-nolink aria-hidden="true" style="background-position:50% 60%"><video muted loop playsinline preload="none" poster="/videos/crew/full-house.298ca1a8.webp" data-src="/videos/crew/full-house.3c1fb1b0.mp4" width="720" height="1280" style="object-position:50% 60%"></video></figure>
+  <div class="mw-body">
+    <span class="mw-level"><span class="mw-bars" aria-hidden="true"><i></i><i class="is-off"></i><i class="is-off"></i></span>Level 1</span>
+    <h4 class="mw-name">Drop-in</h4>
+    <p class="mw-sum">$15<small>a night, for one athlete</small></p>
+    <p class="mw-what">A weekly session, 3 to 4 hours on court.</p>
+  </div>
+</li>
+<li class="mw-card">
+  <figure class="clip mw-media" data-clip data-clip-nolink aria-hidden="true" style="background-position:50% 50%"><video muted loop playsinline preload="none" poster="/videos/ace/portrait-bob.40e7d9e3.webp" data-src="/videos/ace/portrait-bob.2779a160.mp4" width="1080" height="1350" style="object-position:50% 50%"></video></figure>
+  <div class="mw-body">
+    <span class="mw-level"><span class="mw-bars" aria-hidden="true"><i></i><i></i><i class="is-off"></i></span>Level 2</span>
+    <h4 class="mw-name">Membership</h4>
+    <p class="mw-sum">$129<small>a month, for one athlete</small></p>
+    <p class="mw-what">Unlimited play at the club.</p>
+  </div>
+</li>
+</ul>
+<p class="mw-with"><span>Growing with</span><a href="/picklr"><img src="/images/partners/picklr-mount-prospect.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"></a><a href="/ace"><img src="/images/ace/ace-logo.png" alt="ACE Pickleball Club" width="280" height="132" loading="lazy" decoding="async"></a></p>
+</article>
+<article class="mw-row reveal">
+<header class="mw-head"><h3 class="mw-pillar"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="travel" data-style="duotone"><g fill="currentColor"><path d="m209 81l-33 31l32 88l-24 24l-48-72l-24 24v24l-24 24l-16-40l-40-16l24-24h24l24-24l-72-48l24-24l88 32l31-33a24 24 0 0 1 34 34" opacity=".2"/><path d="m185.33 114.21l29.14-27.43l.17-.16a32 32 0 0 0-45.26-45.26l-.16.17l-27.43 29.14l-83-30.2a8 8 0 0 0-8.39 1.86l-24 24a8 8 0 0 0 1.22 12.31l63.89 42.59L76.69 136H56a8 8 0 0 0-5.65 2.34l-24 24A8 8 0 0 0 29 175.42l36.82 14.73l14.7 36.75l.06.16a8 8 0 0 0 13.18 2.47l23.87-23.88A8 8 0 0 0 120 200v-20.69l14.76-14.76l42.59 63.89a8 8 0 0 0 12.31 1.22l24-24a8 8 0 0 0 1.86-8.39Zm-.07 97.23l-42.59-63.89a8 8 0 0 0-5.87-3.55a7 7 0 0 0-.79 0a8 8 0 0 0-5.66 2.34l-24 24A8 8 0 0 0 104 176v20.69l-13.07 13.07L79.43 181a8 8 0 0 0-4.43-4.43l-28.74-11.5L59.32 152H80a8 8 0 0 0 5.66-2.34l24-24a8 8 0 0 0-1.22-12.32l-63.88-42.6l13.5-13.49l83.22 30.26a8 8 0 0 0 8.56-2l30.94-32.88a16 16 0 0 1 22.62 22.59l-32.87 30.94a8 8 0 0 0-2 8.56l30.26 83.22Z"/></g></svg>Travel</h3><p class="mw-line"><span class="mw-level"><span class="mw-bars" aria-hidden="true"><i></i><i></i><i></i></span>Level 3</span> The road to the US Open.</p></header>
+<ol class="mw-cards mw-cards--path">
+<li class="mw-card">
+  <figure class="clip mw-media" data-clip data-clip-nolink aria-hidden="true" style="background-position:50% 50%"><video muted loop playsinline preload="none" poster="/videos/road/arrival.57a7e4af.webp" data-src="/videos/road/arrival.8d4d5d39.mp4" width="720" height="1280" style="object-position:50% 50%"></video></figure>
+  <div class="mw-body">
+    <h4 class="mw-name"><span class="mw-step">1</span>Tournaments</h4>
+    <p class="mw-sum">$1,000<small>about one trip</small></p>
+    <p class="mw-what">Registration, travel and hotel.</p>
+  </div>
+</li>
+<li class="mw-card">
+  <figure class="clip mw-media" data-clip data-clip-nolink aria-hidden="true" style="background-position:50% 58%"><video muted loop playsinline preload="none" poster="/videos/road/amanda-bronze.8ecd35d6.webp" data-src="/videos/road/amanda-bronze.c7643370.mp4" width="540" height="960" style="object-position:50% 58%"></video></figure>
+  <div class="mw-body">
+    <h4 class="mw-name"><span class="mw-step">2</span>A DUPR rating</h4>
+    <p class="mw-what">Built match by match.</p>
+  </div>
+</li>
+<li class="mw-card">
+  <figure class="clip mw-media" data-clip data-clip-nolink aria-hidden="true" style="background-position:50% 70%"><video muted loop playsinline preload="none" poster="/videos/road/naples-tent.1fdbd597.webp" data-src="/videos/road/naples-tent.0911e3d2.mp4" width="540" height="960" style="object-position:50% 70%"></video></figure>
+  <div class="mw-body">
+    <h4 class="mw-name"><span class="mw-step">3</span>The Player Lottery</h4>
+    <p class="mw-what">Free to enter. Names are drawn, so no place is promised.</p>
+  </div>
+</li>
+<li class="mw-card">
+  <figure class="mw-media mw-photo"><img src="/images/selkirk/pete-us-open.webp" alt="Pete Petersen and a wheelchair athlete smiling at the US Open in Naples, holding up medals" width="582" height="660" loading="lazy" decoding="async" style="object-position:center 22%"></figure>
+  <div class="mw-body">
+    <h4 class="mw-name"><span class="mw-step">4</span>The US Open</h4>
+    <p class="mw-sum">$3,500<small>about one athlete</small></p>
+    <p class="mw-what">Naples, April 2027, if their name is drawn.</p>
+  </div>
+</li>
+</ol>
+</article>
+<article class="mw-classic dark reveal">
+<figure class="mw-media mw-photo"><img src="/images/crew/dave.webp" alt="A wheelchair athlete reaching a paddle low as the ball comes in" width="720" height="900" loading="lazy" decoding="async" style="object-position:50% 35%"></figure>
+<div class="mw-classic-text">
+  <h3 class="mw-pillar">The Chicago Classic</h3>
+  <p class="mw-goal">Our goal: free registration, transportation and hotels.</p>
+  <p class="mw-line">For every athlete, on accessible courts. Now looking for sponsors.</p>
+  <p class="mw-at"><img src="/images/partners/picklr-mount-prospect-white.png" alt="The Picklr Mount Prospect" width="723" height="236" loading="lazy" decoding="async"><span>Date to come</span></p>
+</div>
+</article>
+</div>
+</section>
+
+<section class="band sk-terms" aria-labelledby="skTermsHead" id="terms">
+  <div class="wrap reading">
+    <span class="eyebrow reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="scope" data-style="regular"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></svg>How it works</span>
+    <h2 class="serif h2 reveal" id="skTermsHead" style="margin-top:0.7rem;">Simple terms, kept in writing.</h2>
+    <ul class="ticks ic">
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pickleball" data-style="regular"><path fill="currentColor" d="M9.377 16.721q-.846 0-1.64-.312T6.31 15.47l-3.608-3.62q-.348-.348-.525-.785T2 10.169t.177-.907t.525-.816l3.783-3.802q.348-.348.785-.525t.896-.177t.907.177t.816.545L13.47 8.27q.635.639.952 1.437q.318.798.318 1.65q0 .887-.351 1.761t-1.02 1.562l5.251 5.252q.146.146.156.347t-.156.366t-.354.165t-.353-.165l-5.253-5.252q-.686.67-1.548.998q-.862.33-1.736.33m9.754-7.953q-1.197 0-2.029-.845q-.833-.846-.833-2.043t.833-2.039T19.131 3t2.043.846t.845 2.042t-.845 2.039t-2.043.842"/></svg><span>As a Founding Partner, or with its name on the road or Train to Compete, Selkirk would be the only paddle brand Adapt To Life names as a crew sponsor, for that year or season.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="stories" data-style="regular"><path fill="currentColor" d="m228.54 86.66l-176.06-54A16 16 0 0 0 32 48v144a16 16 0 0 0 16 16a16 16 0 0 0 4.52-.65L136 181.73V192a16 16 0 0 0 16 16h32a16 16 0 0 0 16-16v-29.9l28.54-8.75A16.09 16.09 0 0 0 240 138v-36a16.09 16.09 0 0 0-11.46-15.34M136 165l-88 27V48l88 27Zm48 27h-32v-15.18l32-9.82Zm40-54h-.11L152 160.08V79.92l71.89 22h.11v36Z"/></svg><span>Our posts thank you by name, logo and link. For a Founding Partner, the closing card runs on every pickleball video and post we make that year, and any athlete in the spotlight video says yes first. Anything more, like an athlete promoting a paddle, is between Selkirk and that athlete.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="regular"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.78l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></svg><span>For the library&rsquo;s year, each lesson carries Selkirk&rsquo;s name at the start and its logo at the end, and the players in the six new lessons use Selkirk paddles. That&rsquo;s recognition of the partnership, not a review or endorsement by Adapt To Life or any athlete. &ldquo;Presented by&rdquo; runs with the license, one year at a time. After that, the six new lessons keep a thank you to Selkirk at the end for as long as we show them.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="course" data-style="regular"><path fill="currentColor" d="M208 40H48a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h160a24 24 0 0 0 24-24V64a24 24 0 0 0-24-24m8 136a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8Zm-48 48a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m-3.56-110.66l-48-32A8 8 0 0 0 104 88v64a8 8 0 0 0 12.44 6.66l48-32a8 8 0 0 0 0-13.32M120 137.05V103l25.58 17Z"/></svg><span>Selkirk can show the lessons on Selkirk TV, at Selkirk Academy and on its own channels, social posts included. Anything more, like paid ads, we agree in writing first.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="event" data-style="regular"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg><span>If we start this winter, the six new lessons come out before the US Open in April, and Selkirk sees each one before it goes out.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="coaching" data-style="regular"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M80 144a24 24 0 1 1 24 24a24 24 0 0 1-24-24m136 56h-56.57a64.4 64.4 0 0 0-28.83-26.16a40 40 0 1 0-53.2 0A64.4 64.4 0 0 0 48.57 200H40V56h176ZM56 96V80a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v96a8 8 0 0 1-8 8h-16a8 8 0 0 1 0-16h8V88H72v8a8 8 0 0 1-16 0"/></svg><span>Crediting Ryan Anthony&rsquo;s coaching isn&rsquo;t an endorsement of any paddle, and nothing in this partnership asks him to use or promote Selkirk gear. His own equipment stays between him and the brands he works with.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="giving" data-style="regular"><path fill="currentColor" d="M230.33 141.06a24.34 24.34 0 0 0-18.61-4.77C230.5 117.33 240 98.48 240 80c0-26.47-21.29-48-47.46-48A47.58 47.58 0 0 0 156 48.75A47.58 47.58 0 0 0 119.46 32C93.29 32 72 53.53 72 80c0 11 3.24 21.69 10.06 33a31.87 31.87 0 0 0-14.75 8.4L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM119.46 48a31.15 31.15 0 0 1 29.14 19a8 8 0 0 0 14.8 0a31.15 31.15 0 0 1 29.14-19C209.59 48 224 62.65 224 80c0 19.51-15.79 41.58-45.66 63.9l-11.09 2.55A28 28 0 0 0 140 112h-39.32C92.05 100.36 88 90.12 88 80c0-17.35 14.41-32 31.46-32M16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9Z"/></svg><span>Adapt To Life funds and supports the crew. Clubs host the play, and coaches and ambassadors lead it.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="recurring" data-style="regular"><path fill="currentColor" d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/></svg><span>A short recap every month with attendance, views and results, and at the end of the season or year, what your money paid for. Tell us how the lessons do on Selkirk TV, and we&rsquo;ll add it, so the recap shows the whole picture.</span></li>
+      <li class="reveal"><svg class="sk-li-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tournament" data-style="regular"><path fill="currentColor" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></svg><span>The US Open picks players by lottery, so no one knows ahead of time how many names will come up. We raise for it all the same, and what Naples doesn&rsquo;t use stays on the road.</span></li>
+    </ul>
+  </div>
+</section>
+  </div>
+
+  <div class="s1-part" id="lessons">
+  <section class="skg-series s1-lessons-head" aria-labelledby="s1LessonsTitle">
+    <div class="wrap">
+      <div class="skg-series-head">
+        <div>
+          <h2 id="s1LessonsTitle">All 35 lessons</h2>
+          <p>Three series, under ninety seconds each, phone first with captions. Lesson 1 carries Juan’s voice; the rest are preview cuts with a temporary voice.</p>
+        </div>
       </div>
       <div class="skg-filters" role="group" aria-label="Filter lessons by voice">
         <button type="button" class="skg-filter" data-voice-filter="all" aria-pressed="true">All 35</button>
         <button type="button" class="skg-filter" data-voice-filter="juan" aria-pressed="false">Juan Ortiz (1)</button>
         <button type="button" class="skg-filter" data-voice-filter="preview" aria-pressed="false">Preview (34)</button>
       </div>
-    </div>
-  </nav>
-
-  <section class="skg-featured" id="featured" aria-labelledby="skgFeaturedTitle">
-    <div class="wrap">
-      <article class="skg-feat-card">
-        <figure class="skg-feat-media">
-          <video controls playsinline preload="metadata" poster="/videos/lessons/hybrid-return.11c0870c.webp" width="720" height="1280" src="/videos/lessons/hybrid-return.1700e220.mp4" aria-label="Selkirk TV sample lesson: Your return sets up your partner. Hybrid doubles, narrated by Juan Ortiz, captions on screen."></video>
-        </figure>
-        <div class="skg-feat-body">
-          <div class="skg-feat-meta">
-            <span class="skg-pill skg-pill--accent">Selkirk TV sample</span>
-            <span class="skg-pill skg-pill--gold">Narrated by Juan Ortiz</span>
-            <span class="skg-pill skg-pill--muted">H01 &middot; Play Together &middot; 99 seconds</span>
-          </div>
-          <h2 id="skgFeaturedTitle">Your return sets up your partner</h2>
-          <p>Our flagship hybrid doubles lesson, now recorded in Juan Ortiz’s real voice. Every court dimension is drawn to scale, every shot is slowed down for clarity, and the closing card carries Presented by Selkirk.</p>
-          <ul class="skg-points">
-            <li><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="check" data-style="bold"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg><span>Why a deep middle return buys your partner time at the kitchen line</span></li>
-            <li><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="check" data-style="bold"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg><span>How a wheelchair athlete and a standing partner cover space without crowding</span></li>
-            <li><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="check" data-style="bold"><path fill="currentColor" d="m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z"/></svg><span>When to reset a low ball defensively and wait for the high ball to finish</span></li>
-          </ul>
-          <div class="skg-feat-actions">
-            <a class="btn" href="/selkirk-proposal">Open the partnership proposal</a>
-            <a class="textlink" href="/juan">Meet narrator Juan Ortiz</a>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -808,6 +1570,33 @@ fill="currentColor" stroke="none">
     </div>
   </section>
 
+<section class="dark band-lg sk-coach" id="coach" aria-labelledby="skCoachHead">
+  <div class="wrap sk-coach-inner">
+    <figure class="sk-coach-photo reveal">
+      <img src="/images/selkirk/ryan-anthony.8a429185.webp" alt="Ryan Anthony in his sport wheelchair, a ball in his hand" width="640" height="786" loading="lazy" decoding="async">
+    </figure>
+    <div class="sk-coach-copy">
+      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="coaching" data-style="regular"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M80 144a24 24 0 1 1 24 24a24 24 0 0 1-24-24m136 56h-56.57a64.4 64.4 0 0 0-28.83-26.16a40 40 0 1 0-53.2 0A64.4 64.4 0 0 0 48.57 200H40V56h176ZM56 96V80a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v96a8 8 0 0 1-8 8h-16a8 8 0 0 1 0-16h8V88H72v8a8 8 0 0 1-16 0"/></svg>Our very own coach</span>
+      <h2 class="serif h2 reveal" id="skCoachHead" style="margin-top:0.7rem; color:var(--cream);">Our new lessons start with Ryan Anthony&rsquo;s coaching.</h2>
+      <ul class="sk-facts reveal" aria-label="About Ryan">
+        <li><svg class="sk-fact-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="place" data-style="regular"><path fill="currentColor" d="M128 64a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24m0-112a88.1 88.1 0 0 0-88 88c0 31.4 14.51 64.68 42 96.25a254.2 254.2 0 0 0 41.45 38.3a8 8 0 0 0 9.18 0a254.2 254.2 0 0 0 41.37-38.3c27.45-31.57 42-64.85 42-96.25a88.1 88.1 0 0 0-88-88m0 206c-16.53-13-72-60.75-72-118a72 72 0 0 1 144 0c0 57.23-55.47 105-72 118"/></svg><span>Coaches from Marshall, Minnesota</span></li>
+        <li><svg class="sk-fact-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="certified" data-style="regular"><path fill="currentColor" d="M128 136a8 8 0 0 1-8 8H72a8 8 0 0 1 0-16h48a8 8 0 0 1 8 8m-8-40H72a8 8 0 0 0 0 16h48a8 8 0 0 0 0-16m112 65.47V224a8 8 0 0 1-12 7l-24-13.74L172 231a8 8 0 0 1-12-7v-24H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16v30.53a51.88 51.88 0 0 1 0 74.94M160 184v-22.53A52 52 0 0 1 216 76V56H40v128Zm56-12a51.88 51.88 0 0 1-40 0v38.22l16-9.16a8 8 0 0 1 7.94 0l16 9.16Zm16-48a36 36 0 1 0-36 36a36 36 0 0 0 36-36"/></svg><span>Certified coach, Professional Pickleball Registry</span></li>
+        <li><svg class="sk-fact-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tournament" data-style="regular"><path fill="currentColor" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></svg><span>Runs tournaments</span></li>
+        <li><svg class="sk-fact-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="travel" data-style="regular"><path fill="currentColor" d="m185.33 114.21l29.14-27.42l.17-.17a32 32 0 0 0-45.26-45.26c0 .06-.11.11-.17.17l-27.42 29.14l-83-30.2a8 8 0 0 0-8.39 1.86l-24 24a8 8 0 0 0 1.22 12.31l63.89 42.59L76.69 136H56a8 8 0 0 0-5.65 2.34l-24 24A8 8 0 0 0 29 175.42l36.82 14.73l14.7 36.75l.06.16a8 8 0 0 0 13.18 2.47l23.87-23.88A8 8 0 0 0 120 200v-20.69l14.76-14.76l42.59 63.89a8 8 0 0 0 12.31 1.22l24-24a8 8 0 0 0 1.86-8.39Zm-.07 97.23l-42.59-63.88a8 8 0 0 0-5.87-3.56h-.79a8 8 0 0 0-5.66 2.35l-24 24A8 8 0 0 0 104 176v20.69l-13.07 13.07L79.43 181a8 8 0 0 0-4.43-4.43l-28.74-11.5L59.32 152H80a8 8 0 0 0 5.66-2.34l24-24a8 8 0 0 0-1.22-12.32l-63.88-42.6l13.5-13.49l83.22 30.26a8 8 0 0 0 8.56-2l30.94-32.91a16 16 0 0 1 22.62 22.63l-32.87 30.93a8 8 0 0 0-2 8.56l30.26 83.22Z"/></svg><span>Has taught clinics as far away as Colombia and Peru</span></li>
+      </ul>
+      <p class="prose reveal" style="margin-top:0.8rem; color:var(--cream);">Each new lesson is written from what he teaches on court: lessons from a certified coach, for Selkirk TV and Selkirk Academy.</p>
+      <ul class="sk-wins reveal" aria-label="Ryan Anthony&rsquo;s results">
+        <li><b><svg class="medal g" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg>Gold</b><span>Singles in the para division at the 2024 World Pickleball Cup in Lima, Peru</span></li>
+        <li><b><svg class="medal g" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg>Gold</b><span>Wheelchair doubles at the 2024 USA Pickleball National Championships, with singles silver</span></li>
+        <li class="s"><b><span class="medals" aria-hidden="true"><svg class="medal s" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><svg class="medal s" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg></span>Silver, twice</b><span>Wheelchair doubles at the US Open, in 2024 and again in 2025</span></li>
+        <li><b><svg class="medal g" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="win" data-style="fill"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m16 0a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg>Gold</b><span>Doubles in the PPA Tour&rsquo;s first wheelchair division, 2024</span></li>
+      </ul>
+      <p class="bb-q reveal">&ldquo;My highlight is not just the gold medals. It&rsquo;s the growth and ability to have an opportunity to take and pass the torch, and share the passion with others so they can be their own ambassador, teacher, coach or player.&rdquo;</p>
+      <p class="sk-q-src reveal">Ryan Anthony, in the Marshall Independent, 2024</p>
+    </div>
+  </div>
+</section>
+
   <section class="skg-community" id="community" aria-labelledby="skgCommunityTitle">
     <div class="wrap">
       <div class="skg-series-head">
@@ -884,72 +1673,27 @@ fill="currentColor" stroke="none">
       </ul>
     </div>
   </section>
+  </div>
 
-  <section class="skg-upcoming" id="upcoming" aria-labelledby="skgUpcomingTitle">
-    <div class="wrap">
-      <div class="skg-series-head">
-        <div>
-          <h2 id="skgUpcomingTitle">Next in production</h2>
-          <p>Real work currently queued for this hub. Each video goes live in the shelves above as soon as recording and review finish.</p>
-        </div>
-      </div>
-      <ol class="skg-queue">
-        <li>
-          <div class="skg-queue-meta">
-            <span class="skg-status skg-status--active">In progress</span>
-            <span class="skg-queue-cat">Voiceover rollout</span>
-          </div>
-          <div>
-            <h3>Juan Ortiz narration across the remaining 34 lessons</h3>
-            <p>Starting with Play Together H02 through H18, followed by The Wheelchair Game and Coach It. Each lesson replaces its temporary synthetic voice with Juan’s studio recording.</p>
-          </div>
-        </li>
-        <li>
-          <div class="skg-queue-meta">
-            <span class="skg-status">Queued</span>
-            <span class="skg-queue-cat">On court series</span>
-          </div>
-          <div>
-            <h3>In person hybrid coaching at Open Court clubs</h3>
-            <p>Live demonstration clips filmed alongside ACE Pickleball Club, Brick House Pickleball, and The Picklr Mount Prospect.</p>
-          </div>
-        </li>
-        <li>
-          <div class="skg-queue-meta">
-            <span class="skg-status">Queued</span>
-            <span class="skg-queue-cat">Athlete stories</span>
-          </div>
-          <div>
-            <h3>Crew profiles with Juan Ortiz and Brian Liss</h3>
-            <p>Short documentary cuts introducing Selkirk Advocate Juan Ortiz and two time US Open medalist Brian Liss.</p>
-          </div>
-        </li>
-        <li>
-          <div class="skg-queue-meta">
-            <span class="skg-status">Proposed</span>
-            <span class="skg-queue-cat">Selkirk TV topics</span>
-          </div>
-          <div>
-            <h3>New lessons on topics Selkirk helps choose</h3>
-            <p>If we work together: more hybrid, wheelchair doubles, and clinic topics, written from national champion coach Ryan Anthony’s coaching.</p>
-          </div>
-        </li>
-      </ol>
+  <div class="s1-part" id="contact">
+<section class="dark band-lg sk-close" id="ask">
+  <div class="sk-serve" data-serve data-sound="/audio/selkirk-close.e81d5bd2.m4a">
+    <canvas aria-hidden="true"></canvas>
+    <p class="sk-serve-line serif">Your <em class="italic bb-o">serve<span class="sk-stop"><svg class="sk-ball" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><defs><radialGradient id="skBallLit" cx="-17" cy="-21" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" class="lit0"/><stop offset="1" class="lit1"/></radialGradient><radialGradient id="skBallShade" cx="-14" cy="-16" r="72" gradientUnits="userSpaceOnUse"><stop offset=".52" class="sh0"/><stop offset="1" class="sh1"/></radialGradient></defs><circle r="50" class="body"/><g class="holes"><ellipse cx="-6.6" cy="40.9" rx="2.7" ry="4.8" transform="rotate(99.1 -6.6 40.9)"/><ellipse cx="-31.1" cy="26.9" rx="2.7" ry="4.8" transform="rotate(139.1 -31.1 26.9)"/><ellipse cx="-2.5" cy="23.3" rx="4.2" ry="4.8" transform="rotate(96.1 -2.5 23.3)"/><ellipse cx="17.5" cy="44.8" rx="1.2" ry="4.8" transform="rotate(68.6 17.5 44.8)"/><ellipse cx="-26.8" cy="4.9" rx="4" ry="4.8" transform="rotate(169.7 -26.8 4.9)"/><ellipse cx="22.8" cy="22.1" rx="3.7" ry="4.8" transform="rotate(44.1 22.8 22.1)"/><ellipse cx="-48" cy="4.4" rx="1.2" ry="4.8" transform="rotate(174.8 -48 4.4)"/><ellipse cx="-2.7" cy="-5.1" rx="4.8" ry="4.8" transform="rotate(-118.3 -2.7 -5.1)"/><ellipse cx="38.6" cy="27.3" rx="1.5" ry="4.8" transform="rotate(35.3 38.6 27.3)"/><ellipse cx="-37.2" cy="-16.5" rx="2.8" ry="4.8" transform="rotate(-156.1 -37.2 -16.5)"/><ellipse cx="25.7" cy="-4.1" rx="4.1" ry="4.8" transform="rotate(-9 25.7 -4.1)"/><ellipse cx="-11.6" cy="-27.8" rx="3.8" ry="4.8" transform="rotate(-112.7 -11.6 -27.8)"/><ellipse cx="45.4" cy="2.4" rx="2" ry="4.8" transform="rotate(3.1 45.4 2.4)"/><ellipse cx="18.4" cy="-28.5" rx="3.5" ry="4.8" transform="rotate(-57.1 18.4 -28.5)"/><ellipse cx="-17.7" cy="-42.5" rx="1.8" ry="4.8" transform="rotate(-112.6 -17.7 -42.5)"/><ellipse cx="40.1" cy="-23.3" rx="1.7" ry="4.8" transform="rotate(-30.1 40.1 -23.3)"/><ellipse cx="9.8" cy="-45.5" rx="1.7" ry="4.8" transform="rotate(-77.8 9.8 -45.5)"/></g><circle r="50" fill="url(#skBallLit)"/><circle r="50" fill="url(#skBallShade)"/></svg><span class="sk-stop-t">.</span></span></em></p>
+  </div>
+  <div class="wrap reading">
+    <span class="eyebrow orange reveal">The ask</span>
+    <h2 class="serif display reveal" style="margin-top:1rem;">Join us as a Founding Partner.</h2>
+    <p class="lead sub reveal" style="color:var(--cream-mute);">We&rsquo;d love Selkirk beside us for the whole year: every week on court, the road to Naples, and what comes after. The lessons are ready to share this winter. If you&rsquo;d rather start with one part, the road is open now.</p>
+    <p class="lead sub reveal" style="color:var(--cream);">Everything here is a starting point: tell us what you&rsquo;d add, cut or change, and we&rsquo;ll shape the next version together. Better yet, come play a game from a sport chair with the crew. We&rsquo;ll save you a chair.</p>
+    <div class="actions reveal" style="display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:2rem;">
+      <a class="btn" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="reply" data-style="bold"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>Write to us</a>
+      <a class="btn ghost" href="#watch"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
     </div>
-  </section>
-
-  <section class="skg-footer-cta" aria-labelledby="skgFooterCtaTitle">
-    <div class="wrap skg-footer-box">
-      <div>
-        <h2 id="skgFooterCtaTitle">Ready to review the full partnership plan?</h2>
-        <p>The proposal holds the founding partner roadmap, library licensing details, reach numbers, and next season milestones.</p>
-      </div>
-      <div class="skg-footer-actions">
-        <a class="btn" href="/selkirk-proposal">Open the partnership proposal</a>
-        <a class="btn ghost" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life">Write to our team</a>
-      </div>
-    </div>
-  </section>
+    <p class="sk-sign reveal"><span><b>Juan Ortiz</b>, Adapt To Life Ambassador, Chicago Pickleball: Wheelie Big Dills</span><span><b>Pete Petersen</b>, Adapt To Life Leadership, Coach</span><span><b>Ryan Anthony</b>, Adapt To Life Leadership, Coach</span><span><b>Alec Tranel</b>, Founder and Executive Director, Adapt To Life</span></p>
+  </div>
+</section>
+  </div>
 </main>
 
 <aside class="brand-band" aria-label="Events and partners">
@@ -1118,7 +1862,7 @@ fill="currentColor" stroke="none">
 </script>
 <script>
   (function () {
-    // Pause other lessons when one starts playing so audio never overlaps.
+    // One lesson with sound at a time.
     document.addEventListener("play", function (e) {
       var target = e.target;
       if (!target || target.tagName !== "VIDEO" || !target.controls) return;
@@ -1127,11 +1871,10 @@ fill="currentColor" stroke="none">
       });
     }, true);
 
-    // Filter shelves by narration voice (all / juan / preview).
+    // Filter the shelves by narration voice (all / juan / preview).
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-voice-filter]"));
     var cards = Array.prototype.slice.call(document.querySelectorAll(".skg-card"));
     var empties = Array.prototype.slice.call(document.querySelectorAll("[data-empty]"));
-
     function applyFilter(mode) {
       buttons.forEach(function (btn) {
         btn.setAttribute("aria-pressed", btn.getAttribute("data-voice-filter") === mode ? "true" : "false");
@@ -1149,16 +1892,23 @@ fill="currentColor" stroke="none">
         }
       });
       empties.forEach(function (el) {
-        var sid = el.getAttribute("data-empty");
-        el.hidden = (perSeries[sid] || 0) > 0;
+        el.hidden = (perSeries[el.getAttribute("data-empty")] || 0) > 0;
       });
     }
-
     buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyFilter(btn.getAttribute("data-voice-filter"));
-      });
+      btn.addEventListener("click", function () { applyFilter(btn.getAttribute("data-voice-filter")); });
     });
+
+    // The in-page nav marks the part on screen.
+    var links = Array.prototype.slice.call(document.querySelectorAll(".s1-nav a"));
+    var parts = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    function mark() {
+      var y = window.scrollY + 140, on = 0;
+      parts.forEach(function (p, i) { if (p && p.offsetTop <= y) on = i; });
+      links.forEach(function (a, i) { a.setAttribute("aria-current", i === on ? "true" : "false"); });
+    }
+    window.addEventListener("scroll", function () { requestAnimationFrame(mark); }, { passive: true });
+    mark();
   })();
 </script>
 <script src="/js/clips.js?v=6b7d88aa" defer></script>

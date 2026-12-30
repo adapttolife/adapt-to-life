@@ -50,6 +50,8 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
+    // /selkirk-proposal 301s to /selkirk#proposal; its file stays as the
+    // proposal's source, so the Worker must answer first.
     // /review is staging-only: run the Worker first for it so the redirect gate
     // executes (assets otherwise serve before the Worker and bypass the gate).
     // /admin/* also runs through the Worker for authentication and app routing.
@@ -59,6 +61,7 @@
     "run_worker_first": ["/review", "/review.html", "/photo-picks", "/photo-picks.html",
       "/hero-review", "/hero-review.html", "/hero-1", "/hero-1.html", "/hero-2", "/hero-2.html", "/hero-3", "/hero-3.html",
         "/hero-4", "/hero-4.html", "/hero-5", "/hero-5.html", "/hero-6", "/hero-6.html", "/hero-7", "/hero-7.html", "/hero-9", "/hero-9.html",
+      "/selkirk-proposal", "/selkirk-proposal.html", "/selkirk-proposal/",
       "/admin/*", "/videos/*", "/gov/*"]
   },
   "observability": {

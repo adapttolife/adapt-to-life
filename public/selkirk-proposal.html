@@ -28,7 +28,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css?v=6bb18815">
-<link rel="preload" as="image" href="/videos/lessons/hybrid-return.11c0870c.webp" fetchpriority="high">
 <link rel="stylesheet" href="/css/money-wall.css?v=57bcf0d7">
 <link rel="stylesheet" href="/css/selkirk-stage.css?v=0d037b52">
 <script src="/js/attribution.js?v=27f3106f" defer></script>
@@ -220,28 +219,6 @@
   .sk-crew .bb-crew-card{ background:rgba(249,247,242,0.04); box-shadow:inset 0 0 0 1px rgba(249,247,242,0.1); }
   .sk-record-lede{ margin-top:0.6rem; max-width:60ch; color:var(--cream-mute); }
   @media (max-width:560px){ .sk-phone{ width:min(100%,240px); } }
-  /* Juan's lesson opens the proposal (Alec, Dec 29 2026): the voiceover video
-     is the first thing Selkirk sees, at phone and desktop, poster painted at once. */
-  .sk-lockup{ display:flex; align-items:center; gap:0.7rem; margin:0; }
-  .sk-lockup img:first-child{ height:clamp(30px,6vw,40px); width:auto; }
-  .sk-lockup img:last-child{ height:clamp(15px,3vw,21px); width:auto; }
-  .sk-lockup .sk-x{ width:1.1rem; height:1.1rem; }
-  .sk-hero .bb-hero-copy .display{ margin-top:1rem; }
-  .sk-feature.sk-hero-video{ width:min(100%, 360px, calc((100svh - 230px) * 9 / 16)); }
-  .sk-hero-video video{ box-shadow:0 34px 60px -26px rgba(0,0,0,0.85), 0 0 0 1px rgba(249,247,242,0.10); }
-  .sk-record-trio{ margin:clamp(1.8rem,4vw,2.8rem) auto 0; width:min(100%,620px); }
-  .sk-tog-inner--solo{ grid-template-columns:minmax(0,1fr); max-width:860px; }
-  @media (max-width:880px){
-    .sk-hero{ padding-top:clamp(1.6rem,4vh,2.4rem); }
-    .sk-hero .bb-hero-inner{ gap:0; }
-    .sk-hero .bb-hero-copy{ display:contents; }
-    .sk-hero .sk-lockup{ order:1; justify-content:center; }
-    .sk-hero .bb-hero-copy .display{ order:2; text-align:center; margin:0.9rem auto 0; font-size:clamp(1.7rem,6.6vw,2.3rem); max-width:18ch; }
-    .sk-feature.sk-hero-video{ order:3; margin-top:1.1rem; width:min(82vw, 330px, calc((100svh - 310px) * 9 / 16)); }
-    .sk-hero .bb-hero-copy > .sub, .sk-hero .sk-lede-2{ order:4; margin-top:1.4rem; }
-    .sk-hero .sk-lede-2{ margin-top:0.9rem; }
-    .sk-hero .actions{ order:5; }
-  }
   /* Play together: the idea, beside the first hybrid lesson. */
   .sk-tog-inner{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr); gap:clamp(1.8rem,4.5vw,4rem); align-items:center; }
   @media (max-width:880px){ .sk-tog-inner{ grid-template-columns:1fr; } }
@@ -592,6 +569,24 @@ fill="currentColor" stroke="none">
   </div>
 </header>
 
+<!-- ======================= TITLE SEQUENCE ======================= -->
+<section class="sk-stage" data-stage data-sound="/audio/selkirk-stage.e3c49299.m4a" aria-label="Adapt To Life and Selkirk Sport">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sk-stage-poster" aria-hidden="true">
+    <img class="p-atl" src="/images/selkirk/stage/atl-primary-light.svg" alt="" width="638" height="216">
+    <svg class="sk-x p-x" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg>
+    <img class="p-sel" src="/images/selkirk/stage/selkirk-lockup.svg" alt="" width="946" height="125">
+  </div>
+  <div class="sk-stage-copy">
+    <p class="sk-stage-kicker">Adapt To Life <svg class="sk-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg> Selkirk Sport</p>
+    <a class="sk-stage-cue" href="#skStart"><svg class="ix-svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret" data-style="bold"><path fill="currentColor" d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg><span>Scroll</span></a>
+  </div>
+</section>
+<script>
+  // If the title sequence hasn't started within 8 seconds (a slow or blocked
+  // script), show the flat lockup instead of an empty dark screen.
+  setTimeout(function () { var s = document.querySelector("[data-stage]"); if (s && !s.dataset.started) s.classList.add("is-fallback"); }, 8000);
+</script>
 
 <div class="sk-doc">
 <nav class="sk-toc" id="skToc" aria-label="Proposal contents">
@@ -621,19 +616,21 @@ fill="currentColor" stroke="none">
   <div class="bb-hero-glow" aria-hidden="true"></div>
   <div class="wrap bb-hero-inner">
     <div class="bb-hero-copy">
-      <p class="sk-lockup reveal"><img src="/images/selkirk/stage/atl-primary-light.svg" alt="Adapt To Life" width="638" height="216"><svg class="sk-x" viewBox="0 0 100 100" role="img" aria-label="and" focusable="false"><path pathLength="1" d="M17 15 Q48 46 84 86"/><path pathLength="1" d="M83 14 Q52 47 15 85"/></svg><img src="/images/selkirk/stage/selkirk-lockup.svg" alt="Selkirk Sport" width="946" height="125"></p>
+      <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-icon="pickleball" data-style="regular"><path fill="currentColor" d="M9.377 16.721q-.846 0-1.64-.312T6.31 15.47l-3.608-3.62q-.348-.348-.525-.785T2 10.169t.177-.907t.525-.816l3.783-3.802q.348-.348.785-.525t.896-.177t.907.177t.816.545L13.47 8.27q.635.639.952 1.437q.318.798.318 1.65q0 .887-.351 1.761t-1.02 1.562l5.251 5.252q.146.146.156.347t-.156.366t-.354.165t-.353-.165l-5.253-5.252q-.686.67-1.548.998q-.862.33-1.736.33m9.754-7.953q-1.197 0-2.029-.845q-.833-.846-.833-2.043t.833-2.039T19.131 3t2.043.846t.845 2.042t-.845 2.039t-2.043.842"/></svg>For Selkirk Sport</span>
       <h1 class="serif display reveal">Let&rsquo;s grow the game we play <em class="italic bb-o">together.</em></h1>
       <p class="lead sub reveal" style="color:var(--cream-mute);">In pickleball, a player in a wheelchair and a standing player can share a court, and even a team. Adapt To Life has already made thirty-five short lessons for that game. We have a national champion coach, and a crew of wheelchair players who bring home medals.</p>
       <p class="sk-lede-2 reveal">We&rsquo;d love Selkirk to join us as a Founding Partner for the year ahead, in a partnership that&rsquo;s good for both of us.</p>
       <div class="actions reveal">
-        <a class="btn" href="#founding"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="bold"><path fill="currentColor" d="m243.94 92.67l-184-64A12 12 0 0 0 44 40v176a12 12 0 0 0 24 0v-39.47l175.94-61.2a12 12 0 0 0 0-22.66M68 151.12V56.88L203.47 104Z"/></svg>See the invitation</a>
+        <a class="btn" href="#together"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
+        <a class="btn ghost" href="#founding"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="goal" data-style="bold"><path fill="currentColor" d="m243.94 92.67l-184-64A12 12 0 0 0 44 40v176a12 12 0 0 0 24 0v-39.47l175.94-61.2a12 12 0 0 0 0-22.66M68 151.12V56.88L203.47 104Z"/></svg>See the invitation</a>
         <a class="btn ghost" href="/selkirk">Browse the video gallery</a>
       </div>
     </div>
-    <figure class="sk-feature sk-hero-video">
-      <video controls playsinline preload="metadata" poster="/videos/lessons/hybrid-return.11c0870c.webp" width="720" height="1280" src="/videos/lessons/hybrid-return.1700e220.mp4" aria-label="Lesson: your return sets up your partner. Hybrid doubles, 99 seconds, narrated by Juan Ortiz, captions on screen."></video>
-      <figcaption><b>Your return sets up your partner</b><span class="sk-meta">Narrated by Juan Ortiz<span class="sk-dur-w"><i class="sym sym--time sk-dur" aria-hidden="true"></i>99 seconds</span></span></figcaption>
-    </figure>
+    <div class="bb-trio reveal">
+      <figure class="clip bb-trio-a" data-clip><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Juan&rsquo;s gold</b><span>Monster Smash</span></figcaption></figure>
+      <figure class="clip bb-trio-b" data-clip><video muted loop playsinline preload="none" poster="/videos/road/bob-gold.f1e9f6fb.webp" data-src="/videos/road/bob-gold.2f121ad7.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Bob&rsquo;s gold</b><span>Monster Smash</span></figcaption></figure>
+      <figure class="clip bb-trio-c" data-clip><video muted loop playsinline preload="none" poster="/videos/road/robby-bronze.46073175.webp" data-src="/videos/road/robby-bronze.80f2b6b6.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Robby&rsquo;s bronze</b><span>Monster Smash</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -649,11 +646,6 @@ fill="currentColor" stroke="none">
       <li><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tournament" data-style="duotone"><g fill="currentColor"><path d="M200 48v63.1c0 39.7-31.75 72.6-71.45 72.9A72 72 0 0 1 56 112V48Z" opacity=".2"/><path d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm144-8.9c0 35.52-29 64.64-64 64.9a64 64 0 0 1-64-64V56h128ZM232 96a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/></g></svg></span><b>2</b><span>US Open appearances for Robby Wolf</span><small>Plus singles bronze and doubles silver at Monster Smash</small></li>
       <li class="o"><span class="stat-ic-row" aria-hidden="true"><svg class="stat-ic o" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="participation" data-style="duotone"><g fill="currentColor"><path d="M200 48a24 24 0 1 1-24-24a24 24 0 0 1 24 24" opacity=".2"/><path d="M176 80a32 32 0 1 0-32-32a32 32 0 0 0 32 32m0-48a16 16 0 1 1-16 16a16 16 0 0 1 16-16m-8 136a64 64 0 1 1-64-64a8 8 0 0 1 0 16a48 48 0 1 0 48 48a8 8 0 0 1 16 0m38.19-37.07a8 8 0 0 1 1.65 6.64l-16 80A8 8 0 0 1 184 224a7.8 7.8 0 0 1-1.58-.16a8 8 0 0 1-6.27-9.41L190.24 144H128a8 8 0 0 1-6.94-12l20.06-34.9a80.09 80.09 0 0 0-88 9.17A8 8 0 1 1 42.91 94a96 96 0 0 1 113.46-6.42a8 8 0 0 1 2.57 10.69L141.82 128H200a8 8 0 0 1 6.19 2.93"/></g></svg></span><b>1st</b><span>wheelchair division in APP Tour history</span><small>Juan asked for it, and five full teams played</small></li>
     </ul>
-    <div class="bb-trio sk-record-trio reveal">
-      <figure class="clip bb-trio-a" data-clip><video muted loop playsinline preload="none" poster="/videos/road/juan-gold.bb6b50eb.webp" data-src="/videos/road/juan-gold.111a9886.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Juan&rsquo;s gold</b><span>Monster Smash</span></figcaption></figure>
-      <figure class="clip bb-trio-b" data-clip><video muted loop playsinline preload="none" poster="/videos/road/bob-gold.f1e9f6fb.webp" data-src="/videos/road/bob-gold.2f121ad7.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Bob&rsquo;s gold</b><span>Monster Smash</span></figcaption></figure>
-      <figure class="clip bb-trio-c" data-clip><video muted loop playsinline preload="none" poster="/videos/road/robby-bronze.46073175.webp" data-src="/videos/road/robby-bronze.80f2b6b6.mp4" width="540" height="960" aria-hidden="true"></video><figcaption class="clip-cap"><b>Robby&rsquo;s bronze</b><span>Monster Smash</span></figcaption></figure>
-    </div>
   </div>
 </section>
 
@@ -682,7 +674,7 @@ fill="currentColor" stroke="none">
 
 <!-- ======================== PLAY TOGETHER ======================= -->
 <section data-part="02" class="dark band-lg sk-tog" id="together" aria-labelledby="skTogHead">
-  <div class="wrap sk-tog-inner sk-tog-inner--solo">
+  <div class="wrap sk-tog-inner">
     <div class="sk-tog-copy">
       <span class="eyebrow orange reveal"><svg class="ico-in" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="community" data-style="regular"><path fill="currentColor" d="M244.8 150.4a8 8 0 0 1-11.2-1.6A51.6 51.6 0 0 0 192 128a8 8 0 0 1-7.37-4.89a8 8 0 0 1 0-6.22A8 8 0 0 1 192 112a24 24 0 1 0-23.24-30a8 8 0 1 1-15.5-4A40 40 0 1 1 219 117.51a67.94 67.94 0 0 1 27.43 21.68a8 8 0 0 1-1.63 11.21M190.92 212a8 8 0 1 1-13.84 8a57 57 0 0 0-98.16 0a8 8 0 1 1-13.84-8a72.06 72.06 0 0 1 33.74-29.92a48 48 0 1 1 58.36 0A72.06 72.06 0 0 1 190.92 212M128 176a32 32 0 1 0-32-32a32 32 0 0 0 32 32m-56-56a8 8 0 0 0-8-8a24 24 0 1 1 23.24-30a8 8 0 1 0 15.5-4A40 40 0 1 0 37 117.51a67.94 67.94 0 0 0-27.4 21.68a8 8 0 1 0 12.8 9.61A51.6 51.6 0 0 1 64 128a8 8 0 0 0 8-8"/></svg>02 &middot; The bigger game</span>
       <h2 class="serif display reveal" id="skTogHead" style="margin-top:1rem;">The biggest audience for this game is standing up.</h2>
@@ -691,6 +683,10 @@ fill="currentColor" stroke="none">
       <p class="lead sub reveal" style="color:var(--cream);">That&rsquo;s where we see the biggest reach and the biggest impact: not only building wheelchair pickleball, but building the sport together.</p>
       <blockquote class="sk-tog-q reveal"><p>&ldquo;Hybrid is, I would say, probably one of the most important divisions for us, because it really emphasizes the inclusivity of playing with a standing player.&rdquo;</p><p class="sk-tog-who">Ryan Anthony, our coach, in the Marshall Independent, 2024</p></blockquote>
     </div>
+    <figure class="sk-feature reveal">
+      <video controls playsinline preload="none" poster="/videos/lessons/hybrid-return.11c0870c.webp" width="720" height="1280" src="/videos/lessons/hybrid-return.1700e220.mp4" aria-label="Lesson: your return sets up your partner. Hybrid doubles, 99 seconds, narrated by Juan Ortiz, captions on screen."></video>
+      <figcaption><b>Your return sets up your partner</b><span class="sk-meta">Narrated by Juan Ortiz<span class="sk-dur-w"><i class="sym sym--time sk-dur" aria-hidden="true"></i>99 seconds</span></span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -1227,7 +1223,7 @@ fill="currentColor" stroke="none">
     <p class="lead sub reveal" style="color:var(--cream);">Everything here is a starting point: tell us what you&rsquo;d add, cut or change, and we&rsquo;ll shape the next version together. Better yet, come play a game from a sport chair with the crew. We&rsquo;ll save you a chair.</p>
     <div class="actions reveal" style="display:flex; flex-wrap:wrap; gap:0.9rem 1rem; margin-top:2rem;">
       <a class="btn" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="reply" data-style="bold"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>Write to us</a>
-      <a class="btn ghost" href="#skStart"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
+      <a class="btn ghost" href="#together"><svg class="sk-btn-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="play" data-style="bold"><path fill="currentColor" d="M176 128a12 12 0 0 1-5.17 9.87l-52 36A12 12 0 0 1 100 164V92a12 12 0 0 1 18.83-9.87l52 36A12 12 0 0 1 176 128m60 0A108 108 0 1 1 128 20a108.12 108.12 0 0 1 108 108m-24 0a84 84 0 1 0-84 84a84.09 84.09 0 0 0 84-84"/></svg>Watch the first lesson</a>
     </div>
     <p class="sk-sign reveal"><span><b>Juan Ortiz</b>, Adapt To Life Ambassador, Chicago Pickleball: Wheelie Big Dills</span><span><b>Pete Petersen</b>, Adapt To Life Leadership, Coach</span><span><b>Ryan Anthony</b>, Adapt To Life Leadership, Coach</span><span><b>Alec Tranel</b>, Founder and Executive Director, Adapt To Life</span></p>
   </div>

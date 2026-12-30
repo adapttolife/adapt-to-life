@@ -18,7 +18,7 @@ test("public/selkirk.html is up to date with data/selkirk-gallery.mjs", () => {
   assert.equal(page, renderSelkirkGallery(), "Run `npm run selkirk`");
 });
 
-test("/selkirk opens on the Center Court hero; /selkirk-proposal keeps its 3D closing", () => {
+test("/selkirk and /selkirk-proposal share the animated Center Court hero component", () => {
   const gallery = read("public/selkirk.html");
   const proposal = read("public/selkirk-proposal.html");
 
@@ -39,8 +39,8 @@ test("/selkirk opens on the Center Court hero; /selkirk-proposal keeps its 3D cl
     "/selkirk embeds the shared court hero targeting #skgStart",
   );
   assert.ok(
-    !proposal.includes('class="sk-stage"'),
-    "/selkirk-proposal opens on Juan's lesson, not the title sequence (its closing court keeps the 3D script)",
+    proposal.includes(selkirkStageSection({ scrollHref: "#skStart" })),
+    "/selkirk-proposal embeds the exact same shared court hero targeting #skStart",
   );
   assert.ok(
     gallery.indexOf('class="sk-stage"') < gallery.indexOf('id="skgStart"'),
@@ -97,15 +97,4 @@ test("/selkirk-proposal preserves the Founding Partner proposal and links to /se
     "Founding Partner leads before the lesson library",
   );
   assert.ok(!/bread (&amp;|and) butter|bread-and-butter/i.test(page));
-});
-
-test("/selkirk-proposal puts Juan's H01 voiceover lesson front and center", () => {
-  const page = read("public/selkirk-proposal.html");
-  const hero = page.slice(page.indexOf('id="skStart"'), page.indexOf('id="record"'));
-  assert.ok(hero.includes('class="sk-feature sk-hero-video"'), "the lesson sits in the hero");
-  assert.ok(hero.includes(FEATURED_SAMPLE.video) && hero.includes(FEATURED_SAMPLE.poster), "it is Juan's cut");
-  assert.match(hero, /<video controls playsinline preload="metadata"/, "native controls, sound on tap, poster at once");
-  assert.ok(page.includes(`<link rel="preload" as="image" href="${FEATURED_SAMPLE.poster}"`), "poster preloaded for LCP");
-  const together = page.slice(page.indexOf('id="together"'), page.indexOf('id="coach"'));
-  assert.ok(!together.includes(FEATURED_SAMPLE.video), "no second copy of the lesson further down");
 });

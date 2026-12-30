@@ -112,8 +112,11 @@ test("/selkirk-proposal says where the money goes, with figures from campaigns.j
   for (const part of wbd.parts) assert.ok(grow.includes(money(part.goal)), `${part.label} amount`);
   for (const [k, v] of Object.entries({ "$10,000": "library", "$15,480": "Train to Compete" }))
     assert.ok(page.slice(at('id="tiers"'), at('id="grow"')).includes(k), `${v} matches the tiers`);
-  // Placeholders stay marked, so nothing reads as a real number until Alec gives it.
-  const tbd = [...grow.matchAll(/data-placeholder="([^"]+)">To confirm</g)].map((m) => m[1]);
-  assert.deepEqual(tbd.sort(), ["above-goal", "clinic-cost", "paddle-share", "program-share"]);
+  // Alec, Dec 29 2026: no placeholders left, and no "100%" or percentage claim.
+  assert.ok(!grow.includes("To confirm") && !grow.includes("sk-tbd"), "no placeholders");
+  assert.ok(!/\d\s*%|percent/i.test(grow.replace(/<[^>]+>/g, " ")), "no percentage claims");
+  assert.ok(grow.includes("Everyone here serves as an unpaid volunteer."), "the site's own volunteer line (/about)");
+  assert.ok(grow.includes("Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses."), "the site's own partner support line");
+  assert.ok(grow.includes("The more we raise, the more equipment we can buy"), "past the goal: more of the same");
   assert.ok(!/[\u2013\u2014]/.test(grow.replace(/<!--[\s\S]*?-->/g, "")), "no dashes in the copy");
 });

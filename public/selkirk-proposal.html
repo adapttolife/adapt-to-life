@@ -220,12 +220,10 @@
   .sk-record-lede{ margin-top:0.6rem; max-width:60ch; color:var(--cream-mute); }
   @media (max-width:560px){ .sk-phone{ width:min(100%,240px); } }
   /* How giving grows (Dec 30 2026): one split bar for the $50,000 goal, then
-     four columns that rise with the partnership. .sk-tbd marks a number Alec
-     still has to give; the PR lists every one. */
+     four columns that rise with the partnership. Every figure is one already on the site. */
   .sk-grow-lead{ max-width:60ch; margin-top:0.8rem; }
   .sk-grow-share{ margin-top:0.9rem; font-size:1rem; color:var(--ink); }
-  .sk-tbd{ display:inline-block; padding:0.05rem 0.55rem; border:1.5px dashed var(--gold-ink); border-radius:999px; background:rgba(246,190,0,0.16); color:var(--gold-ink); font-family:var(--font-label); font-weight:800; font-size:var(--fs-label); letter-spacing:0.08em; text-transform:uppercase; vertical-align:0.08em; white-space:nowrap; }
-  .sk-grow-split, .sk-grow-ladder, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
+  .sk-grow-split, .sk-grow-ladder, .sk-grow-past, .sk-grow-more{ margin-top:clamp(1.8rem,4vw,2.8rem); padding:clamp(1.1rem,3vw,1.8rem); background:var(--paper); border:1px solid var(--rule); border-radius:var(--r-xl); }
   .sk-grow-h3{ font-size:clamp(1.2rem,2.4vw,1.5rem); color:var(--night); }
   .sk-grow-total{ margin-top:0.5rem; font-family:var(--font-display); font-weight:900; font-size:clamp(2rem,5vw,2.8rem); line-height:1; color:var(--orange-ink); }
   .sk-grow-total span{ font-size:1rem; font-weight:700; color:var(--muted); }
@@ -248,11 +246,15 @@
   .sk-ladder-cols li:not(.top) .sk-col{ opacity:0.78; }
   .sk-ladder-cols li.top .sk-col{ box-shadow:0 18px 30px -18px var(--orange-glow); }
   .sk-grow-ideas{ list-style:none; margin:0.9rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.9rem; }
-  .sk-grow-ideas li{ display:grid; gap:0.3rem; padding:0.9rem 1rem; border:1px dashed var(--rule-strong); border-radius:var(--r-lg); }
+  .sk-grow-ideas li{ display:grid; gap:0.3rem; align-content:start; padding:0.9rem 1rem; border:1px dashed var(--rule-strong); border-radius:var(--r-lg); }
   .sk-grow-ideas b{ color:var(--night); }
+  .sk-grow-four{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .sk-grow-four li{ border-style:solid; border-color:var(--rule); }
+  .sk-grow-close{ margin-top:1.1rem; font-weight:700; color:var(--night); max-width:70ch; }
+  @media (max-width:980px){ .sk-grow-four{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .sk-grow-ideas span{ font-size:0.95rem; color:var(--ink-soft); }
   @media (max-width:760px){
-    .sk-split-key, .sk-grow-ideas{ grid-template-columns:1fr; }
+    .sk-split-key, .sk-grow-ideas, .sk-grow-four{ grid-template-columns:1fr; }
     .sk-ladder-cols{ grid-template-columns:1fr; gap:0.9rem; }
     .sk-ladder-cols .sk-col{ height:12px; min-height:0; width:calc(var(--h) * 1%); min-width:44px; margin-top:0; margin-bottom:0.55rem; border-radius:999px; }
   }
@@ -1138,14 +1140,14 @@ fill="currentColor" stroke="none">
 <!-- ===================== HOW GIVING GROWS ======================
      Alec, Dec 30 2026: "The more we grow, the more we give." Every figure here
      is already on the site (campaigns.json, this proposal's tiers, /road).
-     A [To confirm] chip marks a number Alec still has to give; none is invented. -->
+     Nothing is invented and nothing is a percentage claim. -->
 <section data-part="05" class="band sk-grow" id="grow" aria-labelledby="skGrowHead">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow reveal">05 &middot; How giving grows</span>
       <h2 class="serif h2 reveal" id="skGrowHead" style="margin-top:0.7rem;">The more we grow, the more we give.</h2>
       <p class="prose reveal sk-grow-lead">Sponsorships go to the Hustle &amp; Heart Fund, which pays for the crew&rsquo;s court time, travel and gear. If your name goes on a part, your money pays for that part.</p>
-      <p class="sk-grow-share reveal"><b>Share that reaches athletes and programs:</b> <span class="sk-tbd" data-placeholder="program-share">To confirm</span></p>
+      <p class="sk-grow-share reveal">Everyone here serves as an unpaid volunteer. Partner support goes to the Hustle &amp; Heart Fund, and we pay clubs and vendors directly or reimburse approved expenses.</p>
     </div>
 
     <div class="sk-grow-split reveal">
@@ -1161,7 +1163,7 @@ fill="currentColor" stroke="none">
         <li class="sk-split--road"><b>$21,000</b><span class="k">The road to the US Open</span><span>About 21 tournament trips: registration, travel and hotel, ending in Naples in April 2027.</span></li>
         <li class="sk-split--rest"><b>The rest</b><span class="k">The Chicago Classic</span><span>Toward free registration, transportation and hotels for every athlete.</span></li>
       </ul>
-      <p class="sk-grow-note">Equipment sits outside the goal: we raise for a sport chair one athlete at a time. Above $50,000: <span class="sk-tbd" data-placeholder="above-goal">To confirm</span></p>
+      <p class="sk-grow-note">Equipment sits outside the goal: we raise for a sport chair one athlete at a time.</p>
     </div>
 
     <div class="sk-grow-ladder reveal">
@@ -1174,12 +1176,24 @@ fill="currentColor" stroke="none">
       </ol>
     </div>
 
+    <div class="sk-grow-past reveal">
+      <h3 class="serif sk-grow-h3">Past $50,000, more of the same</h3>
+      <p class="prose">For the athletes we support now, and the ones coming next. Growing the program means being ready for the people on their way.</p>
+      <ul class="sk-grow-ideas sk-grow-four">
+        <li><b>More memberships</b><span>Unlimited play for more athletes, so they can train to compete.</span></li>
+        <li><b>More weeks on court</b><span>More nights of court time, week to week, all year.</span></li>
+        <li><b>More equipment</b><span>Sport wheelchairs, tires and tubes, paddles, demo equipment and nets.</span></li>
+        <li><b>The Chicago Classic</b><span>Help hosting it, with our goal of free registration, food, hotels, transportation and flights for every athlete.</span></li>
+      </ul>
+      <p class="sk-grow-close">The more we raise, the more equipment we can buy, the more training we can support, and the more travel we can cover, so athletes compete all year and at the US Open when their names are drawn.</p>
+    </div>
+
     <div class="sk-grow-more reveal">
-      <h3 class="serif sk-grow-h3">Growing past the goal</h3>
-      <p class="prose">Ideas to build together, with the figures still to agree.</p>
+      <h3 class="serif sk-grow-h3">Growing past Chicago</h3>
+      <p class="prose">Two ways the partnership can reach further.</p>
       <ul class="sk-grow-ideas">
-        <li><b>A Selkirk paddle that gives back</b><span>Part of each sale goes to the Hustle &amp; Heart Fund: <span class="sk-tbd" data-placeholder="paddle-share">To confirm</span></span></li>
-        <li><b>Adaptive clinics at more clubs</b><span>Through your Advocates, at Open Court clubs. One clinic: <span class="sk-tbd" data-placeholder="clinic-cost">To confirm</span></span></li>
+        <li><b>A paddle that gives back</b><span>Part of each sale goes to the Hustle &amp; Heart Fund, for athletes, programs and the work we support, the way your Parkinson&rsquo;s Foundation paddles work.</span></li>
+        <li><b>Clinics that leave gear behind</b><span>Our clinics cost close to nothing: the coaches and athletes who run them are volunteers, and we already own our paddles and demo paddles. With more support, we leave paddles and nets with the club, program or athletes we visit, so the game keeps growing beyond Chicago.</span></li>
       </ul>
     </div>
   </div>

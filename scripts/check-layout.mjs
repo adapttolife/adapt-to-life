@@ -42,6 +42,7 @@ const CORE = [
   "/contact",
   "/hustle-and-heart",
   "/popcorn",
+  "/crew",
 ];
 
 // Third-party noise that is not ours to fix: Cloudflare Turnstile's own frame

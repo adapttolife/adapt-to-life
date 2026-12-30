@@ -11,6 +11,7 @@
   var home = $("crHome");
   var form = $("crForm");
   var out = $("crOut");
+  var sends = document.querySelectorAll("[data-send]");
 
   function api(action, body) {
     return fetch("/api/crew/" + action, {
@@ -51,11 +52,14 @@
     }
     return a;
   }
+  // Until this runs the page holds still (.is-waiting in crew.css), so nothing
+  // moves when the answer comes.
   function show(name) {
     signIn.hidden = name !== "sign-in";
     home.hidden = name !== "home";
     out.hidden = name !== "home";
-    $("crWait").hidden = true;
+    $("crWait").hidden = name !== "trouble";
+    document.body.classList.remove("is-waiting");
   }
 
   /* ---- saving a file --------------------------------------------------- */
@@ -109,7 +113,7 @@
     function say(text, href) {
       status.textContent = text || "";
       if (href) {
-        status.append(" ", link("", "Open the file instead", href, true));
+        status.append(" ", link("cr-link", "Open the file instead", href, true));
       }
     }
     function done(text) {
@@ -246,7 +250,7 @@
     cover.append(img);
 
     var title = el("div", "cr-title");
-    title.append(heading, link("cr-watch", "Watch it first", p.watch_url, true));
+    title.append(heading, link("cr-link", "Watch it first", p.watch_url, true));
 
     var steps = el("ol", "cr-steps");
     steps.setAttribute("role", "list");
@@ -363,14 +367,16 @@
     });
     $("crNone").hidden = data.packs.length > 0;
     $("crLead").hidden = !data.packs.length;
-    $("crSend").href = data.upload_url;
+    sends.forEach(function (a) {
+      a.href = data.upload_url;
+    });
     var list = $("crNext");
     list.replaceChildren();
     data.updates.forEach(function (u) {
       var li = el("li");
       li.append(el("h3", "", u.title));
       if (u.body) li.append(el("p", "", u.body));
-      if (u.link) li.append(link("", u.link_label, u.link, true));
+      if (u.link) li.append(link("cr-link", u.link_label, u.link, true));
       list.append(li);
     });
     $("crNextSec").hidden = !data.updates.length;
@@ -381,14 +387,27 @@
   $("crInApp").hidden = !/Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(
     navigator.userAgent,
   );
-  $("crSend").addEventListener("click", function () {
-    count("upload");
+  sends.forEach(function (a) {
+    a.addEventListener("click", function () {
+      count("upload");
+    });
   });
 
+  // The words wait a moment for our font, or they would jump when it lands (see
+  // crew.html). On a slow connection they come in the phone's own font instead.
+  var font = Promise.race([
+    Promise.resolve(document.fonts && document.fonts.load("1em 'Sofia Sans'")),
+    new Promise(function (done) {
+      setTimeout(done, 700);
+    }),
+  ]).catch(function () {});
+
   function open() {
-    return api("me").then(function (data) {
-      if (data.ok) render(data);
-      else if (data.status === 401) show("sign-in");
+    return Promise.all([api("me"), font]).then(function (all) {
+      var data = all[0];
+      if (data.member) render(data);
+      // During a release the version before can still answer, with a 401.
+      else if (data.ok || data.status === 401) show("sign-in");
       else throw new Error(data.error);
     });
   }
@@ -460,6 +479,6 @@
 
   open().catch(function () {
     $("crWait").textContent = OFFLINE;
-    $("crWait").hidden = false;
+    show("trouble");
   });
 })();

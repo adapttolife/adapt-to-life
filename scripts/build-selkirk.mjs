@@ -4,6 +4,9 @@
 //   node scripts/build-selkirk.mjs          write public/selkirk.html
 //   node scripts/build-selkirk.mjs --check  fail if public/selkirk.html is out of date
 //
+// Unlisted (Alec, Dec 29 2026): noindex, out of the sitemap, and no page
+// outside the Selkirk pages links here. Selkirk is not a partner yet.
+//
 // Edit data/selkirk-gallery.mjs, not public/selkirk.html. Future voiceover
 // swaps and new series drop in from data alone.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -17,7 +20,6 @@ import {
   UPCOMING_QUEUE,
 } from "../data/selkirk-gallery.mjs";
 import { pageShell, metaBlock } from "./lib/page-shell.mjs";
-import { selkirkStageHead, selkirkStageSection } from "./lib/selkirk-stage.mjs";
 import { icon } from "./lib/icons.mjs";
 import { smarten } from "./smart-quotes.mjs";
 
@@ -97,24 +99,13 @@ export function renderSelkirkGallery() {
 
   // Pull existing versioned asset tags if present so re-runs stay idempotent.
   let galleryCssHref = "/css/selkirk-gallery.css";
-  let stageCssHref = "/css/selkirk-stage.css";
-  let stageJsSrc = "/js/selkirk-stage.js";
   let clipsJsSrc = "/js/clips.js";
   if (existsSync(OUT)) {
     const prev = readFileSync(OUT, "utf8");
     const m = prev.match(/href="(\/css\/selkirk-gallery\.css(?:\?v=[a-f0-9]+)?)"/);
     if (m) galleryCssHref = m[1];
-    const sm = prev.match(/href="(\/css\/selkirk-stage\.css(?:\?v=[a-f0-9]+)?)"/);
-    if (sm) stageCssHref = sm[1];
-    const jm = prev.match(/src="(\/js\/selkirk-stage\.js(?:\?v=[a-f0-9]+)?)"/);
-    if (jm) stageJsSrc = jm[1];
     const cm = prev.match(/src="(\/js\/clips\.js(?:\?v=[a-f0-9]+)?)"/);
     if (cm) clipsJsSrc = cm[1];
-  }
-  if (stageJsSrc === "/js/selkirk-stage.js") {
-    const proposalHtml = readFileSync(join(ROOT, "public/selkirk-proposal.html"), "utf8");
-    const stageMatch = proposalHtml.match(/src="(\/js\/selkirk-stage\.js(?:\?v=[a-f0-9]+)?)"/);
-    if (stageMatch) stageJsSrc = stageMatch[1];
   }
   if (clipsJsSrc === "/js/clips.js") {
     const donateHtml = readFileSync(join(ROOT, "public/donate.html"), "utf8");
@@ -195,33 +186,35 @@ export function renderSelkirkGallery() {
 <meta name="color-scheme" content="light only">
 <title>${esc(PARTNERSHIP.title)}</title>
 <meta name="description" content="${esc(PARTNERSHIP.description)}">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://adapttolife.org/selkirk">
 ${meta}
 ${shell.head}
 <link rel="stylesheet" href="${galleryCssHref}">
-${selkirkStageHead({ stageCssHref, stageJsSrc })}
 </head>
 <body>
 
 ${headerDark}
 
-${selkirkStageSection({ scrollHref: "#skgStart" })}
-
 <main id="main">
   <section class="dark skg-hero" id="skgStart" aria-labelledby="skgHeroTitle">
     <div class="wrap skg-hero-inner">
+      <span class="eyebrow orange">${esc(PARTNERSHIP.eyebrow)}</span>
       <h1 class="serif" id="skgHeroTitle">${esc(PARTNERSHIP.headlinePrefix)}<em>${esc(PARTNERSHIP.headlineAccent)}</em></h1>
       <p class="skg-hero-sub">${esc(PARTNERSHIP.subhead)}</p>
-      <div class="skg-proposal-bar">
-        <p>${esc(PARTNERSHIP.proposalPrompt)}</p>
-        <a class="skg-proposal-link" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)} ${icon("arrow", "bold")}</a>
+      <div class="skg-hero-actions">
+        <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)} ${icon("arrow", "bold")}</a>
+        <a class="textlink" href="#lessons">${esc(PARTNERSHIP.libraryCta)}</a>
       </div>
-      <ul class="skg-stats" aria-label="Gallery overview">
-        <li><b>${totalLessons}</b><span>Adaptive lessons ready to watch</span></li>
-        <li><b>${SERIES.length}</b><span>Series across hybrid, wheelchair, and coaching</span></li>
-        <li><b>${juanCount} live</b><span>Lesson narrated by Juan Ortiz, ${previewCount} queued</span></li>
-        <li><b>9:16</b><span>Phone first video with captions on screen</span></li>
-      </ul>
+    </div>
+  </section>
+
+  <section class="skg-intro" id="lessons" aria-labelledby="skgLibraryTitle">
+    <div class="wrap skg-series-head">
+      <div>
+        <h2 id="skgLibraryTitle">${esc(PARTNERSHIP.libraryTitle)}</h2>
+        <p>${esc(PARTNERSHIP.libraryLead)}</p>
+      </div>
     </div>
   </section>
 
@@ -259,7 +252,7 @@ ${seriesJumps}
 ${featuredPoints}
           </ul>
           <div class="skg-feat-actions">
-            <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">Open the partnership proposal</a>
+            <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)}</a>
             <a class="textlink" href="/juan">Meet narrator Juan Ortiz</a>
           </div>
         </div>
@@ -307,11 +300,11 @@ ${queueItems}
   <section class="skg-footer-cta" aria-labelledby="skgFooterCtaTitle">
     <div class="wrap skg-footer-box">
       <div>
-        <h2 id="skgFooterCtaTitle">Ready to review the full partnership plan?</h2>
-        <p>The proposal holds the founding partner roadmap, library licensing details, reach numbers, and next season milestones.</p>
+        <h2 id="skgFooterCtaTitle">The whole story is in our proposal.</h2>
+        <p>Who we are, Juan Ortiz’s first lesson, how giving grows and the Founding Partner invitation.</p>
       </div>
       <div class="skg-footer-actions">
-        <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">Open the partnership proposal</a>
+        <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)}</a>
         <a class="btn ghost" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life">Write to our team</a>
       </div>
     </div>

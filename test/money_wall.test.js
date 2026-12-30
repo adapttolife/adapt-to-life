@@ -131,7 +131,10 @@ test("the Classic's goal reads the same everywhere", () => {
 test("the Selkirk proposal leads with Founding Partner and pitches no other paddle", () => {
   const page = read("public/selkirk-proposal.html");
   const at = (w) => page.indexOf(w);
-  assert.ok(at("Join us as a Founding Partner.") > 0);
-  assert.ok(at("Join us as a Founding Partner.") < at('id="library"'));
+  // Alec, Dec 29 2026 story pass: the intro names the invitation, the
+  // tiers state it once, and the ask closes on it.
+  const invite = at("join us as a Founding Partner for the year ahead");
+  assert.ok(invite > 0 && invite < at('id="library"'), "the intro invites Selkirk first");
+  assert.ok(at('id="tiers"') < at("Join us as a Founding Partner."), "the ask closes on it");
   assert.ok(!/bread (&amp;|&|and) butter|bread-and-butter/i.test(page));
 });

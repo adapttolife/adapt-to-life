@@ -250,9 +250,11 @@ const REACH_PLACES = [
   ["Chicago", 49.5, 69.5, "end"],
   ["Cincinnati", 71.5, 87.5, "end"],
 ];
+// Thumbnails show at 56 to 80px: images/small/ holds copies cut to size (240px on
+// the short side covers 80px on a 3x phone). The originals are up to 185 KB.
 const REACH_ROWS = [
   {
-    img: ["athletes/juan-portrait.webp", "photo", "50% 12%"],
+    img: ["small/juan-portrait-240.webp", "photo", "50% 12%"],
     name: "Chicago Park District",
     line: "Juan Ortiz helped it start a free adaptive pickleball program.",
     short: "Juan helped start its free program.",
@@ -266,21 +268,21 @@ const REACH_ROWS = [
     href: "https://www.wasa.org/",
   },
   {
-    img: ["partners/lwsra.webp", "logo"],
+    img: ["small/lwsra-240.webp", "logo"],
     name: "Lincolnway Special Recreation Association",
     line: "Clinics are scheduled in the south suburbs.",
     short: "Clinics are scheduled.",
     href: "https://lwsra.org/",
   },
   {
-    img: ["spooky-spokes/lunken-gold-podium.webp", "photo", "20% 40%"],
+    img: ["small/lunken-gold-podium-240.webp", "photo", "20% 40%"],
     name: "Monster Smash, Cincinnati",
     line: "Six athletes played, and our posts about it drew 34,000+ views.",
     short: "Six athletes, six medals.",
     href: "/events/monster-smash-2026",
   },
   {
-    img: ["events/app-vlasic-classic-2026/court-29.webp", "photo", "50% 66%"],
+    img: ["small/app-court-29-240.webp", "photo", "50% 66%"],
     name: "APP Tour, Highland Park",
     line: "Juan asked. Five full teams played its first wheelchair division.",
     short: "Its first wheelchair division.",

@@ -80,7 +80,7 @@ const ALT = {
   per4max:
     "The chair is half the game. PER4MAX and Adapt To Life logos beside a 3D model of a PER4MAX Thunder Pickleball wheelchair: polished aluminum frame, wheels that lean in at the top, a pickleball paddle and yellow ball on the floor, and a glowing orange ring around it.",
   "per4max-catalog":
-    "What is a sports chair? PER4MAX and Adapt To Life logos beside a 3D model of a PER4MAX basketball wheelchair in pieces: an orange frame with the wheels, handrims, seat, back and casters floating apart, over a glowing orange ring.",
+    "What is a sports chair? PER4MAX and Adapt To Life logos beside an exploded 3D blueprint of a PER4MAX basketball wheelchair: an orange frame with wheels, pushrims, axle pins, seat, back, guards, footplate and casters floating apart with glowing orange CAD outlines, dashed assembly lines, and concentric floor rings.",
   amp: "Active. Mobile. Proud. Adapt To Life. Karen Atkinson water skiing in a sit-ski, a jet ski behind her.",
   "chicago-classic":
     "The Chicago Classic, first annual wheelchair pickleball tournament. Wheelie Big Dills badge, The Picklr Mount Prospect and APA Tournaments partner logos beside Juan Ortiz in his sport wheelchair, paddle up, in black and white.",
@@ -141,7 +141,7 @@ const FILE = {
   "chicago-adaptive-sports": "chicago-adaptive-sports-v1-partner.jpg",
   amp: "amp-v1-partner.jpg",
   per4max: "per4max-v2-3d.jpg",
-  "per4max-catalog": "per4max-catalog-v2-3d.jpg",
+  "per4max-catalog": "per4max-catalog-v3-blueprint.jpg",
   popcorn: "popcorn-v4-content.jpg",
   "hustle-and-heart": "hustle-and-heart-v5-check.jpg",
   asnm: "asnm-v3-lineup.jpg",

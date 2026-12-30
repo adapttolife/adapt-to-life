@@ -7,18 +7,18 @@
 export const PARTNERSHIP = {
   title: "Adaptive pickleball lessons for Selkirk Sport | Adapt To Life",
   description:
-    "Our proposal for Selkirk Sport, opening with Juan Ortiz’s first lesson, and the adaptive and hybrid pickleball lessons written from national champion coach Ryan Anthony’s coaching.",
+    "Our proposal for Selkirk Sport, opening with Juan Ortiz’s first lesson, and the adaptive and hybrid pickleball lessons written from coach Ryan Anthony’s coaching.",
   eyebrow: "For Selkirk Sport",
   headlinePrefix: "Start with our ",
   headlineAccent: "proposal.",
   subhead:
-    "It opens with Juan Ortiz narrating our first hybrid doubles lesson, then sets out the year ahead we’d love to build with Selkirk.",
+    "Who we are, Juan Ortiz’s first lesson, and the year ahead we’d love to build with Selkirk, on one page.",
   proposalCta: "Read our proposal",
   proposalHref: "/selkirk-proposal",
   libraryCta: "Or browse the lessons below",
   libraryTitle: "The lesson library",
   libraryLead:
-    "Thirty five adaptive pickleball lessons and real court stories from Adapt To Life. Built from national champion coach Ryan Anthony’s playbook, with Lesson 1 narrated by Juan Ortiz.",
+    "35 adaptive pickleball lessons and real court stories from Adapt To Life, written from coach Ryan Anthony’s coaching, with Lesson 1 narrated by Juan Ortiz.",
 };
 
 export const FEATURED_SAMPLE = {
@@ -564,7 +564,7 @@ export const UPCOMING_QUEUE = {
       category: "Selkirk TV topics",
       title: "New lessons on topics Selkirk helps choose",
       detail:
-        "If we work together: more hybrid, wheelchair doubles, and clinic topics, written from national champion coach Ryan Anthony’s coaching.",
+        "If we work together: more hybrid, wheelchair doubles, and clinic topics, written from coach Ryan Anthony’s coaching.",
     },
   ],
 };

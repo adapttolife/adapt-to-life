@@ -252,7 +252,7 @@ ${seriesJumps}
 ${featuredPoints}
           </ul>
           <div class="skg-feat-actions">
-            <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">Open the partnership proposal</a>
+            <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)}</a>
             <a class="textlink" href="/juan">Meet narrator Juan Ortiz</a>
           </div>
         </div>
@@ -300,11 +300,11 @@ ${queueItems}
   <section class="skg-footer-cta" aria-labelledby="skgFooterCtaTitle">
     <div class="wrap skg-footer-box">
       <div>
-        <h2 id="skgFooterCtaTitle">Ready to review the full partnership plan?</h2>
-        <p>The proposal holds the founding partner roadmap, library licensing details, reach numbers, and next season milestones.</p>
+        <h2 id="skgFooterCtaTitle">The whole story is in our proposal.</h2>
+        <p>Who we are, Juan Ortiz’s first lesson, how giving grows and the Founding Partner invitation.</p>
       </div>
       <div class="skg-footer-actions">
-        <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">Open the partnership proposal</a>
+        <a class="btn" href="${esc(PARTNERSHIP.proposalHref)}">${esc(PARTNERSHIP.proposalCta)}</a>
         <a class="btn ghost" href="mailto:hello@adapttolife.org?subject=Selkirk%20and%20Adapt%20To%20Life">Write to our team</a>
       </div>
     </div>

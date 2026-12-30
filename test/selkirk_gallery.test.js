@@ -19,7 +19,7 @@ test("public/selkirk.html is up to date with data/selkirk-gallery.mjs", () => {
   assert.equal(page, renderSelkirkGallery(), "Run `npm run selkirk`");
 });
 
-test("/selkirk-proposal opens on the court title sequence, then Juan's H01, then the proposal (Alec, Dec 29 2026)", () => {
+test("/selkirk-proposal tells one story: title, who we are, Juan's H01, what we built, giving, the Six, the ask (Alec, Dec 29 2026)", () => {
   const proposal = read("public/selkirk-proposal.html");
   assert.match(proposal, /href="\/css\/selkirk-stage\.css\?v=[0-9a-f]+"/, "loads shared selkirk-stage.css");
   assert.match(proposal, /src="\/js\/selkirk-stage\.js\?v=[0-9a-f]+"/, "loads shared selkirk-stage.js");
@@ -28,21 +28,30 @@ test("/selkirk-proposal opens on the court title sequence, then Juan's H01, then
     "maps vendored three.js",
   );
   assert.ok(
-    proposal.includes(selkirkStageSection({ scrollHref: "#watch" })),
-    "embeds the shared court hero, its cue pointing at Juan's lesson",
+    proposal.includes(selkirkStageSection({ scrollHref: "#skStart" })),
+    "embeds the shared court hero, its cue pointing at the intro",
   );
   assert.ok(!proposal.includes(".sk-stage{"), "uses shared /css/selkirk-stage.css");
   const stage = proposal.indexOf('class="sk-stage"');
   const watch = proposal.indexOf('id="watch"');
   const hero = proposal.indexOf('id="skStart"');
-  assert.ok(stage > 0 && stage < watch && watch < hero, "title sequence, then the lesson, then the proposal");
-  const watchSection = proposal.slice(watch, hero);
-  assert.ok(watchSection.includes(FEATURED_SAMPLE.video), "H01 plays right under the title sequence");
+  const record = proposal.indexOf('id="record"');
+  assert.ok(stage > 0 && stage < hero && hero < watch && watch < record, "title sequence, the intro, then the lesson as its proof");
+  const watchSection = proposal.slice(watch, record);
+  assert.ok(watchSection.includes(FEATURED_SAMPLE.video), "H01 plays right after the intro");
   assert.ok(watchSection.includes('preload="metadata"'), "H01 poster and length load at once");
   assert.equal(proposal.split(FEATURED_SAMPLE.video).length - 1, 2, "H01 appears at the top and in the library only");
-  const order = ["record", "founding", "together", "coach", "library", "tiers", "grow", "where", "terms", "ask"]
+  const order = ["record", "together", "coach", "library", "stories", "clubs", "next", "reach", "grow", "six", "tiers", "terms", "ask"]
     .map((id) => proposal.indexOf(`id="${id}"`));
-  assert.ok(order.every((n, i) => n > hero && (i === 0 || n > order[i - 1])), "the proposal keeps its order");
+  assert.ok(order.every((n, i) => n > watch && (i === 0 || n > order[i - 1])), "one arc, in order");
+  // Each claim once, then referenced (Alec, Dec 29 2026, 10:13 PM).
+  for (const id of ["founding", "both", "where"]) assert.ok(!proposal.includes(`id="${id}"`), `#${id} repeated other sections`);
+  const text = proposal.replace(/<!--[\s\S]*?-->/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+  assert.ok(!/thirty-five/i.test(text), "35, never thirty-five");
+  assert.equal((text.match(/Join us as a Founding Partner\./g) || []).length, 1, "the ask states it once");
+  assert.equal((text.match(/five full teams/gi) || []).length, 1, "Juan's APP Tour division, once");
+  assert.equal((text.match(/unpaid volunteer/gi) || []).length, 1, "volunteers, once");
+  assert.ok(!proposal.includes("Browse the video gallery") && !proposal.includes("Read our proposal"), "one CTA: See the invitation");
 });
 
 test("/selkirk opens with one door to the whole proposal, then the lessons", () => {
@@ -81,20 +90,15 @@ test("/selkirk-proposal preserves the Founding Partner proposal and links to /se
   const page = read("public/selkirk-proposal.html");
   assert.ok(page.includes('content="noindex, nofollow"'), "proposal stays unlisted");
   assert.ok(page.includes('content="https://adapttolife.org/selkirk-proposal"'));
-  assert.ok(page.includes('href="/selkirk#lessons"'), "links to the lessons on /selkirk");
-  assert.ok(page.indexOf("Join us as a Founding Partner.") > 0);
-  assert.ok(
-    page.indexOf("Join us as a Founding Partner.") < page.indexOf('id="library"'),
-    "Founding Partner leads before the lesson library",
-  );
+  assert.ok(page.includes('href="#tiers"'), "See the invitation goes to the tiers");
   assert.ok(!/bread (&amp;|and) butter|bread-and-butter/i.test(page));
 });
 
 test("/selkirk-proposal says where the money goes, with figures from campaigns.json only", () => {
   const page = read("public/selkirk-proposal.html");
   const at = (w) => page.indexOf(w);
-  assert.ok(at('id="tiers"') < at('id="grow"') && at('id="grow"') < at('id="where"'), "between the tiers and the money wall");
-  const grow = page.slice(at('id="grow"'), at('id="where"'));
+  assert.ok(at('id="reach"') < at('id="grow"') && at('id="grow"') < at('id="six"') && at('id="six"') < at('id="tiers"'), "after what we built, before the Six and the tiers");
+  const grow = page.slice(at('id="grow"'), at('id="six"'));
   assert.ok(grow.includes("The more we grow, the more we give."));
   const { campaigns } = JSON.parse(read("public/data/campaigns.json"));
   const wbd = campaigns.find((c) => c.slug === "wheelie-big-dills");
@@ -102,7 +106,7 @@ test("/selkirk-proposal says where the money goes, with figures from campaigns.j
   assert.ok(grow.includes(money(wbd.goal)), "the goal");
   for (const part of wbd.parts) assert.ok(grow.includes(money(part.goal)), `${part.label} amount`);
   for (const [k, v] of Object.entries({ "$10,000": "library", "$15,480": "Train to Compete" }))
-    assert.ok(page.slice(at('id="tiers"'), at('id="grow"')).includes(k), `${v} matches the tiers`);
+    assert.ok(page.slice(at('id="tiers"'), at('id="terms"')).includes(k), `${v} matches the tiers`);
   // Alec, Dec 29 2026: no placeholders left, and no "100%" or percentage claim.
   assert.ok(!grow.includes("To confirm") && !grow.includes("sk-tbd"), "no placeholders");
   assert.ok(!/\d\s*%|percent/i.test(grow.replace(/<[^>]+>/g, " ")), "no percentage claims");
@@ -140,7 +144,7 @@ test("the Selkirk pages are unlisted: open by link, never linked, listed or inde
 test("the Selkirk Six sells the road, never a seat or a price per athlete (Alec, Dec 29 2026)", () => {
   const page = read("public/selkirk-proposal.html");
   const at = page.indexOf('id="six"');
-  assert.ok(at > page.indexOf('id="grow"') && at < page.indexOf('id="where"'), "right after How giving grows");
+  assert.ok(at > page.indexOf('id="grow"') && at < page.indexOf('id="tiers"'), "right after How giving grows, before the tiers");
   const six = page.slice(at, page.indexOf("</section>", at));
   const road = JSON.parse(read("public/data/campaigns.json"))
     .campaigns.find((c) => c.slug === "wheelie-big-dills").parts.find((p) => p.key === "send-6");
@@ -149,7 +153,7 @@ test("the Selkirk Six sells the road, never a seat or a price per athlete (Alec,
   const amounts = six.match(/\$[\d,]+/g) || [];
   assert.deepEqual([...new Set(amounts)], ["$21,000"], "no other figure, so no price per athlete");
   assert.ok(six.includes("whose names come up in the lottery"), "the US Open is a lottery");
-  assert.ok(six.includes('href="#ask"'), "leads into the Founding Partner ask");
+  assert.ok(six.includes('href="#tiers"'), "leads into the Founding Partner invitation");
   for (const re of [/seat/i, /\bspots?\b/i, /guarantee/i, /\bwhen their names?\b/i, /flight/i, /chair/i, /%/, /\u2014|\u2013/, /whole crew/i, /every stop/i, /own channels/i, /six of our athletes/i])
     assert.ok(!re.test(six.replace(/<!--[\s\S]*?-->/g, "")), `the Selkirk Six avoids ${re}`);
 });
